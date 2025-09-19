@@ -1,0 +1,539 @@
+.main {
+
+    max-height: 100vh;
+    position: relative;
+}
+
+.Page-header {
+
+    width: 100%;
+
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    /* border-bottom: 1px solid rgb(239, 243, 244); */
+    border-radius: 10px 10px 0px 0px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Page-title {
+    padding: 20px 20px;
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; /* 85.714% */
+    letter-spacing: 0.56px;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.Page-Nav {
+    height: 45px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+
+
+
+.Page-Profile,
+.Page-Verification,
+.Page-Security {
+    padding: 10px 0px;
+    text-align: center;
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px; /* 120% */
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.Page-link:hover {
+    background-color: rgba(15, 20, 25, 0.1);
+}
+
+.active-page-link {
+    transition: 0.3s ease-in-out;
+    border-bottom: 5px solid #1681C2;
+}
+
+.Page-loader-body {
+    padding: 20px 24px ;
+
+    height: calc(100vh - 128px);;
+    overflow-y: auto;
+
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+
+}
+
+
+.Page-loader-text {
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+
+.Page-Profile-body,
+.Page-Verification-body,
+.Page-Security-body {
+    padding: 20px 24px ;
+
+    height: calc(100vh - 128px);;
+    overflow-y: auto;
+    display: none;
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Page-Verification-body {
+    display: none;
+}
+
+.Page-Security-body {
+    display: none;
+}
+
+
+
+.show-email-div {
+    display: block !important;
+}
+
+/* Profile */
+.Page-Profile-sub-title {
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; /* 120% */
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.hide {
+    display: none;
+}
+
+.form-control {
+    border-radius: 10px;
+    background: #F4F4F4;
+    color: #131313;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.32px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto; 
+}
+
+.form-label {
+    color: #414141;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.32px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;  
+    
+}
+
+.form-validation {
+    color: #414141;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.32px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;  
+    display: none;
+}
+
+.profle-img {
+    position: relative;
+    width: 200px;
+    aspect-ratio: 1/1;
+    border-radius: 35px;
+    background: #F4F4F4;
+    margin: auto;
+}
+
+.upload-img {
+    border-radius: 35px;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.2);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    overflow: hidden;
+}
+
+.upload-img-txt {
+    color: #fff;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+
+.user_profile_img {
+    aspect-ratio: 1/1;
+    border-radius: 35px;
+}
+
+.upload-img:hover {
+    opacity: 1;
+}
+
+.img-div {
+    margin-bottom: 24px;
+}
+
+.Address-input-div {
+    margin-top: 24px;
+}
+
+.Address-div {
+    padding-left: 0 !important;
+}
+
+
+
+.Update-information-div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.Update-information-modal-btn {
+    border-radius: 999px;
+    background: #E7AA2E;
+    color: #FFF;
+    font-style: normal;
+    font-weight: 700;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    height: 2.5rem;
+    margin: 20px 0px;
+}
+
+.Update-information-modal-btn:not(:disabled) {
+    background: #E7AA2E !important;
+    color: #fff;
+}
+
+
+.Update-information-modal-btn:not(:disabled) {
+    background: #E7AA2E !important;
+    color: #fff;
+} 
+
+.Update-information-modal-btn:disabled {
+    background: #9E9E9E !important;
+    color: #fff;
+}   
+
+
+.spinner {
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+.spinner-modal {
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Verification */
+.verification-checked-txt {
+    color: #414141;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.verification-checked {
+    background-color: white;
+    margin: auto;
+}
+
+
+.progress {
+    height: 5px;
+    --bs-progress-bg: #E7AA2E;
+    --bs-progress-bar-bg: #0C81C1;
+
+}
+
+.verification-checked {
+    background-color: white;
+}
+
+.Update-profile-btn {
+    width: 250px;
+    flex-shrink: 0;
+    border-radius: 34px;
+    background: #B5B5B5;
+    color: #FFF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    margin: 20px 0px;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+}
+
+.Update-profile-btn:not(:disabled) {
+    background: #B5B5B5 !important;
+    color: #fff !important;
+}
+
+.Update-profile-btn:focus:not(:disabled) {
+    background: #B5B5B5 !important;
+    color: #fff !important;
+} 
+
+.Update-profile-btn:disabled {
+    background: #9E9E9E !important;
+    color: #fff !important;
+}   
+
+.profile-proof-btn {
+    border-radius: 999px;
+    background: #0C81C1;
+    color: #fff;
+    font-style: normal;
+    font-weight: 700;
+    margin: 20px 0px;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    height: 2.5rem;
+    text-decoration: none;
+}
+
+.profile-proof-btn:not(:disabled) {
+    background: #0C81C1 !important;
+    color: #fff !important;
+    border: 1px solid #0C81C1 !important;
+}
+
+.profile-proof-btn:focus:not(:disabled) {
+    background: #0C81C1 !important;
+    color: #fff !important;
+} 
+
+.profile-proof-btn:disabled {
+    background: #9E9E9E !important;
+    color: #fff !important;
+}   
+
+
+.profile-proof-btn-process {
+    border-radius: 999px;
+    background: #fff;
+    color: #0C81C1;
+    border: 1px solid #0C81C1;
+    font-style: normal;
+    font-weight: 700;
+    margin: 20px 0px;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    padding-top: 0.5rem;
+    padding-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    height: 2.5rem;
+    text-decoration: none;
+}
+
+.profile-proof-btn-process:not(:disabled) {
+    background: #fff !important;
+    color: #0C81C1 !important;
+    border: 1px solid #0C81C1 !important;
+}
+
+.profile-proof-btn-process:focus:not(:disabled) {
+    background: #0C81C1 !important;
+    color: #fff !important;
+} 
+
+.profile-proof-btn-process:disabled {
+    background: #9E9E9E !important;
+    color: #fff !important;
+}   
+
+.Update-information-txt {
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+}
+
+@media (max-width: 992px) {
+
+    .Page-Profile-body, .Page-Verification-body, .Page-Security-body {
+        height: calc(100vh - 178px);
+        max-height: 100vh;
+        padding-bottom: 100px;
+    }
+
+    .main {
+        height: 100%;
+
+    }
+
+}
+
+@media (max-width: 500px) {
+    .Page-Nav{
+        height: 35px !important;
+    }
+    .verification-status-text {
+        text-align: center;
+    }
+
+    .progress-bar-div {
+        width: 315px !important;
+    }
+   
+
+    .Page-Profile, .Page-Verification, .Page-Security{
+        font-size: 10px;
+    } 
+    .progress-bar-div {
+        position: relative;
+        overflow: visible;
+        width: 250px;
+        margin: 42px auto;
+    }
+
+    .verification-checked-100 {
+        position: absolute;
+        right: -40px;
+        top: -42px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .verification-checked-txt {
+        color: #414141;
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 24px;
+        letter-spacing: 0.4px;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+    }   
+
+}
+
+@media (max-width: 465px) {
+
+    .progress-bar-div {
+        width: 350px !important;
+    }
+
+    .verification-checked-0 {
+        left: -10px !important;
+        top: -17px !important;
+        width: 100px;
+    }
+    
+    .verification-checked-50 {
+        left: 50%;
+        top: 7px !important;
+        width: 100px;
+    }
+    
+    .verification-checked-100 {
+        right: -10px !important;
+        top: -17px !important;
+        width: 100px;
+    }
+}
+
+@media (max-width: 425px) {
+
+    .progress-bar-div {
+        width: 300px !important;
+    }
+
+    
+}

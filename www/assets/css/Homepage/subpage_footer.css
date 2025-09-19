@@ -1,0 +1,97 @@
+.footer-credits {
+    color:  rgb(255, 255, 255);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    padding-top: 10px;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.footer-socials-logo {
+    margin-right: 36px;
+}
+.footer-logo {
+    margin-bottom: 51px;
+}
+
+.footer-nav {
+    padding-bottom: 10px;
+}
+.footer-nav-link {
+    color:  rgb(255, 255, 255);
+    margin-bottom: 8px;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    text-decoration-line: none;
+    display: block;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+.footer-nav-title {
+    color:  rgb(255, 255, 255);
+    margin-bottom: 29px;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.disclaimer-text {
+    margin-top: 20px;
+    text-align: justify;
+    color:  rgb(255, 255, 255);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    /* line-height: normal; */
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.footer-section {
+    width: 100%;
+    position: relative;
+    padding-left: 46px;
+    padding-right: 46px;
+    padding-bottom: 27px;
+    left: 0;
+    bottom: 0;
+    /* z-index: -100; */
+}
+
+.small-screen {
+    display: none;
+}
+
+
+
+@media (max-width: 1199px) {
+
+    .footer-section {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+}
+
+@media (max-width: 767px) {
+
+    .footer-socials {
+        display: none !important;
+    }
+
+    .small-screen {
+        display: flex;
+    }
+    
+    .footer-section {
+        z-index: 9;
+        position: relative;
+        padding-left: 0px;
+        padding-right: 0px;
+    }
+
+}

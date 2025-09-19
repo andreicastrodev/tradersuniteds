@@ -1,0 +1,241 @@
+.seventh-section {
+    position: relative;
+    padding-bottom: 118px;
+}
+.seventh-section-first-div {
+    margin-top: -118px;
+    height: auto;
+    padding: 92px;
+    padding-right: 0px !important;
+    border-radius: 48px;
+    background: #E6E7E7;
+}
+.seventh-section-container  {
+    max-width: 1024px;
+}
+.seventh-section-first-content-title {
+    color:  #131313;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-first-content-title span {
+    color: #569E4C;
+}
+.seventh-section-first-content-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    max-width: 578px;
+    margin-bottom: 18px;
+}
+.seventh-section-first-content-button,
+.seventh-section-first-content-button-2 {
+    display: inline-flex;
+    padding: 13px 68px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    border-radius: 64px;
+    background: #131313;
+    color: #FFF;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+}
+.seventh-section-first-content-button-2 {
+    display: none;
+}
+.seventh-section-second-content {
+    position: relative;
+}
+.seventh-section-second-content-comment {
+    width: 584px;
+    height: 220px;
+    flex-shrink: 0;
+    border-radius: 24px;
+    background: #FFF;
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.10);
+    padding: 24px;
+}
+.seventh-section-second-content-profile {
+    margin-right: 18px;
+}
+.seventh-section-second-content-profile img {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+.seventh-section-second-content-username {
+    color: #1681C2;
+    margin-top: 9px;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-second-content-platform {
+    color: #414141;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-second-content-comments {
+    width: 458px;
+    margin-top: 20px;
+    color: #131313;
+    font-size: 11px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-second-content{
+    max-height: 552px;
+    overflow: hidden;
+}
+.seventh-section-second-card-1,
+.seventh-section-second-card-2 {
+    width: 220px;
+    height: 320px;
+    border-radius: 20px;
+    background-color: #fff;
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.10);
+    padding: 26px;
+    margin-bottom: 32px;
+    display: flex;
+    flex-direction: column;
+}
+.seventh-section-second-card-1 img,
+.seventh-section-second-card-2 img {
+    border-radius: 9.7px;
+}
+.seventh-section-second-card-div-1 {
+    height: calc(352px * 3);
+    animation: UptoDown 40s infinite linear;
+}
+.seventh-section-second-tag {
+    display: flex;
+}
+.seventh-section-second-tag svg {
+    width: 10px;
+    margin-top: 5px;
+    margin-right: 5px;
+}
+@keyframes UptoDown {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(calc(-352px * 3));
+    }
+}
+.seventh-section-second-card-div-2 {
+    height: calc(352px * 3);
+    animation: DowntoUp 20s infinite linear;
+    position: absolute;
+    left: 250px;
+}
+@keyframes DowntoUp {
+    from {
+        transform: translateY(calc(-352px * 3));
+    }
+    to {
+        transform: translateY(0);
+    }
+}
+.seventh-section-second-time {
+    margin-top: 20px;
+    display: flex;
+}
+.seventh-section-second-time img {
+    width: 19.392px;
+    height: 19.392px;
+}
+.seventh-section-second-date {
+    color: #131313;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19.392px; 
+    margin-left: 3px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-second-title {
+    color: #1681C2;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 19.392px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.seventh-section-second-description {
+    margin-top: 10px;
+    margin-bottom: 5px;
+    color:  #131313;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 19.392px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+/* Responsiveness */
+
+@media (max-width: 1024px) {
+    .seventh-section {
+        padding-bottom: 24px
+    }
+
+    .seventh-section-first-div {
+
+        padding: 24px !important;
+        border-radius: 24px;
+        margin-top: -18px !important;
+    }
+
+    .seventh-section-first-content-title {
+        font-size: 42px;
+        line-height: normal;
+    }
+    .seventh-section-first-content-description {
+        font-size: 14px;
+        font-style: normal;
+    }
+}
+@media (max-width: 767px) {
+    .fifth-section-first-div{
+        padding: 48px;
+    }
+    .fifth-section-second-content {
+        height: 300px;
+    }
+}
+@media (max-width: 425px) {
+    .fifth-section-first-div{
+        padding: 24px;
+    }
+
+}

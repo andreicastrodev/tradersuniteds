@@ -1,0 +1,88 @@
+.about-fourth-section {
+    position: relative;
+}
+.about-fourth-section-container {
+    max-width: 1024px;
+    height: 100%;
+    padding-top: 120px;
+}
+.about-fourth-section-first-div {
+    position: relative;
+    height: 100%;
+}
+.about-fourth-section-first-content-title {
+    color: #131313;
+    font-size: 50px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swiper {
+    height: 100%;
+}
+.swiper-wrapper {
+    padding: 92px;
+    height: auto;
+}
+.swiper-slide-active {
+    background: #BDC8FF !important;
+    transition: 0.3s ease-in-out;
+}
+.swiper-slide-active .swiper-slide-no {
+    color: #7478CB;
+    transition: 0.3s ease-in-out;
+}
+.swiper-slide {
+    width: 325px !important; /* Fixed width */
+    height: auto; /* Allow height to adjust dynamically */
+    display: flex;
+    flex-direction: column;
+    padding: 32px;
+    align-items: flex-start;
+    border-radius: 48px;
+    box-shadow: 0px 12px 24px 0px rgba(189, 200, 255, 0.48);
+    background: #fff;
+    min-height: 100%;
+}
+.swiper-slide-no {
+    color: #9E9E9E;
+    text-align: end;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swiper-slide-title {
+    margin-top: 12px;
+    color: #131313;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swiper-slide-description {
+    margin-top: 12px;
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+@media (max-width: 767px) {
+    .about-fourth-section-container {
+        padding-top: 0px;
+    }
+}
+@media (max-width: 500px) {
+    .swiper-wrapper {
+        padding: 24px !important;
+    }
+}

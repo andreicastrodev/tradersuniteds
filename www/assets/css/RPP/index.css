@@ -1,0 +1,48 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.Be-a-TRU-btn {
+    border-radius: 64px;
+    background: linear-gradient(90deg, #FFC400 -1.92%, #F17727 63.45%);
+    display: inline-flex;
+    padding: 13px 68px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    color: #FFF;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.row {
+    margin: 0;
+}
+.main {
+    background-color: #F7F7F7;
+    margin-bottom: 50px;
+    transition: background-color 0.5s;
+    border-radius: 0 0 48px 48px ;
+    overflow: hidden;
+}
+body {
+    font-style: normal;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+};
+@media (max-width: 1024px) {
+    .main {
+        border-radius: 0 0 24px 24px ;
+    }
+}
+
+

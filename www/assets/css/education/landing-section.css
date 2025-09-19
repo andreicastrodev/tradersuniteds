@@ -1,0 +1,66 @@
+.education-landing-section {
+    position: relative;
+    border-radius: 0px 0px 48px 48px;
+    background: linear-gradient(180deg, rgba(19, 19, 19, 0.70) -17.26%, rgba(56, 142, 60, 0.70) 104.11%), linear-gradient(0deg, #FFF59D -32.39%, #8BC34A 30.66%, #388E3C 51.67%);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.education-landing-section-container {
+    max-width: 1024px;
+    height: 100%; 
+    padding-top: 120px;
+}
+.education-landing-section-first-div {    
+    margin-top: auto;
+}
+.education-landing-section-first-content-title {
+    color:  white;
+    max-width: 600px;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.education-landing-section-first-content-description {
+    color: rgba(255, 255, 255, .7);
+    max-width: 600px;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.education-landing-section-first-content-img img {
+    height: 330px;
+}
+@media (max-width: 1024px) {
+    .education-landing-section {
+        border-radius: 0px 0px 24px 24px;
+    }
+}
+@media (max-width: 767px) {
+    .education-landing-section-first-content-txt {
+        margin: auto;
+    }
+    .education-landing-section-first-content-description {
+        margin: auto;
+    }
+    .Be-a-TRU-btn {
+        margin: auto;
+    }
+    .education-landing-section-first-content-title {
+        font-size: 36px;
+    }
+    .education-landing-section-first-content-description {
+        font-size: 14px;
+    }
+    .education-landing-section {
+        max-height: 450px;
+    }
+    .education-landing-section-first-content-img img {
+        max-height: 250px;
+        width: 300px !important;
+    }
+}

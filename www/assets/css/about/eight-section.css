@@ -1,0 +1,185 @@
+.about-eight-section {
+    position: relative;
+}
+.about-eight-section-container {
+    max-width: 1000px;
+    padding-top: 120px;
+}
+.about-eight-section-first-div {
+    padding: 0px 92px;
+}
+.about-eight-section-first-content-title {
+    color: #131313;
+    max-width: 500px;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+#media_kit_Modal {
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.media_kit_submit_btn {
+    display: flex;
+    padding: 10px;
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #E7AA2D;
+    color: #FFF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    transition: 0.5s ease-in-out;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+    cursor: pointer;
+}
+.media_kit_submit_btn:hover {
+    background: #E7AA2D !important;
+    color: #fff !important;
+}
+.media_kit_submit_btn:focus {
+    background: #E7AA2D !important;
+    color: #fff !important;
+}
+.media_kit_exit_btn {
+    display: flex;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: 8px;
+    background: #F17727;
+    color: #FFF !important;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    transition: 0.5s ease-in-out;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.media_kit_exit_btn:hover {
+    background: #F17727;
+    color: #fff !important;
+}
+.media_kit_exit_btn:focus {
+    background: #F17727 !important;
+    color: #fff !important;
+}
+.media_kit_img_content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.media_kit_label {
+    color: #ADADAD;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.media_kit_form_control {
+    display: block;
+    border-radius: 8px;
+    border: 1px solid #B8B8B8;
+    background: #F7F7F7;
+    color: rgba(13, 18, 22, .7);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+}
+.media_kit_form_control:focus {
+    color: rgba(13, 18, 22, .7);
+    background: #F7F7F7;
+}
+.media_kit_form_control::placeholder {
+    color: #9E9E9E !important; 
+    font-weight: 400;
+}
+.media-kit-modal-content {
+    background: #f7f7f7;
+}
+.media_kit_title {
+    color: #131313;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.media_kit_description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.media_kit_form_div {
+    border-radius: 10px;
+    background-color: #fff;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.media_kit_img_content {
+    background: url('../../images/about-images/eight-section/modal.webp');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+.media-kit-modal-body {
+    padding: 0px !important;
+}
+.media-kit-modal-content {
+    padding: 0px !important;
+}
+
+
+@media (max-width: 1024px) {
+    .about-eight-section-first-content-title {
+        font-size: 42px;
+    }
+    .about-eight-section-first-div {
+        border-radius: 24px;
+        padding: 24px;
+    }
+}
+@media (max-width: 767px) {
+
+    .about-eight-section-first-div {
+        padding: 48px;
+    }
+
+    .about-eight-section-first-content-img {
+        max-width: 425px;
+    }
+
+    .about-eight-section-container {
+        padding-top: 24px;
+    }
+}
+@media (max-width: 425px) {
+
+    .about-eight-section-first-div {
+        padding: 24px !important;
+    }
+}
+

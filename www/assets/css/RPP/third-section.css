@@ -1,0 +1,61 @@
+.rpp-third-third-section {
+    position: relative;
+}
+.rpp-third-section-container {
+    max-width: 1024px;
+    height: 100%;
+    padding-top: 120px;
+}
+.rpp-third-section-first-div {
+    background-color: #9AD9FF;  
+    border-radius: 48px;
+    padding: 92px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.rpp-third-section-first-content-title {
+    color: #131313;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.rpp-third-section-first-content-title span {
+    color: #1681C2;
+}
+.rpp-third-section-first-content-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+@media (max-width: 1024px) {
+    .rpp-third-section-first-div {
+        border-radius: 24px;
+        padding: 24px;
+    }
+    .rpp-third-section-container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}
+@media (max-width: 767px) {
+    .rpp-third-section-container {
+        padding-top: 24px;
+    }
+    .rpp-third-section-first-div {
+        padding: 48px;
+    }
+    .rpp-third-section-first-content-img {
+        max-width: 425px;
+    }
+}
+@media (max-width: 425px) {
+    .rpp-third-section-first-div {
+        padding: 24px !important;
+    }
+}

@@ -1,0 +1,227 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\ContentController;
+use App\Models\User;
+use App\Models\PageContent;
+use App\Models\userInformation;
+use App\Http\Controllers\publicPageController;
+use App\Http\Controllers\privatePageController;
+use App\Http\Controllers\EducationLevelController;
+use App\Http\Controllers\EducationTopicController;
+use App\Http\Controllers\EducationCourseController;
+use App\Http\Controllers\EducationModuleController;
+use App\Http\Controllers\EducationLessonController;
+use App\Http\Controllers\FormController;
+use App\Http\Controllers\userStatusController;
+use App\Http\Controllers\Documents\DocumentsController;
+use App\Http\Controllers\SearchController;
+use App\Http\Controllers\Documents\DocumentsContentController;
+use App\Http\Controllers\VerificationController;
+use App\Http\Controllers\RatingBoardController;
+use App\Http\Controllers\UserIPController;
+
+use Illuminate\Support\Facades\Http;
+
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+*/
+
+Route::get('/', [publicPageController::class, 'homepage']);
+Route::get('/dispute-resolution', [publicPageController::class, 'disputeResolution']);
+Route::get('/unitygains', [publicPageController::class, 'unityGains']);
+Route::get('/communitrade', [publicPageController::class, 'communitrade']);
+Route::get('/membership-plans', [publicPageController::class, 'offers']);
+Route::redirect('/offers', '/membership-plans', 301);
+Route::get('/about', [publicPageController::class, 'about']);
+Route::get('/partnership-program', [publicPageController::class, 'partnershipProgram']);
+Route::get('/alliance', [publicPageController::class, 'trualliance']);
+Route::get('/contact-us', [publicPageController::class, 'contact']);
+Route::get('/rating', [publicPageController::class, 'rating']);
+Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
+Route::get('/rating/c/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
+    ->where('companyId', '.*');
+Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
+Route::get('/documents', [publicPageController::class, 'documents']);
+Route::get('/cookie-policy', [publicPageController::class, 'cookiePolicy']);
+Route::get('/privacy-policy', [publicPageController::class, 'privacyPolicy']);
+Route::get('/terms-of-use', [publicPageController::class, 'termsOfUse']);
+Route::get('/disclaimer', [publicPageController::class, 'disclaimer']);
+Route::get('/why-verify-my-identity', [publicPageController::class, 'WhyVerifyMyIdentity']);
+Route::get('/giveaway-mechanics', [publicPageController::class, 'giveawayMechanics']);
+Route::get('/email/verify/{token}', [publicPageController::class, 'emailVerify']);
+Route::get('/search', [publicPageController::class, 'search']);
+Route::post('/search', [SearchController::class, 'search'])->name('search');
+// Route::get('/feedback', [publicPageController::class, 'feedback']);
+// Route::get('/risk-disclosure', [publicPageController::class, 'riskDisclosure']);
+// Route::get('/terms-of-service', [publicPageController::class, 'termsOfServices']);
+// Route::get('/help-center', [publicPageController::class, 'helpCenter']);
+// Route::get('/partnership-program', [publicPageController::class, 'partnershipProgram']);
+
+
+/* ----------------------------------------- User Pages ---------------------------------------------------------*/
+
+Route::get('/user/dashboard', [privatePageController::class, 'dashboard'])->middleware(['auth'])->name('dashboard');
+Route::get('/user/notification', [privatePageController::class, 'notification'])->middleware(['auth'])->name('notification');
+Route::get('/user/account-settings', [privatePageController::class, 'accountSettings'])->middleware(['auth'])->name('account-setting');
+Route::get('/user/communitrade', [privatePageController::class, 'communitrade'])->middleware(['auth'])->name('user-communitrade');
+
+Route::get('/user/verification', [PrivatePageController::class, 'verification'])
+    ->middleware('auth')
+    ->name('user-verification-file');
+
+Route::get('/user/download/{user_id}/{date_time}', [PrivatePageController::class, 'download'])
+    ->middleware('auth')
+    ->name('user-download-file');
+
+    Route::get('/user/view/{user_id}/{date_time}', [PrivatePageController::class, 'viewFile'])
+    ->middleware('auth')
+    ->name('user-view-file');
+
+
+// Route::get('/user/transaction', [privatePageController::class, 'transaction'])->middleware(['auth'])->name('transaction');
+// Route::get('/user/techhub', [privatePageController::class, 'techhub'])->middleware(['auth'])->name('techhub');
+
+/* ----------------------------------------- Homepage API ---------------------------------------------------------*/
+
+
+Route::get('/api/content/Homepage-section-3', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 3)
+    ->get();
+    return response()->json($pageContents);
+});
+
+Route::get('/api/content/Homepage-section-4', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 4)
+    ->get();
+    return response()->json($pageContents);
+});
+
+Route::get('/api/content/Homepage-section-5', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 5)
+    ->get();
+    return response()->json($pageContents);
+});
+
+Route::get('/api/content/Homepage-section-6', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 6)
+    ->get();
+    return response()->json($pageContents);
+});
+
+Route::get('/api/content/Homepage-section-7', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 7)
+    ->get();
+    return response()->json($pageContents);
+});
+
+Route::get('/api/content/Homepage-section-8', function () {
+    $pageContents = PageContent::where('page_name', "Home_page")
+    ->where('page_section', 8)
+    ->get();
+    return response()->json($pageContents);
+});
+
+
+Route::get('/api/v2/education/topic', function () {
+    $notionApiKey = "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";
+    $databaseId = "1a7a067be6da80768d5efa3f7dfc3447";
+    $notionUrl = "https://api.notion.com/v1/databases/{$databaseId}/query";
+    $cookies = "__cf_bm=I4DXu7jsj4ekJy_6lbLj1g8AYgL.XChg.nb8laaoDvE-1740660302-1.0.1.1-Q2TDzOPMUFFW6LuC8M7x0wfwWYMaDW44UQc7gULfLd76gtrJZMY09uTpeb7o30wkIWZnpWAi7POncwzWDrRKFg; _cfuvid=gby2ZIHK.FlOn_CdMrM0dKakUwMjGXEm4MdyQYqLQio-1740648215244-0.0.1.1-604800000";
+
+    // Make a POST request to Notion API
+    $response = Http::withHeaders([
+        "Authorization" => "Bearer $notionApiKey",
+        "Content-Type" => "application/json",
+        "Notion-Version" => "2022-06-28",
+        'Cookie' => $cookies,
+    ])->post($notionUrl, [
+        'sorts' => [
+            [
+                'property' => 'Last ordered',
+                'direction' => 'ascending',
+            ],
+        ],
+    ]);
+
+    // Return Notion's response as JSON
+    return response()->json($response->json());
+});
+
+
+/* ----------------------------------------- Education Pages ---------------------------------------------------------*/
+
+Route::get('/tradegeek', [publicPageController::class, 'tradeGeek']);
+Route::get('/tradegeek/{slug}', [publicPageController::class, 'tradeGeekCourses']);
+Route::get('/tradegeek/{topic}/{slug}', [publicPageController::class, 'tradeGeekCourse']);
+Route::get('/tradegeek/{topic}/{course}/{slug}', [publicPageController::class, 'tradeGeekLesson']);
+
+/* ----------------------------------------- Send a Email API ---------------------------------------------------------*/
+
+Route::post('/submit-form', [FormController::class, 'submitForm']);
+Route::post('/submit-notification', [FormController::class, 'submitFormMaintenancePage']);
+Route::post('/email-verification', [FormController::class, 'EmailVerification']);
+Route::put('/api/verified-email', [FormController::class, 'VerifyEmail'])->name('verify.email');
+Route::post('/submit-media-kit-form', [FormController::class, 'submitMediaKitForm']);
+Route::post('/communitrade-user-details', [FormController::class, 'circleLogin'])->middleware('cors');
+Route::get('/communitrade-user-details', function () {
+    return redirect('/');
+});
+
+/* ----------------------------------------- Rating Board --------------------------------------------------------- */
+
+Route::post('/submit-company', [RatingBoardController::class, 'addCompany']);
+Route::get('/get-all-company', [RatingBoardController::class, 'getCompany']);
+
+/* ----------------------------------------- Document API --------------------------------------------------------- */
+
+/* Page Data */
+Route::get('/api/page-documents-content/{slug}', [DocumentsController::class, 'page']);
+/* Search */
+
+Route::get('/clear-cache', function() {
+
+    $user = Auth::user();
+
+    if ($user->user_flg == 1) {
+        Artisan::call('cache:clear');
+        Artisan::call('config:clear');
+        Artisan::call('route:clear');
+        Artisan::call('view:clear');
+
+        return response("Caches cleared!")
+        ->header('X-Robots-Tag', 'noindex, nofollow');
+    } else {
+        abort(403, "Unauthorized access.");
+    }
+   
+})
+
+
+->middleware('auth')
+->name('cache-point');
+
+
+
+
+// Route::get('phpinfo', function () {
+//     return response(view('pages/phpinfo'))
+//         ->header('X-Robots-Tag', 'noindex, nofollow');
+// });
+
+Auth::routes(['verify' => true]);
+
+require __DIR__.'/auth.php';
+
+require __DIR__.'/user.php';

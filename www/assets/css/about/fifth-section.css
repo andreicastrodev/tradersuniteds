@@ -1,0 +1,174 @@
+.about-fifth-section {
+    position: relative;
+    padding-top: 28px;
+}
+.about-fifth-section-container {
+    max-width: 1024px;
+    height: 100%;
+}
+.about-fifth-section-title {
+    max-width: 900px;
+    color: #131313;
+    text-align: center;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-fifth-section-title span {
+    color: #E7AA2D !important;
+}
+.about-fifth-section-card-title {
+    color: #131313;
+    font-size: 46px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-fifth-section-card-description {
+    color: #131313;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-section-card-fifth {
+    padding: 26px;   
+}
+.about-section-card-fifth-title {
+    margin-left: 5px;
+    color:  #131313;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-section-card-fifth-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-section-card-fifth-1 {
+    text-decoration: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius  : 24px;
+    padding: 36px;
+    background-color: #9AD9FF;
+    fill: #9AD9FF;
+    filter: drop-shadow(0px 12px 24px rgba(154, 217, 255, 0.48));
+    min-height: 380px;
+}
+.about-section-card-fifth-2 {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 24px;
+    padding: 36px;
+    background-color: #FFCA5D;
+    fill: var(--light-gold, #FFCA5D);
+    filter: drop-shadow(0px 12px 24px rgba(255, 202, 93, 0.48));
+    min-height: 380px;
+}
+.about-section-card-fifth-3 {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 24px;
+    padding: 36px;
+    background-color: #8ECB86;
+    fill: #8ECB86;
+    filter: drop-shadow(0px 12px 24px rgba(142, 203, 134, 0.48));
+    min-height: 380px;
+}
+.about-section-card-fifth-4 {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 48px;
+    padding: 64px;
+    background-color: #D9D9D9;
+    fill: #D9D9D9;
+    filter: drop-shadow(0px 12px 24px rgba(217, 217, 217, 0.48));
+    min-height: 250px;
+}
+/* .modal-content {
+    display: flex;
+    padding: 12px;
+    border: none;
+} */
+.modal-body {
+    padding: 34px;
+}
+@media (max-width: 1024px) {
+    .rpp-fifth-section-title {
+        margin-top: 32px;
+    }
+}
+@media (max-width: 1024px) {
+    .about-section-card-fifth-title {
+        font-size: 18px;
+    }
+    .content-title-no {
+        font-size: 16px !important;
+        width: 24px !important;
+        min-width: 24px !important;
+        max-height: 24px !important;
+    }
+}
+@media (max-width: 599px) {
+    .spotlight-text-div {
+        margin-left: 0px !important;
+    }
+    .about-section-card-title {
+        font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 36px; /* 150% */
+    }
+    .about-section-card-1,
+    .about-section-card-2,
+    .about-section-card-3,
+    .about-section-card-4 {
+        padding: 24px !important;
+    }
+    .about-fifth-section-title  {
+        padding-top: 32px;
+        max-width: 400px;
+        font-size: 32px;
+        line-height: 40px; /* 125% */
+    }
+    .about-section-card-1-title,
+    .about-section-card-2-title,
+    .about-section-card-3-title,
+    .about-section-card-4-title{
+        font-size: 24px;
+        line-height: 36px; /* 150% */
+    }
+    .ct-section-card-content {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 24px; /* 150% */
+    }
+    .rpp-section-first-content {
+        width: auto !important;
+        height: auto !important;
+    }
+}

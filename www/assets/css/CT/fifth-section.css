@@ -1,0 +1,176 @@
+.ct-fifth-section {
+    position: relative;
+}
+.ct-fifth-section-container {
+    max-width: 1024px;
+    height: 100%;
+    margin-top: -120px;
+}
+.ct-fifth-section-title {
+    max-width: 600px;
+    color: #131313;
+    text-align: center;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    margin-bottom: 36px;
+}
+.ct-fifth-section-title span {
+    color: #E7AA2D !important;
+}
+.ct-fifth-section-card-title {
+    width: 334px;
+    color: #131313;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-fifth-section-card-description {
+    margin-top: 18px;
+    color: #131313;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card {
+    padding: 12px;  
+}
+.view-button {
+    cursor: pointer;
+}
+.ct-section-card-1 {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius  : 32px;
+    padding: 32px;
+    background-color: #9AD9FF;
+    fill: #9AD9FF;
+    filter: drop-shadow(0px 12px 24px rgba(154, 217, 255, 0.48));
+    min-height: 450px;
+}
+.ct-section-card-title {
+    color:  #414141;
+    text-align: center;
+    font-size: 28px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-2 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 32px;
+    padding: 32px;
+    background-color: #FFCA5D;
+    fill: var(--light-gold, #FFCA5D);
+    filter: drop-shadow(0px 12px 24px rgba(255, 202, 93, 0.48));
+    min-height: 450px;
+}
+.ct-section-card-2-title {
+    color: #B17B0D;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-3 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 32px;
+    padding: 32px;
+    background-color: #8ECB86;
+    fill: #8ECB86;
+    filter: drop-shadow(0px 12px 24px rgba(142, 203, 134, 0.48));
+    min-height: 450px;
+}
+.ct-section-card-3-title {
+    color: #569E4C;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-4 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 32px;
+    padding: 32px;
+    background-color: #D9D9D9;
+    fill: #D9D9D9;
+    filter: drop-shadow(0px 12px 24px rgba(217, 217, 217, 0.48));
+    min-height: 450px;
+}
+.ct-section-card-4-title {
+    color: #696969;
+    font-size: 32px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-content {
+    max-width: 350px;
+    height: 200px;
+}
+.modal-content {
+    display: flex;
+    padding: 30px;
+    border: none;
+}
+.modal-body {
+    padding: 34px !important;
+}
+.ct-section-card-description {
+    margin-top: 32px;
+    color:  #131313;
+    color: rgba(13, 18, 22, .7);
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-content-description {
+    color:  #131313;
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-section-card-content-description-div {
+    display: flex;
+    flex-direction: column;
+}
+@media (max-width: 1800px) {
+    .modal-content {
+        padding: 24px;
+    }
+    .modal-body {
+        padding: 0px !important;
+    }
+}

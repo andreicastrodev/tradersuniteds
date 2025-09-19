@@ -1,0 +1,76 @@
+<IfModule mod_rewrite.c>
+    <IfModule mod_negotiation.c>
+        Options -MultiViews -Indexes
+    </IfModule>
+
+    RewriteEngine On
+	
+	RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+	# Redirecionar URLs específicas para a homepage
+	RewriteRule ^circle-loggin$ / [R=301,L]
+	RewriteRule ^api/register$ / [R=301,L]
+	RewriteRule ^logout$ / [R=301,L]
+	RewriteRule ^api/save-email$ / [R=301,L]
+	RewriteRule ^submit-form$ / [R=301,L]
+	RewriteRule ^submit-media-kit-form$ / [R=301,L]
+	RewriteRule ^forex-trading-101$ / [R=301,L]
+	RewriteRule ^risk-management-techniques$ / [R=301,L]
+	RewriteRule ^fundamental-analysis$ / [R=301,L]
+	RewriteRule ^forex-market$ / [R=301,L]
+	RewriteRule ^intermarket-trading$ / [R=301,L]
+	RewriteRule ^forex-charting$ / [R=301,L]
+	RewriteRule ^blog$ / [R=301,L]
+	RewriteRule ^forex-trading-strategies$ / [R=301,L]
+	RewriteRule ^market-analyses$ / [R=301,L]
+	RewriteRule ^risk-of-forex-trading$ / [R=301,L]
+	RewriteRule ^forex-brokers-and-platform$ / [R=301,L]
+
+    # Redirect from www to non-www
+    RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+    RewriteRule ^(.*)$ http://%1/$1 [R=301,L]
+
+    # Handle Authorization Header
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Redirect Trailing Slashes If Not A Folder...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+    RewriteCond %{REQUEST_URI} (.+)/$
+    RewriteRule ^ %1 [L,R=301]
+
+    # Handle Front Controller...
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^ index.php [L]
+	
+	
+</IfModule>
+
+# Cache Policy for 1 Year
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType font/ttf "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Disable caching for files with a query string
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|svg|webp|png|jpg|jpeg|gif|ico|ttf|woff|woff2)$">
+        Header set Cache-Control "max-age=31536000, public"
+    </FilesMatch>
+    <FilesMatch "\.(css|js|svg|webp|png|jpg|jpeg|gif|ico|ttf|woff|woff2)\?.*$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </FilesMatch>
+</IfModule>

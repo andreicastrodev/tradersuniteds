@@ -1,0 +1,47 @@
+.ct-seventh-section {
+    position: relative;
+}
+.ct-seventh-section-container {
+    max-width: 1024px;
+    height: 100%;
+}
+.ct-seventh-section-first-div {
+    padding: 120px 92px ;
+}
+.ct-seventh-section-first-content-title {
+    color:  #131313;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+@media (max-width: 1024px) {
+    .ct-seventh-section-first-content-title {
+        font-size: 42px;
+    }
+    .ct-seventh-section-first-div {
+        border-radius: 24px;
+        padding: 24px;
+        padding-bottom: 120px;
+    }
+}
+@media (max-width: 767px) {
+    .ct-seventh-section-first-div {
+        padding: 48px;
+    }
+    .ct-seventh-section-first-div {
+        padding-bottom: 24px;
+    }
+    .Be-a-TRU-btn  {
+        margin: auto;
+    }
+}
+@media (max-width: 425px) {
+    .ct-seventh-section-first-div {
+        padding: 24px;
+    }
+}
+

@@ -1,0 +1,134 @@
+.ct-fourth-section {
+    background-image: url(../../images/RPP-images/fifth-section/background.webp);
+    background-position-x: center;
+    background-repeat: no-repeat;
+    position: relative;
+    background-size: cover;
+    padding-bottom: 700px;
+
+}
+.ct-fourth-section-title {
+    padding-top: 120px;
+    color: #131313;
+    text-align: center;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.rpp-landing-section-first-div {    
+    margin-top: auto; 
+}
+.ct-fourth-section-container {
+    position: relative;
+}
+.swiper {
+    width: 1920px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+    position: absolute;
+    left:50%;
+    transform: translate(-50%,-50%);
+    top: 200px;
+    overflow: visible !important;
+}
+.swiper-pagination {
+    bottom: -50px;
+}
+.swiper-horizontal>.swiper-pagination-bullets, .swiper-pagination-bullets.swiper-pagination-horizontal, .swiper-pagination-custom, .swiper-pagination-fraction {
+    bottom: -50px !important;
+}
+.swiper-pagination-bullet-active {
+    background: #E7AA2D !important;
+    scale: 1.5;
+}
+.swiper-slide {
+    background-position: center;
+    background-size: cover;
+    width: 500px !important;
+    border-radius: 24px;
+    background: linear-gradient(
+        0deg,
+        var(--white, #fff) 0%,
+        var(--white, #fff) 100%
+        ),
+        linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.5) 0%,
+        rgba(0, 0, 0, 0.5) 100%
+        ),
+        linear-gradient(180deg, #1681c2 -20.18%, #9ad9ff 154.97%);
+    padding: 24px;
+    box-shadow: 0px 12px 24px 0px rgba(0, 0, 0, 0.1);
+    align-self: center;
+}
+.swiper-button-prev,
+.swiper-button-next {
+    position: absolute;
+    top: 50%;
+    width: auto;
+    z-index: 10;
+    cursor: pointer;
+    border-radius: 10px;
+}
+.swiper-button-prev {
+left: 99px;
+}
+.swiper-button-next {
+right: 99px;
+}
+.spotlight-name {
+    color:  #414141;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.spotlight-name span{
+    color: #1681C2;
+}
+.spotlight-comment {
+    color: #131313;
+    margin-top: 12px;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.spotlight-img-div img {
+    margin-bottom: 14px;
+    border-radius: 50%;
+}
+.spotlight-text-div {
+    margin-left: 18px;
+}
+.swiper-slide-div {
+    display: flex;
+}
+@media (max-width: 1024px) {
+    .ct-fourth-section-title {
+        font-size: 42px;
+    }
+}
+@media (max-width: 520px) {
+    .ct-fourth-section-title {
+        font-size: 36px;
+    }
+    .swiper-slide {
+        width: 350px !important;
+    
+    }
+    .swiper-slide-div {
+        display: block;
+    }
+    .swiper {
+        
+        top: 225px;
+    }
+}

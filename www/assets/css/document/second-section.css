@@ -1,0 +1,125 @@
+.document-second-section {
+
+    position: relative;
+}
+
+.document-section-container {
+    max-width: 1000px;
+    height: 100%;
+    padding-top: 120px;
+    padding-bottom: 120px;
+}
+
+
+.document-second-section-title {
+    color: #131313;
+    text-align: center;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    margin-bottom: 36px;
+}
+
+.document-second-section-card-title {
+    color: #131313;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.document-second-section-card-description {
+    margin-top: 18px;
+    color: rgba(13, 18, 22, .7);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.document-section-content-padding {
+    padding: 0px 12px;
+}
+
+
+.document-section-first-content {
+    margin-bottom: 24px;
+    border-radius: 24px;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0px 6px 32px 1px rgba(0, 0, 0, 0.1);
+    padding: 24px;
+    flex-direction: column;
+    text-decoration: none;
+    min-height: 315px;
+}
+
+.document-section-first-content-svg-container {
+    width: 104px;
+    height: 104px;
+    padding: 12px;
+    flex-shrink: 0;
+    border-radius: 120px;
+    background: #F3F3F3;
+    margin-left: auto;
+    display: flex;
+}
+
+
+
+@media (max-width: 768px) {
+
+    .document-section-container {
+        padding-bottom: 24px;
+    }
+
+}
+
+
+/* 
+@media (max-width: 1024px) {
+
+    .rpp-fourth-section-title {
+        margin-top: 32px;
+    }
+
+}
+
+@media (max-width: 599px) {
+
+    .rpp-fourth-section-title {
+        
+        font-size: 32px;
+        line-height: 40px; 
+    }
+    
+    .rpp-fourth-section-card-title {
+
+
+        font-size: 24px;
+        line-height: 36px; 
+    }
+
+    .rpp-fourth-section-card-description {
+        
+        font-size: 16px;
+        line-height: 24px; 
+    }
+
+    .rpp-section-first-content {
+        width: auto !important;
+        height: auto !important;
+    }
+
+}
+
+
+ */

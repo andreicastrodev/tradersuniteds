@@ -1,0 +1,76 @@
+.ct-second-third-section {
+    position: relative;
+}
+.ct-second-section-container {
+    max-width: 1024px;
+    height: 100%;
+    padding-top: 120px;
+}
+.ct-second-section-first-div {
+    background-color: #f7f7f7;  
+    border-radius: 48px;
+    padding: 0px 92px;
+}
+.ct-second-section-first-content-title {
+    color: #131313;
+    max-width: 500px;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-second-section-first-content-title span {
+    color: #1681C2;
+}
+.ct-second-section-first-content-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.ct-second-section-first-content-img {
+    position: relative;
+}
+.ct-second-section-first-message-1 {
+    position: absolute;
+    right: -50px;
+    bottom: 10px;
+}
+.ct-second-section-first-message-2 {
+    position: absolute;
+    right: -50px;
+    bottom: 120px;
+}
+.ct-second-section-first-message-3 {
+    position: absolute;
+    right: -50px;
+    bottom: 215px;
+}
+@media (max-width: 1024px) {
+    .ct-second-section-first-content-description {
+        font-size: 14px;
+        font-style: normal;
+    }
+    .ct-second-section-first-content-title {
+        font-size: 42px;
+    }
+    .ct-second-section-first-div {
+        border-radius: 24px;
+        padding: 48px 24px;
+    }
+}
+@media (max-width: 767px) {
+    .ct-second-section-first-content-img {
+        max-width: 425px;
+    }
+}
+@media (max-width: 425px) {
+    .ct-second-section-first-div {
+        padding: 24px !important;
+    }
+}

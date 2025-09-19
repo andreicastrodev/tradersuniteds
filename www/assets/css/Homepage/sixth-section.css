@@ -1,0 +1,176 @@
+.sixth-section {
+    position: relative;
+    padding-bottom: 118px;
+}
+.sixth-section-container {
+    max-width: 1024px;
+}
+.sixth-section-first-div {
+    margin-top: -118px;
+    padding: 92px;
+    border-radius: 48px;
+    background: #8ECB86;
+}
+.sixth-section-first-content-title {
+    color:  #131313;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.sixth-section-first-content-title span {
+    color: #fff;
+}
+.sixth-section-first-content-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;  
+    max-width: 578px;
+}
+.sixth-section-second-div {
+    background: #569E4C;
+    padding: 64px;
+    border-radius: 48px;
+    min-height: 100%; 
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.sixth-section-first-content-title-2 {
+    color: #131313;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.sixth-section-first-content-title-2 span {
+    color: #fff;
+}
+.sixth-section-first-content-description-2 {
+    color: rgba(255, 255, 255, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+.sixth-section-third-div-3 {
+    position: relative;
+    background: #fff;
+    padding: 64px;
+    padding-bottom: 0px !important;
+    border-radius: 48px;
+    overflow: hidden;
+    min-height: 100%;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    
+}
+.sixth-section-first-content-title-3 {
+    color: #569E4C;
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.sixth-section-first-content-title-3 span {
+    color: #131313;
+}
+
+.sixth-section-first-content-description-3 {
+    color: rgba(13, 18, 22, .7);
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+.sixth-section-first-content-phone {
+
+    padding: 0 !important;
+    max-width: 200px;
+}
+
+
+/* Responsivenes */
+
+@media (max-width: 1024px) {
+
+    .sixth-section {
+        padding-bottom: 24px;
+    }
+
+    .sixth-section-first-div,
+    .sixth-section-second-div {
+
+        padding: 24px;
+        border-radius: 24px;
+        margin-top: -18px !important;
+    }
+    .sixth-section-third-div-3 {
+        padding-top: 24px;
+        padding-right: 24px;
+        padding-left: 24px;
+    
+    }
+    .sixth-section-third-div-3 {
+        border-radius: 24px;
+        margin-top: -18px !important;
+    }
+    .sixth-section-second-div,
+    .sixth-section-third-div-3 {
+        height: 100%;
+    }
+    .sixth-section-first-content-title,
+    .sixth-section-first-content-title-2,
+    .sixth-section-first-content-title-3 {
+        font-size: 42px;
+        line-height: normal;
+    }
+    .sixth-section-first-content-description,
+    .sixth-section-first-content-description-2,
+    .sixth-section-first-content-description-3 {
+        font-size: 14px;
+        font-style: normal;
+    }
+}
+@media (max-width: 767px) {
+    .sixth-section-first-div,
+    .sixth-section-second-div {
+        padding: 48px;
+    }
+    .sixth-section-third-div-3 {
+        padding-top: 48px;
+        padding-right: 48px;
+        padding-left: 48px;
+    }
+    .sixth-section-second-div {
+        height: 100%;
+    }
+}
+@media (max-width: 425px) {
+    .sixth-section-first-div,
+    .sixth-section-second-div{
+        padding: 24px;
+    }
+    .sixth-section-third-div-3 {
+        padding-top: 24px;
+        padding-right: 24px;
+        padding-left: 24px;
+    }
+    .sixth-section-second-div {
+        height: 100%;
+    }
+}

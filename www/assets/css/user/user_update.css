@@ -1,0 +1,10 @@
+.updates-div {
+    width: 200px;
+
+    padding: 20px;
+}
+
+.update-div-content {
+    height: 200px;
+    background: rgb(239, 243, 244);
+}

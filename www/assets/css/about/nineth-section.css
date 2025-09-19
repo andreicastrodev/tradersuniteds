@@ -1,0 +1,96 @@
+.about-nineth-section {
+    position: relative;
+}
+.about-nineth-section-container {
+    max-width: 1024px;
+    padding-top: 120px;
+}
+.about-nineth-section-first-div {
+    padding: 0px 92px;
+}
+.about-nineth-section-first-content {
+    background: #131313;
+    border-radius: 48px;
+    padding: 92px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.about-nineth-section-first-content-title {
+    color: #FFF;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.form-label {
+    color: #E6E7E7;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    display: block !important;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.contact-us {
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #414141;
+    color: #fff;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none !important;
+}
+.Be-a-TRU-btn:hover {
+    color: #fff;
+}
+.contact-us:focus {
+    background: #fff !important;
+    color: #131313;
+}
+.contact-us::placeholder {
+    color: #9E9E9E;
+}
+.iti {
+    width: 100%;
+}
+@media (max-width: 1024px) {
+    .about-nineth-section-first-div {
+        border-radius: 24px;
+        padding: 24px;
+    }
+    .about-nineth-section-container {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+}
+@media (max-width: 767px) {
+    .about-nineth-section-container {
+        padding-top: 24px;
+    }
+    .about-nineth-section-first-div {
+        padding: 48px;
+    }
+    .about-nineth-section-first-content {
+        padding: 24px;
+        border-radius: 24px;
+    }
+}
+@media (max-width: 500px) {
+    .about-nineth-section-container {
+        padding-left: 0px !important;
+        padding-right: 0px !important;
+    }
+    .about-nineth-section-first-content {
+        border-radius: 0px;
+    }
+    .about-nineth-section-first-div {
+        padding: 0px !important;
+    }
+}

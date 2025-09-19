@@ -1,0 +1,268 @@
+.el-second-section {
+    position: relative;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.20);
+    background-color: #F7F0E1;
+    border-radius: 0px 0px 48px 48px;
+}
+
+.el-second-section-container {
+    max-width: 100%;
+    display: flex;
+    
+}
+
+
+.highlight-div-title-text {
+    color: #F28E61;
+    /* font-family: "Articulat CF"; */
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 700;
+
+    margin-bottom: 16px;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    
+}
+
+.highlight-div-content {
+    /* display: none; */
+    position: sticky;
+    top: 100px;
+}
+
+.highlight-div-lesson-highlight,
+.highlight-div-lesson-content {
+    padding-left: 16px;
+}
+
+.highlight-div-lesson-highlight svg {
+    margin-top: 4px;
+}
+
+.highlight-div-lesson-title {
+    color: #000;
+    /* font-family: "Articulat CF"; */
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+
+    margin-left: 9px;
+    /* max-width: 184px; */
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.highlight-div-lesson-content {
+    border-left: 1px solid #131313;
+    margin-left: 16px;
+    padding-top: 10px;
+    min-height: 139px;
+}
+
+.highlight-div-lesson-content-text {
+    color: #131313;
+    /* font-family: "Articulat CF"; */
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+
+    /* max-width: 184px; */
+
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    cursor: pointer;
+    transition: 0.5s ease-in-out;
+}
+
+.highlight-div-lesson-content-text-h3 {
+    color: #131313;
+    /* font-family: "Articulat CF"; */
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    cursor: pointer;
+    transition: 0.5s ease-in-out;
+    margin-left: 20px;
+
+}
+
+.el-second-section-first-div {
+
+    justify-content: space-between;
+}
+
+
+.highlight-div-lesson-content-text:hover {
+    text-decoration: underline #0C81C1;
+}
+
+.ads-div {
+    padding: 0px 20px !important;
+}
+
+.education-lesson-ads {
+    margin-bottom: 58px;
+    height: 483px;
+    width: 100%;
+    aspect-ratio: 1/1;
+    background-color: #D7D7D7;
+}
+
+.content-div-main 
+{
+    overflow-y: scroll;
+
+}
+.content-div {
+    padding: 0px 12px !important;
+    
+}
+
+.content-div li {
+    /* line-height: 36px; */
+    margin-bottom: 12px;
+
+}
+
+#Lesson-highlight-ul {
+    max-width: 800px;
+    margin: 30px auto;
+    text-align: justify;
+    padding: 20px 50px;
+    border: thick double #0C81C1;
+}
+
+figure {
+    display: flex;  
+}
+
+.content-div img {
+    margin: auto;
+}
+
+.content-div table {
+    width: 100%;
+}
+
+.content-div tr {
+    background: none !important;
+}
+.table>:not(caption)>*>* {
+    background: none;
+}
+
+.content-div td{
+    border-style: double;
+    text-align: center;
+    border: 1px solid #131313;
+    min-width: 2em;
+    padding: .4em;
+}
+
+#container {
+    width: 928px;
+    margin: 0px auto;
+}
+.ck-editor__editable[role="textbox"] {
+    /* Editing area */
+    min-height: 200px;
+}
+.ck-content ul {
+    /* Adjust margin to control indentation */
+    margin-left: 20px; /* Change this value as needed */
+}
+.ck-content .image {
+    /* Block images */
+    max-width: 80%;
+    margin: 20px auto;
+}
+
+
+.navigation-btn {
+    width: 350px;
+    text-decoration: none;
+    margin: 20px;
+    /* box-shadow: 0px 12px 24px 0px rgba(189, 200, 255, 0.48); */
+    padding: 15px;
+    flex-shrink: 0;
+    background: #E7AA2E;
+
+    color: #FFF;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+}
+
+.navigation-btn:hover {
+    scale: 1.1;
+}
+
+.content-div .image.image_resized {
+    box-sizing: border-box;
+    display: flex;
+    /* max-width: 100%; */
+    margin: auto;
+}
+
+.image_resized img {
+    width: 100%;
+    height: 100%;
+}
+
+
+.content-div .image, .content-div .image-inline {
+    position: relative;
+}
+
+.content-div .image {
+    max-width: 80%;
+    margin: 20px auto;
+}
+
+.content .image {
+    clear: both;
+    display: table;
+    margin: .9em auto;
+    min-width: 50px;
+    text-align: center;
+}
+
+.content .image.image_resized img {
+    width: 100%;
+}
+
+.content .image img {
+    display: block;
+    height: auto;
+    margin: 0 auto;
+    max-width: 100%;
+    min-width: 100%;
+}
+
+@media (max-width: 1024px) {
+
+    .navigation-div {
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 767px) {
+
+    .navigation-txt {
+        max-width: 280px;
+    }   
+
+}

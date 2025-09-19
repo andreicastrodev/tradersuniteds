@@ -1,0 +1,194 @@
+.main {
+
+    max-height: 100vh;
+    position: relative;
+}
+
+.Page-header {
+
+    width: 100%;
+
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    /* border-bottom: 1px solid rgb(239, 243, 244); */
+    border-radius: 10px 10px 0px 0px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Information-dvi-form {
+    margin: 24px 0px;
+}
+
+.Page-title {
+    padding: 20px 20px;
+    color: #414141;
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.56px;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.Page-Nav {
+
+    height: 45px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+
+.Page-Transactions,
+.Page-Billing {
+    padding: 10px 0px;
+    text-align: center;
+    color: #414141;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 20px;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.Page-link:hover {
+    
+    background-color: rgba(15, 20, 25, 0.1);
+}
+
+.active-page-link {
+    transition: 0.3s ease-in-out;
+    border-bottom: 5px solid #1681C2;
+}
+
+.Page-loader-body {
+    padding: 20px 24px ;
+
+    height: calc(100vh - 128px);;
+    overflow-y: auto;
+
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Page-Transactions-body,
+.Page-Billing-body {
+    padding: 20px 24px ;
+
+    height: calc(100vh - 128px);;
+    overflow-y: auto;
+    display: none;
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.show-email-div {
+    display: flex !important;
+}
+
+
+/* Transaction */
+
+tbody, td, tfoot, th, thead, tr {
+    border-color: inherit;
+    border-style: solid;
+    border-width: 0;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: 0.28px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-align: center;
+
+    
+}
+
+.pending-transaction {
+    color: #E7AA2E !important;
+}
+
+.successful-transaction {
+    color: #63A859 !important;
+}
+
+.cancel-transaction {
+    color: #EB001B !important
+}
+
+/* Billing */
+
+.Page-body-header {
+    color: #414141;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.Page-body-paragraph {
+    margin-top: 20px;
+    color: #414141;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.information {
+    color: #414141;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.edit-btn-txt {
+    color: #414141;
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: auto;
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    margin-left: 4px;
+}
+
+.btn-Edit {
+    margin-left: 4px;
+    border-radius: 4px;
+    background: #EAEAEA;
+    padding: 0px 6px;
+    cursor: pointer;    
+    text-decoration: none;
+}
+
+.Recurring-status {
+    padding: 0px 20px;
+    border-radius: 10px;
+    background: #69D25A;
+    color: #fff;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}

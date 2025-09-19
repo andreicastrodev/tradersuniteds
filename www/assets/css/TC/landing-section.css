@@ -1,0 +1,33 @@
+.tc-landing-section {
+    position: relative;
+    background: #f7f7f7;
+}
+.row>* {
+    padding-right: 0 !important;
+    padding-left: 0 !important;
+}
+.tc-landing-section-container {
+    max-width: 1024px;
+}
+.breadcrumb-div {
+    padding: 12px !important;
+}
+.breadcrumb-nav-link {
+    color: #9E9E9E;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 24px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+    cursor: pointer;
+}
+.breadcrumb-nav-divider {
+    margin: 0px 16px;
+}
+/* body {
+    background: #f7f7f7 !important;
+
+} */
+

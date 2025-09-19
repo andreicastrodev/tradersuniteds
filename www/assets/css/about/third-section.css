@@ -1,0 +1,126 @@
+.about-third-section {
+    position: relative;
+}
+.about-section-container {
+    max-width: 1024px !important;
+    height: 100%;
+    padding-top: 120px;
+}
+.about-fifth-section-title {
+    color: #131313;
+    text-align: center;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-fifth-section-title span {
+    color: #E7AA2D !important;
+}
+.about-section-card {
+    padding: 26px;
+}
+.about-section-card-1 {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius  : 48px;
+    padding: 64px;
+    background-color: #9AD9FF;
+    fill: #9AD9FF;
+    filter: drop-shadow(0px 12px 24px rgba(154, 217, 255, 0.48));
+    min-height: 250px;
+}
+.about-section-card-title {
+    color:  #131313;
+    font-size: 36px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-section-card-title span {
+    color:  #1681C2;
+}
+.about-section-card-description {
+    color: rgba(13, 18, 22, .7);
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.about-section-card-2 {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border-radius   : 48px;
+    padding: 64px;
+    background-color: #8ECB86;
+    fill: #8ECB86;
+    filter: drop-shadow(0px 12px 24px rgba(142, 203, 134, 0.48));
+    min-height: 250px;
+}
+.mission-title-span {
+    color: #569E4C !important;
+}
+.about-section-card-content img {
+    width: 180px;
+    aspect-ratio: 1/1;
+}
+@media (max-width: 767px) {
+    .about-section-container {
+        padding-top: 0px;
+    }
+
+    .modal-body  {
+        padding: 12px !important;
+    }
+}
+@media (max-width: 599px) {
+    .spotlight-text-div {
+        margin-left: 0px !important;
+    }
+    .ct-section-card-title {
+        font-size: 24px;
+        font-style: normal;
+        font-weight: 600;
+        line-height: 36px; /* 150% */
+    }
+    .ct-section-card-1,
+    .ct-section-card-2,
+    .ct-section-card-3,
+    .ct-section-card-4 {
+        padding: 24px !important;
+    }
+    .ct-fifth-section-title  {
+        padding-top: 32px;
+        max-width: 400px;
+        font-size: 32px;
+        line-height: 40px; /* 125% */
+    }
+    .ct-section-card-1-title,
+    .ct-section-card-2-title,
+    .ct-section-card-3-title,
+    .ct-section-card-4-title{
+        font-size: 24px;
+        line-height: 36px; /* 150% */
+    }
+    .ct-section-card-content {
+        margin-top: 12px;
+        font-size: 16px;
+        line-height: 24px; /* 150% */
+    }
+    .rpp-section-first-content {
+        width: auto !important;
+        height: auto !important;
+    }
+}
+
+
+

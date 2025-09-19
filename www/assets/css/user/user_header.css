@@ -1,0 +1,363 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    display: flex;
+    height: 100vh;
+    background: #FBFBFB;
+    justify-content: center;
+    margin: auto;
+    overflow: hidden;
+}
+.side-navbar {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.side-navbar-img-div {
+    max-width: 291px;
+    padding: 20px 24px; 
+}
+.side-navbar-nav-link-div {
+    padding: 0px 20px;
+    max-width: 250px;
+    margin: auto;
+}
+.side-navbar-nav-link {
+    height: 40px;
+    width: auto;
+    display: flex;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+.side-navbar-nav-link-profile {
+    margin-bottom: 20px;
+    padding: 12px 12px;
+    width: auto;
+    display: flex;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+    background: #fff;
+    border-radius: 10px 10px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+    position: inherit !important;
+    z-index: 2;
+}
+.side-nav-content {
+    padding: 0px 12px;
+    border-bottom-left-radius: 9999px;
+    border-bottom-right-radius: 9999px;
+    border-top-left-radius: 9999px;
+    border-top-right-radius: 9999px;
+}
+.side-navbar-nav-link svg {
+    fill: #414141;
+}
+.side-navbar-nav-link-text-div {
+    margin-left: 10px;
+}
+.side-navbar-nav-link-text {
+    color: #414141;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.side-navbar-nav-link:hover .side-nav-content {
+    background-color: rgba(15, 20, 25, 0.1);
+    color: #000;
+}
+.active-side-nav-link svg {
+    fill: #000;
+}
+.active-side-nav-link .side-navbar-nav-link-text {
+    font-weight: 700 !important;
+    color: #000 !important;
+}
+.btn-upgrade-membership {
+    box-shadow: 0px 12px 24px 0px rgba(19, 19, 19, 0.10);
+    flex-shrink: 0;
+    border-radius: 34px;
+    background: #E7AA2E;
+    color: #FFF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    margin: 20px 0px;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.btn-upgrade-membership:hover {
+    background-color: #E7AA2E;
+    color: #000;
+}
+.user-details {
+    margin-top: auto;
+    margin-bottom: 20px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.user-details-img {
+    width: 50px;
+    aspect-ratio: 1/1;
+    background: #F4F4F4;
+    border-radius: 50%;
+}
+.user-name {
+    color: #414141;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.status {
+    margin-top: auto;
+    display: flex;
+    margin-bottom: 5px;
+}
+.user-verification {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.verified {
+    background-color: #0C81C1;
+    color: #FFF; 
+}
+.unverified {
+    background-color: #E7AA2E;
+    color: #FFF;
+}
+.placeholder {
+    color: #0C81C1;
+}
+.user-prime {
+    margin-left: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 3px;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.primed {
+    background-color: #68D25A;
+    color: #414141;
+}
+.user-membership {
+    margin-left: 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: #414141;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+.user-id {
+    color: #414141;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 14px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.user-details-info-div {
+    margin: 0px 10px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+}
+::-webkit-scrollbar {
+    width: 3px;
+}
+::-webkit-scrollbar-thumb {
+    background-color: rgb(239, 243, 244);
+    width: 3px;
+}
+.dropdown-menu {
+    width: 100% !important;
+    margin-top: -195px !important;
+    inset: unset !important;
+    transform: none !important;
+    border: none;
+    background-color: #f7f7f7;
+    z-index: 1;
+    padding-bottom: 40px;
+    border-top-left-radius: 36px;
+    border-top-right-radius: 36px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+    padding-top: 12px;
+}
+.dropdown-toggle::after {
+    display: none;
+}
+.Page-Membership-email-div {
+    border-radius: 15px;
+    background: #FEC;
+    width: 100%;
+    padding: 12px 20px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    letter-spacing: 0.28px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.Page-Membership-email-div a {
+    text-decoration: underline !important;
+    color: #414141;
+}
+.notification-pending {
+    background: #E7AA2E !important;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    font-size: 12px !important;
+}
+.cookies-content {
+    flex-wrap: wrap;
+    display: flex;
+}
+.cookies-btn-txt {
+    color: var(--white, #FFF);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    
+}
+.cookies-btn {
+    border-radius: 12px;
+    background: #E7AA2D;
+    padding:  5px 20px;
+    cursor: pointer;
+}
+.cookies-description {
+    color: #131313;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.cookies-title {
+    color: #131313;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.cookies {
+    z-index: 10;
+    position: fixed;
+    bottom: 5%;
+    width: 90%;
+    left: 5%;
+    height: 100px;
+    padding: 8px;
+    background: #131313;
+    border-radius: 8px;
+    background: linear-gradient(90deg, #1681C2 0%, #E7AA2D 100%);
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    display: none;
+}
+.cookies-container {
+    padding: 10px;
+    width: 100%;
+    height: 100%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0px 4px 24px 8px rgba(0, 0, 0, 0.25);
+}
+.swal2-title {
+    color: #414141;
+    font-size: 18px !important;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px;
+    letter-spacing: 0.4px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swal2-html-container {
+    color: #414141;
+    font-size: 14px !important;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swal2-confirm {
+    background-color: #1681C2 !important;
+    border-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 9999px !important;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swal2-cancel {
+    color: white;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 9999px !important;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.swal2-confirm:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+
+}
+.user_header-ads-space {
+    display: none;
+}

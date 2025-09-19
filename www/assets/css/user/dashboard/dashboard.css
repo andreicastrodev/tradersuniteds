@@ -1,0 +1,457 @@
+.main {
+
+    height: 100vh;
+    position: relative;
+    
+}
+
+.Page-header {
+    min-height: 252.4px;
+    width: 100%;
+    background-color: #fff;
+    display: flex;
+    flex-direction: column;
+    /* border-bottom: 1px solid rgb(239, 243, 244); */
+    border-radius: 10px 10px 0px 0px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+#preview-3 {
+    /* width: 150px; */
+    aspect-ratio: 1/1;
+    width: 150px;
+    background: #F4F4F4;
+    border-radius: 10px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Page-title {
+    padding: 20px 20px;
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 20px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; /* 85.714% */
+    letter-spacing: 0.56px;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.Page-Nav {
+
+    height: 40px;
+    padding-left: 5px;
+    padding-right: 5px;
+}
+
+
+.Page-Membership,
+.Page-Activity,
+.Page-Affiliate {
+    padding: 10px 0px;
+    text-align: center;
+    color: #414141;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal; 
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.Page-link:hover {
+    background-color: rgba(15, 20, 25, 0.1);
+}
+
+.active-page-link {
+    transition: 0.3s ease-in-out;
+    border-bottom: 5px solid #1681C2;
+}
+
+.Page-loader-body {
+    padding: 20px 24px ;
+
+    height: calc(100vh - 268.4px);
+    overflow-y: auto;
+
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+}
+
+.Page-Membership-body,
+.Page-Activity-body,
+.Page-Affiliate-body {
+    padding: 20px 24px;
+    height: calc(100vh - 268.4px);
+    overflow-y: auto;
+    display: none;
+    background: #fff;
+    border-radius: 0px 0px 5px 5px;
+    box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+
+}
+
+
+.show-email-div {
+    display: flex !important;
+}
+
+
+.user-name-profile {
+    color: #414141;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 24px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-id-profile {
+    color: #19283a;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;  
+}
+.user-info-title {
+    color: #19283a;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    letter-spacing: 0.28px;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-info-description {
+    color: #19283a;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 20px; 
+    letter-spacing: normal;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-verification-profile {
+    margin-left: 6px;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    letter-spacing: 0.28px;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.user-unverified {
+    color: #D11010;
+}   
+
+.user-verified {
+    color: #1681C2;
+}   
+
+.user-tag-profile-green {
+
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #68D25A;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.user-tag-profile-free {
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #EEE;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-tag-profile-standard {
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #FFE2A6;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-tag-profile-prime {
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #A2DEFF;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-tag-profile-pro {
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #ACF7A1;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+
+.user-tag-profile-orange {
+    margin-left: 6px;
+    width: auto;
+    height: 22.4px;
+    color: #131313;
+    padding: 2.7px 10px;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 18px; 
+    background-color: #E7AA2E;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.user-term-profile,
+.user-country-profile {
+    margin-left: 6px;
+    color: #414141;
+    /* font-family: "Articulat CF"; */
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 24px; 
+    letter-spacing: 0.28px;
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.user-card-profile {
+    padding-left: 10px;
+    padding-right: 10px;
+    padding-top: 20px;
+}
+
+.user-card-content {
+    flex-direction: column;
+    display: flex;
+    padding: 25px;
+    /* height: 249px; */
+    border-radius: 20px;
+    border: 2px solid #D9D9D9;
+    background: rgba(217, 217, 217, 0.00);
+    align-items: center;
+}
+
+.user-card-content img {
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.user-card-points {
+    margin-top: 15px;
+    color: #414141;
+    text-align: center;
+   /*  font-family: "Articulat CF"; */
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal; 
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-card-title {
+    margin-top: 5px;
+    color: #414141;
+    text-align: center;
+    /* font-family: "Articulat CF"; */
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal; 
+
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.user-card-btn {
+    margin-top: 9px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    color:  #FFF;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    border: none;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+.abled {
+    background: #1681C2;
+    transition: 0.3s ease-in-out;
+}
+
+.abled:hover {
+    background: #1681C2;
+}
+
+.unabled {
+    background: #C6C6C6;
+    cursor:  not-allowed !important;
+    transition: 0.3s ease-in-out;
+}
+
+.unabled:hover {
+    background: #E7AA2E;
+}
+
+/* Affiliate */
+.Page-affliate-body-txt {
+    margin-top: 24px;
+    color: #414141;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal; 
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+
+.affiliate-login-btn {
+    width: 250px;
+    flex-shrink: 0;
+    border-radius: 34px;
+    background: #E7AA2E;
+    color: #FFF;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 24px; 
+    margin: 20px 0px;
+    transition: 0.3s ease-in-out;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    border: none;
+    outline: none;
+}
+
+.affiliate-login-btn:not(:disabled) {
+    background: #E7AA2E !important;
+    color: #fff;
+}
+
+.affiliate-login-btn:not(:disabled) {
+    background: #E7AA2E !important;
+    color: #fff;
+} 
+
+.affiliate-login-btn:disabled {
+    background: #9E9E9E !important;
+    color: #fff;
+}   
+
+
+.spinner {
+    display: none;
+    animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@media (max-width: 992px) {
+
+    .Page-Membership-body, .Page-Activity-body, .Page-Affiliate-body {
+        height: calc(100vh - 178px);
+        max-height: 100vh;
+        padding-bottom: 100px;
+    }
+
+    .main {
+        height: 100%;
+
+    }
+
+
+
+}
+
+@media (max-width: 500px) {
+
+    .Page-Membership, .Page-Activity, .Page-Affiliate {
+        font-size: 10px;
+    }
+
+}

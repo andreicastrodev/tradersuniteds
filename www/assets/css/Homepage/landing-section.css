@@ -1,0 +1,353 @@
+.landing-section {
+    background: linear-gradient(0deg, #FFCA5D 20.39%, #1681C2 42.62%, #004A77 72.18%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}  
+.first-section {
+    background: #131313;
+    /* height: 10px !important; */
+}
+.landing-img-background {
+    min-width: 1856px;
+    top: 90px;
+    position: absolute;
+    left:50%;
+    transform: translate(-50%,-50%);
+}
+.background-img-left {
+    position: absolute;
+    width: 600px;
+    height: 398px;
+}
+.background-img-right {
+    position: absolute;
+    width: 603.5;
+    height: 395.7px;
+    right: 0px;
+    
+}
+.lading-section-text-div {
+    margin-top: 150px;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+}
+.landing-title,
+.landing-sub-title {
+    color: #131313;
+    color: #fff;
+}
+.landing-title {
+    font-size: 42px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Bahnschrift", sans-serif;
+    font-optical-sizing: auto;
+}
+.landing-sub-title {
+    font-size: 56px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.landing-title span{
+    color: #E7AA2D;
+
+}
+.landing-section-traders-txt {
+    font-weight: 500;
+    color: #fff;
+    font-size: 42px;
+    line-height: 1;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.landing-section-random-text {
+    color: #E7AA2D;
+    font-size: 42px;
+    font-weight: 500 !important;
+    line-height: 1.2;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.caret {
+    color: #E7AA2D;
+    font-size: 32px;
+    font-weight: 400 !important;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+.landing-sub-title span {
+    color: #E7AA2D;
+    font-size: 48px;
+    line-height: 1;
+}
+.landing-section-random-text-div {
+    height: 40px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+.btn-get-started {
+    z-index: 10;
+    margin-top: 48px;
+    margin-bottom: 24px;
+    display: inline-flex;
+    padding: 13px 68px;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    border-radius: 64px;
+    color: white;
+    text-align: center;
+    font-size: 15px;
+    font-style: normal;
+    font-weight: 700;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    background-image: linear-gradient(to right, #F17727 0%, #FFC400  51%, #F17727  100%);
+    transition: 0.5s;
+    background-size: 200% auto;          
+    display: block;
+}
+.btn-get-started:hover {
+    background-position: right center;
+    color: #fff;
+    text-decoration: none;
+}
+.btn-get-started:focus {
+    outline: none;
+    color: #fff
+}
+.landing-card-title {
+    margin: 12px auto;
+    font-size: 28px;    
+    font-style: normal;
+    font-weight: 400;
+    color: rgba(255, 255, 255, .7);
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+
+}
+.lading-section-card-div {
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    overflow: visible;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    bottom: -50px;
+}
+.landing-section-first-div-1 {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding-top: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-radius: 24px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    background: linear-gradient(0deg, rgba(22, 129, 194, 0.70) 0%, rgba(255, 255, 255, 0.70) 100%), linear-gradient(0deg, #9AD9FF 0%, #9AD9FF 100%);
+    overflow: hidden;
+    position: absolute;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+.landing-section-first-div-1:hover {
+    scale: 1.1;
+}
+.landing-section-first-div-2 {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding-top: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-radius: 24px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    background: linear-gradient(0deg, rgba(86, 158, 76, 0.70) 0%, rgba(255, 255, 255, 0.70) 100%), linear-gradient(0deg, #8ECB86 0%, #8ECB86 100%);
+    position: absolute;
+    overflow: hidden;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+.landing-section-first-div-2:hover {
+    scale: 1.1;
+}
+.landing-section-first-div-3 {    
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding-top: 24px;
+    padding-left: 24px;
+    padding-right: 24px;
+    border-radius: 24px;
+    box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+    background: linear-gradient(0deg, #E7AA2D 0%, rgba(255, 255, 255, 0.70) 100%), linear-gradient(0deg, #FFCA5D 0%, #FFCA5D 100%);
+    position: absolute;
+    overflow: hidden;
+    transition: 0.3s ease-in-out;
+    cursor: pointer;
+}
+.landing-section-first-div-3:hover {
+    scale: 1.1;
+}
+.landing-section-first-content-title {
+    color: #131313;
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+    margin-bottom: 24px;
+}
+.landing-section-first-content-title span {
+    color: #1681c2;
+}
+.landing-section-first-content-description {
+    color: white;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 300;
+    line-height: 24px;
+    margin-top: 36px;
+}
+.card-data,
+.card-data-2,
+.card-data-3 {
+    border-radius: 1rem;
+    width: 90%; 
+    padding: 24px; 
+    background: rgba(225, 225, 225, 0.95); 
+    margin:auto; 
+    left:0; 
+    right:0;
+    position: absolute; 
+    bottom: -9rem; 
+    opacity: 0; 
+    transition: opacity 1s 1s;
+    color: #000;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: normal;
+    font-family: "Schibsted Grotesk", sans-serif;
+    font-optical-sizing: auto;
+}
+
+/* Card 1 */
+.landing-section-first-div-1:hover {
+    animation: remove-overflow 2s forwards; 
+}
+.landing-section-first-div-1:not(:hover) {
+    animation: show-overflow 2s forwards; 
+}
+.landing-section-first-div-1:hover .card-data {
+    animation: show-data 1s forwards;
+    opacity: 1;
+    transition: opacity .3s;
+}
+.landing-section-first-div-1:not(:hover) .card-data {
+    animation: remove-data 1s forwards; 
+}
+
+/* Card 2 */
+
+.landing-section-first-div-3:hover {
+    animation: remove-overflow 2s forwards; 
+}
+.landing-section-first-div-3:not(:hover) {
+    animation: show-overflow 2s forwards; 
+}
+.landing-section-first-div-3:hover .card-data-3 {
+    animation: show-data 1s forwards;
+    opacity: 1;
+    transition: opacity .3s;
+}
+.landing-section-first-div-3:not(:hover) .card-data-3 {
+    animation: remove-data 1s forwards; 
+}
+
+/* Card 3 */
+
+.landing-section-first-div-2:hover {
+    animation: remove-overflow 2s forwards; 
+}
+.landing-section-first-div-2:not(:hover) {
+    animation: show-overflow 2s forwards; 
+}
+.landing-section-first-div-2:hover .card-data-2 {
+    animation: show-data 1s forwards;
+    opacity: 1;
+    transition: opacity .3s;
+}
+.landing-section-first-div-2:not(:hover) .card-data-2 {
+    animation: remove-data 1s forwards; 
+}
+
+
+@keyframes show-data {
+    50% {
+        transform: translateY(-10rem);
+    }
+    100% {
+        transform: translateY(-5rem);
+    }
+}
+@keyframes remove-overflow {
+    to {
+        overflow: initial;
+    }
+}
+@keyframes remove-data {
+    0% {
+        transform: translateY(-5rem);
+    } 50% {
+        transform: translateY(-10rem);
+    }
+    100% {
+        transform: translateY(1.5rem);
+    }
+}
+@keyframes show-overflow {
+    0% {
+        overflow: initial;
+        pointer-events: none;
+    } 50% {
+        overflow: hidden;
+    }
+}
+@keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0; }
+    100% { opacity: 1; }
+}
+.caret {
+    animation: blink 1s infinite;
+    margin-left: 5px;
+    width: 3px;
+    height: 100%;
+    background-color: #E7AA2D;
+}
+@media (max-width: 1440px) { 
+    .landing-img-background {
+        min-width: 1475px;
+    }
+}
+@media (max-width: 768px) {
+    .swiper-pagination {
+        display: block !important;
+    }
+}

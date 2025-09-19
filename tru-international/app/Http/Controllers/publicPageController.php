@@ -1,0 +1,916 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Carbon;
+
+use App\Models\userInformation;
+use App\Models\EducationTopic;
+use App\Models\EducationLevel;
+use App\Models\EducationModule;
+use App\Models\EducationLesson;
+use App\Models\documents;
+use App\Models\User;
+use App\Models\PageContent;
+use App\Models\EducationCourse;
+use App\Models\rating_board_companies;
+
+class publicPageController extends Controller
+{
+    public function homepage()
+    {
+        return $this->HomepageContent(
+            'pages/homepage', 
+            'TradersUnited: Together We are Better Traders', 
+            "TradersUnited connects traders worldwide to a verified, collaborative online community. Join today to enhance your trading with community tools and resources.",
+        );
+    }
+
+    public function disputeResolution()
+    {
+        return $this->getView('pages/dispute_resolution', 'Dispute Resolution Service - TradersUnited', "TRU's Dispute Resolution Service (DRS) helps members resolve any dispute they may have with brokers. Become a member today and be protected by DRS!");
+    }
+
+    public function unityGains()
+    {
+        return $this->getView('pages/unity_gains', 'Profit Sharing Program - TradersUnited', "UnityGains is an enhanced, member-focused profit-sharing program. Sign up to TradersUnited, stay active, and earn your share of TRU's profits.");
+    }
+
+    public function communitrade()
+    {
+        return $this->getView('pages/communitrade', 'CommuniTrade - Connect With Expert Traders', "CommuniTrade is a safe space to gain and share trading knowledge. Engage, discuss, and grow with the world's first independent online trading community.");
+    }
+
+    public function offers()
+    {
+        return $this->getView('pages/offers', 'Membership Plan - TradersUnited', 'Explore TRU individual and corporate membership plans. Upgrade your membership to experience reliable, credible, and competitive resources and support!');
+    }
+
+    public function about()
+    {
+        return $this->getView('pages/about', 'About Us - TradersUnited', "The world's first verified community provider for traders worldwide. TRU takes a proactive approach to building a safer and more empowered trading world.");
+    }
+
+    public function documents()
+    {
+        return $this->getView('pages/legalDocument', 'Legal Documents - TradersUnited', "Review TradersUnited's legal documents to understand the rules governing your access to the TRU website and all TRU services.");
+    }
+
+    public function cookiePolicy()
+    {
+        return $this->getDocument('pages/document_content', 'Cookie Policy - TradersUnited', 'TRU uses cookies to help personalize and improve content and services and provide a safer experience. Discover what cookies we use and how we use them.', 'cookie-policy');
+    }
+
+    public function privacyPolicy()
+    {
+        return $this->getDocument('pages/document_content', 'Privacy Policy - TradersUnited', "Upholding your privacy is among TRU's top priorities. Read on to learn about our data collection process, including what data we collect and what we do with it.", 'privacy-policy');
+    }
+
+    public function termsOfUse()
+    {
+        return $this->getDocument('pages/document_content', 'Terms of Use - TradersUnited', 'To keep the website and services safe and relevant, TRU rules out terms of use to establish our duty as a service provider and your responsibility as a user.' ,'terms-of-use');
+    }
+
+    public function disclaimer()
+    {
+        return $this->getDocument('pages/document_content', 'Disclaimer - TradersUnited', "TRU provides information that is in good faith. The user's use of information and the consequences brought about by it are beyond our responsibility.", 'disclaimer');
+    }
+    public function WhyVerifyMyIdentity()
+    {
+        return $this->getDocument('pages/document_content', 'TradersUnited - Why Should You Verify Your Identity?', "Verify your TRU account in three easy steps! Processing time takes 24-48 business hours. Together, we protect one another from trading misinformation.", 'why-verify-my-identity');
+    }
+
+    
+    public function giveawayMechanics()
+    {
+        return $this->getDocument('pages/document_content', 'TradersUnited - Full iPad Giveaway Mechanics ', "TradersUnited is giving away iPads to selected lucky members. Read the full rules here to learn how to participate and earn additional entry tickets.", 'giveaway-mechanics');
+    }
+
+
+    public function partnershipProgram()
+    {
+        return $this->getView('pages/partnership_program', 'Partnership Program - TradersUnited', "");
+    }
+    public function trualliance()
+    {
+        return $this->getView('pages/alliance', 'TRU Alliance - TradersUnited', "");
+    }
+    public function truallianceoffers()
+    {
+        return $this->getView('pages/alliance_offers', 'TRU Alliance Offers - TradersUnited', "");
+    }
+    public function search()
+    {
+        return $this->getView('pages/search', 'TradersUnited - Let us know how we can help. ', "");
+    }
+    public function contact()
+    {
+        return $this->getView('pages/contact', '', "");
+    }
+    public function rating()
+    {
+        return $this->ratingBoard('pages/rating', 'Rating Board - TradersUnited', "");
+    }
+    public function ratingSearch()
+    {
+        return $this->ratingBoard('pages/rating-search', 'Rating Board - TradersUnited', "");
+    }
+
+    
+
+    // Show the rating view for a specific company
+    public function ratingViewCompany($companyId)
+    {
+        // You can later replace this with actual data fetching
+        return $this->getView('pages/rating-view-company', "Company Rating - $companyId", "");
+    }
+
+    // public function termsOfServices()
+    // {
+    //     return $this->getView('pages/maintenance', 'TradersUnited - Terms of Services', '');
+    // }
+
+    // public function feedback()
+    // {
+    //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
+    // }
+    
+    // public function blog()
+    // {
+    //     return $this->getView('pages/maintenance', 'TradersUnited - Blog', '');
+    // }
+
+    public function helpCenter()
+    {
+        return $this->getView('pages/maintenance', 'TradersUnited - Help Center', '');
+    }
+
+    // public function partnershipProgram()
+    // {
+    //     return $this->getView('pages/maintenance', 'TradersUnited - Partnership Program');
+    // }
+
+    public function emailVerify($token)
+    {
+        return $this->getView('pages/email_verify', 'TradersUnited - Verified Email Address', '');
+    }
+
+    private function HomepageContent($view, $title, $meta_description)
+    {
+        // Fetch page contents, move logic out of the closure
+        $pageContents = $this->getPageContent();
+
+        if (Auth::check()) {
+            $user = Auth::user();
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // ✅ Fetch gamification info directly without caching (assuming no auth needed here)
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'PageContent' => $pageContents,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'public_uid' => $public_uid
+            ]);
+
+        } else {
+            return view($view, [
+                'title' => $title,
+                'PageContent' => $pageContents,
+                'meta_description' => $meta_description
+            ]);
+        }
+    }
+
+    // Separate methods for caching logic
+
+    private function getPageContent()
+    {
+        return Cache::remember('homepage_content', 60, function() {
+            return PageContent::where('page_name', 'Home_page')->get();
+        });
+    }
+
+    private function getCommunityInfo()
+    {
+        return Cache::remember('community_info', 60, function() {
+            $response = Http::get("https://communitrade.tradersunited.org/internal_api/profiles/5ef1e536?page_name=profile_view");
+            return $response->successful() ? $response->json() : null;
+        });
+    }
+
+    private function getShowModal($user)
+    {
+        return Cache::remember('show_modal_' . $user->id, 60, function() use ($user) {
+            return $this->shouldShowModal($user);
+        });
+    }
+
+    private function getCircleAccount($user)
+    {
+        return Cache::remember('circle_account_' . $user->id, 60, function() use ($user) {
+            return $this->shouldShowCircle($user);
+        });
+    }
+
+    private function getView($view, $title, $meta_description)
+    {
+
+
+        if(Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification
+            ]);
+        } else {
+            return view($view, ['title' => $title, 'meta_description' => $meta_description]);
+        }
+    }
+
+    private function getDocument($view, $title, $meta_description, $slug)
+    {
+
+        $document = documents::where('document_slug', $slug)->where('delete_flg', 0)->first();
+        if(Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'document' => $document
+            ]);
+
+        } else {
+            return view($view, ['title' => $title, 'meta_description' => $meta_description, 'document' => $document]);
+        }
+    }
+
+    private function shouldShowModal($user)
+    {
+        if (!$user->Loggin_start) {
+            // If the last modal shown time is not set, show the modal
+            return true;
+        }
+
+        // Check if it has been more than 24 hours since the last time the modal was shown
+        return Carbon::parse($user->Loggin_start)->addHours(24)->isPast();
+    }
+
+    private function shouldShowCircle($user)
+    {
+        try {
+            $email = $user->email;
+
+            $response = Http::withHeaders([
+                'Authorization' => 'Token oNc3JUjg3jVtWysNbNEaSYeU'
+            ])->GET('https://app.circle.so/api/v1/community_members/search?', [
+                'email' => $email,
+                'community_id' => 133125
+            ]);
+
+            return $response->json();
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Internal Server Error'], 500);
+        }
+    }
+
+
+    /* TradeGeek Pages */
+
+    public function tradeGeek()
+    {
+        return $this->getTradeGeek('pages/education/education', 'TradersUnited - TradeGeek', "Learn for free with TradeGeek's comprehensive trading courses. Start with beginner lessons and read your way to online trading success.");
+    }
+
+    public function tradeGeekCourses($slug)
+    {
+        // $slug = strtolower($slug);
+
+        return $this->getTradeGeekCourses('pages/education/educationCourse', 'TradersUnited - TradeGeek Courses', 'TradeGeek forex program equips you with essential trading knowledge, including the forex basics, effective strategies, advanced analyzing methods, and more!', $slug);
+    }
+
+    public function tradeGeekCourse($topic, $slug)
+    {
+
+
+        return $this->getTradeGeekCourse('pages/education/educationModule', 'TradersUnited - TradeGeek Course', $topic, $slug);
+    }
+
+    public function tradeGeekLesson($topic, $course_slug, $slug)
+    
+    {
+        // $topic = strtolower($topic);
+        // $course_slug = strtolower($course_slug);
+        // $slug = strtolower($slug);
+
+        return $this->getTradeGeekLesson('pages/education/educationLesson', 'TradersUnited - TradeGeek Lesson', $topic, $course_slug, $slug);
+    }
+
+    private function getTradeGeek($view, $title, $meta_description)
+    {
+        $educationTopics = EducationTopic::where('delete_flg', 0)->get();
+
+        if(Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'educationTopics' => $educationTopics
+            ]);
+
+        } else {
+            return view($view, ['title' => $title, 'meta_description' => $meta_description, 'educationTopics' => $educationTopics]);
+        }
+    }
+
+    private function getTradeGeekCourses($view, $title, $meta_description, $slug)
+    {
+
+        $educationLevels = EducationLevel::where('delete_flg', 0)
+            ->orderBy('sort_id') // Add orderBy clause here
+            ->get();
+
+        foreach ($educationLevels as $level) {
+            $level->id = numhash($level->id);
+        }
+
+        // Perform a case-sensitive query
+        $educationTopic = EducationTopic::whereRaw('BINARY name_topic = ?', [$slug])->first();
+
+        if ($educationTopic) {
+            $topic_id = $educationTopic->id;
+
+            // Get the education courses based on the topic ID
+            $educationCourses = EducationCourse::where('education_topic_id', $topic_id)
+                ->where('delete_flg', 0)
+                ->orderBy('education_level_id') // Order by education_level_id first
+                ->orderBy('sort_id') // Add orderBy clause here
+                ->get();
+
+            foreach ($educationCourses as $educationCourselevel) {
+                $educationCourselevel->education_level_id = numhash($educationCourselevel->education_level_id);
+            }
+
+            if (Auth::check()) {
+                $user = Auth::user();
+
+                $user_auth = User::with('userInformation')->find($user->id);
+
+                $numhashed_id = numhash($user->id);
+                $userInfo = $user_auth->userInformation;
+                $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+                $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+                $public_uid = basename($parsedUrl);
+                $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+                // ✅ Add your session cookies here
+                $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+                // 🔧 Fetch community info with required cookies (authenticated request)
+                $responseCommunity = Http::withHeaders([
+                    'Cookie' => $cookies
+                ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+                $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+                // Fetch gamification info directly without caching
+                $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+                $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+                return view($view, [
+                    'title' => $title,
+                    'meta_description' => $meta_description,
+                    'user_id' => $numhashed_id,
+                    'user' => $user_auth,
+                    'userInfo' => $userInfo,
+                    'last_loggin' => $user->Loggin_start,
+                    'communityInfo' => $communityInfo,
+                    'comunitradeGamification' => $comunitradeGamification,
+                    'educationLevels' => $educationLevels, 
+                    'educationCourses' => $educationCourses, 
+                    'slug' => $slug
+                ]);
+
+            } else {
+                return view($view, ['title' => $title, 'meta_description' => $meta_description, 'educationLevels' => $educationLevels, 'educationCourses' => $educationCourses, 'slug' => $slug]);
+            }
+        } else {
+            // Redirect to /tradegeek if the education topic is not found
+            return redirect('/tradegeek');
+        }
+    }
+
+
+
+
+    private function getTradeGeekCourse($view, $title, $topic, $slug)
+    {
+        // Validate the topic
+        $educationTopic = EducationTopic::whereRaw('BINARY name_topic = ?', [$topic])->first();
+        if (!$educationTopic) {
+            return redirect('/tradegeek');
+        }
+
+        // Validate the course slug and ensure it matches the topic
+        $educationCourse = EducationCourse::where('course_slug', $slug)
+            ->where('delete_flg', 0)
+            ->where('education_topic_id', $educationTopic->id)
+            ->first();
+
+        if (!$educationCourse) {
+            $safeTopic = htmlspecialchars($topic, ENT_QUOTES, 'UTF-8');
+            return redirect("/tradegeek/$safeTopic");
+        }
+            
+
+        $educationLevel = EducationLevel::where('id', $educationCourse->education_level_id)->first();
+
+        // Get the next course
+        $educationNextCourse_sort_id = $educationCourse->sort_id + 1;
+        $educationNextCourse = EducationCourse::where('sort_id', $educationNextCourse_sort_id)
+            ->where('delete_flg', 0)
+            ->where('education_level_id', $educationLevel->id)
+            ->where('education_topic_id', $educationTopic->id)
+            ->first();
+
+        if ($educationNextCourse) {
+            $educationNextCourse_slug = $educationNextCourse->course_slug;
+        } else {
+            // Fetch the next level when there's no next course
+            $educationNextLevel_sort_id = $educationLevel->sort_id + 1;
+            $educationNextLevel = EducationLevel::where('sort_id', $educationNextLevel_sort_id)->first();
+
+            if ($educationNextLevel) {
+                $educationNextCourseLevel = EducationCourse::where('sort_id', 1)
+                    ->where('delete_flg', 0)
+                    ->where('education_level_id', $educationNextLevel->id)
+                    ->where('education_topic_id', $educationTopic->id)
+                    ->first();
+
+                if ($educationNextCourseLevel) {
+                    $educationNextCourse_slug = $educationNextCourseLevel->course_slug;
+                } else {
+                    $educationNextCourse_slug = null;
+                }
+            } else {
+                $educationNextCourse_slug = null;
+            }
+        }
+
+        // Get the previous course
+        $educationPrevCourse_sort_id = $educationCourse->sort_id - 1;
+        $educationPrevCourse = EducationCourse::where('sort_id', $educationPrevCourse_sort_id)
+            ->where('delete_flg', 0)
+            ->where('education_level_id', $educationLevel->id)
+            ->where('education_topic_id', $educationTopic->id)
+            ->first();
+
+        if ($educationPrevCourse) {
+            $educationPrevCourse_slug = $educationPrevCourse->course_slug;
+        } else {
+            // Fetch the previous level when there's no previous course
+            $educationPrevLevel_sort_id = $educationLevel->sort_id - 1;
+            $educationPrevLevel = EducationLevel::where('sort_id', $educationPrevLevel_sort_id)->first();
+
+            if ($educationPrevLevel) {
+                $educationPrevCourseLevel = EducationCourse::where('delete_flg', 0)
+                    ->where('education_level_id', $educationPrevLevel->id)
+                    ->where('education_topic_id', $educationTopic->id)
+                    ->orderBy('sort_id', 'desc')
+                    ->first();
+
+                if ($educationPrevCourseLevel) {
+                    $educationPrevCourse_slug = $educationPrevCourseLevel->course_slug;
+                } else {
+                    $educationPrevCourse_slug = null;
+                }
+            } else {
+                $educationPrevCourse_slug = null;
+            }
+        }
+
+        $educationCourse_id = $educationCourse->id;
+
+        // Get the education modules based on the course ID
+        $educationModules = EducationModule::where('education_course_id', $educationCourse_id)
+            ->where('delete_flg', 0)
+            ->orderBy('sort_id')
+            ->get();
+
+        foreach ($educationModules as $educationModule) {
+            $educationModule->Hashed_id = numhash($educationModule->id);
+
+            // Get the lessons associated with this module
+            $educationModule->lessons = EducationLesson::where('education_module_id', $educationModule->id)
+                ->where('delete_flg', 0)
+                ->orderBy('sort_id')
+                ->get();
+        }
+
+        if (Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'educationCourse' => $educationCourse,
+                'meta_description' => $educationCourse->meta_description,
+                'educationLevel' => $educationLevel,
+                'educationTopic' => $educationTopic,
+                'educationModules' => $educationModules,
+                'educationCourseNext' => $educationNextCourse_slug,
+                'educationCoursePrev' => $educationPrevCourse_slug,
+            ]);
+
+
+        } else {
+            return view($view, [
+                'title' => "TradersUnited - $educationCourse->name_course",
+                'meta_description' => $educationCourse->meta_description,
+                'educationCourse' => $educationCourse,
+                'educationLevel' => $educationLevel,
+                'educationTopic' => $educationTopic,
+                'educationModules' => $educationModules,
+                'educationCourseNext' => $educationNextCourse_slug,
+                'educationCoursePrev' => $educationPrevCourse_slug,
+            ]);
+        }
+    }
+
+    private function getTradeGeekLesson($view, $title_name, $topic, $course_slug, $slug)
+    {
+
+        $educationTopic = EducationTopic::whereRaw('BINARY name_topic = ?', [$topic])->first();
+        if (!$educationTopic) {
+            // abort(404, 'Education topic not found.');
+            return redirect('/tradegeek');
+        }
+        $educationCourse = EducationCourse::whereRaw('BINARY course_slug = ?', $course_slug)->where('delete_flg', 0)->first();
+        if (!$educationCourse) {
+            // abort(404, 'Education topic not found.');
+            $safeTopic = htmlspecialchars($topic, ENT_QUOTES, 'UTF-8');
+            return redirect("/tradegeek/$safeTopic");
+        }
+        $educationLevel = EducationLevel::where('id', $educationCourse->education_level_id)->first();
+        $educationLesson = EducationLesson::whereRaw('BINARY slug_lesson = ?', $slug)->first();
+        if (!$educationLesson) {
+            // abort(404, 'Education topic not found.');
+            $safeTopic = htmlspecialchars($topic, ENT_QUOTES, 'UTF-8');
+            $safeCourse_slug = htmlspecialchars($course_slug, ENT_QUOTES, 'UTF-8');
+            return redirect("/tradegeek/$safeTopic/$safeCourse_slug");
+        }
+        $educationModule =  EducationModule::where('id', $educationLesson->education_module_id)->first();
+
+        // Validate the topic
+        
+
+        $lesson_title = $educationLesson->name_lesson;
+
+        // For Previous Lesson
+        $Previous_educationLesson = EducationLesson::where('sort_id', $educationLesson->sort_id - 1)
+            ->where('education_module_id', $educationModule->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if ($Previous_educationLesson) {
+            $Previous_educationLesson_slug = "/tradegeek/{$educationTopic->name_topic}/{$educationCourse->course_slug}/{$Previous_educationLesson->slug_lesson}";
+            $Previous_educationLesson_name = $Previous_educationLesson->name_lesson;
+        } else {
+            $Previous_educationModule = EducationModule::where('sort_id', $educationModule->sort_id - 1)
+                ->where('education_course_id', $educationCourse->id)
+                ->where('delete_flg', 0)
+                ->first();
+
+            $Previous_Module_educationLesson = $Previous_educationModule
+                ? EducationLesson::where('education_module_id', $Previous_educationModule->id)
+                    ->where('delete_flg', 0)
+                    ->orderBy('sort_id', 'desc')
+                    ->first()
+                : null;
+
+            $Previous_educationLesson_slug = $Previous_Module_educationLesson
+                ? "/tradegeek/{$educationTopic->name_topic}/{$educationCourse->course_slug}/{$Previous_Module_educationLesson->slug_lesson}"
+                : null;
+
+            $Previous_educationLesson_name = $Previous_Module_educationLesson
+                ? $Previous_Module_educationLesson->name_lesson
+                : null;
+        }
+
+        // For Next Lesson
+        $Next_educationLesson = EducationLesson::where('sort_id', $educationLesson->sort_id + 1)
+            ->where('education_module_id', $educationModule->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if ($Next_educationLesson) {
+            $Next_educationLesson_slug = "/tradegeek/{$educationTopic->name_topic}/{$educationCourse->course_slug}/{$Next_educationLesson->slug_lesson}";
+            $Next_educationLesson_name = $Next_educationLesson->name_lesson;
+        } else {
+            $Next_educationModule = EducationModule::where('sort_id', $educationModule->sort_id + 1)
+                ->where('education_course_id', $educationCourse->id)
+                ->where('delete_flg', 0)
+                ->first();
+
+            $Next_Module_educationLesson = $Next_educationModule
+                ? EducationLesson::where('education_module_id', $Next_educationModule->id)
+                    ->where('delete_flg', 0)
+                    ->orderBy('sort_id', 'asc')
+                    ->first()
+                : null;
+
+            $Next_educationLesson_slug = $Next_Module_educationLesson
+                ? "/tradegeek/{$educationTopic->name_topic}/{$educationCourse->course_slug}/{$Next_Module_educationLesson->slug_lesson}"
+                : null;
+
+            $Next_educationLesson_name = $Next_Module_educationLesson
+                ? $Next_Module_educationLesson->name_lesson
+                : null;
+        }
+
+       
+
+        if (Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            
+            $knownCommunityMemberId = $responseCommunity['id'];
+
+            $name = $responseCommunity['name'] ?? null;
+
+            $encodedName = urlencode($name);
+
+
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+
+            $responseCourseTrack = "https://communitrade.tradersunited.org/internal_api/courses/1330902/students?page=1&query=$encodedName";
+
+            $response = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get($responseCourseTrack);
+
+            $matchedStudent = null;
+
+            if ($response->successful()) {
+                $comunitradeCourseTrack = $response->json();
+
+                // Loop through records to find the match
+                foreach ($comunitradeCourseTrack['records'] as $student) {
+                    if ($student['community_member_id'] == $knownCommunityMemberId) {
+                        $matchedStudent = $student;
+                        break;
+                    }
+                }
+            } else {
+                $comunitradeCourseTrack = null;
+            }
+            
+            return view($view, [
+                'title' => "TradersUnited - $educationLesson->meta_title",
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'meta_description' => $educationLesson->meta_description,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'comunitradeCourseTrack' => $matchedStudent,
+                'Topic' => $educationTopic, 
+                'difficualty' => $educationLevel, 
+                'course' => $educationCourse,  
+                'module' => $educationModule, 
+                'lesson' => $educationLesson, 
+                'Previous_slug' => $Previous_educationLesson_slug, 
+                'Previous_name' => $Previous_educationLesson_name, 
+                'Next_slug' => $Next_educationLesson_slug, 
+                'Next_name' => $Next_educationLesson_name
+            ]);
+
+        } else {
+            return view($view, ['title' => "TradersUnited - $educationLesson->meta_title", 'meta_description' => $educationLesson->meta_description, 'Topic' => $educationTopic, 'difficualty' => $educationLevel, 'course' => $educationCourse,  'module' => $educationModule, 'lesson' => $educationLesson, 'Previous_slug' => $Previous_educationLesson_slug, 'Previous_name' => $Previous_educationLesson_name, 'Next_slug' => $Next_educationLesson_slug, 'Next_name' => $Next_educationLesson_name]);
+        }
+    }
+
+    private function ratingBoard($view, $title, $meta_description)
+    {
+
+        $companies = rating_board_companies::orderBy('created_date', 'desc')->get();
+
+        if(Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification,
+                'companies' => $companies
+            ]);
+        } else {
+            return view($view, ['title' => $title, 'meta_description' => $meta_description, 'companies' => $companies]);
+        }
+    }
+
+
+
+    
+
+}
