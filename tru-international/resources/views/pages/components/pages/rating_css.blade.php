@@ -1735,7 +1735,7 @@
         }
         .rating-fourth-section-first-div{
             display: flex !important;
-
+            justify-content: center;
         flex-direction: column;
         align-items: center;
         align-content: center;
@@ -1758,6 +1758,9 @@
         
         .rating-fourth-section-first-content{
         flex:none !important;
+        width: 100% !important;
+    }
+    .m-w-100p{
         width: 100% !important;
     }
     }

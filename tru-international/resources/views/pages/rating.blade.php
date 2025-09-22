@@ -478,12 +478,45 @@
         </div>
     </section>
 
+
+    <section id="rating-sixth-section" class="rating-fourth-section">
+        <div class="rating-fourth-section-container row mx-auto">
+            <div class="rating-fourth-section-first-div row d-flex " style="flex-direction:row-reverse">
+                <div class="rating-fourth-section-first-content d-flex">
+                    <div class="my-auto">
+                        <h1 class="rating-fourth-section-first-content-title">Your voice matters</h1>
+                        <div class="rating-fourth-section-content-description">
+                           And you experience empowers traders worldwide to make better decisions.
+                        </div>   
+                        <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
+                            <a href="" class="rating-third-section-first-content-btn">Learn More</a>
+                        </div>
+                    </div>      
+                </div>
+                <div class="rating-fourth-section-second-content d-flex col-5 m-w-100p" >
+                    <!-- <div class="rating-fourth-section-second-content-img my-auto">
+                        <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
+                    </div> -->
+
+                    <div class="rating-fourth-section-second-content-img m-w-100p" style=" display: flex; justify-content: center; align-items: center; ">
+                        <img width="100%" src="/assets/images/alliance-images/rating-last-section.png" alt="">
+                    </div>
+
+                </div>
+                     <div class="d-flex align-items-center wrap-learn-more">
+                            <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                        </div>
+            </div>
+        </div>
+    </section>
+
+<!-- 
     <section id="rating-sixth-section" class="rating-sixth-section">
         <div class="rating-sixth-section-container row mx-auto">
             <div class="rating-sixth-section-first-div row">
                 <div class="rating-sixth-section-second-content d-flex col-5">
                     <div class="rating-sixth-section-second-content-img my-auto">
-                        <img width="350" height="350" src="" alt="">
+                        <img width="350" height="350" src="/assets/images/alliance-images/rating-last-section.png" alt="">
                     </div>
                 </div>
                 <div class="rating-sixth-section-first-content col-7 d-flex">
@@ -499,7 +532,7 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
