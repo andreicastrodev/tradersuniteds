@@ -2165,7 +2165,7 @@
         padding-top: 12px;
         padding-bottom: 12px;
         transition: ease .2s border;
-        background-color: #FFFFFF;
+        background-color: #FFFFFF; 
         color: #19283a;
         border: #E4E7EB 1px solid;
         font-weight: 500;
