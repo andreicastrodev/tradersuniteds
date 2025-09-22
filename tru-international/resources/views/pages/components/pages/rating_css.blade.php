@@ -521,6 +521,7 @@
     .rating-fourth-section-container {
         max-width: 1000px;
         height: 100%;
+        padding:20px;
     }
 
     .rating-fourth-section-first-div {
@@ -538,6 +539,11 @@
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
         margin-bottom: 24px;
+    }
+
+        .rating-fourth-section-first-content{
+        flex: 0 0 auto;
+        width: 58.33333333%;
     }
 
     .rating-fourth-section-content-description {
@@ -1727,6 +1733,34 @@
         .Be-a-TRU-btn {
             margin: auto;
         }
+        .rating-fourth-section-first-div{
+            display: flex !important;
+
+        flex-direction: column;
+        align-items: center;
+        align-content: center;
+        text-align: center;
+        }
+        .wrap-learn-more{
+            justify-content: center;
+        }
+        .rating-fourth-section-second-content-img img{
+            width: 200% !important;
+        }
+        .m-btn-learnmore{
+            display: none !important;
+        }
+        .w-btn-learnmore
+        {
+            display: flex !important;
+        }
+        .rating-fourth-section-first-content{
+        flex:none !important;
+        width: 100% !important;
+    }
+    .rating-fourth-section-second-content img{
+        width: 200% !important;
+    }
     }
 
     @media (max-width: 425px) {
@@ -2144,11 +2178,9 @@
         padding: 1rem !important;
     }
 
-    .m3 {}
-
-    .p2 {}
-
-    .p3 {}
+    .w-btn-learnmore{
+        display: none;
+    }
 
     .gre {
         background-color: green;
@@ -2160,5 +2192,8 @@
 
     .m2 {
         display: none;
+    }
+    .img-m2 img{
+        width: 100%;
     }
 </style>

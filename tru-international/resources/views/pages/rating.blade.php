@@ -254,7 +254,7 @@
         </div>
 
     </section> -->
-
+<!-- 
     <section id="rating-third-section" class="rating-third-section">
         <div class="rating-third-section-container row mx-auto">
             <div class="rating-third-section-first-div row">
@@ -273,31 +273,39 @@
                 </div>
             </div>
         </div>
-    </section>
+    </section> -->
 
     <section id="rating-fourth-section" class="rating-fourth-section">
         <div class="rating-fourth-section-container row mx-auto">
             <div class="rating-fourth-section-first-div row">
-                <div class="rating-fourth-section-first-content col-7 d-flex">
+                <div class="rating-fourth-section-first-content d-flex">
                     <div class="my-auto">
                         <h1 class="rating-fourth-section-first-content-title">TRU Rating Methodology</h1>
                         <div class="rating-fourth-section-content-description">
                             Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus. Phasellus congue, tortor in bibendum    
                         </div>   
-                        <div class="d-flex">
+                        <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
                             <a href="" class="rating-third-section-first-content-btn">Learn More</a>
                         </div>
                     </div>      
                 </div>
                 <div class="rating-fourth-section-second-content d-flex col-5">
-                    <div class="rating-fourth-section-second-content-img my-auto">
-                        <img width="350" height="350" src="/assets/images/alliance-images/alliance-sixth-section-img.png" alt="">
+                    <!-- <div class="rating-fourth-section-second-content-img my-auto">
+                        <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
+                    </div> -->
+
+                    <div class="rating-fourth-section-second-content-img" style=" display: flex; justify-content: center; align-items: center;">
+                        <img width="100%" src="/assets/images/alliance-images/rating-third-section.png" alt="">
                     </div>
+
                 </div>
+                     <div class="d-flex align-items-center wrap-learn-more">
+                            <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                        </div>
             </div>
         </div>
     </section>
-
+ 
     <section class="fifth-section" id="faq">
         <div class="fifth-section-container">
             <div class="fifth-section-header">
