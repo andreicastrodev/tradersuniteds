@@ -365,7 +365,7 @@
 
     .rating-second-section-third-content-search-item-header-img img {
         border-radius: 8px;
-  
+
     }
 
     .rating-second-section-third-content-search-item-header-details {
@@ -521,13 +521,13 @@
     .rating-fourth-section-container {
         max-width: 1000px;
         height: 100%;
-        padding:20px;
+        padding: 20px;
     }
 
     .rating-fourth-section-first-div {
         margin: auto;
         padding: 48px 0px;
-        
+
     }
 
     .rating-fourth-section-first-content-title {
@@ -541,7 +541,7 @@
         margin-bottom: 24px;
     }
 
-        .rating-fourth-section-first-content{
+    .rating-fourth-section-first-content {
         flex: 0 0 auto;
         width: 58.33333333%;
     }
@@ -1733,62 +1733,71 @@
         .Be-a-TRU-btn {
             margin: auto;
         }
-        .rating-fourth-section-first-div{
+
+        .rating-fourth-section-first-div {
             display: flex !important;
             justify-content: center;
-        flex-direction: column;
-        align-items: center;
-        align-content: center;
-        text-align: center;
+            flex-direction: column;
+            align-items: center;
+            align-content: center;
+            text-align: center;
         }
-        .wrap-learn-more{
+
+        .wrap-learn-more {
             justify-content: center;
             padding: 10px;
         }
-        .rating-fourth-section-second-content-img img{
+
+        .rating-fourth-section-second-content-img img {
             width: 300% !important;
         }
-        .m-btn-learnmore{
+
+        .m-btn-learnmore {
             display: none !important;
         }
-        .w-btn-learnmore
-        {
+
+        .w-btn-learnmore {
             display: flex !important;
         }
-        
-        .rating-fourth-section-first-content{
-        flex:none !important;
-        width: 100% !important;
-    }
-    .m-w-100p{
-        width: 100% !important;
-    }
+
+        .rating-fourth-section-first-content {
+            flex: none !important;
+            width: 100% !important;
+        }
+
+        .m-w-100p {
+            width: 100% !important;
+        }
     }
 
     @media (max-width: 425px) {
         .ct-seventh-section-first-div {
             padding: 24px;
         }
-        .rating-second-section-third-content-search-item-header-img{
-            transform:scale(0.9);
-        }
-        .m1{
-            padding-left: 0px !important;
-            padding-right: 0px !important;;
-        }
-            .rating-landing-section-search-input {
-        font-size: 14px;
-        padding: 0px 13px;
-    }
 
-    .rating-landing-section-search-btn {
-        border-radius: 9999px;
-        background: #1681C2;
-        border: none;
-        padding: 12px 24px;
-        font-weight: 400;
-        color: #fff !important;
-    }
+        .rating-second-section-third-content-search-item-header-img {
+            transform: scale(0.9);
+        }
+
+        .m1 {
+            padding-left: 0px !important;
+            padding-right: 0px !important;
+            ;
+        }
+
+        .rating-landing-section-search-input {
+            font-size: 14px;
+            padding: 0px 13px;
+        }
+
+        .rating-landing-section-search-btn {
+            border-radius: 9999px;
+            background: #1681C2;
+            border: none;
+            padding: 12px 24px;
+            font-weight: 400;
+            color: #fff !important;
+        }
 
     }
 
@@ -2014,7 +2023,7 @@
             display: none !important;
         }
 
-        .m2 {
+        .wrap-review-btn {
             margin-top: 20px;
             display: flex !important;
             gap: 3px;
@@ -2043,7 +2052,7 @@
     }
 
     @media (max-width: 475px) {
-        .m2 {
+        .wrap-review-btn {
             flex-direction: column !important;
         }
 
@@ -2051,19 +2060,14 @@
             padding: 48px 24px;
         }
 
-        .re {
-            justify-content: center;
-            flex-direction: column;
-            align-items: center;
-        }
-
         .rating-second-section-third-content-search-item-header-details {
             padding: 11px;
         }
+
         .nav-pills .nav-link {
-    font-size: 12px !important;
-    padding: 7px !important;
-}
+            font-size: 12px !important;
+            padding: 7px !important;
+        }
     }
 
     @media (max-width: 425px) {
@@ -2180,22 +2184,16 @@
         padding: 1rem !important;
     }
 
-    .w-btn-learnmore{
+    .w-btn-learnmore {
         display: none;
     }
 
-    .gre {
-        background-color: green;
-    }
 
-    .re {
-        justify-content: space-between;
-    }
-
-    .m2 {
+    .wrap-review-btn {
         display: none;
     }
-    .img-m2 img{
+
+    .img-m2 img {
         width: 100%;
     }
 </style>

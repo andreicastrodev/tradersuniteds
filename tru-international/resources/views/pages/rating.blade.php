@@ -1,9 +1,9 @@
-@extends('header.subpage') 
+@extends('header.subpage')
 @section('additional-head-content')
     @include('pages.components.pages.rating_css')
-    
-@endsection 
-@section('content') 
+
+@endsection
+@section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
 
@@ -17,11 +17,13 @@
                                 Discover Brokers Worth Trading With
                             </h1>
                             <div class="rating-landing-section-first-content-description my-3 text-center">
-                                Authentic ratings. Verified reviews. Better choices.    
+                                Authentic ratings. Verified reviews. Better choices.
                             </div>
                             <div class="d-flex rating-landing-section-search-div mx-auto">
-                                <img class="my-auto" fetchpriority="high" src="/assets/images/circum_search.webp" alt="An icon of a magnifying glass represents search engine" width="20" height="20">
-                                <input type="text" class="rating-landing-section-search-input my-auto" id="search-company" placeholder="Search a Company..">
+                                <img class="my-auto" fetchpriority="high" src="/assets/images/circum_search.webp"
+                                    alt="An icon of a magnifying glass represents search engine" width="20" height="20">
+                                <input type="text" class="rating-landing-section-search-input my-auto" id="search-company"
+                                    placeholder="Search a Company..">
                                 <div class="my-auto ms-auto">
                                     <button id="search-button" class="rating-landing-section-search-btn">Search</button>
                                 </div>
@@ -38,28 +40,28 @@
 
     <section class="rating-second-section" id="listofcompany">
         <div class="rating-second-section-container row mx-auto">
-            <!-- <div class="d-flex gap-2 re">
-                <div class=" d-flex  "  >
-                <div class="d-flex">
-                    <select class="form-select rating-search-category my-auto" aria-label="Default select example" >
-                        <option selected>Claimed</option>
-                        <option value="1">Unclaim</option>
-                    </select>
-                </div>
+            <!-- <div class="d-flex gap-2 ">
+                    <div class=" d-flex  "  >
+                    <div class="d-flex">
+                        <select class="form-select rating-search-category my-auto" aria-label="Default select example" >
+                            <option selected>Claimed</option>
+                            <option value="1">Unclaim</option>
+                        </select>
+                    </div>
 
-                <div class="d-flex">
-                    <select class="form-select rating-search-category my-auto" aria-label="Default select example">
-                        <option selected>Country Registered</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
-                    </select>
-                </div>
-                </div>
-                <div class="d-flex ">
-                    <button class="rating-search-category-btn">Apply Filter</button>
-                </div>
-            </div> -->
+                    <div class="d-flex">
+                        <select class="form-select rating-search-category my-auto" aria-label="Default select example">
+                            <option selected>Country Registered</option>
+                            <option value="1">One</option>
+                            <option value="2">Two</option>
+                            <option value="3">Three</option>
+                        </select>
+                    </div>
+                    </div>
+                    <div class="d-flex ">
+                        <button class="rating-search-category-btn">Apply Filter</button>
+                    </div>
+                </div> -->
 
             <div class="d-flex gap-3">
                 <div class="d-flex mb-2 ms-auto">
@@ -68,7 +70,8 @@
                             <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                         </div>
                         <div class="col-auto">
-                            <select id="rating-search-sort" class="form-select rating-search-sort" aria-label="Default select example">
+                            <select id="rating-search-sort" class="form-select rating-search-sort"
+                                aria-label="Default select example">
                                 <option selected>TRU Rating</option>
                                 <option>Organization Rating</option>
                                 <option>Members Rating</option>
@@ -81,42 +84,56 @@
                 <div class="rating-second-section-third-content-search col-12 my-2 row">
                     <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3">
                         <div class="col-6 rating-second-section-third-content-search-item-header d-flex">
-                            <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 150px;height:150px;">
-                                <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
+                            <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex"
+                                style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 150px;height:150px;">
+                                <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z">
+                                    </path>
                                 </svg>
                             </div>
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                 <div class="rating-second-section-third-content-search-item-Name">Ava</div>
-                                <div class="rating-second-section-third-content-item-Rating">TRU Rating: 
+                                <div class="rating-second-section-third-content-item-Rating">TRU Rating:
                                     <span style="color: #06E173;">9.92</span>
                                 </div>
-                                <div class="rating-second-section-third-content-item-member-rating">Members Rating: 
-                                    <span style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.90</span>
+                                <div class="rating-second-section-third-content-item-member-rating">Members Rating:
+                                    <span
+                                        style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.90</span>
                                 </div>
-                                <div class="rating-second-section-third-content-item-organization-Rating">Organization Rating: 
-                                    <span style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.82</span>
+                                <div class="rating-second-section-third-content-item-organization-Rating">Organization
+                                    Rating:
+                                    <span
+                                        style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.82</span>
                                 </div>
-                                <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                <a href="/rating/${company.company_directory}/review"
+                                    class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                <a href="/rating/${company.company_directory}"
+                                    class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                             </div>
                         </div>
                         <div class="col-6 rating-second-section-third-content-search-item-description">
-                            <ul class="nav nav-pills mb-3" id="pills-tab-${company.id}" role="tablist" style="display:flex;flex-wrap:nowrap;">
+                            <ul class="nav nav-pills mb-3 d-flex flex-nowrap" id="pills-tab-${company.id}" role="tablist">
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-overview-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button" role="tab" aria-controls="pills-overview-${company.id}" aria-selected="true">Overview</button>
+                                    <button class="nav-link active" id="pills-overview-tab-${company.id}"
+                                        data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button"
+                                        role="tab" aria-controls="pills-overview-${company.id}"
+                                        aria-selected="true">Overview</button>
                                 </li>
                                 <li class="nav-item" role="presentation">
                                     <!-- <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button> -->
                                 </li>
                             </ul>
                             <div class="tab-content" id="pills-tabContent-${company.id}">
-                                <div class="tab-pane fade show active" id="pills-overview-${company.id}" role="tabpanel" aria-labelledby="pills-overview-tab-${company.id}" tabindex="0">
+                                <div class="tab-pane fade show active" id="pills-overview-${company.id}" role="tabpanel"
+                                    aria-labelledby="pills-overview-tab-${company.id}" tabindex="0">
                                     <div class="overview-content">
                                         ${company.company_overview || 'No overview provided.'}
                                     </div>
                                 </div>
-                                <div class="tab-pane fade" id="pills-legal-compliance-${company.id}" role="tabpanel" aria-labelledby="pills-legal-compliance-tab-${company.id}" tabindex="0">
+                                <div class="tab-pane fade" id="pills-legal-compliance-${company.id}" role="tabpanel"
+                                    aria-labelledby="pills-legal-compliance-tab-${company.id}" tabindex="0">
                                     <div class="overview-content">
                                         ...
                                     </div>
@@ -127,153 +144,154 @@
                 </div>
             </div>
 
-            <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer" style="flex-direction: column;">
-                <div id="companyRange" class=" my-auto text-muted small"></div> 
+            <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
+                style="flex-direction: column;">
+                <div id="companyRange" class=" my-auto text-muted small"></div>
                 <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
             </nav>
         </div>
     </section>
 
     <!-- <section class="rating-second-section d-none" id="companySection">
-        <div class="rating-second-section-container row mx-auto">
-            <div class="rating-second-section-first-div row">
-                <div class="rating-second-section-content-title" id="search-company-result-text">Search Result: <span>“Ava”</span></div>
-                
-            </div>
+            <div class="rating-second-section-container row mx-auto">
+                <div class="rating-second-section-first-div row">
+                    <div class="rating-second-section-content-title" id="search-company-result-text">Search Result: <span>“Ava”</span></div>
 
-            <div class="rating-second-section-second-div">
-                <div class="rating-second-section-second-div-content row">
-                    <div class="rating-second-section-content-title" id="company">Similar Companies</div>
-                    <div class="rating-second-section-second-div-content-company-list col-8" id="companyList">
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75" >
+                </div>
+
+                <div class="rating-second-section-second-div">
+                    <div class="rating-second-section-second-div-content row">
+                        <div class="rating-second-section-content-title" id="company">Similar Companies</div>
+                        <div class="rating-second-section-second-div-content-company-list col-8" id="companyList">
+                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
+                                    <img class="placeholder" height="75" width="75" >
+                                </div>
+                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                    <p class="card-text placeholder-glow w-100">
+                                        <span class="placeholder col-12"></span>
+                                        <span class="placeholder col-9"></span>
+                                        <span class="placeholder col-6"></span>
+                                    </p>
+                                </div>
                             </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
+
+                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
+                                    <img class="placeholder" height="75" width="75" >
+                                </div>
+                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                    <p class="card-text placeholder-glow w-100">
+                                        <span class="placeholder col-12"></span>
+                                        <span class="placeholder col-9"></span>
+                                        <span class="placeholder col-6"></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
+                                    <img class="placeholder" height="75" width="75" >
+                                </div>
+                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                    <p class="card-text placeholder-glow w-100">
+                                        <span class="placeholder col-12"></span>
+                                        <span class="placeholder col-9"></span>
+                                        <span class="placeholder col-6"></span>
+                                    </p>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75" >
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75" >
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-4">
-                        <div class="rating-second-section-second-div-content-company-filter-section">
-                            <div class="d-flex mb-2">
-                                <div class="ms-auto row g-3 align-items-center">
-                                    <div class="col-auto">
-                                        <label for="rating-search-sort" class="col-form-label">Sort By:</label>
+                        <div class="col-4">
+                            <div class="rating-second-section-second-div-content-company-filter-section">
+                                <div class="d-flex mb-2">
+                                    <div class="ms-auto row g-3 align-items-center">
+                                        <div class="col-auto">
+                                            <label for="rating-search-sort" class="col-form-label">Sort By:</label>
+                                        </div>
+                                        <div class="col-auto">
+                                            <select id="rating-search-sort" class="form-select rating-search-sort" aria-label="Default select example">
+                                                <option selected>Rating</option>
+                                                <option value="1">A-Z</option>
+                                            </select>
+                                        </div>
                                     </div>
-                                    <div class="col-auto">
-                                        <select id="rating-search-sort" class="form-select rating-search-sort" aria-label="Default select example">
-                                            <option selected>Rating</option>
-                                            <option value="1">A-Z</option>
+                                </div>
+                                <div class="rating-second-section-second-div-content-company-filter-div d-flex">
+                                    <div class="rating-second-section-second-div-content-company-filter-title">
+                                        Filter:
+                                    </div>
+                                    <div class="d-flex">
+                                        <select class="form-select rating-search-category" aria-label="Default select example">
+                                            <option selected>TRU Rating</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
                                         </select>
                                     </div>
-                                </div>
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-filter-div d-flex">
-                                <div class="rating-second-section-second-div-content-company-filter-title">
-                                    Filter:
-                                </div>
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>TRU Rating</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>Country Registered</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
+                                    <div class="d-flex">
+                                        <select class="form-select rating-search-category" aria-label="Default select example">
+                                            <option selected>Country Registered</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
+                                        </select>
+                                    </div>
 
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>Regulatory Body</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
+                                    <div class="d-flex">
+                                        <select class="form-select rating-search-category" aria-label="Default select example">
+                                            <option selected>Regulatory Body</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
+                                        </select>
+                                    </div>
 
-                                <div class="d-flex">
-                                    <select class="form-select  rating-search-category" aria-label="Default select example">
-                                        <option selected>Assest Classess Available</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="d-flex ms-auto">
-                                    <button class="rating-search-category-btn">Apply Filter</button>
+                                    <div class="d-flex">
+                                        <select class="form-select  rating-search-category" aria-label="Default select example">
+                                            <option selected>Assest Classess Available</option>
+                                            <option value="1">One</option>
+                                            <option value="2">Two</option>
+                                            <option value="3">Three</option>
+                                        </select>
+                                    </div>
+                                    <div class="d-flex ms-auto">
+                                        <button class="rating-search-category-btn">Apply Filter</button>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
+
+                    <nav class="mx-auto mt-3 d-flex" aria-label="..." id="paginationWrapperContainer">
+                        <div id="companyRange" class=" my-auto text-muted small"></div> 
+                        <nav class="m-auto" id="paginationWrapper"></nav>
+                    </nav>
                 </div>
-
-                <nav class="mx-auto mt-3 d-flex" aria-label="..." id="paginationWrapperContainer">
-                    <div id="companyRange" class=" my-auto text-muted small"></div> 
-                    <nav class="m-auto" id="paginationWrapper"></nav>
-                </nav>
             </div>
-        </div>
 
-    </section> -->
-<!-- 
-    <section id="rating-third-section" class="rating-third-section">
-        <div class="rating-third-section-container row mx-auto">
-            <div class="rating-third-section-first-div row">
-                <div class="rating-third-section-first-content d-flex col-12">
-                    <div class="my-auto w-100">
-                        <h1 class="rating-third-section-first-content-title text-center">
-                            Can't find the company you're looking for?
-                        </h1>
-                        <div class="rating-third-section-first-content-description text-center">
-                            Add it to TRU Rating Board and write its first review!    
-                        </div>
-                        <div class="d-flex">
-                            <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a Company</a>
+        </section> -->
+    <!-- 
+        <section id="rating-third-section" class="rating-third-section">
+            <div class="rating-third-section-container row mx-auto">
+                <div class="rating-third-section-first-div row">
+                    <div class="rating-third-section-first-content d-flex col-12">
+                        <div class="my-auto w-100">
+                            <h1 class="rating-third-section-first-content-title text-center">
+                                Can't find the company you're looking for?
+                            </h1>
+                            <div class="rating-third-section-first-content-description text-center">
+                                Add it to TRU Rating Board and write its first review!    
+                            </div>
+                            <div class="d-flex">
+                                <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a Company</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section> -->
+        </section> -->
 
     <section id="rating-fourth-section" class="rating-fourth-section">
         <div class="rating-fourth-section-container row mx-auto">
@@ -282,71 +300,84 @@
                     <div class="my-auto">
                         <h1 class="rating-fourth-section-first-content-title">TRU Rating Methodology</h1>
                         <div class="rating-fourth-section-content-description">
-                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus. Phasellus congue, tortor in bibendum    
-                        </div>   
+                            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus
+                            vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a
+                            faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus.
+                            Phasellus congue, tortor in bibendum
+                        </div>
                         <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
                             <a href="" class="rating-third-section-first-content-btn">Learn More</a>
                         </div>
-                    </div>      
+                    </div>
                 </div>
                 <div class="rating-fourth-section-second-content d-flex col-5">
                     <!-- <div class="rating-fourth-section-second-content-img my-auto">
-                        <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
-                    </div> -->
+                            <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
+                        </div> -->
 
-                    <div class="rating-fourth-section-second-content-img" style=" display: flex; justify-content: center; align-items: center;">
+                    <div class="rating-fourth-section-second-content-img d-flex justify-content-center align-items-center">
                         <img width="100%" src="/assets/images/alliance-images/rating-third-section.png" alt="">
                     </div>
 
                 </div>
-                     <div class="d-flex align-items-center wrap-learn-more">
-                            <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
-                        </div>
+                <div class="d-flex align-items-center wrap-learn-more">
+                    <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                </div>
             </div>
         </div>
     </section>
- 
+
     <section class="fifth-section" id="faq">
         <div class="fifth-section-container">
             <div class="fifth-section-header">
                 You may also be asking…
             </div>
             <div class="ct-section-first-div">
-                <div class="accordion accordion-flush mx-auto" id="accordionFlushExample">
+                <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
                     <div class="accordion-item">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-1" aria-expanded="false" aria-controls="flush-1">
-                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sariwati.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-1" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sariwati.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Sariwati Yuliana Damanyanti,</span> Jakarta, Indonesia</div>
                                 <div class="faq-comment">
-                                    What should I do if my dispute involves a delay in withdrawals? 
+                                    What should I do if my dispute involves a delay in withdrawals?
                                 </div>
                             </div>
                         </button>
                         <div id="flush-1" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
                             <div class="accordion-body d-flex">
-                                <div class="faq-response faq-response-lg order-2 order-md-1" style="">
+                                <div class="faq-response faq-response-lg order-2 order-md-1">
                                     <div class="faq-response-name">
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment ">
-                                        You can contact us directly, and we'll liaise with your broker to address the delay promptly. 
+                                        You can contact us directly, and we'll liaise with your broker to address the delay
+                                        promptly.
                                         <br>
                                         <br>
-                                        For more details on how we can assist you, contact <a href="">support@tradersunited.org.</a>  
+                                        For more details on how we can assist you, contact <a
+                                            href="">support@tradersunited.org.</a>
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-2" aria-expanded="false" aria-controls="flush-1">
-                        <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/renzo.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-2" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/renzo.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Renzo Banalatong Ibuna,</span> Taguig City, Philippines</div>
                                 <div class="faq-comment">
-                                    Can I use your DRS service if my issue is with a platform not listed on your website? 
+                                    Can I use your DRS service if my issue is with a platform not listed on your website?
                                 </div>
                             </div>
                         </button>
@@ -357,23 +388,29 @@
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment">
-                                        Yes, we assist with all brokers and platforms, even those not listed on our website.  
+                                        Yes, we assist with all brokers and platforms, even those not listed on our website.
                                         <br>
                                         <br>
-                                        File your dispute with <a href="/dsad">TRU DRS</a> today to ensure a swift and impartial dispute resolution. 
+                                        File your dispute with <a href="/dsad">TRU DRS</a> today to ensure a swift and
+                                        impartial dispute resolution.
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-3" aria-expanded="false" aria-controls="flush-1">
-                        <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/lutfiya.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-3" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/lutfiya.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Lutfiya Noor Syahirah,</span> Malacca, Malaysia</div>
                                 <div class="faq-comment">
-                                    How do I know if my case is being handled fairly by your team? 
+                                    How do I know if my case is being handled fairly by your team?
                                 </div>
                             </div>
                         </button>
@@ -384,23 +421,30 @@
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment">
-                                        Our team ensures impartiality by acting as a neutral third-party, always keeping both parties' interests in mind while we mediate the dispute.  
+                                        Our team ensures impartiality by acting as a neutral third-party, always keeping
+                                        both parties' interests in mind while we mediate the dispute.
                                         <br>
                                         <br>
-                                        Learn more about how we ensure information from third parties, visit our <a href="">privacy policy.</a>
+                                        Learn more about how we ensure information from third parties, visit our <a
+                                            href="">privacy policy.</a>
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-4" aria-expanded="false" aria-controls="flush-1">
-                        <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sipho.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-4" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sipho.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Sipho Lerumo Mokgadi,</span> Cape Town, South Africa</div>
                                 <div class="faq-comment">
-                                    Do you have a time frame for resolving disputes?  
+                                    Do you have a time frame for resolving disputes?
                                 </div>
                             </div>
                         </button>
@@ -411,18 +455,26 @@
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment">
-                                        It is imperative that each case be resolved within 24 hours. If, for any reason, the resolution takes longer, an email update outlining the specific reason, anticipated resolution date, and time should be sent out.   
+                                        It is imperative that each case be resolved within 24 hours. If, for any reason, the
+                                        resolution takes longer, an email update outlining the specific reason, anticipated
+                                        resolution date, and time should be sent out.
                                         <br>
-                                        <br> Learn more about the conditions of disputes we resolve on our <a href="">Terms of Use.  </a>
+                                        <br> Learn more about the conditions of disputes we resolve on our <a href="">Terms
+                                            of Use. </a>
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-5" aria-expanded="false" aria-controls="flush-1">
-                        <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/dalisay.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-5" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/dalisay.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Dalisay Quimpo Lagdameo,</span> Quezon City, Philippines</div>
                                 <div class="faq-comment">
@@ -437,18 +489,25 @@
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment">
-                                        TradersUnited: Yes, our system is available to members. A basic membership starts at just $12 per year, giving you full access to our dispute resolution services.  
+                                        TradersUnited: Yes, our system is available to members. A basic membership starts at
+                                        just $12 per year, giving you full access to our dispute resolution services.
                                         <br>
-                                        <br> Explore our membership plan <a href="">here</a> and choose one that's best for you.  
+                                        <br> Explore our membership plan <a href="">here</a> and choose one that's best for
+                                        you.
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
                     <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
-                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-6" aria-expanded="false" aria-controls="flush-1">
-                        <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/wayan.webp?v=5.0.0">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#flush-6" aria-expanded="false" aria-controls="flush-1">
+                            <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                height="60"
+                                src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/wayan.webp?v=5.0.0">
                             <div class="faq-send">
                                 <div class="faq-name"><span>Wayan Ardita Suparman,</span> Bali, Indonesia</div>
                                 <div class="faq-comment">
@@ -463,12 +522,16 @@
                                         <span>TradersUnited</span>
                                     </div>
                                     <div class="faq-respponse-comment">
-                                        We’ll escalate the matter and guide you through further actions, ensuring your case gets the attention it deserves.  
+                                        We’ll escalate the matter and guide you through further actions, ensuring your case
+                                        gets the attention it deserves.
                                         <br><br>
-                                        For more details on how we can assist you, contact <a href="mailto:success@tradersunited.org?">support@tradersunited.org.</a> 
+                                        For more details on how we can assist you, contact <a
+                                            href="mailto:success@tradersunited.org?">support@tradersunited.org.</a>
                                     </div>
                                 </div>
-                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                    class="faq-response-img order-1 order-md-2"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
                         </div>
                     </div>
@@ -479,62 +542,64 @@
     </section>
 
 
-    <section id="rating-sixth-section" class="rating-fourth-section">
+    <section id="rating-sixth-section" class="rating-sixth-section">
         <div class="rating-fourth-section-container row mx-auto">
-            <div class="rating-fourth-section-first-div row d-flex " style="flex-direction:row-reverse">
+            <div class="rating-fourth-section-first-div row d-flex flex-row-reverse">
                 <div class="rating-fourth-section-first-content d-flex">
                     <div class="my-auto">
                         <h1 class="rating-fourth-section-first-content-title">Your voice matters</h1>
                         <div class="rating-fourth-section-content-description">
-                           And you experience empowers traders worldwide to make better decisions.
-                        </div>   
+                            And you experience empowers traders worldwide to make better decisions.
+                        </div>
                         <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
                             <a href="" class="rating-third-section-first-content-btn">Learn More</a>
                         </div>
-                    </div>      
+                    </div>
                 </div>
-                <div class="rating-fourth-section-second-content d-flex col-5 m-w-100p" >
+                <div class="rating-fourth-section-second-content d-flex col-5 m-w-100p">
                     <!-- <div class="rating-fourth-section-second-content-img my-auto">
-                        <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
-                    </div> -->
+                            <img style="width: 100%;" src="/assets/images/alliance-images/rating-third-section.png" alt="">
+                        </div> -->
 
-                    <div class="rating-fourth-section-second-content-img m-w-100p" style=" display: flex; justify-content: center; align-items: center; ">
+                    <div
+                        class="rating-fourth-section-second-content-img d-flex justify-content-center align-items-center w-100">
                         <img width="100%" src="/assets/images/alliance-images/rating-last-section.png" alt="">
                     </div>
 
                 </div>
-                     <div class="d-flex align-items-center wrap-learn-more">
-                            <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
-                        </div>
+                <div class="d-flex align-items-center wrap-learn-more">
+                    <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                </div>
             </div>
         </div>
     </section>
 
-<!-- 
-    <section id="rating-sixth-section" class="rating-sixth-section">
-        <div class="rating-sixth-section-container row mx-auto">
-            <div class="rating-sixth-section-first-div row">
-                <div class="rating-sixth-section-second-content d-flex col-5">
-                    <div class="rating-sixth-section-second-content-img my-auto">
-                        <img width="350" height="350" src="/assets/images/alliance-images/rating-last-section.png" alt="">
+    <!-- 
+        <section id="rating-sixth-section" class="rating-sixth-section">
+            <div class="rating-sixth-section-container row mx-auto">
+                <div class="rating-sixth-section-first-div row">
+                    <div class="rating-sixth-section-second-content d-flex col-5">
+                        <div class="rating-sixth-section-second-content-img my-auto">
+                            <img width="350" height="350" src="/assets/images/alliance-images/rating-last-section.png" alt="">
+                        </div>
+                    </div>
+                    <div class="rating-sixth-section-first-content col-7 d-flex">
+                        <div class="my-auto">
+                            <h1 class="rating-sixth-section-first-content-title">Your voice matters</h1>
+                            <div class="rating-sixth-section-content-description">
+                                And you experience empowers traders worldwide to make better decisions.
+                            </div>   
+                            <div class="d-flex">
+                                <a href="" class="rating-third-section-first-content-btn">Learn More</a>
+                            </div>
+                        </div>      
                     </div>
                 </div>
-                <div class="rating-sixth-section-first-content col-7 d-flex">
-                    <div class="my-auto">
-                        <h1 class="rating-sixth-section-first-content-title">Your voice matters</h1>
-                        <div class="rating-sixth-section-content-description">
-                            And you experience empowers traders worldwide to make better decisions.
-                        </div>   
-                        <div class="d-flex">
-                            <a href="" class="rating-third-section-first-content-btn">Learn More</a>
-                        </div>
-                    </div>      
-                </div>
             </div>
-        </div>
-    </section> -->
+        </section> -->
 
-    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
                 <div class="modal-header">
@@ -545,15 +610,17 @@
                     <div class="mb-3">
                         <div class="input-form m-3">
                             <!-- <label for="company_website" class="modal-Input-title mb-2">Can't find a company?
-                            It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
-                            <input type="text" class="modal-Input" id="company_website" name="company_website" placeholder="Enter website URL">
+                                It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
+                            <input type="text" class="modal-Input" id="company_website" name="company_website"
+                                placeholder="Enter website URL">
                             <div class="invalid-feedback" id="company_website_error">
                                 Enter a valid URL
                             </div>
                         </div>
 
                         <div class="input-form mt-3 d-flex">
-                            <div class="mx-auto rating-third-section-first-content-btn-modal" onclick="submit_company()">Sumbit</div>
+                            <div class="mx-auto rating-third-section-first-content-btn-modal" onclick="submit_company()">
+                                Sumbit</div>
                         </div>
                     </div>
                 </div>
@@ -561,7 +628,7 @@
         </div>
     </div>
 
-    
+
     <script>
 
         document.addEventListener('DOMContentLoaded', function () {
@@ -582,60 +649,60 @@
 
                 paginated.forEach(company => {
                     const companyHTML = `
-                    <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3">
-                        <div class="col-6 rating-second-section-third-content-search-item-header d-flex m1">
-                            <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;height:125px;">
-                                ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
-                                <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
-                                </svg>`}
-                            </div>
-                            <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
-                                <div class="rating-second-section-third-content-item-Rating">TRU Rating: 
-                                    <span style="color: #06E173;">${company.company_tru_rating || 'N/A'}</span>
+                        <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3">
+                            <div class="col-6 rating-second-section-third-content-search-item-header d-flex m1">
+                                <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;height:125px;">
+                                    ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
+                                    <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
+                                    </svg>`}
                                 </div>
-                                <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
-                                    <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || 'N/A'}</span>
+                                <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                                    <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
+                                    <div class="rating-second-section-third-content-item-Rating">TRU Rating: 
+                                        <span style="color: #06E173;">${company.company_tru_rating || 'N/A'}</span>
                                     </div>
-                                    <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
-                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || 'N/A'}</span>
+                                    <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
+                                        <div class="rating-second-section-third-content-item-member-rating"> COR: 
+                                            <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || 'N/A'}</span>
+                                        </div>
+                                        <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
+                                            <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || 'N/A'}</span>
+                                        </div>
                                     </div>
-                                </div>
-                                 <div class="p1 d-flex gap-1" >
-                                <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 rating-second-section-third-content-search-item-description">
-                            <ul class="nav nav-pills mb-3 flex-nowrap overflow-auto d-flex" id="pills-tab-${company.id}" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-overview-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button" role="tab" aria-controls="pills-overview-${company.id}" aria-selected="true">Overview</button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button>
-                                </li>
-                            </ul>
-                            <div class="tab-content" id="pills-tabContent-${company.id}">
-                                <div class="tab-pane fade show active" id="pills-overview-${company.id}" role="tabpanel" aria-labelledby="pills-overview-tab-${company.id}" tabindex="0">
-                                    <div class="overview-content">
-                                        ${company.company_overview || 'No overview provided.'}
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="pills-legal-compliance-${company.id}" role="tabpanel" aria-labelledby="pills-legal-compliance-tab-${company.id}" tabindex="0">
-                                    <div class="overview-content">
-                                        ...
+                                     <div class="p1 d-flex gap-1" >
+                                    <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                    <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                                     </div>
                                 </div>
                             </div>
-                            <div class="m2"> 
-                              <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                            <div class="col-6 rating-second-section-third-content-search-item-description">
+                                <ul class="nav nav-pills mb-3 flex-nowrap overflow-auto d-flex" id="pills-tab-${company.id}" role="tablist">
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link active" id="pills-overview-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button" role="tab" aria-controls="pills-overview-${company.id}" aria-selected="true">Overview</button>
+                                    </li>
+                                    <li class="nav-item" role="presentation">
+                                        <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button>
+                                    </li>
+                                </ul>
+                                <div class="tab-content" id="pills-tabContent-${company.id}">
+                                    <div class="tab-pane fade show active" id="pills-overview-${company.id}" role="tabpanel" aria-labelledby="pills-overview-tab-${company.id}" tabindex="0">
+                                        <div class="overview-content">
+                                            ${company.company_overview || 'No overview provided.'}
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="pills-legal-compliance-${company.id}" role="tabpanel" aria-labelledby="pills-legal-compliance-tab-${company.id}" tabindex="0">
+                                        <div class="overview-content">
+                                            ...
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="wrap-review-btn"> 
+                                  <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                    <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                </div>
                             </div>
-                        </div>
-                    </div>`;
+                        </div>`;
                     companyDiv.insertAdjacentHTML('beforeend', companyHTML);
                 });
             }
@@ -714,33 +781,33 @@
                 }
             });
 
-            searchButton.addEventListener('click', function() {
+            searchButton.addEventListener('click', function () {
                 performSearch();
             });
 
             fetch('/get-all-company')
-            .then(res => res.json())
-            .then(data => {
-                companies = data.data;
+                .then(res => res.json())
+                .then(data => {
+                    companies = data.data;
 
-                // Sort by highest TRU rating (descending)
-                companies.sort((a, b) => {
-                    const ratingA = parseFloat(a.company_tru_rating) || 0;
-                    const ratingB = parseFloat(b.company_tru_rating) || 0;
-                    return ratingB - ratingA;
+                    // Sort by highest TRU rating (descending)
+                    companies.sort((a, b) => {
+                        const ratingA = parseFloat(a.company_tru_rating) || 0;
+                        const ratingB = parseFloat(b.company_tru_rating) || 0;
+                        return ratingB - ratingA;
+                    });
+
+                    renderCompanies(companies, currentPage);
+                    renderPagination(companies);
+                })
+                .catch(err => {
+                    console.error('Error fetching companies:', err);
                 });
-
-                renderCompanies(companies, currentPage);
-                renderPagination(companies);
-            })
-            .catch(err => {
-                console.error('Error fetching companies:', err);
-            });
 
         });
 
 
-        
+
         function getRatingColor(rating) {
             rating = parseFloat(rating);
             if (isNaN(rating)) return '#ccc'; // default grey if N/A
@@ -793,33 +860,33 @@
                     'Accept': 'application/json'
                 }
             })
-            .then(response => {
-                if (!response.ok) return response.json().then(err => Promise.reject(err));
-                return response.json();
-            })
-            .then(data => {
-                const companyDirectory = data?.data?.company_directory;
-                if (companyDirectory) {
-                    window.location.href = `/rating/${companyDirectory}`;
-                } else {
-                    alert(data.message || 'Company added, but no redirect info.');
-                }
-            })
-            .catch(error => {
-                if (error?.errors) {
-                    input.classList.add('is-invalid');
-                    errorDiv.textContent = error.errors.company_website?.[0] || 'Validation failed.';
-                } else if (error?.message?.includes('already listed')) {
-                    input.classList.add('is-invalid');
-                    errorDiv.textContent = 'This company is already listed.';
-                } else {
-                    input.classList.add('is-invalid');
-                    errorDiv.textContent = 'An unexpected error occurred.';
-                }
-            });
+                .then(response => {
+                    if (!response.ok) return response.json().then(err => Promise.reject(err));
+                    return response.json();
+                })
+                .then(data => {
+                    const companyDirectory = data?.data?.company_directory;
+                    if (companyDirectory) {
+                        window.location.href = `/rating/${companyDirectory}`;
+                    } else {
+                        alert(data.message || 'Company added, but no redirect info.');
+                    }
+                })
+                .catch(error => {
+                    if (error?.errors) {
+                        input.classList.add('is-invalid');
+                        errorDiv.textContent = error.errors.company_website?.[0] || 'Validation failed.';
+                    } else if (error?.message?.includes('already listed')) {
+                        input.classList.add('is-invalid');
+                        errorDiv.textContent = 'This company is already listed.';
+                    } else {
+                        input.classList.add('is-invalid');
+                        errorDiv.textContent = 'An unexpected error occurred.';
+                    }
+                });
         }
-        
-        function toggleFAQ(){var hiddenElements=document.querySelectorAll('.faq-hidden');var showMoreButton=document.querySelector('.fifth-section-show-more');hiddenElements.forEach(function(element){if(element.style.display==='none'||element.style.display===''){element.style.display='block';showMoreButton.textContent='Show less'}else{element.style.display='none';showMoreButton.textContent='Show more'}})}
+
+        function toggleFAQ() { var hiddenElements = document.querySelectorAll('.faq-hidden'); var showMoreButton = document.querySelector('.fifth-section-show-more'); hiddenElements.forEach(function (element) { if (element.style.display === 'none' || element.style.display === '') { element.style.display = 'block'; showMoreButton.textContent = 'Show less' } else { element.style.display = 'none'; showMoreButton.textContent = 'Show more' } }) }
     </script>
 
 
