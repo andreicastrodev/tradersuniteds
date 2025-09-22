@@ -144,11 +144,11 @@
                 </div>
             </div>
 
-            <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
+            <!-- <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
                 style="flex-direction: column;">
                 <div id="companyRange" class=" my-auto text-muted small"></div>
                 <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
-            </nav>
+            </nav> -->
         </div>
     </section>
 
