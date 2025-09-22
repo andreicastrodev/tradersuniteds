@@ -38,7 +38,8 @@
 
     <section class="rating-second-section" id="listofcompany">
         <div class="rating-second-section-container row mx-auto">
-            <div class="d-flex gap-3">
+            <!-- <div class="d-flex gap-2 re">
+                <div class=" d-flex  "  >
                 <div class="d-flex">
                     <select class="form-select rating-search-category my-auto" aria-label="Default select example" >
                         <option selected>Claimed</option>
@@ -54,11 +55,11 @@
                         <option value="3">Three</option>
                     </select>
                 </div>
-
-                <div class="d-flex ms-auto">
+                </div>
+                <div class="d-flex ">
                     <button class="rating-search-category-btn">Apply Filter</button>
                 </div>
-            </div>
+            </div> -->
 
             <div class="d-flex gap-3">
                 <div class="d-flex mb-2 ms-auto">
@@ -101,12 +102,12 @@
                             </div>
                         </div>
                         <div class="col-6 rating-second-section-third-content-search-item-description">
-                            <ul class="nav nav-pills mb-3" id="pills-tab-${company.id}" role="tablist">
+                            <ul class="nav nav-pills mb-3" id="pills-tab-${company.id}" role="tablist" style="display:flex;flex-wrap:nowrap;">
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link active" id="pills-overview-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button" role="tab" aria-controls="pills-overview-${company.id}" aria-selected="true">Overview</button>
                                 </li>
                                 <li class="nav-item" role="presentation">
-                                    <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button>
+                                    <!-- <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button> -->
                                 </li>
                             </ul>
                             <div class="tab-content" id="pills-tabContent-${company.id}">
@@ -290,7 +291,7 @@
                 </div>
                 <div class="rating-fourth-section-second-content d-flex col-5">
                     <div class="rating-fourth-section-second-content-img my-auto">
-                        <img width="350" height="350" src="" alt="">
+                        <img width="350" height="350" src="/assets/images/alliance-images/alliance-sixth-section-img.png" alt="">
                     </div>
                 </div>
             </div>
@@ -541,7 +542,7 @@
                 paginated.forEach(company => {
                     const companyHTML = `
                     <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3">
-                        <div class="col-6 rating-second-section-third-content-search-item-header d-flex">
+                        <div class="col-6 rating-second-section-third-content-search-item-header d-flex m1">
                             <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;height:125px;">
                                 ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
                                 <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
@@ -561,12 +562,14 @@
                                         <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || 'N/A'}</span>
                                     </div>
                                 </div>
+                                 <div class="p1 d-flex gap-1" >
                                 <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
                                 <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                </div>
                             </div>
                         </div>
                         <div class="col-6 rating-second-section-third-content-search-item-description">
-                            <ul class="nav nav-pills mb-3" id="pills-tab-${company.id}" role="tablist">
+                            <ul class="nav nav-pills mb-3 flex-nowrap overflow-auto d-flex" id="pills-tab-${company.id}" role="tablist">
                                 <li class="nav-item" role="presentation">
                                     <button class="nav-link active" id="pills-overview-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button" role="tab" aria-controls="pills-overview-${company.id}" aria-selected="true">Overview</button>
                                 </li>
@@ -585,6 +588,10 @@
                                         ...
                                     </div>
                                 </div>
+                            </div>
+                            <div class="m2"> 
+                              <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                             </div>
                         </div>
                     </div>`;
