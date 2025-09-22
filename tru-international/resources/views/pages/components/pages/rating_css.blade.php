@@ -1743,9 +1743,10 @@
         }
         .wrap-learn-more{
             justify-content: center;
+            padding: 10px;
         }
         .rating-fourth-section-second-content-img img{
-            width: 200% !important;
+            width: 300% !important;
         }
         .m-btn-learnmore{
             display: none !important;
@@ -1754,12 +1755,10 @@
         {
             display: flex !important;
         }
+        
         .rating-fourth-section-first-content{
         flex:none !important;
         width: 100% !important;
-    }
-    .rating-fourth-section-second-content img{
-        width: 200% !important;
     }
     }
 
