@@ -43,7 +43,8 @@ Route::get('/about', [publicPageController::class, 'about']);
 Route::get('/partnership-program', [publicPageController::class, 'partnershipProgram']);
 Route::get('/alliance', [publicPageController::class, 'trualliance']);
 Route::get('/contact-us', [publicPageController::class, 'contact']);
-Route::get('/rating', [publicPageController::class, 'rating']);
+Route::get('/rating-board', [publicPageController::class, 'rating']);
+Route::get('/rating-board/companies', [publicPageController::class, 'ratingCompanies']);
 Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
 Route::get('/rating/c/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
     ->where('companyId', '.*');

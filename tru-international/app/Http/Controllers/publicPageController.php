@@ -119,7 +119,10 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/rating-search', 'Rating Board - TradersUnited', "");
     }
-
+    public function ratingCompanies()
+    {
+        return $this->ratingBoard('pages/rating-companies', 'Rating Board - TradersUnited', "");
+    }
     
 
     // Show the rating view for a specific company
