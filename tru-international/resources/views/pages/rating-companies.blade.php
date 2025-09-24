@@ -41,9 +41,9 @@
     <section class="rating-second-section" id="listofcompany">
         <div class="rating-second-section-containers row mx-auto">
             <div class="d-flex gap-2 ">
-                    <div class=" d-flex  re"  >
+                <div class=" d-flex  re">
                     <div class="d-flex">
-                        <select class="form-select rating-search-category my-auto" aria-label="Default select example" >
+                        <select class="form-select rating-search-category my-auto" aria-label="Default select example">
                             <option selected>Claimed</option>
                             <option value="1">Unclaim</option>
                         </select>
@@ -57,11 +57,11 @@
                             <option value="3">Three</option>
                         </select>
                     </div>
-                    </div>
-                    <div class="d-flex ">
-                        <button class="rating-search-category-btn">Apply Filter</button>
-                    </div>
                 </div>
+                <div class="d-flex ">
+                    <button class="rating-search-category-btn">Apply Filter</button>
+                </div>
+            </div>
 
             <div class="d-flex gap-3">
                 <div class="d-flex mb-2 ms-auto">
@@ -83,7 +83,8 @@
 
             <div class="rating-second-section-first-div row">
                 <div class="rating-second-section-third-content-search col-12 my-2 row">
-                    <div class="rating-second-section-third-content-search-item row col-12 my-3" style="width: 25%; margin: 3px;">
+                    <div class="rating-second-section-third-content-search-item row col-12 my-3"
+                        style="width: 25%; margin: 3px;">
                         <div class="col-6 rating-second-section-third-content-search-item-header d-flex">
                             <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex"
                                 style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 150px;height:150px;">
@@ -146,155 +147,161 @@
             </div>
 
             <!-- <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
-                style="flex-direction: column;">
-                <div id="companyRange" class=" my-auto text-muted small"></div>
-                <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
-            </nav> -->
+                    style="flex-direction: column;">
+                    <div id="companyRange" class=" my-auto text-muted small"></div>
+                    <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
+                </nav> -->
         </div>
     </section>
 
     <section class="rating-second-section d-none" id="companySection">
-            <div class="rating-second-section-container row mx-auto">
-                <div class="rating-second-section-first-div row">
-                    <div class="rating-second-section-content-title" id="search-company-result-text">Search Result: <span>“Ava”</span></div>
+        <div class="rating-second-section-container row mx-auto">
+            <div class="rating-second-section-first-div row">
+                <div class="rating-second-section-content-title" id="search-company-result-text">Search Result:
+                    <span>“Ava”</span></div>
 
-                </div>
+            </div>
 
-                <div class="rating-second-section-second-div">
-                    <div class="rating-second-section-second-div-content row">
-                        <div class="rating-second-section-content-title" id="company">Similar Companies</div>
-                        <div class="rating-second-section-second-div-content-company-list col-8" id="companyList">
-                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                    <img class="placeholder" height="75" width="75" >
-                                </div>
-                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                    <p class="card-text placeholder-glow w-100">
-                                        <span class="placeholder col-12"></span>
-                                        <span class="placeholder col-9"></span>
-                                        <span class="placeholder col-6"></span>
-                                    </p>
-                                </div>
+            <div class="rating-second-section-second-div">
+                <div class="rating-second-section-second-div-content row">
+                    <div class="rating-second-section-content-title" id="company">Similar Companies</div>
+                    <div class="rating-second-section-second-div-content-company-list col-8" id="companyList">
+                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                            <div class="rating-second-section-second-div-content-company-img-div"
+                                style="background: #EFEFF0;">
+                                <img class="placeholder" height="75" width="75">
                             </div>
-
-                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                    <img class="placeholder" height="75" width="75" >
-                                </div>
-                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                    <p class="card-text placeholder-glow w-100">
-                                        <span class="placeholder col-12"></span>
-                                        <span class="placeholder col-9"></span>
-                                        <span class="placeholder col-6"></span>
-                                    </p>
-                                </div>
-                            </div>
-
-                            <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                                <div class="rating-second-section-second-div-content-company-img-div" style="background: #EFEFF0;">
-                                    <img class="placeholder" height="75" width="75" >
-                                </div>
-                                <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                    <p class="card-text placeholder-glow w-100">
-                                        <span class="placeholder col-12"></span>
-                                        <span class="placeholder col-9"></span>
-                                        <span class="placeholder col-6"></span>
-                                    </p>
-                                </div>
+                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                <p class="card-text placeholder-glow w-100">
+                                    <span class="placeholder col-12"></span>
+                                    <span class="placeholder col-9"></span>
+                                    <span class="placeholder col-6"></span>
+                                </p>
                             </div>
                         </div>
 
-                        <div class="col-4">
-                            <div class="rating-second-section-second-div-content-company-filter-section">
-                                <div class="d-flex mb-2">
-                                    <div class="ms-auto row g-3 align-items-center">
-                                        <div class="col-auto">
-                                            <label for="rating-search-sort" class="col-form-label">Sort By:</label>
-                                        </div>
-                                        <div class="col-auto">
-                                            <select id="rating-search-sort" class="form-select rating-search-sort" aria-label="Default select example">
-                                                <option selected>Rating</option>
-                                                <option value="1">A-Z</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="rating-second-section-second-div-content-company-filter-div d-flex">
-                                    <div class="rating-second-section-second-div-content-company-filter-title">
-                                        Filter:
-                                    </div>
-                                    <div class="d-flex">
-                                        <select class="form-select rating-search-category" aria-label="Default select example">
-                                            <option selected>TRU Rating</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
-                                    <div class="d-flex">
-                                        <select class="form-select rating-search-category" aria-label="Default select example">
-                                            <option selected>Country Registered</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
+                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                            <div class="rating-second-section-second-div-content-company-img-div"
+                                style="background: #EFEFF0;">
+                                <img class="placeholder" height="75" width="75">
+                            </div>
+                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                <p class="card-text placeholder-glow w-100">
+                                    <span class="placeholder col-12"></span>
+                                    <span class="placeholder col-9"></span>
+                                    <span class="placeholder col-6"></span>
+                                </p>
+                            </div>
+                        </div>
 
-                                    <div class="d-flex">
-                                        <select class="form-select rating-search-category" aria-label="Default select example">
-                                            <option selected>Regulatory Body</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
-
-                                    <div class="d-flex">
-                                        <select class="form-select  rating-search-category" aria-label="Default select example">
-                                            <option selected>Assest Classess Available</option>
-                                            <option value="1">One</option>
-                                            <option value="2">Two</option>
-                                            <option value="3">Three</option>
-                                        </select>
-                                    </div>
-                                    <div class="d-flex ms-auto">
-                                        <button class="rating-search-category-btn">Apply Filter</button>
-                                    </div>
-                                </div>
+                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
+                            <div class="rating-second-section-second-div-content-company-img-div"
+                                style="background: #EFEFF0;">
+                                <img class="placeholder" height="75" width="75">
+                            </div>
+                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
+                                <p class="card-text placeholder-glow w-100">
+                                    <span class="placeholder col-12"></span>
+                                    <span class="placeholder col-9"></span>
+                                    <span class="placeholder col-6"></span>
+                                </p>
                             </div>
                         </div>
                     </div>
 
-                    <nav class="mx-auto mt-3 d-flex" aria-label="..." id="paginationWrapperContainer">
-                        <div id="companyRange" class=" my-auto text-muted small"></div> 
-                        <nav class="m-auto" id="paginationWrapper"></nav>
-                    </nav>
-                </div>
-            </div>
-
-        </section>
-    
-        <section id="rating-third-section" class="rating-third-section">
-            
-        
-            <div class="rating-third-section-container row mx-auto">
-                <div class="rating-third-section-first-div row">
-                    <div class="rating-third-section-first-content d-flex col-12">
-                        <div class="my-auto w-100">
-                            <h1 class="rating-third-section-first-content-title text-center">
-                                Can't find the company you're looking for?
-                            </h1>
-                            <div class="rating-third-section-first-content-description text-center">
-                                Add it to TRU Rating Board and write its first review!    
+                    <div class="col-4">
+                        <div class="rating-second-section-second-div-content-company-filter-section">
+                            <div class="d-flex mb-2">
+                                <div class="ms-auto row g-3 align-items-center">
+                                    <div class="col-auto">
+                                        <label for="rating-search-sort" class="col-form-label">Sort By:</label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <select id="rating-search-sort" class="form-select rating-search-sort"
+                                            aria-label="Default select example">
+                                            <option selected>Rating</option>
+                                            <option value="1">A-Z</option>
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="d-flex">
-                                <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a Company</a>
+                            <div class="rating-second-section-second-div-content-company-filter-div d-flex">
+                                <div class="rating-second-section-second-div-content-company-filter-title">
+                                    Filter:
+                                </div>
+                                <div class="d-flex">
+                                    <select class="form-select rating-search-category" aria-label="Default select example">
+                                        <option selected>TRU Rating</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex">
+                                    <select class="form-select rating-search-category" aria-label="Default select example">
+                                        <option selected>Country Registered</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+
+                                <div class="d-flex">
+                                    <select class="form-select rating-search-category" aria-label="Default select example">
+                                        <option selected>Regulatory Body</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+
+                                <div class="d-flex">
+                                    <select class="form-select  rating-search-category" aria-label="Default select example">
+                                        <option selected>Assest Classess Available</option>
+                                        <option value="1">One</option>
+                                        <option value="2">Two</option>
+                                        <option value="3">Three</option>
+                                    </select>
+                                </div>
+                                <div class="d-flex ms-auto">
+                                    <button class="rating-search-category-btn">Apply Filter</button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
+
+                <nav class="mx-auto mt-3 d-flex" aria-label="..." id="paginationWrapperContainer">
+                    <div id="companyRange" class=" my-auto text-muted small"></div>
+                    <nav class="m-auto" id="paginationWrapper"></nav>
+                </nav>
             </div>
-        </section>
+        </div>
+
+    </section>
+
+    <section id="rating-third-section" class="rating-third-section">
+
+
+        <div class="rating-third-section-container row mx-auto">
+            <div class="rating-third-section-first-div row">
+                <div class="rating-third-section-first-content d-flex col-12">
+                    <div class="my-auto w-100">
+                        <h1 class="rating-third-section-first-content-title text-center">
+                            Can't find the company you're looking for?
+                        </h1>
+                        <div class="rating-third-section-first-content-description text-center">
+                            Add it to TRU Rating Board and write its first review!
+                        </div>
+                        <div class="d-flex">
+                            <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a
+                                Company</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
 
     <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
@@ -309,7 +316,7 @@
                     <div class="mb-3">
                         <div class="input-form m-3">
                             <!-- <label for="company_website" class="modal-Input-title mb-2">Can't find a company?
-                                It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
+                                    It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
                             <input type="text" class="modal-Input" id="company_website" name="company_website"
                                 placeholder="Enter website URL">
                             <div class="invalid-feedback" id="company_website_error">
@@ -352,40 +359,39 @@
 
 
 
-                    <div style=" width:33%; flex: 1 1 auto; " >
-                
-                        <div class=" shadow p-3 mb-5 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
-                            <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
-                                <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
-                                    ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
-                                    <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
-                                    </svg>`}
-                                </div>
-                                <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                    <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
-                                    <div class="rating-second-section-third-content-item-Rating">TRU Rating: 
-                                        <span style="color: #06E173;">${company.company_tru_rating || 'N/A'}</span>
+                        <div class="rating-companies-main-wrap">
+                            <div class=" shadow p-3 mb-5 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
+                                <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
+                                    <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
+                                        ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
+                                        <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
+                                        </svg>`}
                                     </div>
-                                    <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
-                                        <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                            <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || 'N/A'}</span>
+                                    <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                                        <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
+                                        <div class="rating-second-section-third-content-item-Rating d-fex">TRU Rating: 
+                                            <span style="color: #06E173;">${company.company_tru_rating || '9.2'}</span>
                                         </div>
-                                        <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
-                                            <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || 'N/A'}</span>
+                                        <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
+                                            <div class="rating-second-section-third-content-item-member-rating"> COR: 
+                                                <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || '9.2'}</span>
+                                            </div>
+                                            <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
+                                                <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
+                                            </div>
                                         </div>
+
                                     </div>
-                                   
+
                                 </div>
-                                
+                                  <div class="p1 d-flex gap-1 align-items-center" style="justify-content:center;" >
+                                        <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                        <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                        </div>
+
                             </div>
-                              <div class="p1 d-flex gap-1 align-items-center" style="justify-content:center;" >
-                                    <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                    <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                    </div>
-                            
-                        </div>
-                        </div>`;
+                            </div>`;
                     companyDiv.insertAdjacentHTML('beforeend', companyHTML);
                 });
             }
@@ -493,7 +499,7 @@
 
         function getRatingColor(rating) {
             rating = parseFloat(rating);
-            if (isNaN(rating)) return '#ccc'; // default grey if N/A
+            if (isNaN(rating)) return '#ccc'; // default grey if 9.2
 
             if (rating >= 7 && rating <= 9) return '#06E173';
             if (rating >= 5 && rating <= 6) return '#97E909';
