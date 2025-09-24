@@ -39,8 +39,9 @@
     </div>
 
     <section class="rating-second-section" id="listofcompany">
+        <div style=" padding:24px" >
         <div class="rating-second-section-containers row mx-auto">
-            <div class="d-flex gap-2 ">
+            <!-- <div class="d-flex gap-2 ">
                 <div class=" d-flex  re">
                     <div class="d-flex">
                         <select class="form-select rating-search-category my-auto" aria-label="Default select example">
@@ -60,23 +61,75 @@
                 </div>
                 <div class="d-flex ">
                     <button class="rating-search-category-btn">Apply Filter</button>
-                </div>
+                </div> -->
+
+                <!-- Filter Button -->
+
+
+<!-- Modal -->
+<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="filterModalLabel" class="modal-title">Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex flex-column gap-3">
+          <select class="form-select rating-search-category">
+            <option selected>Claimed</option>
+            <option value="1">Unclaim</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Regulatory Body</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Country Registered</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Asset Classes Available</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="rating-search-category-btn">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
             </div>
 
             <div class="d-flex gap-3">
-                <div class="d-flex mb-2 ms-auto">
-                    <div class="ms-auto row g-3 align-items-center">
-                        <div class="col-auto">
-                            <label for="rating-search-sort" class="col-form-label">Sort By:</label>
-                        </div>
-                        <div class="col-auto">
-                            <select id="rating-search-sort" class="form-select rating-search-sort"
-                                aria-label="Default select example">
-                                <option selected>TRU Rating</option>
-                                <option>Organization Rating</option>
-                                <option>Members Rating</option>
-                            </select>
-                        </div>
+                <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100" style="">
+                    
+                    <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal" data-bs-target="#filterModal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/>
+                            </svg>
+                            <div class="d-flex justify-content-center">Filter</div>
+                        </button>
+
+                    <div class="ms-auto row  align-items-center ">
+                        <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
+                            <div class="col-auto">
+                                <label for="rating-search-sort" class="col-form-label">Sort By:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="rating-search-sort" class="form-select rating-search-sort"
+                                    aria-label="Default select example">
+                                    <option selected>TRU Rating</option>
+                                    <option>Organization Rating</option>
+                                    <option>Members Rating</option>
+                                </select>
+                            </div>
+                            <!-- </div> -->
                     </div>
                 </div>
             </div>
@@ -151,6 +204,7 @@
                         <div id="companyRange" class=" my-auto text-muted small"></div>
                         <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
                     </nav> -->
+        </div>
         </div>
     </section>
 
@@ -365,9 +419,9 @@
                                     <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
                                         <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
                                             ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
-                                            <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
-                                            </svg>`}
+                                            <img src="https://consumersiteimages.trustpilot.net/business-units/60d34823b6c75b0001a37a44-198x149-1x.jpg" class="w-100">
+                                            
+                                            `}
                                         </div>
                                         <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                             <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
@@ -382,14 +436,21 @@
                                                     <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
                                                 </div>
                                             </div>
-
+                                    <div class="mdd4">
+                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center md3" style="justify-content:center;" >
+                                            <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                            <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                         </div>
+                                    </div>
                                         </div>
 
                                     </div>
-                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center" style="justify-content:center;" >
+                                    <div class="mdd3">
+                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center md3" style="justify-content:center;" >
                                             <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
                                             <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                            </div>
+                                         </div>
+                                    </div>
 
                                 </div>
                                 </div>`;

@@ -122,6 +122,7 @@
         background: #fff;
         position: relative;
         padding: 24px 0px;
+      
     }
 
     .rating-second-section-container {
@@ -152,6 +153,22 @@
         border: 2px solid #4171daff;
         background: var(--white, #4171daff);
         padding: 10px 12px;
+    }
+
+    .rating-search-category-btn334{
+            color:rgb(59, 59, 59);
+        text-align: center;
+        font-style: normal;
+        font-weight: 600;
+        border-radius: 5px;
+        border: 2px solid rgb(177, 177, 177);
+        background:none;
+        padding: 10px 12px;
+        width: 100px;
+        display:flex;
+        justify-content: space-around;
+        align-items:center;
+
     }
 
     .rating-search-sort {
@@ -1930,6 +1947,12 @@
             font-weight: 700;
             line-height: 40px;
         }
+          .mdd3{
+        display:block !important;
+    }
+     .mdd4{
+        display:none !important;
+    }
     }
 
     @media (max-width: 868px) {
@@ -2157,6 +2180,9 @@
             font-size: 12px !important;
             padding: 7px !important;
         }
+           .filter-sort-wrap{
+        flex-direction:column;
+    }
     }
 
     @media (max-width: 425px) {
@@ -2334,4 +2360,11 @@
     .rating-companies-main-wrap {
         width: 33%;
     }
+    .mdd3{
+        display:none;
+    }
+     .mdd4{
+        display:block;
+    }
+ 
 </style>
