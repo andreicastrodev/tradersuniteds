@@ -147,10 +147,10 @@
             </div>
 
             <!-- <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
-                    style="flex-direction: column;">
-                    <div id="companyRange" class=" my-auto text-muted small"></div>
-                    <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
-                </nav> -->
+                        style="flex-direction: column;">
+                        <div id="companyRange" class=" my-auto text-muted small"></div>
+                        <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
+                    </nav> -->
         </div>
     </section>
 
@@ -158,7 +158,8 @@
         <div class="rating-second-section-container row mx-auto">
             <div class="rating-second-section-first-div row">
                 <div class="rating-second-section-content-title" id="search-company-result-text">Search Result:
-                    <span>“Ava”</span></div>
+                    <span>“Ava”</span>
+                </div>
 
             </div>
 
@@ -316,7 +317,7 @@
                     <div class="mb-3">
                         <div class="input-form m-3">
                             <!-- <label for="company_website" class="modal-Input-title mb-2">Can't find a company?
-                                    It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
+                                        It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
                             <input type="text" class="modal-Input" id="company_website" name="company_website"
                                 placeholder="Enter website URL">
                             <div class="invalid-feedback" id="company_website_error">
@@ -359,39 +360,39 @@
 
 
 
-                        <div class="rating-companies-main-wrap">
-                            <div class=" shadow p-3 mb-5 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
-                                <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
-                                    <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
-                                        ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
-                                        <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
-                                            <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
-                                        </svg>`}
-                                    </div>
-                                    <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                        <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
-                                        <div class="rating-second-section-third-content-item-Rating d-fex">TRU Rating: 
-                                            <span style="color: #06E173;">${company.company_tru_rating || '9.2'}</span>
+                            <div class="rating-companies-main-wrap">
+                                <div class=" shadow p-3 mb-5 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
+                                    <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
+                                        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
+                                            ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
+                                            <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z"></path>
+                                            </svg>`}
                                         </div>
-                                        <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
-                                            <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                                <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || '9.2'}</span>
+                                        <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                                            <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
+                                            <div class="rating-second-section-third-content-item-Rating d-fex">TRU Rating: 
+                                                <span style="color: #06E173;">${company.company_tru_rating || '9.2'}</span>
                                             </div>
-                                            <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
-                                                <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
+                                            <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
+                                                <div class="rating-second-section-third-content-item-member-rating"> COR: 
+                                                    <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || '9.2'}</span>
+                                                </div>
+                                                <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
+                                                    <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
+                                                </div>
                                             </div>
+
                                         </div>
 
                                     </div>
+                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center" style="justify-content:center;" >
+                                            <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
+                                            <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
+                                            </div>
 
                                 </div>
-                                  <div class="p1 d-flex gap-1 align-items-center" style="justify-content:center;" >
-                                        <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                        <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                        </div>
-
-                            </div>
-                            </div>`;
+                                </div>`;
                     companyDiv.insertAdjacentHTML('beforeend', companyHTML);
                 });
             }

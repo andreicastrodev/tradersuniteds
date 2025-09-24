@@ -1843,7 +1843,7 @@
             width: 50% !important;
         } */
 
-        .p1 {
+        .m-rating-companies-wrap {
             flex-direction: row !important;
         }
 
@@ -2095,10 +2095,10 @@
         }
 
         /* 
-        .p1 {
+        .m-rating-companies-wrap {
             display: none !important;
         } */
-        .p1 {
+        .m-rating-companies-wrap {
             flex-direction: column;
         }
 
@@ -2200,7 +2200,7 @@
 
         }
 
-        /* .p1{
+        /* .m-rating-companies-wrap{
                 flex-direction: column;
         } */
         .rating-second-section-third-content-item-Rating {
