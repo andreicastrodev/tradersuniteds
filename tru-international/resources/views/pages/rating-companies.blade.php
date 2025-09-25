@@ -420,8 +420,8 @@
                                 <div class=" shadow p-3 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
                                     <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
                                         <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;">
-                                            ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
-                                            <img src="https://consumersiteimages.trustpilot.net/business-units/60d34823b6c75b0001a37a44-198x149-1x.jpg" class="w-100">
+                                            ${company.company_img ? `<img src="${company.company_img}" class="my-auto" alt="${company.company_name} logo">` : `
+                                            <img src="https://consumersiteimages.trustpilot.net/business-units/60d34823b6c75b0001a37a44-198x149-1x.jpg">
                                             
                                             `}
                                         </div>
@@ -438,8 +438,8 @@
                                                     <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
                                                 </div>
                                             </div>
-                                    <div class="mdd4">
-                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center md3" style="justify-content:center;" >
+                                    <div class="m-rating-companies-wrap-container-buttons-bottom">
+                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center " style="justify-content:center;" >
                                             <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
                                             <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                                          </div>
@@ -447,8 +447,8 @@
                                         </div>
 
                                     </div>
-                                    <div class="mdd3">
-                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center md3" style="justify-content:center;" >
+                                    <div class="m-rating-companies-wrap-container-buttons">
+                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center " style="justify-content:center;" >
                                             <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
                                             <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                                          </div>
