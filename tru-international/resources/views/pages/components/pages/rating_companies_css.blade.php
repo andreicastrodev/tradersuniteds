@@ -230,22 +230,20 @@
         margin-bottom: 12px;
         display: flex;
         flex-wrap: wrap;
-        /* ✅ lilipat sa next line imbes na maipit */
+   
         gap: 8px;
     }
 
     .rating-second-section-third-content-item-Ratings {
+               margin-top: 12px;
         margin-bottom: 12px;
         display: flex;
         flex-wrap: nowrap;
-        /* ❌ bawal lumipat sa next line */
         gap: 8px;
-        /* pagitan ng items */
     }
 
     .rating-second-section-third-content-item-Ratings>* {
         flex: 0 0 auto;
-        /* ✅ para hindi lumiit at maipit yung items */
     }
 
     .rating-second-section-third-content-item-member-rating span {
@@ -416,17 +414,18 @@
         max-width: 274.19px;
     }
 
-    .rating-second-section-third-content-search-item-Name {
-        color: var(--black, #131313);
-        font-size: 24px;
-        font-style: normal;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 160px;
-        display: block;
-    }
+  .rating-second-section-third-content-search-item-Name {
+    color: var(--black, #131313);
+    font-size: 24px;
+    font-style: normal;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 160px;
+    display: inline-block; /* or block depende sa layout */
+    vertical-align: middle; /* para hindi umusod ibang element */
+}
 
     .rating-second-section-third-content-search-item-Rating {
         color: var(--black, #131313);
@@ -1825,7 +1824,7 @@
         }
     }
 
-    @media (max-width: 425px) {
+    @media (max-width: 475px) {
         .ct-seventh-section-first-div {
             padding: 24px;
         }
@@ -1911,7 +1910,7 @@
         }
     }
 
-    @media (max-width: 599px) {
+    @media (max-width: 680px) {
         .ct-sixth-section-title {
             padding-top: 32px;
             font-size: 32px;
@@ -1924,7 +1923,7 @@
         }
     }
 
-    @media (max-width: 599px) {
+    @media (max-width: 680px) {
         .swiper-slide-div {
             display: block;
         }
@@ -2008,7 +2007,7 @@
         }
     }
 
-    @media (max-width: 599px) {
+    @media (max-width: 670px) {
         .ct-third-section-container {
             padding-top: 32px;
         }
@@ -2156,6 +2155,7 @@
 
         .rating-second-section-third-content-search-item-header-details {
             padding: 5%;
+            min-width: 0;
             width: 100%;
         }
 
@@ -2255,6 +2255,7 @@
 
         .rating-second-section-third-content-item-Rating span {
             font-weight: 700;
+            font-size:24px;
         }
 
     }
