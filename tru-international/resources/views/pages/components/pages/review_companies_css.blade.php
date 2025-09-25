@@ -44,7 +44,7 @@
 
     .review-landing-section-first-content-title {
         color: #534949;
-        font-size: 20px;
+        font-size: 24px;
         font-style: normal;
         font-weight: 700;
         line-height: normal;
@@ -1320,7 +1320,7 @@
         
 
         .review-landing-section-first-content-title {
-            font-size: 36px;
+            font-size: 24px;
         }
 
         .review-landing-section-first-content-description {
@@ -1340,8 +1340,20 @@
         }
 
     }
+    
 
     @media (max-width: 475px) {
+          .review-landing-section-first-div {
+      
+        padding-top: 80px;
+    }
+    .review-landing-section-first-content{
+        padding-bottom: 0px;
+    }
+        .star-rating{
+     font-size: 3rem !important;
+}
+
         .wrap-review-btn {
             flex-direction: column !important;
         }
@@ -1543,12 +1555,6 @@
 }
     
 
-   svg path {
-  fill: none;
-  stroke: #AFB1B6;
-  transition: fill 0.2s ease, stroke 0.2s ease;
-}
-
 .star-rating {
   font-size: 5rem;
   color: #ccc; /* start gray */
@@ -1569,7 +1575,6 @@
   -webkit-text-fill-color: transparent;
   animation: fillStar 0.6s ease forwards;
 }
-
 
 
 

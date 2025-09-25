@@ -32,9 +32,9 @@
     </div>
 <section style="background-color:#fff; width:100%;">
 
-<div class="w-100" style="max">
-    <div class=" p-4 mx-auto" style="max-width: 600px;">
-      <h5 class="mb-3 text-center">How would you rate your experience with this company?</h5>
+<div class="w-100 pb-10" style="padding-bottom:50px">
+    <div class=" p-4 mx-auto" style="max-width: 700px;">
+      <h5 class="text-center">How would you rate your experience with this company?</h5>
       
       <!-- Star Rating -->
       <div class="text-center mb-3">
@@ -88,7 +88,7 @@
       <div class="form-check mb-3">
         <input type="checkbox" class="form-check-input" id="agree">
         <label class="form-check-label" for="agree">
-          By submitting this review, you agree to our <a href="#">Privacy Policy</a> and <a href="#">Terms of Use</a>.
+          By submitting this review, you agree to our <a href="#" class=" text-decoration-underline" style="color: #007bff;">Privacy Policy and Terms of Use</a>.
         </label>
       </div>
       
