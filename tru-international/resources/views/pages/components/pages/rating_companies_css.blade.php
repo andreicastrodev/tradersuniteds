@@ -1908,6 +1908,20 @@
             margin-right: 0px !important;
             margin-top: 14px;
         }
+        .rating-third-section-first-content-title{
+            font-size:33px;
+            width: 70%;
+            align-items:center;
+        }
+        .rating-third-section-first-content-description{
+                font-size: 24px;
+                width: 70%;
+                 align-items:center;
+        }
+        .rating-third-section-first-content-btn {
+                font-size: 15px;
+                padding: 10px 44px;
+        }
     }
 
     @media (max-width: 680px) {

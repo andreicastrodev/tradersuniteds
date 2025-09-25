@@ -341,12 +341,14 @@
         <div class="rating-third-section-container row mx-auto">
             <div class="rating-third-section-first-div row">
                 <div class="rating-third-section-first-content d-flex col-12">
-                    <div class="my-auto w-100">
-                        <h1 class="rating-third-section-first-content-title text-center">
-                            Can't find the company you're looking for?
-                        </h1>
-                        <div class="rating-third-section-first-content-description text-center">
-                            Add it to TRU Rating Board and write its first review!
+                    <div class="my-auto w-100 d-flex flex-column ">
+                        <div class="d-flex align-items-center flex-column">
+                            <h1 class="rating-third-section-first-content-title text-center">
+                                Can't find the company you're looking for?
+                            </h1>
+                            <div class="rating-third-section-first-content-description text-center">
+                                Add it to TRU Rating Board and write its first review!
+                            </div>
                         </div>
                         <div class="d-flex">
                             <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a
