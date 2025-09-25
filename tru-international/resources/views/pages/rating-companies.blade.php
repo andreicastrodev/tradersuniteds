@@ -29,7 +29,7 @@
                                 </div>
                             </div>
                             <div class="rating-landing-section-first-content-sub-description my-3 text-center">
-                                Have an experience to share? <a href="">Write a review now</a>
+                               <div> Have an experience to share? </div> <div> <a href="">Write a review now</a> </div>
                             </div>
                         </div>
                     </div>

@@ -71,6 +71,11 @@
         line-height: normal;
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap:5px;
     }
 
     .rating-landing-section-first-content-sub-description a {
@@ -1922,7 +1927,12 @@
                 font-size: 15px;
                 padding: 10px 44px;
         }
+        .rating-landing-section-first-content-sub-description {
+            font-size: 15px;
+            flex-direction:column !important;
+        }
     }
+  
 
     @media (max-width: 680px) {
         .ct-sixth-section-title {
