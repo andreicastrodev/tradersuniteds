@@ -39,7 +39,7 @@
     </div>
 
     <section class="rating-second-section" id="listofcompany">
-        <div style=" padding:24px" >
+        <div class="rating-second-section-container-wrap" >
         <div class="rating-second-section-containers row mx-auto">
             <!-- <div class="d-flex gap-2 ">
                 <div class=" d-flex  re">
@@ -107,7 +107,7 @@
             </div>
 
             <div class="d-flex gap-3">
-                <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100" style="">
+                <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100" style="padding-left:15px; padding-right:15px;">
                     
                     <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal" data-bs-target="#filterModal">
                             <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
@@ -116,7 +116,7 @@
                             <div class="d-flex justify-content-center">Filter</div>
                         </button>
 
-                    <div class="ms-auto row  align-items-center ">
+                    <div class="ms-auto row  fl33">
                         <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
@@ -415,9 +415,9 @@
 
 
                             <div class="rating-companies-main-wrap">
-                                <div class=" shadow p-3 mb-5 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
+                                <div class=" shadow p-3 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
                                     <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
-                                        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 125px;">
+                                        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;">
                                             ${company.company_img ? `<img src="${company.company_img}" class="w-100 my-auto" alt="${company.company_name} logo">` : `
                                             <img src="https://consumersiteimages.trustpilot.net/business-units/60d34823b6c75b0001a37a44-198x149-1x.jpg" class="w-100">
                                             

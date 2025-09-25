@@ -159,11 +159,10 @@
             color:rgb(59, 59, 59);
         text-align: center;
         font-style: normal;
-        font-weight: 600;
         border-radius: 5px;
-        border: 2px solid rgb(177, 177, 177);
+        border: 1px solid #ced4da;
         background:none;
-        padding: 10px 12px;
+        padding: 7px 12px;
         width: 100px;
         display:flex;
         justify-content: space-around;
@@ -172,7 +171,6 @@
     }
 
     .rating-search-sort {
-        border: none;
         background-color: transparent;
         padding-right: 42px;
     }
@@ -1772,7 +1770,7 @@
 
         .rating-second-section-third-content-search-item-Name {
             font-size: 19px;
-            max-width: 100px;
+            max-width: 80% !important;
         }
 
 
@@ -2062,7 +2060,7 @@
         }
     }
 
-    @media (max-width: 868px) {
+    @media (max-width: 1024px) {
 
         .offers-second-section-card-second-div-free,
         .offers-second-section-card-second-div-standard,
@@ -2152,9 +2150,9 @@
             font-size: 15px;
         }
 
-        .rating-second-section-third-content-search-item-Name {
+        /* .rating-second-section-third-content-search-item-Name {
             max-width: none !important;
-        }
+        } */
 
         .rating-second-section-third-content-search-item-header-details {
             padding: 5%;
@@ -2180,12 +2178,25 @@
             font-size: 12px !important;
             padding: 7px !important;
         }
-           .filter-sort-wrap{
-        flex-direction:column;
+                .m-rating-companies-wrap {
+            flex-direction: row !important;
+        }
+        .rating-second-section{
+                padding: 0px 0px !important;
+        }
+    .rating-second-section-container-wrap {
+        padding: 4px !important;
+        padding-top: 28px !important;
+    }
+    .fl33{
+              flex-direction: column !important;
+              align-items: flex-end;
     }
     }
-
-    @media (max-width: 425px) {
+.rating-second-section-container-wrap{
+    padding:24px;
+}
+    @media (max-width: 475px) {
         .offers-second-section-first-content {
             padding: 12px !important;
         }
@@ -2214,6 +2225,11 @@
         .m1 {
             flex-direction: row !important;
         }
+                   .filter-sort-wrap{
+            align-items: flex-end;
+            /* flex-direction: column; */
+;
+    }
     }
 
     @media (max-width: 1110px) {
@@ -2226,9 +2242,9 @@
 
         }
 
-        /* .m-rating-companies-wrap{
-                flex-direction: column;
-        } */
+        .m-rating-companies-wrap {
+            flex-direction: column;
+        }
         .rating-second-section-third-content-item-Rating {
             color: var(--black, #131313);
             font-size: 17px;
