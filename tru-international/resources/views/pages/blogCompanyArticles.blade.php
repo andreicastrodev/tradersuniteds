@@ -5,8 +5,8 @@
 
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
-            <div class="el-second-section-first-div w-100 mx-auto row mt-3"
-                style="display:flex;justify-content: center; margin-top:120px !important;">
+            <div class="el-second-section-first-div w-100 mx-auto row"
+                style="display:flex;justify-content: center; margin-top:120px;">
 
                 <!-- Sidebar: Table of Contents -->
                 <div class="highlight-div d-none d-md-block col-4 col-lg-3" style="max-width:231px;font-size:14px;">
@@ -20,11 +20,21 @@
 
                 <!-- Main Article Content -->
                 <div class="col-12 col-md-7 main-article-content-container" style="max-width:660px;">
+                    <div class="container mt-4">
+                        <nav aria-label="breadcrumb">
+                            <ol class="breadcrumb">
+                                <li class="breadcrumb-item "><a href="/blog" class="blogback">Blog</a></li>
+                                <li class="breadcrumb-item active" aria-current="page">
+                                    <span id="content-div22" class="content-div22"></span>
+                                </li>
+                            </ol>
+                        </nav>
+                    </div>
                     <div id="content-div" class="content-div"></div>
                 </div>
 
                 <!-- Right Sidebar: Latest Articles -->
-                <div class="col-12 col-md-3" style="position: relative">
+                <div class="col-12 col-md-3 latest-article-wrap" style="position: relative">
                     <div class="w-100 right-div">
                         <div class="w-100 right-div-content p-3">
 
@@ -35,10 +45,10 @@
 
                             <div class="latest-articles" id="latest-articles">
                                 <!-- <div class="spinner-container " >
-                                        <div class="spinner-border" role="status" style="border-color:#e7aa2d; border-right-color: transparent;">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                    </div> -->
+                                                <div class="spinner-border" role="status" style="border-color:#e7aa2d; border-right-color: transparent;">
+                                                    <span class="visually-hidden">Loading...</span>
+                                                </div>
+                                            </div> -->
                                 <div class="article-loader">
                                     <div class="loader-thumbnail"></div>
                                     <div class="loader-content">
@@ -97,32 +107,33 @@
             const contentDiv = document.getElementById('content-div');
             const tocDiv = document.getElementById('lesson-toc');
             const latestArticlesContainer = document.getElementById('latest-articles');
+            const div22 = document.getElementById("content-div22");
 
             // ===== Load Article by Slug =====
             function loadArticle(slug) {
                 const apiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?slug=${slug}&_embed=true`;
                 contentDiv.innerHTML = `
-      <div class="main-article-skeleton">
-        <div class="skeleton-image"></div>
-        <div class="skeleton-title"></div>
-        <div class="skeleton-line long"></div>
-        <div class="skeleton-line"></div>
-        <div class="skeleton-line"></div>
-        <div class="skeleton-line short"></div>
-        <div class="skeleton-line long"></div>
-      </div>
-    `;
+              <div class="main-article-skeleton">
+                <div class="skeleton-image"></div>
+                <div class="skeleton-title"></div>
+                <div class="skeleton-line long"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line"></div>
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line long"></div>
+              </div>
+            `;
 
                 tocDiv.innerHTML = `
-      <div class="toc-skeleton">
-        <div class="skeleton-line short"></div>
-        <div class="skeleton-line long"></div>
-         <div class="skeleton-line"></div>
-          <div class="skeleton-line short"></div>
-            <div class="skeleton-line short"></div>
-        <div class="skeleton-line"></div>
-      </div>
-    `;
+              <div class="toc-skeleton">
+                <div class="skeleton-line short"></div>
+                <div class="skeleton-line long"></div>
+                 <div class="skeleton-line"></div>
+                  <div class="skeleton-line short"></div>
+                    <div class="skeleton-line short"></div>
+                <div class="skeleton-line"></div>
+              </div>
+            `;
 
                 fetch(apiUrl)
                     .then(res => res.json())
@@ -133,19 +144,20 @@
                         }
 
                         const post = posts[0];
-                        const title = post.title.rendered;
-                        const content = post.content.rendered;
+                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                        const content = post.content.rendered.replace("[TRU_current_year]", new Date().getFullYear());
                         const date = new Date(post.date).toLocaleDateString();
                         const author = post._embedded?.author?.[0]?.name || "Unknown";
                         const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "";
+                        div22.textContent = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
 
                         // Inject Article
                         contentDiv.innerHTML = `
-                            ${featuredImage ? `<img src="${featuredImage}" class="img-fluid mb-3" alt="${title}">` : ""}
-                            <h2 class="fw-bold mb-2">${title}</h2>
-                            <p class="text-muted mb-3">By ${author} | Published on ${date}</p>
-                            <div id="post-content" class="article-content">${content}</div>
-                        `;
+                                    ${featuredImage ? `<img src="${featuredImage}" class="img-fluid mb-3" alt="${title}">` : ""}
+                                    <h2 class="fw-bold mb-2">${title}</h2>
+                                    <p class="text-muted mb-3">By ${author} | Published on ${date}</p>
+                                    <div id="post-content" class="article-content">${content}</div>
+                                `;
 
                         // ===== Generate ToC =====
                         const headings = contentDiv.querySelectorAll("#post-content h2, #post-content h3, #post-content h4");
@@ -160,10 +172,10 @@
                                 else if (heading.tagName === 'H4') indent = 'ms-5';
 
                                 tocHtml += `
-                                    <li class="mb-3 d-flex align-items-start ${indent}">
-                                        <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-                                    </li>
-                                `;
+                                            <li class="mb-3 d-flex align-items-start ${indent}">
+                                                <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+                                            </li>
+                                        `;
                             });
                             tocHtml += "</ul>";
                             tocDiv.innerHTML = tocHtml;
@@ -187,11 +199,11 @@
 
                                     if (i === indexInView) {
                                         li.insertAdjacentHTML("afterbegin", `
-                                            <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                                                 width="15" height="18" viewBox="0 0 15 18" fill="none">
-                                                <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                                            </svg>
-                                        `);
+                                                    <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                                                         width="15" height="18" viewBox="0 0 15 18" fill="none">
+                                                        <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                                                    </svg>
+                                                `);
                                     }
                                 });
                             }
@@ -242,19 +254,19 @@
                 .then(res => res.json())
                 .then(posts => {
                     latestArticlesContainer.innerHTML = posts.map(post => {
-                        const title = post.title.rendered;
+                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
                         const slug = post.slug;
                         const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
                             || "https://via.placeholder.com/80x50";
 
                         return `
-                          <div class="article-item d-flex mb-3">
-                            <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:50px;object-fit:cover;">
-                            <a href="/blog/${slug}" class="article-title text-decoration-none article-link" data-slug="${slug}">
-                              ${title}
-                            </a>
-                          </div>
-                        `;
+                                  <div class="article-item d-flex mb-3">
+                                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:50px;object-fit:cover;">
+                                    <a href="/blog/${slug}" class="article-title text-decoration-none article-link" data-slug="${slug}">
+                                      ${title}
+                                    </a>
+                                  </div>
+                                `;
                     }).join("");
 
                     // Intercept clicks
@@ -291,9 +303,9 @@
     <style scoped>
         .right-div {
             border-radius: 35px;
-            position: sticky;
-            z-index: 999;
-            top: 100px;
+            position: relative; 
+            /* z-index: 999;
+            top: 100px; */
         }
 
         .right-div-content {
@@ -547,5 +559,35 @@
             transform: translateX(-150%);
             animation: shimmer 1.3s infinite;
         }
+
+        .footer-section {
+            padding: 24px;
+        }
+
+        .blogback {
+            text-decoration: none;
+            color: #0C81C1;
+            font-weight: 500;
+        }
+
+        .blogback:hover {
+            text-decoration: underline;
+            color: rgb(39, 179, 255);
+        }
+            @media (max-width: 1187px) {
+                 .latest-article-wrap{
+                    width: 100% !important;
+                    padding-top: 25px;
+                 }
+                 
+            }
+              @media (max-width: 700px) {
+                 .el-second-section-first-div{
+                      margin-top: 60px !important;
+                 }
+                 
+            }
+   
+       
     </style>
 @endsection
