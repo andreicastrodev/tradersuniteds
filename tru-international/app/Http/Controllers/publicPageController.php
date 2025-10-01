@@ -153,6 +153,16 @@ class publicPageController extends Controller
     {
         return $this->getView('pages/blog', 'TradersUnited - Blog', '');
     }
+public function blogCompanies($slug = null)
+{
+    return $this->getView(
+        'pages/blogCompanyArticles',
+        'TradersUnited - Blog Companies',
+        '',
+        compact('slug')
+    );
+}
+
 
     public function helpCenter()
     {

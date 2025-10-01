@@ -206,22 +206,22 @@
 document.addEventListener("DOMContentLoaded", function () {
     const container = document.querySelector('.blog-fourth-section-div');
     const paginationDiv = document.querySelector('.pagination');
-    const searchInput = document.getElementById('content-search');   
-    const searchBtn = document.querySelector('.search-btn');        
-    const spinner = document.querySelector('.spinner-container'); // spinner element
+    const searchInput = document.getElementById('content-search');
+    const searchBtn = document.querySelector('.search-btn');
+    const spinner = document.querySelector('.spinner-container');
 
     const perPage = 6;
     let currentPage = 1;
     let totalPages = 1;
     let currentSearch = '';
 
-    // --- Existing function for Tru Insight posts ---
+    // ===== Fetch posts for Tru Insight (list view) =====
     async function fetchPostsForTruInsight(page = 1, search = '') {
-        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&author=13&search=${encodeURIComponent(search)}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&author=13&search=${encodeURIComponent(search)}&_embed=true`;
 
         try {
-            spinner.style.display = 'block';
-            container.innerHTML = '';
+            if (spinner) spinner.style.display = 'block';
+            if (container) container.innerHTML = '';
 
             const response = await fetch(url);
             if (!response.ok) throw new Error("Failed to fetch posts");
@@ -229,18 +229,20 @@ document.addEventListener("DOMContentLoaded", function () {
             totalPages = parseInt(response.headers.get("X-WP-TotalPages")) || 1;
             const posts = await response.json();
 
-            spinner.style.display = 'none';
+            if (spinner) spinner.style.display = 'none';
 
-            if (posts.length === 0) {
-                container.innerHTML = `<div class="text-center text-muted py-5">No posts found.</div>`;
-                paginationDiv.innerHTML = "";
+            if (!posts.length) {
+                if (container) container.innerHTML = `<div class="text-center text-muted py-5">No posts found.</div>`;
+                if (paginationDiv) paginationDiv.innerHTML = "";
                 return;
             }
-            
+
             posts.forEach(post => {
                 const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
                 const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+                const slug = post.slug;
 
+                // NB: normal anchor -> full page navigation to /blog/{slug}
                 const html = `
                     <div class="blog-fourth-section-first-content row">
                         <div class="blog-fourth-section-first-content-details col-12 col-lg-8 order-2 order-lg-1">
@@ -248,28 +250,30 @@ document.addEventListener("DOMContentLoaded", function () {
                             <div class="blog-fourth-section-details-date"><i>${dateStr} by ${post._embedded?.author?.[0]?.name || 'Unknown'}</i></div>
                             <div class="blog-fourth-section-details-description">${post.excerpt.rendered}</div>
                             <div class="blog-fourth-section-details-btn">
-                                <a class="blog-fourth-section-first-content-btn" href="${post.link}" target="_blank">
+                                <a href="/blog/${slug}" class="blog-fourth-section-first-content-btn">
                                     <div class="blog-fourth-section-first-content-btn-txt">Read More</div>
                                 </a>
                             </div>
                         </div>
                         <div class="blog-fourth-section-first-content-img col-12 col-lg-4 order-1 order-lg-2">
-                            <img src="${img}" alt="${post.title.rendered}">
+                            <img src="${img}" alt="${post.title.rendered}" style="width:100%;height:auto;object-fit:cover;">
                         </div>
                     </div>
                 `;
-                container.insertAdjacentHTML("beforeend", html);
+                if (container) container.insertAdjacentHTML("beforeend", html);
             });
 
             renderPagination();
         } catch (err) {
             console.error(err);
-            spinner.style.display = 'none';
-            container.innerHTML = `<div class="text-danger text-center">Failed to load posts.</div>`;
+            if (spinner) spinner.style.display = 'none';
+            if (container) container.innerHTML = `<div class="text-danger text-center">Failed to load posts.</div>`;
         }
     }
 
+    // ===== Pagination render =====
     function renderPagination() {
+        if (!paginationDiv) return;
         paginationDiv.innerHTML = "";
 
         let startPage = Math.max(1, currentPage - 2);
@@ -277,8 +281,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const prev = document.createElement("li");
         prev.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
-        prev.innerHTML = `<a class="page-link">Prev</a>`;
-        prev.addEventListener("click", () => {
+        prev.innerHTML = `<a class="page-link" href="#">Prev</a>`;
+        prev.addEventListener("click", (e) => {
+            e.preventDefault();
             if (currentPage > 1) {
                 currentPage--;
                 fetchPostsForTruInsight(currentPage, currentSearch);
@@ -289,8 +294,9 @@ document.addEventListener("DOMContentLoaded", function () {
         for (let i = startPage; i <= endPage; i++) {
             const li = document.createElement("li");
             li.className = `page-item ${i === currentPage ? "active" : ""}`;
-            li.innerHTML = `<a class="page-link">${i}</a>`;
-            li.addEventListener("click", () => {
+            li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+            li.addEventListener("click", (e) => {
+                e.preventDefault();
                 currentPage = i;
                 fetchPostsForTruInsight(currentPage, currentSearch);
             });
@@ -299,8 +305,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         const next = document.createElement("li");
         next.className = `page-item ${currentPage === totalPages ? "disabled" : ""}`;
-        next.innerHTML = `<a class="page-link">Next</a>`;
-        next.addEventListener("click", () => {
+        next.innerHTML = `<a class="page-link" href="#">Next</a>`;
+        next.addEventListener("click", (e) => {
+            e.preventDefault();
             if (currentPage < totalPages) {
                 currentPage++;
                 fetchPostsForTruInsight(currentPage, currentSearch);
@@ -309,28 +316,10 @@ document.addEventListener("DOMContentLoaded", function () {
         paginationDiv.appendChild(next);
     }
 
-    // Search events
-    searchBtn?.addEventListener('click', () => {
-        currentSearch = searchInput.value.trim();
-        currentPage = 1;
-        fetchPostsForTruInsight(currentPage, currentSearch);
-    });
-
-    searchInput?.addEventListener('keypress', (e) => {
-        if (e.key === 'Enter') {
-            currentSearch = searchInput.value.trim();
-            currentPage = 1;
-            fetchPostsForTruInsight(currentPage, currentSearch);
-        }
-    });
-
-    // Initial load for Tru Insight posts
-    fetchPostsForTruInsight();
-
-    // --- New function for Trending / Latest posts ---
+    // ===== Trending posts (normal links so page navigation occurs) =====
     async function fetchTrendingPosts() {
         const trendingContainer = document.querySelector('#blog-third-section .blog-third-section-container');
-        const trendingUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+        const trendingUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true`;
 
         try {
             const response = await fetch(trendingUrl);
@@ -345,19 +334,16 @@ document.addEventListener("DOMContentLoaded", function () {
                 const html = `
                     <div class="blog-third-section-content d-flex col-12 col-sm-6 col-lg-4">
                         <div class="blog-third-section-details">
-                           <img src="${img}" alt="${post.title.rendered}">
-                            <a href="${post.link}" class="blog-title-link"><div class="blog-third-section-details-title"><i>${post.title.rendered}</i></div></a>
+                           <img src="${img}" alt="${post.title.rendered}" style="width:100%;height:auto;object-fit:cover;">
+                            <a href="/blog/${post.slug}" class="blog-title-link">
+                                <div class="blog-third-section-details-title"><i>${post.title.rendered}</i></div>
+                            </a>
                             <div class="blog-third-section-details-date"><i>${dateStr} by ${post._embedded?.author?.[0]?.name || 'Unknown'}</i></div>
-                            <div class="blog-third-section-details-tag">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 15 15" fill="none">
-                                    <path d="M14.5575 6.31829L9.2091 0.978212C9.07286 0.84118 8.89321 0.755774 8.70092 0.736617L0.911566 0.00350142C0.789545 -0.00772112 0.666551 0.008112 0.551351 0.049872C0.436151 0.091632 0.331582 0.158291 0.245096 0.245096C0.158291 0.331582 0.091632 0.436151 0.049872 0.551351C0.008112 0.666551 -0.00772112 0.789545 0.00350142 0.911565L0.736617 8.70092C0.755774 8.89321 0.84118 9.07286 0.978212 9.2091L6.3183 14.5575C6.60471 14.84 6.99069 14.9986 7.39298 14.9991C7.79273 14.9982 8.17598 14.8395 8.45933 14.5575L14.5575 8.45933C14.8409 8.17511 15 7.79015 15 7.38881C15 6.98747 14.8409 6.60251 14.5575 6.31829ZM6.30163 6.31829C6.12693 6.49321 5.90427 6.61238 5.66182 6.66073C5.41938 6.70907 5.16804 6.68441 4.93961 6.58988C4.71118 6.49534 4.51592 6.33518 4.37854 6.12964C4.24116 5.92411 4.16783 5.68244 4.16783 5.43522C4.16783 5.188 4.24116 4.94634 4.37854 4.74081C4.51592 4.53527 4.71118 4.3751 4.93961 4.28057C5.16804 4.18603 5.41938 4.16138 5.66182 4.20972C5.90427 4.25806 6.12693 4.37723 6.30163 4.55215C6.5326 4.78469 6.66222 5.09914 6.66222 5.42689C6.66222 5.75464 6.5326 6.06909 6.30163 6.30163V6.31829Z" fill="#414141"/>
-                                </svg>
-                                <div class="blog-third-section-details-tag-txt"><i>Trending</i></div>
-                            </div>
+                            <div class="blog-third-section-details-tag"><i>Trending</i></div>
                         </div>
                     </div>
                 `;
-                trendingContainer.insertAdjacentHTML("beforeend", html);
+                if (trendingContainer) trendingContainer.insertAdjacentHTML("beforeend", html);
             });
 
         } catch (err) {
@@ -365,7 +351,23 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Initial load for trending posts
+    // ===== Events =====
+    searchBtn?.addEventListener('click', () => {
+        currentSearch = searchInput?.value?.trim() || '';
+        currentPage = 1;
+        fetchPostsForTruInsight(currentPage, currentSearch);
+    });
+
+    searchInput?.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            currentSearch = searchInput?.value?.trim() || '';
+            currentPage = 1;
+            fetchPostsForTruInsight(currentPage, currentSearch);
+        }
+    });
+
+    // ===== Initial load =====
+    fetchPostsForTruInsight();
     fetchTrendingPosts();
 });
 </script>
