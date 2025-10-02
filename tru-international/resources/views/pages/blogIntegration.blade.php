@@ -107,7 +107,7 @@ nextBtn.addEventListener('click', () => {
     if (currentPage < totalPages) fetchPosts(currentPage + 1);
 });
 
-// Initial Load
+
 fetchPosts();
 </script>
 
