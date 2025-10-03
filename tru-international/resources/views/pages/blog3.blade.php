@@ -466,26 +466,79 @@
 
 
 
-<section class="blog-container pt-3 " style="background-color:#fff; ">
+  <section class="blog-container pt-3 " style="background-color:#fff; ">
     <div class="sectiion-fourth-home-page">
       <div class="section-fourth">
-    <div class="hl-section">
-      <div class="hl-text-content">
-        <div class="hl-highlight">Learning is Earning</div>
-        <div class="hl-title">The ultimate guide to holiday campaign planning</div>
-        <div class="hl-description">
-          Looking forward to the holiday season? We are too! And now is the perfect time to get started on holiday prep for your small business.
-          Not sure where to start on your planning? No worries, we’re here to help you kick off your holiday prep the right way. From planning your social content calendars to [...]
-        </div>
-        <button class="hl-btn-learn">Learn More</button>
-      </div>
+        <div class="hl-section">
+          <div class="hl-text-content">
+            <div class="hl-highlight">Learning is Earning</div>
+            <div class="hl-title">The ultimate guide to holiday campaign planning</div>
+            <div class="hl-description">
+              Looking forward to the holiday season? We are too! And now is the perfect time to get started on holiday
+              prep for your small business.
+              Not sure where to start on your planning? No worries, we’re here to help you kick off your holiday prep the
+              right way. From planning your social content calendars to [...]
+            </div>
+            <button class="hl-btn-learn">Learn More</button>
+          </div>
 
-      <div class="hl-image-content">
-        <img src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg" alt="Holiday Planning">
-      
+          <div class="hl-image-content">
+            <img
+              src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
+              alt="Holiday Planning">
+
+          </div>
+        </div>
       </div>
     </div>
-  </div>
+  </section>
+
+
+
+  <section class="blog-container pt-3 " style="background-color:#fff; ">
+    <div class="sectiion-fourth-home-page">
+
+      <div class="section-fifth">
+        <h2 class="title">TRU Organization News</h2>
+        <div class="news-container">
+
+          <div class="news-card">
+            <div class="news-image">
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+                alt="Terms of Service Update" />
+            </div>
+            <div class="category">Trust and safety</div>
+            <div class="news-title">Updates to LinkedIn's Terms of Service</div>
+            <div class="news-meta">Blake Lawit | Sep 18, 2024</div>
+          </div>
+
+          <div class="news-card">
+            <div class="news-image">
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+                alt="Responsible AI Principles" />
+            </div>
+            <div class="category">Trust and safety</div>
+            <div class="news-title">Sharing LinkedIn’s Responsible AI Principles</div>
+            <div class="news-meta">Blake Lawit | Feb 22, 2023</div>
+          </div>
+
+          <div class="news-card">
+            <div class="news-image">
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+                alt="Court Ruling Win" />
+            </div>
+            <div class="category">Trust and safety</div>
+            <div class="news-title">Major win for our members in court ruling against personal dat...</div>
+            <div class="news-meta">Sarah Wight | Nov 4, 2022</div>
+          </div>
+
+        </div>
+
+        <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+          <button class="view-all-btn">View all</button>
+        </div>
+      </div>
+
     </div>
   </section>
   <script>
