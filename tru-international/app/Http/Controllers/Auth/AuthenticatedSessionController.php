@@ -153,7 +153,7 @@ class AuthenticatedSessionController extends Controller
             }
 
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer A2uam2ZASAjQxhaMjH7ajVohDE7fWUmy',
+                'Authorization' => 'Bearer qsFMhNuuMiPWnYBnPPZUj17BnKpokJ4V',
                 'Content-Type' => 'application/json'
             ])->post('https://communitrade.tradersunited.org/api/v1/headless/auth_token', [
                 'email' => $credentials['email']
