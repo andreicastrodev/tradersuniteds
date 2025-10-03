@@ -1,15 +1,35 @@
+# Node and frontend
 /node_modules
 /public/hot
 /public/storage
-/storage/*.key
+npm-debug.log
+yarn-error.log
+
+# Laravel vendor
 /vendor
+
+# Environment
 .env
 .env.backup
+
+# PHPUnit
 .phpunit.result.cache
+
+# Docker & Homestead
 docker-compose.override.yml
 Homestead.json
 Homestead.yaml
-npm-debug.log
-yarn-error.log
+
+# IDEs
 /.idea
 /.vscode
+
+# Laravel storage
+/storage/*.key
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Laravel bootstrap cache
+/bootstrap/cache/*

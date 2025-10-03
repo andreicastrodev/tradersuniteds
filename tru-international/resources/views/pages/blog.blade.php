@@ -52,7 +52,7 @@
         <div class="blog-third-section-container row mx-auto">
             <div class="blog-third-section-title text-center">What’s New</div>
             <div class="blog-third-section-first-div row">
-            <div class="blog-third-section-content d-flex col-12 col-sm-6 col-lg-4">
+            <!-- <div class="blog-third-section-content d-flex col-12 col-sm-6 col-lg-4">
                 <div class="blog-third-section-details">
                     <img src="{{ asset ('assets/images//blog/third-section/blog-third-section-details-1.png') }}" alt="" srcset="">
                     <div class="blog-third-section-details-title"><i>Ultimate Guide on Forex Trading for Beginners</i></div>
@@ -90,7 +90,7 @@
                         <div class="blog-third-section-details-tag-txt"><i>Risk Management, Market Safety</i></div>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <div class="ads mx-auto"></div>
         </div>
     </section>
@@ -127,7 +127,11 @@
                     </a>
                 </div>
             </div>
-
+            <div class="spinner-container text-center my-5" style="display: none;">
+                <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+            </div>
             <div class="blog-fourth-section-div">
                 <div class="blog-fourth-section-first-content row">
                     <div class="blog-fourth-section-first-content-details col-12 col-lg-8 order-2 order-lg-1">
@@ -169,7 +173,7 @@
         <nav aria-label="..." class="pagination-div">
             <ul class="pagination mx-auto">
                 <li class="page-item disabled">
-                <a class="page-link">
+                <a class="page-link prevBtn">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38" fill="none">
                         <path d="M1.23223 17.2322C0.255922 18.2085 0.255922 19.7915 1.23223 20.7678L17.1421 36.6777C18.1184 37.654 19.7014 37.654 20.6777 36.6777C21.654 35.7014 21.654 34.1184 20.6777 33.1421L6.53553 19L20.6777 4.85786C21.654 3.88155 21.654 2.29864 20.6777 1.32233C19.7014 0.34602 18.1184 0.34602 17.1421 1.32233L1.23223 17.2322ZM3 21.5H4V16.5H3V21.5Z" fill="black"/>
                     </svg>
@@ -189,7 +193,7 @@
                 <li class="page-item"><a class="page-link">12</a></li>
 
                 <li class="page-item">
-                    <a class="page-link">
+                    <a class="page-link nextBtn">
                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38" fill="none">
                             <path d="M20.7678 17.2322C21.7441 18.2085 21.7441 19.7915 20.7678 20.7678L4.85786 36.6777C3.88155 37.654 2.29864 37.654 1.32233 36.6777C0.34602 35.7014 0.34602 34.1184 1.32233 33.1421L15.4645 19L1.32233 4.85786C0.34602 3.88155 0.34602 2.29864 1.32233 1.32233C2.29864 0.34602 3.88155 0.34602 4.85786 1.32233L20.7678 17.2322ZM19 21.5H18V16.5H19V21.5Z" fill="black"/>
                         </svg>
@@ -198,29 +202,187 @@
             </ul>
         </nav>
     </section>
-</div>
+</div><script>
+document.addEventListener("DOMContentLoaded", function () {
+    const container = document.querySelector('.blog-fourth-section-div');
+    const paginationDiv = document.querySelector('.pagination');
+    const searchInput = document.getElementById('content-search');
+    const searchBtn = document.querySelector('.search-btn');
+    const spinner = document.querySelector('.spinner-container');
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            // Get the button element
-            var button = document.querySelector('.blog-second-section-first-content-btn-2');
+    const perPage = 6;
+    let currentPage = 1;
+    let totalPages = 1;
+    let currentSearch = '';
 
-            // Add click event listener
-            button.addEventListener('click', function () {
-                // Get the elements to manipulate
-                var textElement = document.querySelector('.blog-second-section-first-content-btn-txt-2');
-                var arrowElement = document.querySelector('.btn-arrow');
-                var spinnerElement = document.querySelector('.spinner');
+    // ===== Fetch posts for Tru Insight (list view) =====
+    async function fetchPostsForTruInsight(page = 1, search = '') {
+        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&author=13&search=${encodeURIComponent(search)}&_embed=true`;
 
-                // Hide text and arrow
-                textElement.style.display = 'none';
-                arrowElement.style.display = 'none';
+        try {
+            if (spinner) spinner.style.display = 'block';
+            if (container) container.innerHTML = '';
 
-                // Show spinner and add animation
-                spinnerElement.style.display = 'block';
-                spinnerElement.style.animation = 'spin 1s linear infinite';
+            const response = await fetch(url);
+            if (!response.ok) throw new Error("Failed to fetch posts");
+
+            totalPages = parseInt(response.headers.get("X-WP-TotalPages")) || 1;
+            const posts = await response.json();
+
+            if (spinner) spinner.style.display = 'none';
+
+            if (!posts.length) {
+                if (container) container.innerHTML = `<div class="text-center text-muted py-5">No posts found.</div>`;
+                if (paginationDiv) paginationDiv.innerHTML = "";
+                return;
+            }
+
+            posts.forEach(post => {
+                const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
+                const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+                const slug = post.slug;
+
+                // NB: normal anchor -> full page navigation to /blog/{slug}
+                const html = `
+                    <div class="blog-fourth-section-first-content row">
+                        <div class="blog-fourth-section-first-content-details col-12 col-lg-8 order-2 order-lg-1">
+                            <div class="blog-fourth-section-content-title">${post.title.rendered}</div>
+                            <div class="blog-fourth-section-details-date"><i>${dateStr} by ${post._embedded?.author?.[0]?.name || 'Unknown'}</i></div>
+                            <div class="blog-fourth-section-details-description">${post.excerpt.rendered}</div>
+                            <div class="blog-fourth-section-details-btn">
+                                <a href="/blog/${slug}" class="blog-fourth-section-first-content-btn">
+                                    <div class="blog-fourth-section-first-content-btn-txt">Read More</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="blog-fourth-section-first-content-img col-12 col-lg-4 order-1 order-lg-2">
+                            <img src="${img}" alt="${post.title.rendered}" style="width:100%;height:auto;object-fit:cover;">
+                        </div>
+                    </div>
+                `;
+                if (container) container.insertAdjacentHTML("beforeend", html);
             });
+
+            renderPagination();
+        } catch (err) {
+            console.error(err);
+            if (spinner) spinner.style.display = 'none';
+            if (container) container.innerHTML = `<div class="text-danger text-center">Failed to load posts.</div>`;
+        }
+    }
+
+    // ===== Pagination render =====
+    function renderPagination() {
+        if (!paginationDiv) return;
+        paginationDiv.innerHTML = "";
+
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, startPage + 4);
+
+        const prev = document.createElement("li");
+        prev.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
+        prev.innerHTML = `<a class="page-link" href="#">Prev</a>`;
+        prev.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (currentPage > 1) {
+                currentPage--;
+                fetchPostsForTruInsight(currentPage, currentSearch);
+            }
         });
-    </script>
+        paginationDiv.appendChild(prev);
+
+        for (let i = startPage; i <= endPage; i++) {
+            const li = document.createElement("li");
+            li.className = `page-item ${i === currentPage ? "active" : ""}`;
+            li.innerHTML = `<a class="page-link" href="#">${i}</a>`;
+            li.addEventListener("click", (e) => {
+                e.preventDefault();
+                currentPage = i;
+                fetchPostsForTruInsight(currentPage, currentSearch);
+            });
+            paginationDiv.appendChild(li);
+        }
+
+        const next = document.createElement("li");
+        next.className = `page-item ${currentPage === totalPages ? "disabled" : ""}`;
+        next.innerHTML = `<a class="page-link" href="#">Next</a>`;
+        next.addEventListener("click", (e) => {
+            e.preventDefault();
+            if (currentPage < totalPages) {
+                currentPage++;
+                fetchPostsForTruInsight(currentPage, currentSearch);
+            }
+        });
+        paginationDiv.appendChild(next);
+    }
+
+    // ===== Trending posts (normal links so page navigation occurs) =====
+    async function fetchTrendingPosts() {
+        const trendingContainer = document.querySelector('#blog-third-section .blog-third-section-container');
+        const trendingUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true`;
+
+        try {
+            const response = await fetch(trendingUrl);
+            if (!response.ok) throw new Error("Failed to fetch trending posts");
+
+            const posts = await response.json();
+
+            posts.forEach((post, index) => {
+                const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || `/assets/images/blog/third-section/blog-third-section-details-${index + 1}.png`;
+                const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+
+                const html = `
+                    <div class="blog-third-section-content d-flex col-12 col-sm-6 col-lg-4">
+                        <div class="blog-third-section-details">
+                           <img src="${img}" alt="${post.title.rendered}" style="width:100%;height:auto;object-fit:cover;">
+                            <a href="/blog/${post.slug}" class="blog-title-link">
+                                <div class="blog-third-section-details-title"><i>${post.title.rendered}</i></div>
+                            </a>
+                            <div class="blog-third-section-details-date"><i>${dateStr} by ${post._embedded?.author?.[0]?.name || 'Unknown'}</i></div>
+                            <div class="blog-third-section-details-tag"><i>Trending</i></div>
+                        </div>
+                    </div>
+                `;
+                if (trendingContainer) trendingContainer.insertAdjacentHTML("beforeend", html);
+            });
+
+        } catch (err) {
+            console.error(err);
+        }
+    }
+
+    // ===== Events =====
+    searchBtn?.addEventListener('click', () => {
+        currentSearch = searchInput?.value?.trim() || '';
+        currentPage = 1;
+        fetchPostsForTruInsight(currentPage, currentSearch);
+    });
+
+    searchInput?.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+            currentSearch = searchInput?.value?.trim() || '';
+            currentPage = 1;
+            fetchPostsForTruInsight(currentPage, currentSearch);
+        }
+    });
+
+    // ===== Initial load =====
+    fetchPostsForTruInsight();
+    fetchTrendingPosts();
+});
+</script>
+
+<style scoped>
+
+    .blog-title-link {
+  text-decoration: none; /* alisin default underline */
+  color: inherit; /* gamitin ang default text color */
+}
+
+.blog-title-link:hover .blog-third-section-details-title {
+  text-decoration: underline; /* underline pag hover */
+  color:#0C81C1; /* blue ang text pag hover */
+}
+</style>
 
 @endsection

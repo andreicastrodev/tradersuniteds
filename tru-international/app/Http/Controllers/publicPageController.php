@@ -119,8 +119,18 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/rating-search', 'Rating Board - TradersUnited', "");
     }
-
-    
+    public function ratingCompanies()
+    {
+        return $this->ratingBoard('pages/rating-companies', 'Rating Board - TradersUnited', "");
+    }
+    public function reviewCompanies()
+    {
+        return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
+    }
+   public function blogPage()
+    {
+        return $this->ratingBoard('pages/blogIntegration', 'Review - Blog', "");
+    }
 
     // Show the rating view for a specific company
     public function ratingViewCompany($companyId)
@@ -139,10 +149,24 @@ class publicPageController extends Controller
     //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
     // }
     
-    // public function blog()
-    // {
-    //     return $this->getView('pages/maintenance', 'TradersUnited - Blog', '');
-    // }
+    public function blog2()
+    {
+        return $this->getView('pages/blog', 'TradersUnited - Blog', '');
+    }
+        public function blog3()
+    {
+        return $this->getView('pages/blog3', 'TradersUnited - Blog', '');
+    }
+public function blogCompanies($slug = null)
+{
+    return $this->getView(
+        'pages/blogCompanyArticles',
+        'TradersUnited - Blog Companies',
+        '',
+        compact('slug')
+    );
+}
+
 
     public function helpCenter()
     {

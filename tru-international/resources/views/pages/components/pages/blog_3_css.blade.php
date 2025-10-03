@@ -1,0 +1,438 @@
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .row {
+        margin: 0;
+    }
+
+    .main {
+        background: #fff;
+
+    }
+
+    body {
+        font-style: normal;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .text-whites {
+        color: #fff;
+    }
+
+    .read-more-btn {
+        background: linear-gradient(#555, #333);
+        border: 1px solid #222;
+        border-radius: 4px;
+        color: #fff;
+        padding: 11px 20px;
+        font-size: 14px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2),
+            0 1px 2px rgba(0, 0, 0, 0.5);
+        transition: background 0.3s ease;
+        text-decoration: none;
+    }
+
+    .read-more-btn:hover {
+        background: linear-gradient(#666, #444);
+         transform: scale(1.1);
+    }
+
+    /* FIRST SECTION */
+    .carousel-container {
+        
+        justify-content: center;
+        display: flex;
+        position: relative;
+        width: 99.9%;
+        height: auto;
+      padding-top:10px;
+      /* background-color: red; */
+            padding-bottom:100px;
+        /* max-width: 900px; */
+        overflow: hidden;
+    }
+
+    .carousel-track {
+        display: flex;
+        width: 100%;
+        transition: transform 0.6s ease;
+    }
+
+    .carousel-item {
+        width: 33.3%;
+        /* min-width: 200px; */
+        height: auto;
+        margin: 0px !important;
+        border-radius: 12px;
+        flex-shrink: 0;
+        transition: transform 0.4s, opacity 0.4s;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2rem;
+        color: #fff;
+        opacity: 0.4;
+        transform: scale(0.9);
+        transition: 0.7s;
+    }
+
+       
+    .card-title{
+        color: #000;
+    }
+    .text-primary{
+        color: #000 !important;
+    }
+    .text-blue{
+        color:#1368a6;
+    }
+
+    /* .carousel-item {
+        transform: scale(0.9);
+        opacity: 0.6;
+    } */
+
+    .carousel-item.active {
+        transform: scale(1);
+        opacity: 1;
+        /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2; */
+    }
+
+    .carousel-btn {
+
+        transform: translateY(-50%);
+        border:  2px solid #e7aa2d !important;
+        background: #FFF;
+        border: none;
+        padding: 12px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 18px;
+        color: #333;
+        font-size:30px;
+        height: 70px;
+        width:70px;
+    }
+
+    .btn-next-prev-wrap {
+        background-color: red;
+        height: 0px;
+        width: 100%;
+        display: flex;
+        justify-content: space-around;
+        position: absolute;
+    }
+    .card-article{
+    
+        /* padding:40px; */
+      
+    }
+    .line{
+        margin-top: 30px;
+            border-bottom: solid 1px gray;
+            width: 100%;
+    }
+    /* .carousel-btn.prev { left: -50px; }
+  .carousel-btn.next { right: -50px; } */
+   .pagination-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: sans-serif;
+    }
+
+    .page-number {
+      padding: 5px 10px;
+      cursor: pointer;
+      color: black;
+    }
+
+    .page-number.active {
+      font-weight: bold;
+      color: #d19a00;
+    }
+
+    .arrow {
+      font-size: 1.2rem;
+      cursor: pointer;
+      font-weight: bold;
+      color: black;
+    }
+
+    .view-all-btn {
+      margin-top: 20px;
+      background-color: #e7aa2d;
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 10px 30px;
+      cursor: pointer;
+      border-radius: 25px;
+      transition:0.2s;
+      border:solid 2px #e7aa2d;
+    }
+
+    .view-all-btn:hover {
+      background-color: #fff;
+   color: #e0aa00;
+    transform: scale(1.1);
+    }
+    .arrow{
+        font-weight: 600;
+    }
+
+    .sectiion-fourth-home-page{
+           display: flex;
+          justify-content: center;
+          align-items: center  ;
+        
+    }
+
+    .section-fourth {
+      padding: 40px;
+      background-color: #fff;
+          max-width: 1224px;
+       
+    }
+
+    .section-fourth .hl-section {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #fff;
+      border-radius: 12px;
+      gap:30px;
+    }
+
+    .section-fourth .hl-text-content {
+      max-width: 50%;
+    }
+
+    .section-fourth .hl-highlight {
+      color: #f4aa1c;
+      font-weight: bold;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    .section-fourth .hl-title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .section-fourth .hl-description {
+      font-size: 1rem;
+      color: #333;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+
+    .section-fourth .hl-btn-learn {
+      background-color: #e7aa2d;
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+        border:solid 2px #e7aa2d;
+        transition: 0.2s;
+    }
+
+    .section-fourth .hl-btn-learn:hover {
+       background-color: #fff;
+   color: #e0aa00;
+   transform: scale(1.1);
+    }
+
+    .section-fourth .hl-image-content img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    .section-fifth {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .section-fifth .title {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #0073b1; /* TRU blue-ish */
+      margin-bottom: 30px;
+    }
+
+    .section-fifth .news-container {
+      display: flex;
+      gap: 20px;
+      justify-content: space-between;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+
+    .section-fifth .news-card {
+      flex: 1 1 calc(33% - 20px);
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      cursor: pointer;
+    }
+
+    .section-fifth .news-image img {
+      width: 100%;
+      /* height: 160px; */
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .section-fifth .category {
+      color: #0073b1;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 5px;
+    }
+
+    .section-fifth .news-title {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 5px;
+      color: #000;
+    }
+
+    .section-fifth .news-meta {
+      font-size: 0.85rem;
+      color: #555;
+    }
+
+    .section-fifth .view-more-btn {
+      display: block;
+      margin: 0 auto;
+      background-color: #d19a00;
+      color: black;
+      font-weight: bold;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      cursor: pointer;
+      text-align: center;
+      max-width: 200px;
+    }
+
+    .section-fifth .view-more-btn:hover {
+      background-color: #e0aa00;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .section-fifth .news-card {
+        flex: 1 1 48%;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .section-fifth .news-card {
+        flex: 1 1 100%;
+      }
+    }
+     @media (max-width: 768px) {
+      .section-fourth .hl-section {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .section-fourth .hl-text-content,
+      .section-fourth .hl-image-content {
+        max-width: 100%;
+      }
+
+      .section-fourth .hl-text-content {
+        margin-bottom: 20px;
+      }
+    }
+    .blog-container-last {
+        border-radius: 0 0 48px 48px !important;
+        }
+/* 
+     .section-first-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+} */
+
+.section-first-img {
+  position: relative; /* para gumana yung absolute sa loob */
+  animation: zoomFadeIn 0.7s ease-out forwards;
+  transform: scale(1);
+  opacity: 0;
+  overflow: hidden;
+  width: 50%;
+   display: flex;
+  justify-content: center;
+  align-items: center;
+      height: 70vh;
+  
+}
+
+/* yung unang div sa loob gagawin nating overlay */
+.section-first-img > div {
+  position: absolute; 
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 13%, rgba(0, 0, 0, 1) 100%);
+  z-index: 2;
+  pointer-events: none; /* para clickable pa rin image */
+}
+
+.section-first-img img {
+       
+   width: 100%;
+  height: 100%;
+  object-fit: cover;       /* i-fill yung container */
+  object-position: center;
+}
+
+@keyframes zoomFadeIn {
+  to {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+}
+
+.section-first-details {
+  animation: slideFadeIn 0.7s ease-out forwards;
+  transform: translateX(100px); /* start from right */
+  opacity: 0;
+  width: 50%;
+}
+
+@keyframes slideFadeIn {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.fadeon {
+  opacity: 1;
+  transition: opacity 0.5s ease-in;
+  padding:20px;
+}
+
+.fadeof {
+  opacity: 0;
+    padding:20px;
+  transition: opacity 0.5s ease-out;
+}
+
+</style>
