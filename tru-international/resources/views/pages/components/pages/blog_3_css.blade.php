@@ -361,4 +361,78 @@
         margin-bottom: 20px;
       }
     }
+    .blog-container-last {
+        border-radius: 0 0 48px 48px !important;
+        }
+/* 
+     .section-first-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  overflow: hidden;
+} */
+
+.section-first-img {
+  position: relative; /* para gumana yung absolute sa loob */
+  animation: zoomFadeIn 0.7s ease-out forwards;
+  transform: scale(1);
+  opacity: 0;
+  overflow: hidden;
+  width: 50%;
+   display: flex;
+  justify-content: center;
+  align-items: center;
+      height: 70vh;
+  
+}
+
+/* yung unang div sa loob gagawin nating overlay */
+.section-first-img > div {
+  position: absolute; 
+  inset: 0; /* top:0; right:0; bottom:0; left:0 */
+    background: radial-gradient(circle, rgba(0, 0, 0, 0) 13%, rgba(0, 0, 0, 1) 100%);
+  z-index: 2;
+  pointer-events: none; /* para clickable pa rin image */
+}
+
+.section-first-img img {
+       
+   width: 100%;
+  height: 100%;
+  object-fit: cover;       /* i-fill yung container */
+  object-position: center;
+}
+
+@keyframes zoomFadeIn {
+  to {
+    transform: scale(0.9);
+    opacity: 1;
+  }
+}
+
+.section-first-details {
+  animation: slideFadeIn 0.7s ease-out forwards;
+  transform: translateX(100px); /* start from right */
+  opacity: 0;
+  width: 50%;
+}
+
+@keyframes slideFadeIn {
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+.fadeon {
+  opacity: 1;
+  transition: opacity 0.5s ease-in;
+  padding:20px;
+}
+
+.fadeof {
+  opacity: 0;
+    padding:20px;
+  transition: opacity 0.5s ease-out;
+}
+
 </style>

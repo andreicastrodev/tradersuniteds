@@ -8,26 +8,26 @@
   <section class="blog-container " style="background-color:#000000; ">
     <div class="home-page ">
       <div class="" style=" height:80px;"></div>
-      <div style="display:flex; width:100%; ">
+      <div style="display:flex; width:100%; " class="fadeon"> 
+        <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
         <!-- Left Side: Image -->
-        <div class="">
-          <img
-            src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-            alt="TED Talk" class="img-fluid w-100 rounded shadow">
+        <div class="section-first-img">
+          <div style="background-color:transparent;">  </div>
+          <img 
+            src=""
+            alt="TED Talk" class="">
         </div>
 
         <!-- Right Side: Text -->
-        <div class=" text-whites  p-4">
-          <p class="text-uppercase small mb-1">News</p>
-          <h1 class="fw-bold">Dare to discover: The talks of TED@BCG 2024</h1><br>
-          <p class="fst-italic small">By Brian Greene, Maria Ladias and Oliver Friedman on Sep 20, 2024</p><br>
+        <div class=" text-whites section-first-details  p-4">
+          <p class="text-uppercase small mb-1"></p>
+          <h1 class="fw-bold"></h1><br>
+          <p class="fst-italic small"></p><br>
           <p>
-            We can discover new ideas to design the world we want — if we dare to push through boundaries.
-            In a day of talks and performances, 15 speakers explored precisely how we can break through entrenched
-            obstacles in order to invent and innovate a bold future.
+         
           </p>
           <div class="mt-5">
-            <a href="#" class="read-more-btn">Read more</a>
+     
           </div>
         </div>
 
@@ -142,6 +142,7 @@
         <h2 class="fw-bold mb-4" style="color:#E6A400;">Trending Topics</h2>
 
         <!-- Grid Row -->
+        <div style="background-color:red;"> </div>
         <div class="row g-5">
 
           <!-- Card 1 -->
@@ -495,7 +496,7 @@
 
 
 
-  <section class="blog-container pt-3 " style="background-color:#fff; ">
+  <section class="blog-container blog-container-last pt-3 " style="background-color:#fff; ">
     <div class="sectiion-fourth-home-page">
 
       <div class="section-fifth">
@@ -542,99 +543,149 @@
     </div>
   </section>
   <script>
-    document.addEventListener("DOMContentLoaded", () => {
-      const track = document.querySelector(".carousel-track");
-      const prevBtn = document.querySelector(".carousel-btn.prev");
-      const nextBtn = document.querySelector(".carousel-btn.next");
+  document.addEventListener("DOMContentLoaded", async () => {
+    const blogContainer = document.querySelector(".fadeon");
+    const track = document.querySelector(".carousel-track");
+    const prevBtn = document.querySelector(".carousel-btn.prev");
+    const nextBtn = document.querySelector(".carousel-btn.next");
 
-      const baseItems = Array.from(track.children);
-      const visibleItems = 3;
-      let index = 0;
-      let totalItems = baseItems.length;
+const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
-      const itemWidth = baseItems[0].offsetWidth;
+    let posts = [];
+    let currentIndex = 0;
 
-      // function updateCarousel() {
-      //   track.style.transition = "transform 0.6s ease";
-      //   track.style.transform = `translateX(-${index * itemWidth}px)`;
-      // }
-      //no-active
+    // ===== BLOG SLIDER (Fade in/out) =====
+    function renderPost(post) {
+      const title = post.title.rendered;
+      const excerpt = post.excerpt.rendered;
+      const link = post.link;
+        const slug = post.slug;
+      const date = new Date(post.date).toLocaleDateString("en-US", {
+        year: "numeric", month: "short", day: "numeric"
+      });
 
-      function updateCarousel() {
-        track.style.transition = "transform 0.6s ease";
-        track.style.transform = `translateX(-${index * itemWidth}px)`;
+      const author = post._embedded.author?.[0]?.name ?? "Unknown";
+      const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
 
-        // Remove existing active classes
-        Array.from(track.children).forEach(item => item.classList.remove("active"));
+      return `
+        <div class="section-first-img" >
+         <div style="background-color:transparent;"></div>
+          <img  src="${image}" alt="${title}" />
+        </div>
+        <div class="text-whites section-first-details p-4">
+          <p class="text-uppercase small mb-1">News</p>
+          <h1 class="fw-bold">${title}</h1><br>
+          <p class="fst-italic small">By ${author} on ${date}</p><br>
+          <p>${excerpt}</p>
+          <div class="mt-5">
+            <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
+          </div>
+        </div>
+      `;
+    }
 
-        // Hanapin yung center index
-        const centerIndex = index + Math.floor(visibleItems / 2);
-
-        // Lagyan ng active yung nasa gitna
-        if (track.children[centerIndex]) {
-          track.children[centerIndex].classList.add("active");
+    async function loadPosts() {
+      try {
+        const response = await fetch(url);
+        posts = await response.json();
+        if (posts.length) {
+          showPost(currentIndex);
+          setInterval(() => {
+            currentIndex = (currentIndex + 1) % posts.length;
+            showPost(currentIndex);
+          }, 7000);
         }
+      } catch (err) {
+        console.error("Error loading posts:", err);
+        blogContainer.innerHTML = "<p style='color:white;'>Failed to load latest news.</p>";
       }
-      //width active
+    }
 
-      function nextSlide() {
-        index++;
+    function showPost(index) {
+      blogContainer.classList.remove("fadeon");
+      blogContainer.classList.add("fadeof");
 
-        if (index > totalItems - visibleItems) {
-          appendCycle();
-        }
+      setTimeout(() => {
+        blogContainer.innerHTML = renderPost(posts[index]);
+        blogContainer.classList.remove("fadeof");
+        blogContainer.classList.add("fadeon");
+      }, 500);
+    }
+
+    // ===== CAROUSEL =====
+    const baseItems = Array.from(track.children);
+    const visibleItems = 3;
+    let index = 0;
+    let totalItems = baseItems.length;
+    const itemWidth = baseItems[0].offsetWidth;
+
+    function updateCarousel() {
+      track.style.transition = "transform 0.6s ease";
+      track.style.transform = `translateX(-${index * itemWidth}px)`;
+
+      Array.from(track.children).forEach(item => item.classList.remove("active"));
+      const centerIndex = index + Math.floor(visibleItems / 2);
+      if (track.children[centerIndex]) {
+        track.children[centerIndex].classList.add("active");
+      }
+    }
+
+    function nextSlide() {
+      index++;
+      if (index > totalItems - visibleItems) {
+        appendCycle();
+      }
+      updateCarousel();
+    }
+
+    function prevSlide() {
+      if (index > 0) {
+        index--;
         updateCarousel();
       }
+    }
 
-      function prevSlide() {
-        if (index > 0) {
-          index--;
-          updateCarousel();
-        }
+    function appendCycle() {
+      baseItems.forEach(item => {
+        const clone = item.cloneNode(true);
+        track.appendChild(clone);
+      });
+      totalItems += baseItems.length;
+    }
 
-      }
+    let autoPlay = setInterval(nextSlide, 5000);
+    function resetAutoplay() {
+      clearInterval(autoPlay);
+      autoPlay = setInterval(nextSlide, 5000);
+    }
 
-      function appendCycle() {
-        baseItems.forEach(item => {
-          const clone = item.cloneNode(true);
-          track.appendChild(clone);
-        });
-        totalItems += baseItems.length;
-      }
+    nextBtn.addEventListener("click", () => {
+      nextSlide();
+      resetAutoplay();
+    });
+    prevBtn.addEventListener("click", () => {
+      prevSlide();
+      resetAutoplay();
+    });
 
-      let autoPlay = setInterval(nextSlide, 5000);
-      function resetAutoplay() {
-        clearInterval(autoPlay);
-        autoPlay = setInterval(nextSlide, 5000);
-      }
-
-
-      nextBtn.addEventListener("click", () => {
+    let startX = 0;
+    track.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+    track.addEventListener("touchend", e => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) {
         nextSlide();
         resetAutoplay();
-      });
-      prevBtn.addEventListener("click", () => {
+      } else if (endX - startX > 50) {
         prevSlide();
         resetAutoplay();
-      });
-
-
-      let startX = 0;
-      track.addEventListener("touchstart", e => startX = e.touches[0].clientX);
-      track.addEventListener("touchend", e => {
-        let endX = e.changedTouches[0].clientX;
-        if (startX - endX > 50) {
-          nextSlide();
-          resetAutoplay();
-        } else if (endX - startX > 50) {
-          prevSlide();
-          resetAutoplay();
-        }
-      });
-
-      updateCarousel();
+      }
     });
-  </script>
+
+    updateCarousel();
+    loadPosts();
+  });
+</script>
+
 
 
 @endsection
