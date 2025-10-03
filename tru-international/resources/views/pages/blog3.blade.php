@@ -51,7 +51,8 @@
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Jubilee-Metals-Share-Price-Is-It-a-Good-Buy-Today-and-in-the-Future.webp"
+                <img
+                  src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Jubilee-Metals-Share-Price-Is-It-a-Good-Buy-Today-and-in-the-Future.webp"
                   class="card-img-top" alt="Header Image">
                 <!-- Card Body -->
                 <div class="card-body">
@@ -62,7 +63,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="carousel-item" style="">
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
@@ -363,7 +364,7 @@
             <div class="line"></div>
           </div>
 
-<div class="col-md-6 card-article">
+          <div class="col-md-6 card-article">
             <div class="card border-0">
               <div style=" display: flex; flex-direction: row-reverse ">
                 <div style="width:40%">
@@ -395,7 +396,8 @@
               </div>
             </div>
             <div class="line"></div>
-          </div><div class="col-md-6 card-article">
+          </div>
+          <div class="col-md-6 card-article">
             <div class="card border-0">
               <div style=" display: flex; flex-direction: row-reverse ">
                 <div style="width:40%">
@@ -431,9 +433,59 @@
 
         </div>
       </div>
+      <div class="d-flex flex-column w-100 align-items-center justify-content-center mt-4">
+        <div class="pagination-container">
+          <div class="arrow"><svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
+              class="bi bi-chevron-left" viewBox="0 0 16 16">
+              <path fill-rule="evenodd"
+                d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+            </svg></div>
+          <div class="page-number active">1</div>
+          <div class="page-number">2</div>
+          <div class="page-number">3</div>
+          <div class="page-number">4</div>
+          <div class="page-number">5</div>
+          <div class="page-number">. . .</div>
+
+          <div class="page-number">100</div>
+          <div class="arrow">
+
+            <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class="bi bi-chevron-right"
+              viewBox="0 0 16 16">
+              <path fill-rule="evenodd"
+                d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+            </svg>
+          </div>
+        </div>
+        <div class="w-20">
+          <button class="view-all-btn">View all</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
 
 
+<section class="blog-container pt-3 " style="background-color:#fff; ">
+    <div class="sectiion-fourth-home-page">
+      <div class="section-fourth">
+    <div class="hl-section">
+      <div class="hl-text-content">
+        <div class="hl-highlight">Learning is Earning</div>
+        <div class="hl-title">The ultimate guide to holiday campaign planning</div>
+        <div class="hl-description">
+          Looking forward to the holiday season? We are too! And now is the perfect time to get started on holiday prep for your small business.
+          Not sure where to start on your planning? No worries, we’re here to help you kick off your holiday prep the right way. From planning your social content calendars to [...]
+        </div>
+        <button class="hl-btn-learn">Learn More</button>
+      </div>
+
+      <div class="hl-image-content">
+        <img src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg" alt="Holiday Planning">
+      
+      </div>
+    </div>
+  </div>
     </div>
   </section>
   <script>
@@ -442,7 +494,7 @@
       const prevBtn = document.querySelector(".carousel-btn.prev");
       const nextBtn = document.querySelector(".carousel-btn.next");
 
-      const baseItems = Array.from(track.children); 
+      const baseItems = Array.from(track.children);
       const visibleItems = 3;
       let index = 0;
       let totalItems = baseItems.length;
@@ -503,7 +555,7 @@
         autoPlay = setInterval(nextSlide, 5000);
       }
 
-  
+
       nextBtn.addEventListener("click", () => {
         nextSlide();
         resetAutoplay();
