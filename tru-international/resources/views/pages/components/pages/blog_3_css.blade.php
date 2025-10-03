@@ -66,7 +66,7 @@
     }
 
     .carousel-item {
-        width: 33.3%;
+        width: 33.4%;
         /* min-width: 200px; */
         height: auto;
         margin: 0px !important;
@@ -78,7 +78,12 @@
         align-items: center;
         font-size: 2rem;
         color: #fff;
+        opacity: 0.4;
+        transform: scale(0.9);
+        transition: 0.7s;
     }
+
+       
     .card-title{
         color: #000;
     }
@@ -95,10 +100,10 @@
     } */
 
     .carousel-item.active {
-        transform: scale(1.1);
+        transform: scale(1);
         opacity: 1;
-        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
-        z-index: 2;
+        /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        z-index: 2; */
     }
 
     .carousel-btn {

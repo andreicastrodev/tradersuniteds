@@ -51,7 +51,7 @@
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
+                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Jubilee-Metals-Share-Price-Is-It-a-Good-Buy-Today-and-in-the-Future.webp"
                   class="card-img-top" alt="Header Image">
                 <!-- Card Body -->
                 <div class="card-body">
@@ -62,32 +62,12 @@
               </div>
             </div>
           </div>
-          <!-- <div class="carousel-item" style="background:blue;">2</div>
-              <div class="carousel-item" style="background:green;">3</div>
-              <div class="carousel-item" style="background:orange;">4</div>
-              <div class="carousel-item" style="background:purple;">5</div>
-              <div class="carousel-item" style="background:pink;">6</div> -->
-
+          
           <div class="carousel-item" style="">
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
-                  class="card-img-top" alt="Header Image">
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">Trust and safety</h6>
-                  <h5 class="card-title fw-bold">Updates to LinkedIn's Terms of Service</h5>
-                  <p class="text-muted small mb-0">Blake Lawit &nbsp; | &nbsp; Sep 18, 2024</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
+                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Italtile-Banner-Cover.webp"
                   class="card-img-top" alt="Header Image">
                 <!-- Card Body -->
                 <div class="card-body">
@@ -117,7 +97,7 @@
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
+                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Telkom-shares-today.webp"
                   class="card-img-top" alt="Header Image">
                 <!-- Card Body -->
                 <div class="card-body">
@@ -132,22 +112,7 @@
             <div class="container my-5" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
-                  class="card-img-top" alt="Header Image">
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">Trust and safety</h6>
-                  <h5 class="card-title fw-bold">Updates to LinkedIn's Terms of Service</h5>
-                  <p class="text-muted small mb-0">Blake Lawit &nbsp; | &nbsp; Sep 18, 2024</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
+                <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
                   class="card-img-top" alt="Header Image">
                 <!-- Card Body -->
                 <div class="card-body">
@@ -484,10 +449,28 @@
 
       const itemWidth = baseItems[0].offsetWidth;
 
+      // function updateCarousel() {
+      //   track.style.transition = "transform 0.6s ease";
+      //   track.style.transform = `translateX(-${index * itemWidth}px)`;
+      // }
+      //no-active
+
       function updateCarousel() {
         track.style.transition = "transform 0.6s ease";
         track.style.transform = `translateX(-${index * itemWidth}px)`;
+
+        // Remove existing active classes
+        Array.from(track.children).forEach(item => item.classList.remove("active"));
+
+        // Hanapin yung center index
+        const centerIndex = index + Math.floor(visibleItems / 2);
+
+        // Lagyan ng active yung nasa gitna
+        if (track.children[centerIndex]) {
+          track.children[centerIndex].classList.add("active");
+        }
       }
+      //width active
 
       function nextSlide() {
         index++;
