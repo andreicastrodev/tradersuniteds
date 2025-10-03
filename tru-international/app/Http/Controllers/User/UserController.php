@@ -92,7 +92,7 @@ class UserController extends Controller
         try {
 
             $response = Http::withHeaders([
-                'Authorization' => 'Token oNc3JUjg3jVtWysNbNEaSYeU'
+                'Authorization' => 'Token KMn36NzW8CcdThmcdkv5YCeLRyN2WFDX'
             ])->post('https://app.circle.so/api/v1/community_members', [
                 'email' => $email,
                 'community_id' => 133125,
@@ -173,7 +173,10 @@ class UserController extends Controller
 
                 $community_url = "https://communitrade.tradersunited.org/internal_api/profiles/$public_id?page_name=profile_view";
 
-                $cookies = '_circle_session=wBEs11CrNgw6AcLoLBDzXg7aLk9qclPhIL5Lni65%2F7NoHUGZh6XV24kkHfs8NA45ZUwQ2w5xriDwKWtmmLXmL%2BxcrUZbFui3Pp7xrS%2BiiHvoPUKVxXNTSuKhz9L4Cl6%2Fnu1ws3wQzTVOIuu0YqoBEnocliaA6VYydoYAFdDmAPfghe8qbwbOApBNIeypAQ%2BOwo9N2%2FE1VYgDVryfzHT%2F5Z5my9qDqQ3bmXdygW8mHicd5yL8pHF8G18u5%2BO2UYGIHPwXjhbZ%2BbbfsqOuDFp4Qb3GbRJuHBU9cxdVz56gVQ%3D%3D--j9YQeFpd7revrMHP--%2FzTmVnvIXDyoKGD5kzU3sQ%3D%3D; ahoy_visit=a8d00759-c916-4e68-bf47-cadcf0d85105; ahoy_visitor=e7449705-2054-48b0-adf6-5b6102133c28; cookies_enabled=true; skip_confirmed_password=kAqJ6uZ0Ve72foAOxJlQPK4MXytB9c%2B3oLuj351IoNZUHlvT9gViyPRc1Fg4tLGLcMQ2dAff3Av%2FMkUnmXdju9TH3Cuss3hU7BuPl8Yf%2Bg1EpYo%3D--jzWvKGBDVIWxRFTn--S0oQKYrAZ0BLe9c9eAepoQ%3D%3D; user_session_identifier=Ng8xMm4eYL76DNclXsFAYvJhxQ25pJrmN0mm5S%2F2%2Frhq6OqIasP8xvnhON7XvPurlNfCHQX5pr8hfyli8Ue5e12AR1zT3JzTGsi4e%2B9nffjBxn8uRqwPG7lRvl%2B6lO0VHkHFotT0f%2FRgVqWsTfU4Pb9tdwGMWLx20ckOhpFLST05OxH68h2ukoE36475rkzTbCSXxqC5RzOrSmYxYPJCpcW8GbcG3hZ8%2BS2Xn9oJqsT5warX8rKxY76aS0aJHyC%2BOtNha7mi4XnQMeLNdw%3D%3D--QGam0mjefC5XgyL2--ssn1ebe6sbepIej0XGLF1A%3D%3D';
+                $cookies = '_circle_session=fERLG6aG7o7ZdC1XrBHs66Yasj3soGw8ZjOGM6JR19SiG0YNPSo2ZrochuquFxBDlI1AS1zsOwbRqrSHAKXhv4cjW6sfhxUoAZUzZ4IGqUAshdedlK05CiuF62imUGcsmH0VyEh8GyoS%2F1RtmaT5Sku9p3IluEu07TdgC5eiX7H3YsGU0QD2VPj7fc6qVCcQrsJdr8OO%2BWZNgSy6pqwsjIjO70EtiO0lWOjfGI0JxjHEaxI%2FFbJIT2hQBo%2BXfwcxQK9xhHI7GJbX8pIMnVjtUEeL9kK2mwSHGg0pWtoXRT4eJcaDd83ZwBv2UtRZHXbEQtXKg7cmo5iYcHOkTQToai%2FTcg%3D%3D--p0qr%2F7uSrTLciuPl--VaqN%2FuHu2eSMIAoHwG1%2Flw%3D%3D;ahoy_visit=fd262988-a89c-4e15-a7e0-20cf303e194c;ahoy_visitor=70a84a88-2990-4a79-9189-b8e6b4d9b0bf; 
+                    cookies_enabled=true; 
+                    skip_confirmed_password=7uPcmDnJJ8MzNb52mdLCEqtZUpYvthdM1quvPF%2F3xVmPb4OYTGTEsQn0Ec%2Fxd4wkzqyQOYGUfj4kNspT4P%2BeEq7Iewla2TFd5o40lpeo6ZHYSrg%3D--3ETYwBbW0uzdbokO--ildGSJE7cAPfL3s0GMr9Yw%3D%3D; 
+                    user_session_identifier=LTMdD8WIHmadYpkafDod244iNjwK%2BNm6Yghlrpka89X7N9zsYT5Hkyuz34o%2F6y7rdRwg1GinMOFUZ8xurNBPeG7fE%2Bi09RAOsvfrWG7RG4y4WBTAIhgAaR3oCo2OC3DsnzDBe4W7fBiOm%2FpNMlpw%2BqUAmgQ63A4JyIIv4DfPQgyPtYhG0YScymMdBZenMEMA3jq3JkEHkkB6pWukQm8YDduEZ8uMeo9OWT%2F8bGnToPh7pFOPQGZIn8RwoM55N29W4m4EKpBBrv%2FSu%2B5kZA%3D%3D--EFY8y450frKwHAWA--xZxJTvmJCQ8xSMQY%2FVsRkg%3D%3D';
 
                 $response = Http::withHeaders([
                     'Cookie' => $cookies,
