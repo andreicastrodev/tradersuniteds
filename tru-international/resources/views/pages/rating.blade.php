@@ -670,7 +670,7 @@
                                             <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || 'N/A'}</span>
                                         </div>
                                     </div>
-                                     <div class="p1 d-flex gap-1" >
+                                     <div class="m-rating-companies-wrap d-flex gap-1" >
                                     <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
                                     <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
                                     </div>

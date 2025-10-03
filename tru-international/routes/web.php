@@ -44,10 +44,14 @@ Route::get('/partnership-program', [publicPageController::class, 'partnershipPro
 Route::get('/alliance', [publicPageController::class, 'trualliance']);
 Route::get('/contact-us', [publicPageController::class, 'contact']);
 Route::get('/rating-board', [publicPageController::class, 'rating']);
+
+
 Route::get('/rating-board/companies', [publicPageController::class, 'ratingCompanies']);
 Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
-Route::get('/rating/c/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
+Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
     ->where('companyId', '.*');
+
+Route::get('/review/companies', [publicPageController::class, 'reviewCompanies']);
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
 Route::get('/documents', [publicPageController::class, 'documents']);
 Route::get('/cookie-policy', [publicPageController::class, 'cookiePolicy']);

@@ -2019,7 +2019,7 @@
             padding-top: 20px;
         }
 
-        .p1 {
+        .m-rating-companies-wrap {
             display: none !important;
         }
 
