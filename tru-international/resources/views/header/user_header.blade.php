@@ -498,7 +498,7 @@
                         <a class="nav-h11 dropdown-toggle active" data-bs-toggle="dropdown" aria-expanded="false" href="#">Resources</a>
                         <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-navs">
                             <li><a class="dropdown-item" href="/tradegeek/forex">TradeGeek</a></li>
-                            <li><a class="dropdown-item" href="https://blog.tradersunited.org/">Blog</a></li>
+                            <li><a class="dropdown-item" href="/blog">Blog</a></li>
                         </ul>
                     </li>
                 </ul>
@@ -704,7 +704,7 @@
                             <div class="nav-h11 fw-bold mb-2">Resources</div>
                             <div style="border-left: 1px solid #E6E7E7">
                                 <a class="nav-h11 mb-2 d-block ms-3" href="/tradegeek/forex">TradeGeek</a>
-                                <a class="nav-h11 mb-2 d-block ms-3" href="https://blog.tradersunited.org/">Blog</a>
+                                <a class="nav-h11 mb-2 d-block ms-3" href="/blog">Blog</a>
                             </div>
                         </li>
                     </ul>
