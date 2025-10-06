@@ -52,9 +52,8 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
     ->where('companyId', '.*');
 // Dynamic blog route
 Route::get('/blog/{slug}', [publicPageController::class, 'blogCompanies']);
-Route::get('/blog-V2', [publicPageController::class, 'blog3']);
+Route::get('/blog-v2', [publicPageController::class, 'blog3']);
 Route::get('/blog', [publicPageController::class, 'blog2']);
-Route::get('/blog2', [publicPageController::class, 'blogPage']);
 Route::get('/review/companies', [publicPageController::class, 'reviewCompanies']);
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
 Route::get('/documents', [publicPageController::class, 'documents']);
