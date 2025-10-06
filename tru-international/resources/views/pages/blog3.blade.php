@@ -36,7 +36,7 @@
   </section>
   <section style="background-color:#fff;">
     <div class="">
-      <div style="height:80px;">
+      <div style="height:50px;">
 
 
       </div>
@@ -144,7 +144,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -181,7 +181,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -218,7 +218,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -255,7 +255,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -292,7 +292,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -329,7 +329,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -363,7 +363,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -396,7 +396,7 @@
                     <small class="text-muted ">News</small>
                     <h5 class="fw-bold">
                       TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program supporting the next generation of innovators with $3M investment fromprogram supporting the
+                      program ...
                     </h5>
                     <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
                   </div>
@@ -550,7 +550,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   let currentIndex = 0;
 
    function renderPost(post) {
-      const title = post.title.rendered;
+        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
       const excerpt = post.excerpt.rendered;
       const link = post.link;
         const slug = post.slug;
@@ -622,7 +622,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     track.innerHTML = "";
     items.forEach(post => {
       const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
-      const title = post.title.rendered;
+       const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
       const slug = post.slug;
       const date = new Date(post.date).toLocaleDateString("en-US", {
         year: "numeric", month: "short", day: "numeric"
@@ -636,11 +636,11 @@ document.addEventListener("DOMContentLoaded", async () => {
           <div class="card shadow">
             <img src="${image}" class="card-img-top" alt="${title}">
             <div class="card-body">
-              <h6 class="text-primary mb-2">Trust and safety</h6>
+              <h6 class="text-primary-category mb-2">Trust and safety</h6>
               <h5 class="card-title fw-bold">
                 <a href="/blog/${slug}" target="_blank">${title}</a>
               </h5>
-              <p class="text-muted small mb-0">${author} &nbsp; | &nbsp; ${date}</p>
+              <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
             </div>
           </div>
         </div>`;

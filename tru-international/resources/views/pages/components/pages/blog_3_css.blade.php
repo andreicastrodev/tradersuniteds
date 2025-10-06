@@ -53,10 +53,6 @@
         position: relative;
         width: 99.9%;
         height: auto;
-      padding-top:10px;
-      /* background-color: red; */
-            padding-bottom:100px;
-        /* max-width: 900px; */
         overflow: hidden;
     }
 
@@ -453,5 +449,16 @@ a {
 a:hover {
   color: #1368a6;
   text-decoration: underline;
+}
+.paragraph-carousel-card{
+  font-size: 15px;
+  margin-top: 30px;
+}
+.paragraph-carousel-card b{
+  color: #000;
+}
+.text-primary-category{
+  color:#1368a6;
+  margin-bottom: 10px;
 }
 </style>
