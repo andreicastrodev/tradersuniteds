@@ -502,6 +502,7 @@ text-align: left;
       border-radius: 4px;
       overflow: hidden;
       max-width: 400px;
+      margin-top: 10px !important;
       margin: 20px auto;
       box-shadow: 0 0 6px rgba(0,0,0,0.1);
     }

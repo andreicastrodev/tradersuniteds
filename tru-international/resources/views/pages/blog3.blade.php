@@ -450,11 +450,12 @@
   </div>
 
   <!-- Fake Ad -->
+   <div style="display:flex; width: 100%; justify-content: center; align-items:center; color:#a4a4a4ff;">Advertisment</div>
       <div class="fake-ad">
         <div class="fake-ad-header">2025 Insight Matrix™</div>
         <div class="fake-ad-body">
           <div class="ad-badge">Ad</div>
-          <img src="https://via.placeholder.com/350x120/550000/ffffff?text=DATA+DEFENSE+SYSTEMS" alt="Fake Ad">
+          <img src="https://linkdood.com/wp-content/uploads/2024/11/cybercriminals-run-server-exploits-768x432.jpg" alt="Fake Ad">
           <h5>WE PROTECT FUTURE DATA</h5>
           <p>Prevent breaches. Safeguard innovation.</p>
           <button class="btn btn-light btn-sm">Learn More</button>
