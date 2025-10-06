@@ -64,6 +64,7 @@
         display: flex;
         width: 100%;
         transition: transform 0.6s ease;
+        align-items: flex-start;
     }
 
     .carousel-item {
@@ -443,5 +444,14 @@
  
   transition: opacity 0.5s ease-out;
 }
+a {
+  text-decoration: none;
+  color: inherit; /* para hindi agad maging blue */
+  transition: color 0.3s ease, text-decoration 0.3s ease;
+}
 
+a:hover {
+  color: #1368a6;
+  text-decoration: underline;
+}
 </style>

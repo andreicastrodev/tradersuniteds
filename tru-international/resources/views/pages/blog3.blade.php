@@ -7,7 +7,7 @@
 @section('content')
   <section class="blog-container " style="background-color:#000000; ">
     <div class="home-page ">
-      <div class="" style=" height:80px;"></div>
+      <!-- <div class="" style=" height:80px;"></div> -->
       <div style="display:flex; width:100%; " class="fadeon"> 
         <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
         <!-- Left Side: Image -->
@@ -40,29 +40,14 @@
 
 
       </div>
-      <div class="text-center my-4">
+      <div class="text-center">
         <h2 class="fw-bold text-blue ">TRU Insights</h2>
         <p class="text-muted">Your source for what is happening in the market.</p>
       </div>
       <div class="carousel-container" style="display:flex;flex-direction: column;">
 
         <div class="carousel-track">
-          <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <img
-                  src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Jubilee-Metals-Share-Price-Is-It-a-Good-Buy-Today-and-in-the-Future.webp"
-                  class="card-img-top" alt="Header Image">
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">Trust and safety</h6>
-                  <h5 class="card-title fw-bold">Updates to LinkedIn's Terms of Service</h5>
-                  <p class="text-muted small mb-0">Blake Lawit &nbsp; | &nbsp; Sep 18, 2024</p>
-                </div>
-              </div>
-            </div>
-          </div>
+          
 
           <div class="carousel-item" style="">
             <div class="container my-5" style="max-width: 700px;">
@@ -542,20 +527,29 @@
 
     </div>
   </section>
-  <script>
-  document.addEventListener("DOMContentLoaded", async () => {
-    const blogContainer = document.querySelector(".fadeon");
-    const track = document.querySelector(".carousel-track");
-    const prevBtn = document.querySelector(".carousel-btn.prev");
-    const nextBtn = document.querySelector(".carousel-btn.next");
+ <script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const blogContainer = document.querySelector(".fadeon");
+  const track = document.querySelector(".carousel-track");
+  const prevBtn = document.querySelector(".carousel-btn.prev");
+  const nextBtn = document.querySelector(".carousel-btn.next");
 
-const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+    // ====== HERO SECTION (3 featured posts) ======
+    const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+    const heroResponse = await fetch(heroUrl);
+    const heroPosts = await heroResponse.json();
 
-    let posts = [];
-    let currentIndex = 0;
+    // Kunin lahat ng featured post IDs (para ma-exclude)
+    const featuredPostIds = heroPosts.map(post => post.id);
 
-    // ===== BLOG SLIDER (Fade in/out) =====
-    function renderPost(post) {
+    // ====== RECENT ARTICLES (exclude featured) ======
+    const url2 = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+
+  let posts = [];       // Hero posts
+  let recentPosts = []; // Carousel posts
+  let currentIndex = 0;
+
+   function renderPost(post) {
       const title = post.title.rendered;
       const excerpt = post.excerpt.rendered;
       const link = post.link;
@@ -573,7 +567,8 @@ const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=
           <img  src="${image}" alt="${title}" />
         </div>
         <div class="text-whites section-first-details p-4">
-          <p class="text-uppercase small mb-1">News</p>
+      
+          <p class="text-uppercase small" style="margin-top:70px">News</p>
           <h1 class="fw-bold">${title}</h1><br>
           <p class="fst-italic small">By ${author} on ${date}</p><br>
           <p>${excerpt}</p>
@@ -584,44 +579,97 @@ const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=
       `;
     }
 
-    async function loadPosts() {
-      try {
-        const response = await fetch(url);
-        posts = await response.json();
-        if (posts.length) {
+  async function loadHeroPosts() {
+    try {
+      const response = await fetch(heroUrl);
+      posts = await response.json();
+
+      if (posts.length) {
+        showPost(currentIndex);
+        setInterval(() => {
+          currentIndex = (currentIndex + 1) % posts.length;
           showPost(currentIndex);
-          setInterval(() => {
-            currentIndex = (currentIndex + 1) % posts.length;
-            showPost(currentIndex);
-          }, 7000);
-        }
-      } catch (err) {
-        console.error("Error loading posts:", err);
-        blogContainer.innerHTML = "<p style='color:white;'>Failed to load latest news.</p>";
+        }, 7000);
       }
+    } catch (err) {
+      console.error("Error loading Hero posts:", err);
+      blogContainer.innerHTML = "<p style='color:white;'>Failed to load latest news.</p>";
     }
+  }
 
-    function showPost(index) {
-      blogContainer.classList.remove("fadeon");
-      blogContainer.classList.add("fadeof");
+  function showPost(index) {
+    blogContainer.classList.remove("fadeon");
+    blogContainer.classList.add("fadeof");
+    setTimeout(() => {
+      blogContainer.innerHTML = renderPost(posts[index]);
+      blogContainer.classList.remove("fadeof");
+      blogContainer.classList.add("fadeon");
+    }, 500);
+  }
 
-      setTimeout(() => {
-        blogContainer.innerHTML = renderPost(posts[index]);
-        blogContainer.classList.remove("fadeof");
-        blogContainer.classList.add("fadeon");
-      }, 500);
+  // ===== RECENT POSTS CAROUSEL =====
+  async function loadRecentPosts() {
+    try {
+      const response = await fetch(url2);
+      recentPosts = await response.json();
+      renderCarouselItems(recentPosts);
+    } catch (err) {
+      console.error("Error loading recent posts:", err);
     }
+  }
 
-    // ===== CAROUSEL =====
+  function renderCarouselItems(items) {
+    track.innerHTML = "";
+    items.forEach(post => {
+      const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
+      const title = post.title.rendered;
+      const slug = post.slug;
+      const date = new Date(post.date).toLocaleDateString("en-US", {
+        year: "numeric", month: "short", day: "numeric"
+      });
+      const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+
+      const itemDiv = document.createElement("div");
+      itemDiv.classList.add("carousel-item");
+      itemDiv.innerHTML = `
+        <div class="container my-5" style="max-width: 700px;">
+          <div class="card shadow">
+            <img src="${image}" class="card-img-top" alt="${title}">
+            <div class="card-body">
+              <h6 class="text-primary mb-2">Trust and safety</h6>
+              <h5 class="card-title fw-bold">
+                <a href="/blog/${slug}" target="_blank">${title}</a>
+              </h5>
+              <p class="text-muted small mb-0">${author} &nbsp; | &nbsp; ${date}</p>
+            </div>
+          </div>
+        </div>`;
+      track.appendChild(itemDiv);
+    });
+
+    initializeInfiniteCarousel();
+  }
+
+  // ===== INFINITE CAROUSEL LOGIC =====
+  function initializeInfiniteCarousel() {
     const baseItems = Array.from(track.children);
     const visibleItems = 3;
     let index = 0;
     let totalItems = baseItems.length;
     const itemWidth = baseItems[0].offsetWidth;
 
+    function appendCycle() {
+      baseItems.forEach(item => {
+        const clone = item.cloneNode(true);
+        track.appendChild(clone);
+      });
+      totalItems += baseItems.length;
+    }
+
     function updateCarousel() {
+      const width = track.children[0]?.offsetWidth || 0;
       track.style.transition = "transform 0.6s ease";
-      track.style.transform = `translateX(-${index * itemWidth}px)`;
+      track.style.transform = `translateX(-${index * width}px)`;
 
       Array.from(track.children).forEach(item => item.classList.remove("active"));
       const centerIndex = index + Math.floor(visibleItems / 2);
@@ -632,58 +680,44 @@ const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=
 
     function nextSlide() {
       index++;
-      if (index > totalItems - visibleItems) {
-        appendCycle();
-      }
+      if (index > totalItems - visibleItems) appendCycle();
       updateCarousel();
     }
 
     function prevSlide() {
-      if (index > 0) {
-        index--;
-        updateCarousel();
-      }
+      if (index > 0) index--;
+      updateCarousel();
     }
 
-    function appendCycle() {
-      baseItems.forEach(item => {
-        const clone = item.cloneNode(true);
-        track.appendChild(clone);
-      });
-      totalItems += baseItems.length;
-    }
-
+    // Auto-play
     let autoPlay = setInterval(nextSlide, 5000);
     function resetAutoplay() {
       clearInterval(autoPlay);
       autoPlay = setInterval(nextSlide, 5000);
     }
 
-    nextBtn.addEventListener("click", () => {
-      nextSlide();
-      resetAutoplay();
-    });
-    prevBtn.addEventListener("click", () => {
-      prevSlide();
-      resetAutoplay();
-    });
+    // Buttons
+    nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
+    prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
 
+    // Swipe support
     let startX = 0;
     track.addEventListener("touchstart", e => startX = e.touches[0].clientX);
     track.addEventListener("touchend", e => {
-      let endX = e.changedTouches[0].clientX;
-      if (startX - endX > 50) {
-        nextSlide();
-        resetAutoplay();
-      } else if (endX - startX > 50) {
-        prevSlide();
-        resetAutoplay();
-      }
+      const endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) { nextSlide(); resetAutoplay(); }
+      else if (endX - startX > 50) { prevSlide(); resetAutoplay(); }
     });
 
+    // Preload clones and init
+    appendCycle();
     updateCarousel();
-    loadPosts();
-  });
+  }
+
+  // ===== INITIAL LOAD =====
+  await loadHeroPosts();
+  await loadRecentPosts();
+});
 </script>
 
 
