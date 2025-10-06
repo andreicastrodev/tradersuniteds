@@ -45,6 +45,60 @@
          transform: scale(1.1);
     }
 
+
+    /* PAGINATION */
+
+
+.pagination-div {
+    width: 100%;
+    display: flex;
+}
+
+.disabled .page-link svg path{
+    fill: #414141;
+
+}
+.pagination {
+    --bs-pagination-disabled-color: none;
+    --bs-pagination-disabled-bg: none;
+    --bs-pagination-disabled-border-color: none;
+}
+
+.active>.page-link, .page-link.active {
+    border-radius: 6px !important;
+    background: #0C81C1 !important;
+}
+
+.page-link {
+    cursor: pointer;
+    color:  #414141;
+    background-color: #e9e9e98c;
+    /* font-family: "Articulat CF"; */
+    border: none;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 125%; /* 40px */
+    transition: 0.3s ease-in-out;
+    margin-left: 5px;
+    margin-right: 5px;
+}
+
+.page-link:hover {
+    border-radius: 6px !important;
+    color: #fff;
+    background: #414141;
+
+}
+
+.page-link:hover path {
+    fill: #863b3bff !important;
+
+}
+
+
+
+
     /* FIRST SECTION */
     .carousel-container {
         
@@ -90,6 +144,10 @@
     }
     .text-blue{
         color:#1368a6;
+      font-size: 48px;
+    }
+    .m44{
+      font-size: 24px;
     }
 
     /* .carousel-item {
@@ -168,7 +226,7 @@
     .view-all-btn {
       margin-top: 20px;
       background-color: #e7aa2d;
-      color: black;
+      color: #fff;
       font-weight: bold;
       border: none;
       padding: 10px 30px;
@@ -263,6 +321,7 @@
       max-width: 1024px;
       margin: 0 auto;
       padding: 20px;
+      padding-bottom: 80px;
     }
 
     .section-fifth .title {
@@ -579,6 +638,7 @@ text-align: left;
     }
     .fw-bold{
       padding-right: 10px;
+
     }
     .h773b{
       color:#000;

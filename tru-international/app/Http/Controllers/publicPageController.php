@@ -149,11 +149,11 @@ class publicPageController extends Controller
     //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
     // }
     
-    public function blog2()
-    {
-        return $this->getView('pages/blog', 'TradersUnited - Blog', '');
-    }
-        public function blog3()
+    // public function blog2()
+    // {
+    //     return $this->getView('pages/blog', 'TradersUnited - Blog', '');
+    // }
+        public function blog()
     {
         return $this->getView('pages/blog3', 'TradersUnited - Blog', '');
     }
