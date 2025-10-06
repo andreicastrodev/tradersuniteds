@@ -197,7 +197,9 @@
     .section-fourth {
       padding: 40px;
       background-color: #fff;
-          max-width: 1224px;
+          max-width: 1024px;
+          border-radius: 20px;
+          border:2px solid #dcdcdcff;
        
     }
 
@@ -258,7 +260,7 @@
       border-radius: 12px;
     }
     .section-fifth {
-      max-width: 1200px;
+      max-width: 1024px;
       margin: 0 auto;
       padding: 20px;
     }
@@ -461,4 +463,124 @@ a:hover {
   color:#1368a6;
   margin-bottom: 10px;
 }
+ .follow-section {
+      text-align: center;
+      margin-bottom: 50px;
+      display:flex;
+      flex-direction: column;
+      align-items: flex-start;
+       margin-left: 18px;
+  
+text-align: left;
+
+    }
+    .followad-sline{ margin-top: 20px;
+            border-bottom: 2px solid #afadadff;
+       width: 90%;
+    }
+    .h677{
+      font-size: 30px;
+      margin-left: 10px;
+          font-weight: 100;
+    }
+
+
+    .follow-icons a {
+      display: inline-block;
+      margin: 0 8px;
+      color: #333;
+      font-size: 20px;
+      transition: color 0.3s;
+    }
+
+    .follow-icons a:hover {
+      color: #e62b1e; /* red hover */
+    }
+
+    .fake-ad {
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      overflow: hidden;
+      max-width: 400px;
+      margin: 20px auto;
+      box-shadow: 0 0 6px rgba(0,0,0,0.1);
+    }
+
+    .fake-ad-header {
+      background: #fafafa;
+      padding: 10px;
+      font-weight: bold;
+      color: #333;
+      font-size: 1rem;
+    }
+
+    .fake-ad-body {
+      background: linear-gradient(135deg, #1a1a1a, #400000);
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .fake-ad-body h5 {
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 5px;
+    }
+
+    .fake-ad-body p {
+      color: #f8d7da;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .fake-ad-body img {
+      max-width: 100%;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .ad-badge {
+      position: absolute;
+      top: 5px;
+      right: 8px;
+      background: #eee;
+      color: #555;
+      font-size: 0.7rem;
+      padding: 2px 5px;
+      border-radius: 3px;
+    }
+
+    .newsletter {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    .newsletter button {
+      background-color: #e62b1e;
+      color: #fff;
+      border: none;
+      padding: 6px 16px;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      transition: 0.3s;
+    }
+
+    .newsletter button:hover {
+      background-color: #c92214;
+    }
+    .text-muted{
+      letter-spacing: 0.5px;
+
+    }
+    .text-secondary{
+      margin-bottom: 30px !important;
+    }
+    .fw-bold{
+      padding-right: 10px;
+    }
+    .h773b{
+      color:#000;
+      font-weight: 600;
+    }
 </style>
