@@ -532,7 +532,7 @@
 
 
 
-  <section class="blog-container  blog-container -last pt-3 " style="background-color:#fff; ">
+  <section class="blog-container  blog-container -last pt-3 blog-container-last " style="background-color:#fff; ">
     <div class="sectiion-fourth-home-page">
 
       <div class="section-fifth">
