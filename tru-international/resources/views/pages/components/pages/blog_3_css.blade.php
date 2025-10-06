@@ -374,9 +374,7 @@
 
 .section-first-img {
   position: relative; /* para gumana yung absolute sa loob */
-  animation: zoomFadeIn 0.7s ease-out forwards;
-  transform: scale(1);
-  opacity: 0;
+
   overflow: hidden;
   width: 50%;
    display: flex;
@@ -396,23 +394,34 @@
 }
 
 .section-first-img img {
-       
-   width: 100%;
+  width: 100%;
   height: 100%;
-  object-fit: cover;       /* i-fill yung container */
+  object-fit: cover;
   object-position: center;
-}
 
-@keyframes zoomFadeIn {
-  to {
-    transform: scale(0.9);
+  /* una fade-in, tapos zoom */
+  animation: fadeZoom 9s ease-out forwards;
+  transform: scale(1.1);
+  opacity: 0;
+}
+@keyframes fadeZoom {
+  0% {
+    opacity: 0;
+    transform: scale(1.2);
+  }
+  8% {
     opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.1); 
   }
 }
 
 .section-first-details {
   animation: slideFadeIn 0.7s ease-out forwards;
-  transform: translateX(100px); /* start from right */
+  transform: translateX(100px);
   opacity: 0;
   width: 50%;
 }
@@ -426,12 +435,12 @@
 .fadeon {
   opacity: 1;
   transition: opacity 0.5s ease-in;
-  padding:20px;
+
 }
 
 .fadeof {
   opacity: 0;
-    padding:20px;
+ 
   transition: opacity 0.5s ease-out;
 }
 
