@@ -7,8 +7,8 @@
 
 @section('content')
   <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
-  <section class="blog-container  " style="background-color:#000000; ">
-    <div class="home-page ">
+  <section class="blog-container  " style="background-color:#fff; ">
+    <div class="home-page " style="background-color:#000000;    border-radius: 0 0 48px 48px !important; overflow:hidden;">
       <!-- <div class="" style=" height:80px;"></div> -->
       <div style="display:flex; width:100%; " class="fadeon">
         <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
@@ -128,10 +128,12 @@
 
         <!-- Grid Row -->
 
-        <div class="row g-5" style=" width:70%;">
-          <h2 class="fw-bold" style="color:#E6A400;">Trending Topics</h2>
+        <div class=" g-5" style=" width:70%;">
+          <h2 class="fw-bold" style="color:#E6A400; padding: 22px;">Trending Topics</h2>
 
- <div class="more-articles"></div>
+ <div class="more-articles">
+
+ </div>
 
 
 
@@ -166,7 +168,7 @@
           </div>
 
           <!-- Fake Ad -->
-          <div style="display:flex; width: 100%; justify-content: center; align-items:center; color:#a4a4a4ff;">
+          <div style="display:flex; width: 90%; justify-content: center; align-items:center; color:#a4a4a4ff;">
             Advertisment</div>
           <div class="fake-ad">
             <div class="fake-ad-header">2025 Insight Matrix™</div>

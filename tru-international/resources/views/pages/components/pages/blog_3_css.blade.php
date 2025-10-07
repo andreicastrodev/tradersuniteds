@@ -147,7 +147,7 @@
       font-size: 48px;
     }
     .m44{
-      font-size: 24px;
+      font-size: 18px;
     }
 
     /* .carousel-item {
@@ -468,7 +468,7 @@
 
 .section-first-img {
   position: relative; /* para gumana yung absolute sa loob */
-
+ border-radius: 0 0 48px 48px !important;
   overflow: hidden;
   width: 50%;
    display: flex;
@@ -564,7 +564,7 @@ a:hover {
       display:flex;
       flex-direction: column;
       align-items: flex-start;
-       margin-left: 18px;
+     
   
 text-align: left;
 
@@ -596,9 +596,10 @@ text-align: left;
       border: 1px solid #ddd;
       border-radius: 4px;
       overflow: hidden;
-      max-width: 400px;
+      /* max-width: 400px; */
       margin-top: 10px !important;
-      margin: 20px auto;
+      /* margin: 20px auto; */
+      width: 90%;
       box-shadow: 0 0 6px rgba(0,0,0,0.1);
     }
 
