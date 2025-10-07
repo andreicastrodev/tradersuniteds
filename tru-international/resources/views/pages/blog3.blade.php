@@ -483,39 +483,67 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function renderMoreArticles(posts) {
-    moreArticlesContainer.innerHTML = "";
-    posts.forEach(post => {
-      const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-      const excerpt = post.excerpt.rendered;
-          const link = post.link;
-      const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-      const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-      const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
+  moreArticlesContainer.innerHTML = "";
+  posts.forEach((post, index) => {
+    // === INSERT AD ON 5TH ITEM ===
+    if (index === 4) {  // index starts at 0 → 4 = 5th item
+      const adDiv = document.createElement("div");
+      adDiv.classList.add("col-md-6", "card-article");
+      adDiv.innerHTML = `
+        <div class="card-dan border-0 text-center p-3 position-relative" 
+       style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
 
-      const div = document.createElement("div");
-      div.classList.add("col-md-6", "card-article");
-      div.innerHTML = `
-            <div class="card-dan border-0 ">
-          <div style="display:flex; flex-direction:row-reverse">
-            <div style="width:40%">
-              <img src="${image}" class="card-img-top" alt="${title}">
-            </div>
-            <div style="width:60%">
-              <small class="text-muted">News</small>
-                  <h5 class="fw-bold"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
-              <div style="margin-bottom:20px;">
-                <small class="text-secondary">By ${author} on ${date}</small>
-              </div>
+    <!-- Close button -->
+    <button class="btn-close position-absolute" 
+            style="top:8px; right:10px; opacity:0.6;" 
+            aria-label="Close"></button>
+
+    <h6 class="  mt-2">Sponsored Ad</h6>
+    <div>
+      <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png" 
+           alt="Ad Banner" class="img-fluid rounded mt-2" style=" object-fit:cover;">
+    </div>
+
+    <div class="text-center mt-2">
+      <a href="#" class="text-muted small report-link" 
+         style="font-size:12px; text-decoration:none;">Report this ad</a>
+    </div>
+  </div>`;
+      moreArticlesContainer.appendChild(adDiv);
+    }
+
+    // === NORMAL ARTICLE CARD ===
+    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+    const excerpt = post.excerpt.rendered;
+    const link = post.link;
+    const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+    const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
+
+    const div = document.createElement("div");
+    div.classList.add("col-md-6", "card-article");
+    div.innerHTML = `
+      <div class="card-dan border-0">
+        <div style="display:flex; flex-direction:row-reverse">
+          <div style="width:40%">
+            <img src="${image}" class="card-img-top" alt="${title}">
+          </div>
+          <div style="width:60%">
+            <small class="text-muted">News</small>
+            <h5 class="fw-bold"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+            <div style="margin-bottom:20px;">
+              <small class="text-secondary">By ${author} on ${date}</small>
             </div>
           </div>
-              <div class=" text-muted">
-                <p class="mt-2 text-muted">${excerpt}</p>
-              </div>
-          <div class="line"></div>
-        </div>`;
-      moreArticlesContainer.appendChild(div);
-    });
-  }
+        </div>
+        <div class="text-muted">
+          <p class="mt-2 text-muted">${excerpt}</p>
+        </div>
+        <div class="line"></div>
+      </div>`;
+    moreArticlesContainer.appendChild(div);
+  });
+}
 
   // PAGINATION RENDERER
   function renderPagination(page) {
