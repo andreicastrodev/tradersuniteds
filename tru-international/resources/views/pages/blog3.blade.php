@@ -309,6 +309,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
     return `
       <div class="section-first-img">
+       <div style="background-color:transparent;"></div>
         <img src="${image}" alt="${title}" />
       </div>
       <div class="text-whites section-first-details p-4">
