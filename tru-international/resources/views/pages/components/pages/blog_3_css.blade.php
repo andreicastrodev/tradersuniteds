@@ -468,7 +468,7 @@
 
 .section-first-img {
   position: relative; /* para gumana yung absolute sa loob */
- border-radius: 0 0 48px 48px !important;
+ /* border-radius: 0 0 48px 48px !important; */
   overflow: hidden;
   width: 50%;
    display: flex;
@@ -482,7 +482,7 @@
 .section-first-img > div {
   position: absolute; 
   inset: 0; /* top:0; right:0; bottom:0; left:0 */
-    background: radial-gradient(circle, rgba(0, 0, 0, 0) 13%, rgba(0, 0, 0, 1) 100%);
+    background: radial-gradient(circle, rgba(0, 0, 0, 0.12) 13%,#000000e8 100%);
   z-index: 2;
   pointer-events: none; /* para clickable pa rin image */
 }

@@ -8,14 +8,14 @@
 @section('content')
   <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
   <section class="blog-container  " style="background-color:#fff; ">
-    <div class="home-page " style="background-color:#000000;    border-radius: 0 0 48px 48px !important; overflow:hidden;">
+    <div class="home-page " style="background-color:#000000e8;    overflow:hidden;">
       <!-- <div class="" style=" height:80px;"></div> -->
       <div style="display:flex; width:100%; " class="fadeon">
         <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
         <!-- Left Side: Image -->
         <div class="section-first-img">
-          <div style="background-color:transparent;"> </div>
-          <img src="" alt="TED Talk" class="">
+          <!-- <div style="background-color:transparent;"> </div>
+          <img src="" alt="TED Talk" class=""> -->
         </div>
 
         <!-- Right Side: Text -->
@@ -34,7 +34,7 @@
       </div>
     </div>
   </section>
-  <section style="background-color:#fff;">
+  <section id="section2" style="background-color:#fff;">
     <div class="">
       <div style="height:50px;">
 
@@ -300,6 +300,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const nextBtn = document.querySelector(".carousel-btn.next");
   const moreArticlesContainer = document.querySelector(".more-articles");
   const paginationDiv = document.querySelector(".trending-pagination");
+  
 
   const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
   const heroResponse = await fetch(heroUrl);
