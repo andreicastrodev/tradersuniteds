@@ -241,6 +241,42 @@
    color: #e0aa00;
     transform: scale(1.1);
     }
+
+
+    .view-all-btn-green {
+      margin-top: 20px;
+ background: linear-gradient(to bottom, #13a200ff, #02720fff);;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      padding: 10px 30px;
+      cursor: pointer;
+      border-radius: 25px;
+      transition:0.2s;
+    }
+
+    .view-all-btn-green:hover {
+   background: linear-gradient(to top, #13a200ff, #02720fff);;
+    transform: scale(1.1);
+    }
+    .view-all-btn-blue {
+      margin-top: 20px;
+        background: linear-gradient(to bottom, #006ca2ff, #0f5894ff);;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      padding: 10px 30px;
+      cursor: pointer;
+      border-radius: 25px;
+      transition:0.2s;
+      /* border:solid 2px #0073b1; */
+    }
+
+    .view-all-btn-blue:hover {
+      background-color: #fff;
+   background: linear-gradient(to top, #006ca2ff, #0f5894ff);;
+    transform: scale(1.1);
+    }
     .arrow{
         font-weight: 600;
     }

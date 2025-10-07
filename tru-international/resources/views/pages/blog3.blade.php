@@ -217,7 +217,7 @@
             <div class="hl-description">
             Discover how TradeGeek by TradersUnited can help you become a more confident and successful Forex trader. With courses designed for all experience levels, you’ll learn key strategies, market analysis techniques, and risk management essentials—all taught by industry experts. Equip yourself with the knowledge you need to trade smarter and make informed decisions.
             </div>
-            <a href="https://tradersunited.org/tradegeek/forex"><button class="hl-btn-learn">Join TradeGeek</button> </a>
+            <a href="/tradegeek/forex"><button class="hl-btn-learn">Join TradeGeek</button> </a>
           </div>
 
           <div class="hl-image-content">
@@ -242,39 +242,50 @@
 
           <div class="news-card">
             <div class="news-image">
-              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2024/10/drs3.png"
                 alt="Terms of Service Update" />
             </div>
             <div class="category">Trust and safety</div>
-            <div class="news-title">Updates to LinkedIn's Terms of Service</div>
-            <div class="news-meta"><span class="h773b">Blake Lawit</span> | Sep 18, 2024</div>
+            <div class="news-title">Dispute Resolution System</div>
+            
+            <div class="news-meta">Have your back covered when escalating and resolving trading issues with TRU’s Dispute Resolution System, a trader-oriented service for swift, effective, and equitable resolution of broker disputes.</div>
+          <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+                <a href="/dispute-resolution"><button class="view-all-btn-blue"> Resolve Disputes</button> </a>
+            </div>
           </div>
 
           <div class="news-card">
             <div class="news-image">
-              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2024/10/c3t3.png"
                 alt="Responsible AI Principles" />
             </div>
             <div class="category">Trust and safety</div>
             <div class="news-title">Sharing LinkedIn’s Responsible AI Principles</div>
-            <div class="news-meta"><span class="h773b">Blake Lawit</span> | Sep 18, 2024</div>
+            <div class="news-meta">Join 80 million traders worldwide and collaborate for success. Connect with others who share your financial goals, exchange insights, and grow together in the financial markets!</div>
+            <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+                <a href="/communitrade"><button class="view-all-btn-blue">Be part of the communiTrade</button> </a>
+            </div>
           </div>
 
           <div class="news-card">
             <div class="news-image">
-              <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2024/10/ug3.png"
                 alt="Court Ruling Win" />
             </div>
             <div class="category">Trust and safety</div>
             <div class="news-title">Major win for our members in court ruling against personal dat...</div>
-            <div class="news-meta"><span class="h773b">Blake Lawit</span> | Sep 18, 2024</div>
-          </div>
+            <div class="news-meta">Receive a share in the annual profit of the organization through UnityGains, a TRU commitment to reward your contributions in a transparent and mutually enriching environment.</div>
+         
+      <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+                <a href="/unitygains"><button class="view-all-btn-green">Earn by Being a Member</button> </a>
+            </div>
+         </div>
 
         </div>
 
-        <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+        <!-- <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
           <button class="view-all-btn">View all</button>
-        </div>
+        </div> -->
       </div>
 
     </div>
