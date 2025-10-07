@@ -2,11 +2,11 @@
 
 @section('additional-head-content')
   @include('pages.components.pages.blog_3_css')
-  
+
 @endsection
 
 @section('content')
- <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
+  <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
   <section class="blog-container  " style="background-color:#000000; ">
     <div class="home-page ">
       <!-- <div class="" style=" height:80px;"></div> -->
@@ -121,7 +121,7 @@
   <section class="blog-container  " style="background-color:#fff; ">
     <div class="home-page ">
       <!-- <div class="" style="max-width:1020px; margin-left: 100px;"> -->
- 
+
       <div class="" style="display:flex; flex-direction:row;     padding-left: 140px;">
         <!-- Section Title -->
 
@@ -129,309 +129,11 @@
         <!-- Grid Row -->
 
         <div class="row g-5" style=" width:70%;">
-     <h2 class="fw-bold" style="color:#E6A400;">Trending Topics</h2>
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article ">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
+          <h2 class="fw-bold" style="color:#E6A400;">Trending Topics</h2>
 
-                  support
-                </p>
-              </div>
-              <div class="line"></div>
-            </div>
-          </div>
+ <div class="more-articles"></div>
 
 
-
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-              <div class="line"></div>
-            </div>
-          </div>
-
-
-
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-              <div class="line"></div>
-            </div>
-          </div>
-
-
-
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-              <div class="line"></div>
-            </div>
-          </div>
-
-
-
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-              <div class="line"></div>
-            </div>
-          </div>
-
-
-
-          <!-- Card 1 -->
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-            </div>
-            <div class="line"></div>
-          </div>
-
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-            </div>
-            <div class="line"></div>
-          </div>
-          <div class="col-md-6 card-article">
-            <div class="card border-0">
-              <div style=" display: flex; flex-direction: row-reverse ">
-                <div style="width:40%">
-                  <img
-                    src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
-                    class="card-img-top" alt="...">
-                </div>
-                <div class="" style="width:60%">
-                  <div style="">
-                    <small class="text-muted ">News</small>
-                    <h5 class="fw-bold">
-                      TED Fellows program supporting the next generation of innovators with $3M investment from Ballmer
-                      program ...
-                    </h5>
-                    <div class="" style=" margin-bottom: 20px;">
-                      <small class="text-secondary">By TED Staff on Sep 19, 2024</small>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div style="">
-                <p class="mt-2 text-muted">
-                  At TED, we’re after big ideas and systemic change. To create the generational impact that we want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-                  support At TED, we’re after big ideas and systemic change. To create the generational impact that we
-                  want to
-
-                  support
-                </p>
-              </div>
-            </div>
-            <div class="line"></div>
-          </div>
 
         </div>
 
@@ -494,7 +196,7 @@
           <ul class="pagination mx-auto">
             <li class="page-item disabled">
               <a class="page-link prevBtn">
-               Prev
+                Prev
               </a>
             </li>
             <li class="page-item active"><a class="page-link">1</a></li>
@@ -508,17 +210,17 @@
                 Next
               </a>
             </li>
-            
+
           </ul>
         </nav>
- <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+        <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
           <button class="view-all-btn">View all</button>
         </div>
 
 
         <!-- <div class="w-20">
-            <button class="view-all-btn">View all</button>
-          </div> -->
+              <button class="view-all-btn">View all</button>
+            </div> -->
       </div>
     </div>
   </section>
@@ -606,20 +308,18 @@
       const track = document.querySelector(".carousel-track");
       const prevBtn = document.querySelector(".carousel-btn.prev");
       const nextBtn = document.querySelector(".carousel-btn.next");
+      const moreArticlesContainer = document.querySelector(".more-articles"); // <— ADD THIS DIV IN HTML
 
-      // ====== HERO SECTION (3 featured posts) ======
+      // ====== HERO SECTION ======
       const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
       const heroResponse = await fetch(heroUrl);
       const heroPosts = await heroResponse.json();
-
-      // Kunin lahat ng featured post IDs (para ma-exclude)
       const featuredPostIds = heroPosts.map(post => post.id);
 
       // ====== RECENT ARTICLES (exclude featured) ======
-      const url2 = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
-
-      let posts = [];       // Hero posts
-      let recentPosts = []; // Carousel posts
+      const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+      let posts = [];
+      let recentPosts = [];
       let currentIndex = 0;
 
       function renderPost(post) {
@@ -630,17 +330,14 @@
         const date = new Date(post.date).toLocaleDateString("en-US", {
           year: "numeric", month: "short", day: "numeric"
         });
-
         const author = post._embedded.author?.[0]?.name ?? "Unknown";
         const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
 
         return `
-          <div class="section-first-img" >
-           <div style="background-color:transparent;"></div>
-            <img  src="${image}" alt="${title}" />
+          <div class="section-first-img">
+            <img src="${image}" alt="${title}" />
           </div>
           <div class="text-whites section-first-details p-4">
-
             <p class="text-uppercase small" style="margin-top:70px">News</p>
             <h1 class="fw-bold">${title}</h1><br>
             <p class="fst-italic small">By ${author} on ${date}</p><br>
@@ -656,7 +353,6 @@
         try {
           const response = await fetch(heroUrl);
           posts = await response.json();
-
           if (posts.length) {
             showPost(currentIndex);
             setInterval(() => {
@@ -666,7 +362,6 @@
           }
         } catch (err) {
           console.error("Error loading Hero posts:", err);
-          blogContainer.innerHTML = "<p style='color:white;'>Failed to load latest news.</p>";
         }
       }
 
@@ -683,7 +378,7 @@
       // ===== RECENT POSTS CAROUSEL =====
       async function loadRecentPosts() {
         try {
-          const response = await fetch(url2);
+          const response = await fetch(recentUrl);
           recentPosts = await response.json();
           renderCarouselItems(recentPosts);
         } catch (err) {
@@ -713,23 +408,21 @@
                 <h5 class="card-title fw-bold">
                   <a href="/blog/${slug}" target="_blank">${title}</a>
                 </h5>
-                <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
+                 <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
               </div>
             </div>
           </div>`;
           track.appendChild(itemDiv);
         });
-
         initializeInfiniteCarousel();
       }
 
-      // ===== INFINITE CAROUSEL LOGIC =====
+      // ===== INFINITE CAROUSEL =====
       function initializeInfiniteCarousel() {
         const baseItems = Array.from(track.children);
         const visibleItems = 3;
         let index = 0;
         let totalItems = baseItems.length;
-        const itemWidth = baseItems[0].offsetWidth;
 
         function appendCycle() {
           baseItems.forEach(item => {
@@ -743,7 +436,6 @@
           const width = track.children[0]?.offsetWidth || 0;
           track.style.transition = "transform 0.6s ease";
           track.style.transform = `translateX(-${index * width}px)`;
-
           Array.from(track.children).forEach(item => item.classList.remove("active"));
           const centerIndex = index + Math.floor(visibleItems / 2);
           if (track.children[centerIndex]) {
@@ -757,7 +449,7 @@
           updateCarousel();
         }
 
-        function prevSlide() {
+         function prevSlide() {
           if (index > 0) index--;
           updateCarousel();
         }
@@ -787,9 +479,61 @@
         updateCarousel();
       }
 
+      // === MORE ARTICLES ===
+      async function loadMoreArticles() {
+        try {
+          // exclude hero + recent IDs
+          const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
+          const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+
+          const res = await fetch(moreUrl);
+          const morePosts = await res.json();
+
+          renderMoreArticles(morePosts);
+        } catch (err) {
+          console.error("Error loading more articles:", err);
+        }
+      }
+
+      function renderMoreArticles(posts) {
+        moreArticlesContainer.innerHTML = "";
+        posts.forEach(post => {
+          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+          const excerpt = post.excerpt.rendered;
+          const link = post.link;
+          const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
+
+          const div = document.createElement("div");
+          div.classList.add("col-md-6", "card-article");
+          div.innerHTML = `
+            <div class="card-dan border-0 ">
+              <div style="display:flex; flex-direction:row-reverse">
+                <div style="width:40%">
+                  <img src="${image}" class="card-img-top" alt="${title}">
+                </div>
+                <div style="width:60%">
+                  <small class="text-muted">News</small>
+                  <h5 class="fw-bold"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+                  <div style="margin-bottom:20px;">
+                    <small class="text-secondary">By ${author} on ${date}</small>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <p class="mt-2 text-muted">${excerpt}</p>
+              </div>
+              <div class="line"></div>
+            </div>`;
+          moreArticlesContainer.appendChild(div);
+        });
+      }
+
       // ===== INITIAL LOAD =====
       await loadHeroPosts();
       await loadRecentPosts();
+      await loadMoreArticles();
     });
   </script>
 

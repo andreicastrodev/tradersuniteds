@@ -644,4 +644,23 @@ text-align: left;
       color:#000;
       font-weight: 600;
     }
+    .more-articles{
+  display: flex;
+    flex-wrap: wrap;
+    /* background-color: red; */
+    row-gap: 10px;
+    
+    }
+    .card-dan.border-0 {
+    gap: 28px;
+    background-color: white;
+    height: 100%;
+    padding: 22px;
+    gap: 4px;
+    display: flex;
+    flex-direction: column;
+    margin: 5px;
+    border-radius: 7px;
+
+}
 </style>
