@@ -192,27 +192,7 @@
 
 
 
-        <nav aria-label="..." class="pagination-div">
-          <ul class="pagination mx-auto">
-            <li class="page-item disabled">
-              <a class="page-link prevBtn">
-                Prev
-              </a>
-            </li>
-            <li class="page-item active"><a class="page-link">1</a></li>
-            <li class="page-item"><a class="page-link">2</a></li>
-            <li class="page-item"><a class="page-link">3</a></li>
-            <li class="page-item"><a class="page-link">4</a></li>
-            <li class="page-item"><a class="page-link">5</a></li>
-
-            <li class="page-item">
-              <a class="page-link nextBtn">
-                Next
-              </a>
-            </li>
-
-          </ul>
-        </nav>
+       <nav aria-label="..." class="trending-pagination"></nav>
         <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
           <button class="view-all-btn">View all</button>
         </div>
@@ -302,168 +282,160 @@
 
     </div>
   </section>
-  <script>
-    document.addEventListener("DOMContentLoaded", async () => {
-      const blogContainer = document.querySelector(".fadeon");
-      const track = document.querySelector(".carousel-track");
-      const prevBtn = document.querySelector(".carousel-btn.prev");
-      const nextBtn = document.querySelector(".carousel-btn.next");
-      const moreArticlesContainer = document.querySelector(".more-articles"); // <— ADD THIS DIV IN HTML
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+  const blogContainer = document.querySelector(".fadeon");
+  const track = document.querySelector(".carousel-track");
+  const prevBtn = document.querySelector(".carousel-btn.prev");
+  const nextBtn = document.querySelector(".carousel-btn.next");
+  const moreArticlesContainer = document.querySelector(".more-articles");
+  const paginationDiv = document.querySelector(".trending-pagination");
 
-      // ====== HERO SECTION ======
-      const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
-      const heroResponse = await fetch(heroUrl);
-      const heroPosts = await heroResponse.json();
-      const featuredPostIds = heroPosts.map(post => post.id);
+  const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+  const heroResponse = await fetch(heroUrl);
+  const heroPosts = await heroResponse.json();
+  const featuredPostIds = heroPosts.map(post => post.id);
 
-      // ====== RECENT ARTICLES (exclude featured) ======
-      const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
-      let posts = [];
-      let recentPosts = [];
-      let currentIndex = 0;
+  const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
-      function renderPost(post) {
-        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-        const excerpt = post.excerpt.rendered;
-        const link = post.link;
-        const slug = post.slug;
-        const date = new Date(post.date).toLocaleDateString("en-US", {
-          year: "numeric", month: "short", day: "numeric"
-        });
-        const author = post._embedded.author?.[0]?.name ?? "Unknown";
-        const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
+  let posts = [];
+  let recentPosts = [];
+  let currentIndex = 0;
 
-        return `
-          <div class="section-first-img">
-            <img src="${image}" alt="${title}" />
-          </div>
-          <div class="text-whites section-first-details p-4">
-            <p class="text-uppercase small" style="margin-top:70px">News</p>
-            <h1 class="fw-bold">${title}</h1><br>
-            <p class="fst-italic small">By ${author} on ${date}</p><br>
-            <p>${excerpt}</p>
-            <div class="mt-5">
-              <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
-            </div>
-          </div>
-        `;
+  // HERO RENDER
+  function renderPost(post) {
+    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+    const excerpt = post.excerpt.rendered;
+    const slug = post.slug;
+    const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+    const author = post._embedded.author?.[0]?.name ?? "Unknown";
+    const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
+    return `
+      <div class="section-first-img">
+        <img src="${image}" alt="${title}" />
+      </div>
+      <div class="text-whites section-first-details p-4">
+        <p class="text-uppercase small" style="margin-top:70px">News</p>
+        <h1 class="fw-bold">${title}</h1><br>
+        <p class="fst-italic small">By ${author} on ${date}</p><br>
+        <p>${excerpt}</p>
+        <div class="mt-5">
+          <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
+        </div>
+      </div>`;
+  }
+
+  async function loadHeroPosts() {
+    try {
+      const response = await fetch(heroUrl);
+      posts = await response.json();
+      if (posts.length) {
+        showPost(currentIndex);
+        setInterval(() => {
+          currentIndex = (currentIndex + 1) % posts.length;
+          showPost(currentIndex);
+        }, 7000);
       }
+    } catch (err) {
+      console.error("Error loading Hero posts:", err);
+    }
+  }
 
-      async function loadHeroPosts() {
-        try {
-          const response = await fetch(heroUrl);
-          posts = await response.json();
-          if (posts.length) {
-            showPost(currentIndex);
-            setInterval(() => {
-              currentIndex = (currentIndex + 1) % posts.length;
-              showPost(currentIndex);
-            }, 7000);
-          }
-        } catch (err) {
-          console.error("Error loading Hero posts:", err);
-        }
-      }
+  function showPost(index) {
+    blogContainer.classList.remove("fadeon");
+    blogContainer.classList.add("fadeof");
+    setTimeout(() => {
+      blogContainer.innerHTML = renderPost(posts[index]);
+      blogContainer.classList.remove("fadeof");
+      blogContainer.classList.add("fadeon");
+    }, 500);
+  }
 
-      function showPost(index) {
-        blogContainer.classList.remove("fadeon");
-        blogContainer.classList.add("fadeof");
-        setTimeout(() => {
-          blogContainer.innerHTML = renderPost(posts[index]);
-          blogContainer.classList.remove("fadeof");
-          blogContainer.classList.add("fadeon");
-        }, 500);
-      }
+  // RECENT POSTS CAROUSEL
+  async function loadRecentPosts() {
+    try {
+      const response = await fetch(recentUrl);
+      recentPosts = await response.json();
+      renderCarouselItems(recentPosts);
+    } catch (err) {
+      console.error("Error loading recent posts:", err);
+    }
+  }
 
-      // ===== RECENT POSTS CAROUSEL =====
-      async function loadRecentPosts() {
-        try {
-          const response = await fetch(recentUrl);
-          recentPosts = await response.json();
-          renderCarouselItems(recentPosts);
-        } catch (err) {
-          console.error("Error loading recent posts:", err);
-        }
-      }
-
-      function renderCarouselItems(items) {
-        track.innerHTML = "";
-        items.forEach(post => {
-          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
-          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-          const slug = post.slug;
+  function renderCarouselItems(items) {
+    track.innerHTML = "";
+    items.forEach(post => {
+      const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
+      const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+      const slug = post.slug;
           const date = new Date(post.date).toLocaleDateString("en-US", {
             year: "numeric", month: "short", day: "numeric"
           });
-          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-
-          const itemDiv = document.createElement("div");
-          itemDiv.classList.add("carousel-item");
-          itemDiv.innerHTML = `
-          <div class="container my-5" style="max-width: 700px;">
-            <div class="card shadow">
-              <img src="${image}" class="card-img-top" alt="${title}">
-              <div class="card-body">
-                <h6 class="text-primary-category mb-2">Trust and safety</h6>
-                <h5 class="card-title fw-bold">
-                  <a href="/blog/${slug}" target="_blank">${title}</a>
-                </h5>
+      const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+      const itemDiv = document.createElement("div");
+      itemDiv.classList.add("carousel-item");
+      itemDiv.innerHTML = `
+        <div class="container my-5" style="max-width: 700px;">
+          <div class="card shadow">
+            <img src="${image}" class="card-img-top" alt="${title}">
+            <div class="card-body">
+              <h6 class="text-primary-category mb-2">Trust and safety</h6>
+              <h5 class="card-title fw-bold">
+                <a href="/blog/${slug}" target="_blank">${title}</a>
+              </h5>
                  <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
-              </div>
             </div>
-          </div>`;
-          track.appendChild(itemDiv);
-        });
-        initializeInfiniteCarousel();
-      }
+          </div>
+        </div>`;
+      track.appendChild(itemDiv);
+    });
+    initializeInfiniteCarousel();
+  }
 
-      // ===== INFINITE CAROUSEL =====
-      function initializeInfiniteCarousel() {
-        const baseItems = Array.from(track.children);
-        const visibleItems = 3;
-        let index = 0;
-        let totalItems = baseItems.length;
+  // CAROUSEL SETUP
+  function initializeInfiniteCarousel() {
+    const baseItems = Array.from(track.children);
+    const visibleItems = 3;
+    let index = 0;
+    let totalItems = baseItems.length;
 
-        function appendCycle() {
-          baseItems.forEach(item => {
-            const clone = item.cloneNode(true);
-            track.appendChild(clone);
-          });
-          totalItems += baseItems.length;
-        }
+    function appendCycle() {
+      baseItems.forEach(item => {
+        const clone = item.cloneNode(true);
+        track.appendChild(clone);
+      });
+      totalItems += baseItems.length;
+    }
 
-        function updateCarousel() {
-          const width = track.children[0]?.offsetWidth || 0;
-          track.style.transition = "transform 0.6s ease";
-          track.style.transform = `translateX(-${index * width}px)`;
+    function updateCarousel() {
+      const width = track.children[0]?.offsetWidth || 0;
+      track.style.transition = "transform 0.6s ease";
+      track.style.transform = `translateX(-${index * width}px)`;
           Array.from(track.children).forEach(item => item.classList.remove("active"));
           const centerIndex = index + Math.floor(visibleItems / 2);
           if (track.children[centerIndex]) {
             track.children[centerIndex].classList.add("active");
           }
-        }
+    }
 
-        function nextSlide() {
-          index++;
-          if (index > totalItems - visibleItems) appendCycle();
-          updateCarousel();
-        }
+    function nextSlide() {
+      index++;
+      if (index > totalItems - visibleItems) appendCycle();
+      updateCarousel();
+    }
+    function prevSlide() {
+      if (index > 0) index--;
+      updateCarousel();
+    }
 
-         function prevSlide() {
-          if (index > 0) index--;
-          updateCarousel();
-        }
+    let autoPlay = setInterval(nextSlide, 5000);
+    function resetAutoplay() {
+      clearInterval(autoPlay);
+      autoPlay = setInterval(nextSlide, 5000);
+    }
 
-        // Auto-play
-        let autoPlay = setInterval(nextSlide, 5000);
-        function resetAutoplay() {
-          clearInterval(autoPlay);
-          autoPlay = setInterval(nextSlide, 5000);
-        }
-
-        // Buttons
-        nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
-        prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
+    nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
+    prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
 
         // Swipe support
         let startX = 0;
@@ -475,67 +447,127 @@
         });
 
         // Preload clones and init
-        appendCycle();
-        updateCarousel();
-      }
+    appendCycle();
+    updateCarousel();
+  }
 
-      // === MORE ARTICLES ===
-      async function loadMoreArticles() {
-        try {
-          // exclude hero + recent IDs
-          const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
-          const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+  // === MORE ARTICLES WITH PAGINATION ===
+  let currentPage = 1;
+  let totalPages = 1;
 
-          const res = await fetch(moreUrl);
-          const morePosts = await res.json();
+  async function loadMoreArticles(page = 1) {
+    try {
+      const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
+      const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true`;
+      const res = await fetch(moreUrl);
+      const total = res.headers.get("X-WP-TotalPages");
+      totalPages = total ? parseInt(total) : 1;
 
-          renderMoreArticles(morePosts);
-        } catch (err) {
-          console.error("Error loading more articles:", err);
-        }
-      }
+      const morePosts = await res.json();
+      renderMoreArticles(morePosts);
+      renderPagination(page);
+    } catch (err) {
+      console.error("Error loading more articles:", err);
+    }
+  }
 
-      function renderMoreArticles(posts) {
-        moreArticlesContainer.innerHTML = "";
-        posts.forEach(post => {
-          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-          const excerpt = post.excerpt.rendered;
+  function renderMoreArticles(posts) {
+    moreArticlesContainer.innerHTML = "";
+    posts.forEach(post => {
+      const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+      const excerpt = post.excerpt.rendered;
           const link = post.link;
-          const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
+      const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+      const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+      const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
 
-          const div = document.createElement("div");
-          div.classList.add("col-md-6", "card-article");
-          div.innerHTML = `
+      const div = document.createElement("div");
+      div.classList.add("col-md-6", "card-article");
+      div.innerHTML = `
             <div class="card-dan border-0 ">
-              <div style="display:flex; flex-direction:row-reverse">
-                <div style="width:40%">
-                  <img src="${image}" class="card-img-top" alt="${title}">
-                </div>
-                <div style="width:60%">
-                  <small class="text-muted">News</small>
+          <div style="display:flex; flex-direction:row-reverse">
+            <div style="width:40%">
+              <img src="${image}" class="card-img-top" alt="${title}">
+            </div>
+            <div style="width:60%">
+              <small class="text-muted">News</small>
                   <h5 class="fw-bold"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
-                  <div style="margin-bottom:20px;">
-                    <small class="text-secondary">By ${author} on ${date}</small>
-                  </div>
-                </div>
+              <div style="margin-bottom:20px;">
+                <small class="text-secondary">By ${author} on ${date}</small>
               </div>
+            </div>
+          </div>
               <div>
                 <p class="mt-2 text-muted">${excerpt}</p>
               </div>
-              <div class="line"></div>
-            </div>`;
-          moreArticlesContainer.appendChild(div);
-        });
-      }
-
-      // ===== INITIAL LOAD =====
-      await loadHeroPosts();
-      await loadRecentPosts();
-      await loadMoreArticles();
+          <div class="line"></div>
+        </div>`;
+      moreArticlesContainer.appendChild(div);
     });
-  </script>
+  }
+
+  // PAGINATION RENDERER
+  function renderPagination(page) {
+    const ul = document.createElement("ul");
+    ul.classList.add("pagination", "mx-auto");
+
+    // Prev button
+    const prev = document.createElement("li");
+    prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
+    prev.innerHTML = `<a class="page-link prevBtn">Prev</a>`;
+    prev.addEventListener("click", () => {
+      if (page > 1) loadMoreArticles(page - 1);
+    });
+    ul.appendChild(prev);
+
+    // Page numbers
+    const maxDisplay = 5;
+    let start = Math.max(1, page - 2);
+    let end = Math.min(totalPages, start + maxDisplay - 1);
+    if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
+
+    for (let i = start; i <= end; i++) {
+      const li = document.createElement("li");
+      li.className = `page-item ${i === page ? "active" : ""}`;
+      li.innerHTML = `<a class="page-link">${i}</a>`;
+      li.addEventListener("click", () => loadMoreArticles(i));
+      ul.appendChild(li);
+    }
+
+    // Ellipsis + last
+    if (end < totalPages) {
+      const ellipsis = document.createElement("li");
+      ellipsis.classList.add("page-item", "disabled");
+      ellipsis.innerHTML = `<a class="page-link">...</a>`;
+      ul.appendChild(ellipsis);
+
+      const last = document.createElement("li");
+      last.className = `page-item ${page === totalPages ? "active" : ""}`;
+      last.innerHTML = `<a class="page-link">${totalPages}</a>`;
+      last.addEventListener("click", () => loadMoreArticles(totalPages));
+      ul.appendChild(last);
+    }
+
+    // Next button
+    const next = document.createElement("li");
+    next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
+    next.innerHTML = `<a class="page-link nextBtn">Next</a>`;
+    next.addEventListener("click", () => {
+      if (page < totalPages) loadMoreArticles(page + 1);
+    });
+    ul.appendChild(next);
+
+    paginationDiv.innerHTML = "";
+    paginationDiv.appendChild(ul);
+  }
+
+  // INITIAL LOAD
+  await loadHeroPosts();
+  await loadRecentPosts();
+  await loadMoreArticles(1);
+});
+</script>
+
 
 
 
