@@ -649,18 +649,24 @@ text-align: left;
     flex-wrap: wrap;
     /* background-color: red; */
     row-gap: 10px;
+    min-height: 724px;
     
     }
-    .card-dan.border-0 {
-    gap: 28px;
-    background-color: white;
-    height: 100%;
-    padding: 22px;
-    gap: 4px;
-    display: flex;
-    flex-direction: column;
-    margin: 5px;
-    border-radius: 7px;
+ .card-dan.border-0 {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* lahat sa taas */
+  background-color: white;
+  padding: 22px;
+  border-radius: 7px;
+  margin: 5px;
+  height: 100%;
+}
 
+.card-dan .line {
+  margin-top: auto; /* ito magtutulak sa kanya pababa */
+  height: 1px;
+  background-color: #ddd;
+  width: 100%;
 }
 </style>

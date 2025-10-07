@@ -213,19 +213,16 @@
         <div class="hl-section">
           <div class="hl-text-content">
             <div class="hl-highlight">Learning is Earning</div>
-            <div class="hl-title">The ultimate guide to holiday campaign planning</div>
+            <div class="hl-title">Elevate Your Forex Trading Skills Today</div>
             <div class="hl-description">
-              Looking forward to the holiday season? We are too! And now is the perfect time to get started on holiday
-              prep for your small business.
-              Not sure where to start on your planning? No worries, we’re here to help you kick off your holiday prep the
-              right way. From planning your social content calendars to [...]
+            Discover how TradeGeek by TradersUnited can help you become a more confident and successful Forex trader. With courses designed for all experience levels, you’ll learn key strategies, market analysis techniques, and risk management essentials—all taught by industry experts. Equip yourself with the knowledge you need to trade smarter and make informed decisions.
             </div>
-            <button class="hl-btn-learn">Learn More</button>
+            <a href="https://tradersunited.org/tradegeek/forex"><button class="hl-btn-learn">Join TradeGeek</button> </a>
           </div>
 
           <div class="hl-image-content">
             <img
-              src="https://talkstar-assets.s3.amazonaws.com/production/talks/talk_138990/f0779681-9186-4ac5-94df-1d57211a3d27/NikolausSLang_2024S-stageshot.jpg"
+              src="	https://blog.tradersunited.org/wp-content/uploads/2024/10/banner3.png"
               alt="Holiday Planning">
 
           </div>
@@ -497,7 +494,7 @@ document.addEventListener("DOMContentLoaded", async () => {
               </div>
             </div>
           </div>
-              <div>
+              <div class=" text-muted">
                 <p class="mt-2 text-muted">${excerpt}</p>
               </div>
           <div class="line"></div>
