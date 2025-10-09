@@ -41,7 +41,7 @@
 
       </div>
       <div class="text-center">
-        <h1 class="fw-bold text-blue ">TRU Insights</h1>
+        <span class="fw-bold text-blue ">TRU Insights</span>
         <p class="text-muted m44">Your source for what is happening in the market.</p>
       </div>
       <div class="carousel-container" style="display:flex;flex-direction: column;">
@@ -129,7 +129,7 @@
         <!-- Grid Row -->
 
         <div class=" g-5 section-3-trending-wrap-articles">
-          <h2 class="fw-bold" style="color:#E6A400; padding: 22px;">Trending Topics</h2>
+          <h2 class="fw-bold section-2-trending-topic">Trending Topics</h2>
 
           <div class="more-articles">
 
@@ -529,13 +529,13 @@
           div.classList.add("col-md-6", "card-article");
           div.innerHTML = `
           <div class="card-dan border-0">
-            <div style="display:flex; flex-direction:row-reverse; gap:20px;">
+            <div style="display:flex; flex-direction:row-reverse; gap:10px;">
               <div style="width:40%">
-                <img src="${image}" class="card-img-top" alt="${title}">
+                <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
               </div>
               <div style="width:60%">
                 <small class="text-muted">News</small>
-                <h5 class=""><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+                <h5 class="section-3-h1-title"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
                 <div style="margin-bottom:20px;">
                   <small class="text-secondary">By ${author} on ${date}</small>
                 </div>

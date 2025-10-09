@@ -149,8 +149,10 @@
   }
 
   .text-blue {
-    color: #1368a6;
+   background:linear-gradient(90deg,#0c81c1 0,#e6a92d 100%);
     font-size: 48px;
+        -webkit-background-clip: text;
+    -webkit-text-fill-color: #fff0;
   }
 
   .m44 {
@@ -394,7 +396,7 @@
     gap: 20px;
     justify-content: space-between;
     margin-bottom: 30px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
   }
 
   .section-fifth .news-card {
@@ -782,7 +784,25 @@
     width: 100%;
   }
 
-  @media (max-width: 680px) {
+  @media (max-width: 700px) {
+    .section-fifth .news-container {
+      flex-direction: column;
+    }
+        .section-2-trending-topic{
+  padding: 0px !important;
+    padding-top: 18px !important;
+    padding-left: 18px !important;
+    }
+    .section-3-h1-title{
+      font-size: 15px;
+    }
+    .card-dan.border-0{
+      padding: 13px !important;
+    }
+.section-fourth {
+    padding: 20px;
+    margin:20px
+  }
 .page-link {
   font-size: 12px;
 padding: 7px 10px;
@@ -889,4 +909,19 @@ padding-top: 22px;
   .trending-pagination{
     padding-top: 22px;
   }
+  .section-4-card-img-articles{
+        width: 100%;
+    height: 120px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+    @media (max-width: 1220px) {
+  .section-3-trending-wrap{
+    padding-left:0px !important;
+  }
+    }
+    .section-2-trending-topic{
+      color:#E6A400; padding: 22px;
+    }
 </style>
