@@ -1,3 +1,30 @@
+<!-- <script async>
+    setTimeout(function(){var swiperScript=document.createElement('script');swiperScript.src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js";swiperScript.async=!0;function initializeSwiper(){var swiper;function initSwiper(){var allowTouchMove=window.innerWidth<=1500;var centeredSlides=window.innerWidth<=1500;swiper=new Swiper(".mySwiper",{slidesPerView:4,pagination:{el:".swiper-pagination",clickable:!0,},allowTouchMove:allowTouchMove,centeredSlides:centeredSlides,initialSlide:1})}
+    function updateSwiper(){var allowTouchMove=window.innerWidth<=1500;var centeredSlides=window.innerWidth<=1400;swiper.allowTouchMove=allowTouchMove;swiper.params.centeredSlides=centeredSlides;swiper.update();swiper.slideTo(1)}
+    initSwiper();var resizeTimeout;window.addEventListener("resize",function(){clearTimeout(resizeTimeout);resizeTimeout=setTimeout(updateSwiper,200)})}
+    swiperScript.onload=function(){initializeSwiper()};swiperScript.onerror=function(){console.error('Failed to load Swiper script.')};document.head.appendChild(swiperScript)},3000)
+</script> -->
+<script>
+    function getQueryParam(name) {
+        const urlParams = new URLSearchParams(window.location.search);
+        return urlParams.get(name);
+    }
+    const afsrcValue = getQueryParam('afsrc');
+        if (afsrcValue) {
+        document.cookie = `afsrc=${afsrcValue}; path=/; max-age=86400`;
+    }
+</script>
+<script>
+    document.addEventListener('gesturestart', function (e) {
+        e.preventDefault();
+    });
+    document.addEventListener('gesturechange', function (e) {
+        e.preventDefault();
+    });
+    document.addEventListener('gestureend', function (e) {
+        e.preventDefault();
+    });
+</script>
 <script>
     function redirectToSearch(){const searchValue=document.getElementById('nav-search').value.trim();if(searchValue){window.location.href=`/search?value=${encodeURIComponent(searchValue)}`}}
     document.getElementById('nav-search').addEventListener('keypress',function(event){if(event.key==='Enter'){redirectToSearch()}});var countingStarted=!1;const toggler=document.getElementById('offcanvasToggler');const searchInputs=document.querySelectorAll('.nav-search');const suggestionsBoxes=document.querySelectorAll('.dropdown-suggestions');const sampleData=["CommuniTrade","UnityGains","Dispute Resolution","TradeGeek","About TRU","Terms of Use","Legal Documents","Cookie Policy","Privacy Policy","Disclaimer","Blog","Offers"];window.addEventListener("load",initialize);toggler.addEventListener('click',toggleMenu);function initialize(){AOS.init({once:!0});var dropdowns=document.querySelectorAll('.nav-item.dropdown');dropdowns.forEach(dropdown=>{dropdown.addEventListener('mouseenter',showDropdownMenu);dropdown.addEventListener('mouseleave',hideDropdownMenu)})}

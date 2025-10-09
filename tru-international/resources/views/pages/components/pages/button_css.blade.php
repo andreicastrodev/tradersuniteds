@@ -1,9 +1,8 @@
 <style>
     .Be_a_TRU {
-        width:100%;
-        padding:12px 4px;
+        padding:12px 24px;
         cursor:pointer;
-        font-size:17px;
+        font-size:16px;
         font-weight: 600;
         color: #fff;
         border: none;
@@ -11,9 +10,9 @@
         background: linear-gradient(90deg, #FFC400 -1.92%, #F17727 63.45%);
         background-size: 200%;
         background-position: 0%;
-        box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.25), inset 0px -1px 0px rgba(255, 255, 255, 0.2);
         transition: all 0.7s ease-in-out;
         cursor: pointer;
+        width: 175px;
     }
     .Be_a_TRU:hover {
         background-position: 100%;

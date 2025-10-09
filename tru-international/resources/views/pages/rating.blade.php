@@ -272,7 +272,7 @@
             </div>
 
         </section> -->
-    <!-- 
+    
         <section id="rating-third-section" class="rating-third-section">
             <div class="rating-third-section-container row mx-auto">
                 <div class="rating-third-section-first-div row">
@@ -291,7 +291,7 @@
                     </div>
                 </div>
             </div>
-        </section> -->
+        </section>
 
     <section id="rating-fourth-section" class="rating-fourth-section">
         <div class="rating-fourth-section-container row mx-auto">
@@ -833,7 +833,7 @@
         }
 
 
-        function submit_company() {
+        async function submit_company() {
             const input = document.getElementById('company_website');
             const errorDiv = document.getElementById('company_website_error');
             const url = input.value.trim();
@@ -852,38 +852,44 @@
             const formData = new FormData();
             formData.append('company_website', normalizedUrl);
 
-            fetch('/submit-company', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    'Accept': 'application/json'
-                }
-            })
-                .then(response => {
-                    if (!response.ok) return response.json().then(err => Promise.reject(err));
-                    return response.json();
-                })
-                .then(data => {
-                    const companyDirectory = data?.data?.company_directory;
-                    if (companyDirectory) {
-                        window.location.href = `/rating/${companyDirectory}`;
-                    } else {
-                        alert(data.message || 'Company added, but no redirect info.');
-                    }
-                })
-                .catch(error => {
-                    if (error?.errors) {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = error.errors.company_website?.[0] || 'Validation failed.';
-                    } else if (error?.message?.includes('already listed')) {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = 'This company is already listed.';
-                    } else {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = 'An unexpected error occurred.';
+            try {
+                const response = await fetch('/submit-company', {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'Accept': 'application/json'
                     }
                 });
+
+                if (!response.ok) {
+                    const errorData = await response.json().catch(() => null);
+                    throw errorData || { message: `Request failed with status ${response.status}` };
+                }
+
+                const data = await response.json();
+                const companyDirectory = data?.data?.company_directory;
+
+                if (companyDirectory) {
+                    window.location.href = `/rating/${companyDirectory}`;
+                } else {
+                    alert(data.message || 'Company added, but no redirect info.');
+                }
+
+            } catch (error) {
+                console.error("Error adding company:", error);
+
+                if (error?.errors) {
+                    input.classList.add('is-invalid');
+                    errorDiv.textContent = error.errors.company_website?.[0] || 'Validation failed.';
+                } else if (error?.message?.includes('already listed')) {
+                    input.classList.add('is-invalid');
+                    errorDiv.textContent = 'This company is already listed.';
+                } else {
+                    input.classList.add('is-invalid');
+                    errorDiv.textContent = 'An unexpected error occurred.';
+                }
+            }
         }
 
         function toggleFAQ() { var hiddenElements = document.querySelectorAll('.faq-hidden'); var showMoreButton = document.querySelector('.fifth-section-show-more'); hiddenElements.forEach(function (element) { if (element.style.display === 'none' || element.style.display === '') { element.style.display = 'block'; showMoreButton.textContent = 'Show less' } else { element.style.display = 'none'; showMoreButton.textContent = 'Show more' } }) }

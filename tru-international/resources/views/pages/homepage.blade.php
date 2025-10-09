@@ -37,8 +37,52 @@
         <a class="eigth-section-fourth-content-button" href="/register">Be a TRU member</a>
         <section id="first-section" class="first-section"></section>
         <section id="landing-section" class="landing-section">
+            <!-- <div style="height: 68px;">
+
+            </div> -->
             <div class="lading-section-text-div mx-auto w-100 d-flex" style="flex-direction: column;">
                 <div class="d-flex m-auto" style="flex-direction: column;">
+                    <div class="mx-auto" style="margin-bottom: 24px;">
+                        <a href="" style="-webkit-box-pack: center;
+                        justify-content: center;
+                        text-decoration: none;
+                        -webkit-box-align: stretch;
+                        align-items: stretch;
+                        border-radius: 100px;
+                        border-color: rgb(66, 70, 77);
+                        border-style: solid;
+                        border-width: 1px;
+                        display: flex;
+                        padding: 6px 16px 6px 6px;
+                        gap: 12px;
+                        font-size: 14px;
+                        letter-spacing: 0.35px;
+                        line-height: 100%;">
+                            <div style="-webkit-box-pack: center;
+                            justify-content: center;
+                            -webkit-box-align: stretch;
+                            align-items: stretch;
+                            border-radius: 100px;
+                            background-color: #1368a6;
+                            display: flex;
+                            padding: 6px 10px;
+                            flex-direction: column;
+                            color: var(--white, #FFF);
+                            font-weight: 700;
+                            white-space: nowrap;">
+                                New
+                            </div>
+                            <div style="color: var(--grey-700, #42464D);
+                            font-family: Satoshi, -apple-system, Roboto, Helvetica, sans-serif;
+                            font-style: normal;
+                            font-weight: 500;
+                            margin-top: auto;
+                            margin-bottom: auto;">
+                                <span>Read the announcement post</span>
+
+                            </div>
+                        </a>
+                    </div>
                     <div class="mx-auto">
                         <h1 class="text-center h7 landing-title">
                             How do you want to <span class="landing-sub-title">improve</span> your trading today?
@@ -48,12 +92,12 @@
                         </h3>
                     </div>
                     @guest
-                    <div class="email-input-section mx-auto mb-3">
+                    <div class="email-input-section mx-auto">
                         <div class="email-input-div">
-                            <input type="text" class="form-control landing-section-email-input" id="landing-email" aria-describedby="emailHelp" placeholder="Enter your Email">
+                            <input type="text" class="form-control landing-section-email-input" id="landing-email" aria-describedby="emailHelp" placeholder="Enter your Email Address">
                             <button class="save-email-button Be_a_TRU d-flex" onclick="saveEmail()">
                                 <img loading="lazy" decoding="async" class="spinner m-auto" height="24" width="24" src="{{ asset ('assets/images/Home-images/landing-section/spinner.webp') }}?v=1.0.8" title="Loading spinner for waiting of response" alt="spinner">
-                                <span class="save-email-button-txt m-auto">Sign Up for FREE</span>
+                                <span class="save-email-button-txt m-auto">Sign&nbsp;Up&nbsp;for&nbsp;FREE</span>
                             </button>
                         </div>
                     </div>
@@ -66,8 +110,47 @@
                     @endguest
                 </div>
             </div>
+<!-- 
+            <div class="mx-auto d-flex second-title-div" style="height: 54px;">
+                <h2 class="mx-auto second-title-container" style="width: 700px;">
+                    <span class="h7 second-title second-sub-title text-center">
+                        Together,
+                    </span>
+                    <span class="second-section-traders-txt text-center">we are 
+                    </span>
+                    <div class="text-center second-section-random-text-div">  
+                        <span class="second-section-random-text"></span>
+                        <span class="caret"></span>
+                    </div>
+                </h2>
+            </div> -->
 
-            <div style="height: 440px;">
+            <!-- <div>
+                <div class="row justify-content-center second-section-div">
+                    <div class="section-section-content col-6 col-sm-4 col-md-3 col-xl-2 my-2" data-aos="fade-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
+                        <h4 class="second-section-title second-section-Worldwide text-center" data-count="80000000"></h4>
+                        <div class="second-section-description text-center d-flex"><p class="m-auto">Traders Worldwide</p></div> 
+                    </div>
+                    <div class="section-section-content col-6 col-sm-4 col-md-3 col-xl-2 my-2" data-aos="fade-up" data-aos-duration="1500" data-aos-anchor-placement="top-bottom">
+                        <h4 class="second-section-title second-section-Brokers text-center" data-count="60000"></h4>
+                        <div class="second-section-description text-center d-flex"><p class="m-auto">Online Brokers</p></div>
+                    </div>
+                    <div class="section-section-content col-6 col-sm-4 col-md-2 my-2" data-aos="fade-up" data-aos-duration="2000" data-aos-anchor-placement="top-bottom">
+                        <h4 class="second-section-title second-section-coutry text-center" data-count="170"></h4>
+                        <div class="second-section-description text-center d-flex"><p class="m-auto">Countries</p></div>
+                    </div>
+                    <div class="section-section-content col-6 col-sm-4 col-md-2 my-2" data-aos="fade-up" data-aos-duration="2500" data-aos-anchor-placement="top-bottom">
+                        <h4 class="second-section-title second-section-Continents text-center" data-count="5"></h4>
+                        <div class="second-section-description text-center d-flex"><p class="m-auto">Continents</p></div>
+                    </div>
+                    <div class="section-section-content col-6 col-sm-4 col-md-2 my-2" data-aos="fade-up" data-aos-duration="3000" data-aos-anchor-placement="top-bottom">
+                        <h4 class="second-section-title second-section-TRU text-center" data-count="1"></h4>
+                        <div class="second-section-description text-center d-flex"><p class="m-auto">TradersUnited</p></div>
+                    </div>
+                </div>
+            </div> -->
+
+            <!-- <div style="height: 440px;">
                 <div class="lading-section-card-div mx-auto d-flex">
                     <div class="swiper mySwiper">
                         <div class="swiper-wrapper">
@@ -113,24 +196,24 @@
                         <div class="swiper-pagination"></div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </section>
         <section id="second-section" class="second-section">
             <div  class="second-section-content-container">
-                <div class="mx-auto d-flex second-title-div" style="margin-bottom: 48px;margin-top: 200px;height: 54px;">
-                    <h2 class="mx-auto second-title-container" style="width: 700px;">
-                        <span class="h7 second-title second-sub-title text-center">
-                            Together,
-                        </span>
-                        <span class="second-section-traders-txt text-center">we are 
-                        </span>
-                        <div class="text-center second-section-random-text-div">  
-                            <span class="second-section-random-text"></span>
-                            <span class="caret"></span>
+
+            
+            <div class="landing-section-second-div">
+                <div class="landing-section-second-div-container" style="padding-left: 20px;
+                    padding-right: 20px;
+                    padding-top: 40px;
+                    padding-bottom: 60px;
+                    margin-top: 0px;
+                    min-height: 100px;">
+                        <div class="mx-auto" style="background: #131313;min-height: 770px;max-width: 1200px;border-radius: 32px;">
                         </div>
-                    </h2>
                 </div>
-                <div class="padding-gap">
+            </div>
+                <!-- <div class="padding-gap">
                     <div class="row justify-content-center second-section-div">
                         <div class="section-section-content col-6 col-sm-4 col-md-3 col-xl-2 my-2" data-aos="fade-up" data-aos-duration="1000" data-aos-anchor-placement="top-bottom">
                             <h4 class="second-section-title second-section-Worldwide text-center" data-count="80000000"></h4>
@@ -153,7 +236,7 @@
                             <div class="second-section-description text-center d-flex"><p class="m-auto">TradersUnited</p></div>
                         </div>
                     </div>
-                </div>
+                </div> -->
             </div>
         </section>
         <section id="third-section" class="third-section">
