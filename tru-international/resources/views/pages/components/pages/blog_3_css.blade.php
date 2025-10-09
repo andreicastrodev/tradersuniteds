@@ -155,9 +155,7 @@
     -webkit-text-fill-color: #fff0;
   }
 
-  .m44 {
-    font-size: 18px;
-  }
+
 
   /* .carousel-item {
         transform: scale(0.9);

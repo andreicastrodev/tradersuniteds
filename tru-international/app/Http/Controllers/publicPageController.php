@@ -127,9 +127,9 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
     }
-   public function blogPage()
+   public function blogCategoryPage()
     {
-        return $this->ratingBoard('pages/blog', 'Review - Blog', "");
+        return $this->ratingBoard('pages/blogCategory', 'Review - Blog', "");
     }
 
     // Show the rating view for a specific company
