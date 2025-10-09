@@ -129,7 +129,7 @@ class publicPageController extends Controller
     }
    public function blogPage()
     {
-        return $this->ratingBoard('pages/blogIntegration', 'Review - Blog', "");
+        return $this->ratingBoard('pages/blog', 'Review - Blog', "");
     }
 
     // Show the rating view for a specific company

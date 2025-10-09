@@ -8,9 +8,9 @@
 @section('content')
   <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
   <section class="blog-container  " style="background-color:#fff; ">
-    <div class="home-page " style="background-color:#000000e8;    overflow:hidden;">
+    <div class="home-page " style="background-color:#000000e8;    overflow:hidden;    ">
       <!-- <div class="" style=" height:80px;"></div> -->
-      <div style="display:flex; width:100%; " class="fadeon">
+      <div style="display:flex; width:100%;  min-height: 540px;" class="fadeon">
         <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
         <!-- Left Side: Image -->
         <div class="section-first-img">
@@ -50,7 +50,7 @@
 
 
           <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
+            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
                 <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Italtile-Banner-Cover.webp"
@@ -65,7 +65,7 @@
             </div>
           </div>
           <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
+            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
                 <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/NVIDIA-Stock-News.avif"
@@ -80,7 +80,7 @@
             </div>
           </div>
           <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
+            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
                 <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Telkom-shares-today.webp"
@@ -95,7 +95,7 @@
             </div>
           </div>
           <div class="carousel-item" style="">
-            <div class="container my-5" style="max-width: 700px;">
+            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
               <div class="card shadow">
                 <!-- Image Header -->
                 <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Truworths-Share-Price.avif"
@@ -331,7 +331,7 @@ document.addEventListener("DOMContentLoaded", async () => {
         <h1 class="fw-bold">${title}</h1><br>
         <p class="fst-italic small">By ${author} on ${date}</p><br>
         <p>${excerpt}</p>
-        <div class="mt-5">
+        <div class="" style="margin-top:20px;">
           <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
         </div>
       </div>`;
@@ -387,7 +387,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const itemDiv = document.createElement("div");
       itemDiv.classList.add("carousel-item");
       itemDiv.innerHTML = `
-        <div class="container my-5" style="max-width: 700px;">
+        <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
           <div class="card shadow">
             <img src="${image}" class="card-img-top" alt="${title}">
             <div class="card-body">
@@ -531,7 +531,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           </div>
           <div style="width:60%">
             <small class="text-muted">News</small>
-            <h5 class="fw-bold"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+            <h5 class=""><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
             <div style="margin-bottom:20px;">
               <small class="text-secondary">By ${author} on ${date}</small>
             </div>
