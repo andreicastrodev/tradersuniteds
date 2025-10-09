@@ -136,7 +136,7 @@
           </div>
           <nav aria-label="..." class="trending-pagination"></nav>
           <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-            <button class="view-all-btn">View all</button>
+            <button class="view-all-btn"><a href="/blog-category">View all</a></button>
           </div>
 
 
