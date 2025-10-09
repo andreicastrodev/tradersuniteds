@@ -15,7 +15,7 @@
         <!-- Left Side: Image -->
         <div class="section-first-img">
           <!-- <div style="background-color:transparent;"> </div>
-          <img src="" alt="TED Talk" class=""> -->
+              <img src="" alt="TED Talk" class=""> -->
         </div>
 
         <!-- Right Side: Text -->
@@ -122,24 +122,27 @@
     <div class="home-page ">
       <!-- <div class="" style="max-width:1020px; margin-left: 100px;"> -->
 
-      <div class="" style="display:flex; flex-direction:row;     padding-left: 140px;">
+      <div class="section-3-trending-wrap">
         <!-- Section Title -->
 
 
         <!-- Grid Row -->
 
-        <div class=" g-5" style=" width:70%;">
+        <div class=" g-5 section-3-trending-wrap-articles">
           <h2 class="fw-bold" style="color:#E6A400; padding: 22px;">Trending Topics</h2>
 
- <div class="more-articles">
+          <div class="more-articles">
 
- </div>
-
+          </div>
+          <nav aria-label="..." class="trending-pagination"></nav>
+          <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+            <button class="view-all-btn">View all</button>
+          </div>
 
 
         </div>
 
-        <div style=" width:30%; height: 30px;">
+        <div class="section-3-trending-wrap-ads">
           <div class="follow-section">
             <h6 class="h677">Follow TED</h6>
             <div class="follow-icons">
@@ -194,15 +197,12 @@
 
 
 
-       <nav aria-label="..." class="trending-pagination"></nav>
-        <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-          <button class="view-all-btn">View all</button>
-        </div>
+
 
 
         <!-- <div class="w-20">
-              <button class="view-all-btn">View all</button>
-            </div> -->
+                  <button class="view-all-btn">View all</button>
+                </div> -->
       </div>
     </div>
   </section>
@@ -217,15 +217,16 @@
             <div class="hl-highlight">Learning is Earning</div>
             <div class="hl-title">Elevate Your Forex Trading Skills Today</div>
             <div class="hl-description">
-            Discover how TradeGeek by TradersUnited can help you become a more confident and successful Forex trader. With courses designed for all experience levels, you’ll learn key strategies, market analysis techniques, and risk management essentials—all taught by industry experts. Equip yourself with the knowledge you need to trade smarter and make informed decisions.
+              Discover how TradeGeek by TradersUnited can help you become a more confident and successful Forex trader.
+              With courses designed for all experience levels, you’ll learn key strategies, market analysis techniques,
+              and risk management essentials—all taught by industry experts. Equip yourself with the knowledge you need to
+              trade smarter and make informed decisions.
             </div>
             <a href="/tradegeek/forex"><button class="hl-btn-learn">Join TradeGeek</button> </a>
           </div>
 
           <div class="hl-image-content">
-            <img
-              src="	https://blog.tradersunited.org/wp-content/uploads/2024/10/banner3.png"
-              alt="Holiday Planning">
+            <img src="	https://blog.tradersunited.org/wp-content/uploads/2024/10/banner3.png" alt="Holiday Planning">
 
           </div>
         </div>
@@ -249,10 +250,12 @@
             </div>
             <div class="category">Trust and safety</div>
             <div class="news-title">Dispute Resolution System</div>
-            
-            <div class="news-meta">Have your back covered when escalating and resolving trading issues with TRU’s Dispute Resolution System, a trader-oriented service for swift, effective, and equitable resolution of broker disputes.</div>
-          <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-                <a href="/dispute-resolution"><button class="view-all-btn-blue"> Resolve Disputes</button> </a>
+
+            <div class="news-meta">Have your back covered when escalating and resolving trading issues with TRU’s Dispute
+              Resolution System, a trader-oriented service for swift, effective, and equitable resolution of broker
+              disputes.</div>
+            <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+              <a href="/dispute-resolution"><button class="view-all-btn-blue"> Resolve Disputes</button> </a>
             </div>
           </div>
 
@@ -263,191 +266,192 @@
             </div>
             <div class="category">Trust and safety</div>
             <div class="news-title">Sharing LinkedIn’s Responsible AI Principles</div>
-            <div class="news-meta">Join 80 million traders worldwide and collaborate for success. Connect with others who share your financial goals, exchange insights, and grow together in the financial markets!</div>
+            <div class="news-meta">Join 80 million traders worldwide and collaborate for success. Connect with others who
+              share your financial goals, exchange insights, and grow together in the financial markets!</div>
             <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-                <a href="/communitrade"><button class="view-all-btn-blue">Be part of the communiTrade</button> </a>
+              <a href="/communitrade"><button class="view-all-btn-blue">Be part of the communiTrade</button> </a>
             </div>
           </div>
 
           <div class="news-card">
             <div class="news-image">
-              <img src="https://blog.tradersunited.org/wp-content/uploads/2024/10/ug3.png"
-                alt="Court Ruling Win" />
+              <img src="https://blog.tradersunited.org/wp-content/uploads/2024/10/ug3.png" alt="Court Ruling Win" />
             </div>
             <div class="category">Trust and safety</div>
             <div class="news-title">Major win for our members in court ruling against personal dat...</div>
-            <div class="news-meta">Receive a share in the annual profit of the organization through UnityGains, a TRU commitment to reward your contributions in a transparent and mutually enriching environment.</div>
-         
-      <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-                <a href="/unitygains"><button class="view-all-btn-green">Earn by Being a Member</button> </a>
+            <div class="news-meta">Receive a share in the annual profit of the organization through UnityGains, a TRU
+              commitment to reward your contributions in a transparent and mutually enriching environment.</div>
+
+            <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
+              <a href="/unitygains"><button class="view-all-btn-green">Earn by Being a Member</button> </a>
             </div>
-         </div>
+          </div>
 
         </div>
 
         <!-- <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-          <button class="view-all-btn">View all</button>
-        </div> -->
+              <button class="view-all-btn">View all</button>
+            </div> -->
       </div>
 
     </div>
   </section>
-<script>
-document.addEventListener("DOMContentLoaded", async () => {
-  const blogContainer = document.querySelector(".fadeon");
-  const track = document.querySelector(".carousel-track");
-  const prevBtn = document.querySelector(".carousel-btn.prev");
-  const nextBtn = document.querySelector(".carousel-btn.next");
-  const moreArticlesContainer = document.querySelector(".more-articles");
-  const paginationDiv = document.querySelector(".trending-pagination");
-  
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const blogContainer = document.querySelector(".fadeon");
+      const track = document.querySelector(".carousel-track");
+      const prevBtn = document.querySelector(".carousel-btn.prev");
+      const nextBtn = document.querySelector(".carousel-btn.next");
+      const moreArticlesContainer = document.querySelector(".more-articles");
+      const paginationDiv = document.querySelector(".trending-pagination");
 
-  const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
-  const heroResponse = await fetch(heroUrl);
-  const heroPosts = await heroResponse.json();
-  const featuredPostIds = heroPosts.map(post => post.id);
 
-  const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+      const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+      const heroResponse = await fetch(heroUrl);
+      const heroPosts = await heroResponse.json();
+      const featuredPostIds = heroPosts.map(post => post.id);
 
-  let posts = [];
-  let recentPosts = [];
-  let currentIndex = 0;
+      const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
-  // HERO RENDER
-  function renderPost(post) {
-    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-    const excerpt = post.excerpt.rendered;
-    const slug = post.slug;
-    const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-    const author = post._embedded.author?.[0]?.name ?? "Unknown";
-    const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
-    return `
-      <div class="section-first-img">
-       <div style="background-color:transparent;"></div>
-        <img src="${image}" alt="${title}" />
-      </div>
-      <div class="text-whites section-first-details p-4">
-        <p class="text-uppercase small" style="margin-top:70px">News</p>
-        <h1 class="fw-bold">${title}</h1><br>
-        <p class="fst-italic small">By ${author} on ${date}</p><br>
-        <p>${excerpt}</p>
-        <div class="" style="margin-top:20px;">
-          <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
-        </div>
-      </div>`;
-  }
+      let posts = [];
+      let recentPosts = [];
+      let currentIndex = 0;
 
-  async function loadHeroPosts() {
-    try {
-      const response = await fetch(heroUrl);
-      posts = await response.json();
-      if (posts.length) {
-        showPost(currentIndex);
-        setInterval(() => {
-          currentIndex = (currentIndex + 1) % posts.length;
-          showPost(currentIndex);
-        }, 7000);
+      // HERO RENDER
+      function renderPost(post) {
+        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+        const excerpt = post.excerpt.rendered;
+        const slug = post.slug;
+        const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+        const author = post._embedded.author?.[0]?.name ?? "Unknown";
+        const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
+        return `
+          <div class="section-first-img">
+           <div style="background-color:transparent;"></div>
+            <img src="${image}" alt="${title}" />
+          </div>
+          <div class="text-whites section-first-details p-4">
+            <p class="text-uppercase small" style="margin-top:70px">News</p>
+            <h1 class="fw-bold">${title}</h1><br>
+            <p class="fst-italic small">By ${author} on ${date}</p><br>
+            <p>${excerpt}</p>
+            <div class="" style="margin-top:20px;">
+              <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
+            </div>
+          </div>`;
       }
-    } catch (err) {
-      console.error("Error loading Hero posts:", err);
-    }
-  }
 
-  function showPost(index) {
-    blogContainer.classList.remove("fadeon");
-    blogContainer.classList.add("fadeof");
-    setTimeout(() => {
-      blogContainer.innerHTML = renderPost(posts[index]);
-      blogContainer.classList.remove("fadeof");
-      blogContainer.classList.add("fadeon");
-    }, 500);
-  }
+      async function loadHeroPosts() {
+        try {
+          const response = await fetch(heroUrl);
+          posts = await response.json();
+          if (posts.length) {
+            showPost(currentIndex);
+            setInterval(() => {
+              currentIndex = (currentIndex + 1) % posts.length;
+              showPost(currentIndex);
+            }, 7000);
+          }
+        } catch (err) {
+          console.error("Error loading Hero posts:", err);
+        }
+      }
 
-  // RECENT POSTS CAROUSEL
-  async function loadRecentPosts() {
-    try {
-      const response = await fetch(recentUrl);
-      recentPosts = await response.json();
-      renderCarouselItems(recentPosts);
-    } catch (err) {
-      console.error("Error loading recent posts:", err);
-    }
-  }
+      function showPost(index) {
+        blogContainer.classList.remove("fadeon");
+        blogContainer.classList.add("fadeof");
+        setTimeout(() => {
+          blogContainer.innerHTML = renderPost(posts[index]);
+          blogContainer.classList.remove("fadeof");
+          blogContainer.classList.add("fadeon");
+        }, 500);
+      }
 
-  function renderCarouselItems(items) {
-    track.innerHTML = "";
-    items.forEach(post => {
-      const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
-      const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-      const slug = post.slug;
+      // RECENT POSTS CAROUSEL
+      async function loadRecentPosts() {
+        try {
+          const response = await fetch(recentUrl);
+          recentPosts = await response.json();
+          renderCarouselItems(recentPosts);
+        } catch (err) {
+          console.error("Error loading recent posts:", err);
+        }
+      }
+
+      function renderCarouselItems(items) {
+        track.innerHTML = "";
+        items.forEach(post => {
+          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
+          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+          const slug = post.slug;
           const date = new Date(post.date).toLocaleDateString("en-US", {
             year: "numeric", month: "short", day: "numeric"
           });
-      const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-      const itemDiv = document.createElement("div");
-      itemDiv.classList.add("carousel-item");
-      itemDiv.innerHTML = `
-        <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-          <div class="card shadow">
-            <img src="${image}" class="card-img-top" alt="${title}">
-            <div class="card-body">
-              <h6 class="text-primary-category mb-2">Trust and safety</h6>
-              <h5 class="card-title fw-bold">
-                <a href="/blog/${slug}" target="_blank">${title}</a>
-              </h5>
-                 <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
-            </div>
-          </div>
-        </div>`;
-      track.appendChild(itemDiv);
-    });
-    initializeInfiniteCarousel();
-  }
+          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+          const itemDiv = document.createElement("div");
+          itemDiv.classList.add("carousel-item");
+          itemDiv.innerHTML = `
+            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
+              <div class="card shadow">
+                <img src="${image}" class="card-img-top" alt="${title}">
+                <div class="card-body">
+                  <h6 class="text-primary-category mb-2">Trust and safety</h6>
+                  <h5 class="card-title fw-bold">
+                    <a href="/blog/${slug}" target="_blank">${title}</a>
+                  </h5>
+                     <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
+                </div>
+              </div>
+            </div>`;
+          track.appendChild(itemDiv);
+        });
+        initializeInfiniteCarousel();
+      }
 
-  // CAROUSEL SETUP
-  function initializeInfiniteCarousel() {
-    const baseItems = Array.from(track.children);
-    const visibleItems = 3;
-    let index = 0;
-    let totalItems = baseItems.length;
+      // CAROUSEL SETUP
+      function initializeInfiniteCarousel() {
+        const baseItems = Array.from(track.children);
+        const visibleItems = 3;
+        let index = 0;
+        let totalItems = baseItems.length;
 
-    function appendCycle() {
-      baseItems.forEach(item => {
-        const clone = item.cloneNode(true);
-        track.appendChild(clone);
-      });
-      totalItems += baseItems.length;
-    }
+        function appendCycle() {
+          baseItems.forEach(item => {
+            const clone = item.cloneNode(true);
+            track.appendChild(clone);
+          });
+          totalItems += baseItems.length;
+        }
 
-    function updateCarousel() {
-      const width = track.children[0]?.offsetWidth || 0;
-      track.style.transition = "transform 0.6s ease";
-      track.style.transform = `translateX(-${index * width}px)`;
+        function updateCarousel() {
+          const width = track.children[0]?.offsetWidth || 0;
+          track.style.transition = "transform 0.6s ease";
+          track.style.transform = `translateX(-${index * width}px)`;
           Array.from(track.children).forEach(item => item.classList.remove("active"));
           const centerIndex = index + Math.floor(visibleItems / 2);
           if (track.children[centerIndex]) {
             track.children[centerIndex].classList.add("active");
           }
-    }
+        }
 
-    function nextSlide() {
-      index++;
-      if (index > totalItems - visibleItems) appendCycle();
-      updateCarousel();
-    }
-    function prevSlide() {
-      if (index > 0) index--;
-      updateCarousel();
-    }
+        function nextSlide() {
+          index++;
+          if (index > totalItems - visibleItems) appendCycle();
+          updateCarousel();
+        }
+        function prevSlide() {
+          if (index > 0) index--;
+          updateCarousel();
+        }
 
-    let autoPlay = setInterval(nextSlide, 5000);
-    function resetAutoplay() {
-      clearInterval(autoPlay);
-      autoPlay = setInterval(nextSlide, 5000);
-    }
+        let autoPlay = setInterval(nextSlide, 5000);
+        function resetAutoplay() {
+          clearInterval(autoPlay);
+          autoPlay = setInterval(nextSlide, 5000);
+        }
 
-    nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
-    prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
+        nextBtn.addEventListener("click", () => { nextSlide(); resetAutoplay(); });
+        prevBtn.addEventListener("click", () => { prevSlide(); resetAutoplay(); });
 
         // Swipe support
         let startX = 0;
@@ -459,154 +463,154 @@ document.addEventListener("DOMContentLoaded", async () => {
         });
 
         // Preload clones and init
-    appendCycle();
-    updateCarousel();
-  }
+        appendCycle();
+        updateCarousel();
+      }
 
-  // === MORE ARTICLES WITH PAGINATION ===
-  let currentPage = 1;
-  let totalPages = 1;
+      // === MORE ARTICLES WITH PAGINATION ===
+      let currentPage = 1;
+      let totalPages = 1;
 
-  async function loadMoreArticles(page = 1) {
-    try {
-      const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
-      const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true`;
-      const res = await fetch(moreUrl);
-      const total = res.headers.get("X-WP-TotalPages");
-      totalPages = total ? parseInt(total) : 1;
+      async function loadMoreArticles(page = 1) {
+        try {
+          const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
+          const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true`;
+          const res = await fetch(moreUrl);
+          const total = res.headers.get("X-WP-TotalPages");
+          totalPages = total ? parseInt(total) : 1;
 
-      const morePosts = await res.json();
-      renderMoreArticles(morePosts);
-      renderPagination(page);
-    } catch (err) {
-      console.error("Error loading more articles:", err);
-    }
-  }
+          const morePosts = await res.json();
+          renderMoreArticles(morePosts);
+          renderPagination(page);
+        } catch (err) {
+          console.error("Error loading more articles:", err);
+        }
+      }
 
-  function renderMoreArticles(posts) {
-  moreArticlesContainer.innerHTML = "";
-  posts.forEach((post, index) => {
-    // === INSERT AD ON 5TH ITEM ===
-    if (index === 4) {  // index starts at 0 → 4 = 5th item
-      const adDiv = document.createElement("div");
-      adDiv.classList.add("col-md-6", "card-article");
-      adDiv.innerHTML = `
-        <div class="card-dan border-0 text-center p-3 position-relative" 
-       style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
+      function renderMoreArticles(posts) {
+        moreArticlesContainer.innerHTML = "";
+        posts.forEach((post, index) => {
+          // === INSERT AD ON 5TH ITEM ===
+          if (index === 4) {  // index starts at 0 → 4 = 5th item
+            const adDiv = document.createElement("div");
+            adDiv.classList.add("col-md-6", "card-article");
+            adDiv.innerHTML = `
+            <div class="card-dan border-0 text-center p-3 position-relative" 
+           style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
 
-    <!-- Close button -->
-    <button class="btn-close position-absolute" 
-            style="top:8px; right:10px; opacity:0.6;" 
-            aria-label="Close"></button>
+        <!-- Close button -->
+        <button class="btn-close position-absolute" 
+                style="top:8px; right:10px; opacity:0.6;" 
+                aria-label="Close"></button>
 
-    <h6 class="  mt-2">Sponsored Ad</h6>
-    <div>
-      <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png" 
-           alt="Ad Banner" class="img-fluid rounded mt-2" style=" object-fit:cover;">
-    </div>
-
-    <div class="text-center mt-2">
-      <a href="#" class="text-muted small report-link" 
-         style="font-size:12px; text-decoration:none;">Report this ad</a>
-    </div>
-  </div>`;
-      moreArticlesContainer.appendChild(adDiv);
-    }
-
-    // === NORMAL ARTICLE CARD ===
-    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-    const excerpt = post.excerpt.rendered;
-    const link = post.link;
-    const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-    const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-    const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
-
-    const div = document.createElement("div");
-    div.classList.add("col-md-6", "card-article");
-    div.innerHTML = `
-      <div class="card-dan border-0">
-        <div style="display:flex; flex-direction:row-reverse">
-          <div style="width:40%">
-            <img src="${image}" class="card-img-top" alt="${title}">
-          </div>
-          <div style="width:60%">
-            <small class="text-muted">News</small>
-            <h5 class=""><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
-            <div style="margin-bottom:20px;">
-              <small class="text-secondary">By ${author} on ${date}</small>
-            </div>
-          </div>
+        <h6 class="  mt-2">Sponsored Ad</h6>
+        <div>
+          <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png" 
+               alt="Ad Banner" class="img-fluid rounded mt-2" style=" object-fit:cover;">
         </div>
-        <div class="text-muted">
-          <p class="mt-2 text-muted">${excerpt}</p>
+
+        <div class="text-center mt-2">
+          <a href="#" class="text-muted small report-link" 
+             style="font-size:12px; text-decoration:none;">Report this ad</a>
         </div>
-        <div class="line"></div>
       </div>`;
-    moreArticlesContainer.appendChild(div);
-  });
-}
+            moreArticlesContainer.appendChild(adDiv);
+          }
 
-  // PAGINATION RENDERER
-  function renderPagination(page) {
-    const ul = document.createElement("ul");
-    ul.classList.add("pagination", "mx-auto");
+          // === NORMAL ARTICLE CARD ===
+          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+          const excerpt = post.excerpt.rendered;
+          const link = post.link;
+          const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
 
-    // Prev button
-    const prev = document.createElement("li");
-    prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
-    prev.innerHTML = `<a class="page-link prevBtn">Prev</a>`;
-    prev.addEventListener("click", () => {
-      if (page > 1) loadMoreArticles(page - 1);
+          const div = document.createElement("div");
+          div.classList.add("col-md-6", "card-article");
+          div.innerHTML = `
+          <div class="card-dan border-0">
+            <div style="display:flex; flex-direction:row-reverse; gap:20px;">
+              <div style="width:40%">
+                <img src="${image}" class="card-img-top" alt="${title}">
+              </div>
+              <div style="width:60%">
+                <small class="text-muted">News</small>
+                <h5 class=""><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+                <div style="margin-bottom:20px;">
+                  <small class="text-secondary">By ${author} on ${date}</small>
+                </div>
+              </div>
+            </div>
+            <div class="text-muted">
+              <p class="mt-2 text-muted">${excerpt}</p>
+            </div>
+            <div class="line"></div>
+          </div>`;
+          moreArticlesContainer.appendChild(div);
+        });
+      }
+
+      // PAGINATION RENDERER
+      function renderPagination(page) {
+        const ul = document.createElement("ul");
+        ul.classList.add("pagination", "mx-auto", "pagination-wrap");
+
+        // Prev button
+        const prev = document.createElement("li");
+        prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
+        prev.innerHTML = `<a class="page-link prevBtn">Prev</a>`;
+        prev.addEventListener("click", () => {
+          if (page > 1) loadMoreArticles(page - 1);
+        });
+        ul.appendChild(prev);
+
+        // Page numbers
+        const maxDisplay = 5;
+        let start = Math.max(1, page - 2);
+        let end = Math.min(totalPages, start + maxDisplay - 1);
+        if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
+
+        for (let i = start; i <= end; i++) {
+          const li = document.createElement("li");
+          li.className = `page-item ${i === page ? "active" : ""}`;
+          li.innerHTML = `<a class="page-link">${i}</a>`;
+          li.addEventListener("click", () => loadMoreArticles(i));
+          ul.appendChild(li);
+        }
+
+        // Ellipsis + last
+        if (end < totalPages) {
+          const ellipsis = document.createElement("li");
+          ellipsis.classList.add("page-item", "disabled");
+          ellipsis.innerHTML = `<a class="page-link">...</a>`;
+          ul.appendChild(ellipsis);
+
+          const last = document.createElement("li");
+          last.className = `page-item ${page === totalPages ? "active" : ""}`;
+          last.innerHTML = `<a class="page-link">${totalPages}</a>`;
+          last.addEventListener("click", () => loadMoreArticles(totalPages));
+          ul.appendChild(last);
+        }
+
+        // Next button
+        const next = document.createElement("li");
+        next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
+        next.innerHTML = `<a class="page-link nextBtn">Next</a>`;
+        next.addEventListener("click", () => {
+          if (page < totalPages) loadMoreArticles(page + 1);
+        });
+        ul.appendChild(next);
+
+        paginationDiv.innerHTML = "";
+        paginationDiv.appendChild(ul);
+      }
+
+      // INITIAL LOAD
+      await loadHeroPosts();
+      await loadRecentPosts();
+      await loadMoreArticles(1);
     });
-    ul.appendChild(prev);
-
-    // Page numbers
-    const maxDisplay = 5;
-    let start = Math.max(1, page - 2);
-    let end = Math.min(totalPages, start + maxDisplay - 1);
-    if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
-
-    for (let i = start; i <= end; i++) {
-      const li = document.createElement("li");
-      li.className = `page-item ${i === page ? "active" : ""}`;
-      li.innerHTML = `<a class="page-link">${i}</a>`;
-      li.addEventListener("click", () => loadMoreArticles(i));
-      ul.appendChild(li);
-    }
-
-    // Ellipsis + last
-    if (end < totalPages) {
-      const ellipsis = document.createElement("li");
-      ellipsis.classList.add("page-item", "disabled");
-      ellipsis.innerHTML = `<a class="page-link">...</a>`;
-      ul.appendChild(ellipsis);
-
-      const last = document.createElement("li");
-      last.className = `page-item ${page === totalPages ? "active" : ""}`;
-      last.innerHTML = `<a class="page-link">${totalPages}</a>`;
-      last.addEventListener("click", () => loadMoreArticles(totalPages));
-      ul.appendChild(last);
-    }
-
-    // Next button
-    const next = document.createElement("li");
-    next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
-    next.innerHTML = `<a class="page-link nextBtn">Next</a>`;
-    next.addEventListener("click", () => {
-      if (page < totalPages) loadMoreArticles(page + 1);
-    });
-    ul.appendChild(next);
-
-    paginationDiv.innerHTML = "";
-    paginationDiv.appendChild(ul);
-  }
-
-  // INITIAL LOAD
-  await loadHeroPosts();
-  await loadRecentPosts();
-  await loadMoreArticles(1);
-});
-</script>
+  </script>
 
 
 

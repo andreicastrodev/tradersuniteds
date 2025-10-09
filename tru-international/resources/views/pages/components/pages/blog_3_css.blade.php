@@ -184,18 +184,18 @@
     height: 70px;
     width: 70px;
     display: flex;
-        align-items: center;
+    align-items: center;
     justify-content: center
   }
 
   .btn-next-prev-wrap {
-    background-color: red;
+    /* background-color: red; */
     height: 0px;
     width: 100%;
     display: flex;
     justify-content: space-around;
     position: absolute;
-        
+
   }
 
   .card-article {
@@ -551,25 +551,29 @@
     width: 50%;
   }
 
-  .section-first-details h1{
- display: -webkit-box;
-  -webkit-line-clamp: 2; /* limit to 2 lines */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  .section-first-details h1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* limit to 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .section-first-details p {
-  display: -webkit-box;
-  -webkit-line-clamp: 4; /* limit to 4 lines */
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    /* limit to 4 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
 
-  /* para hindi gumalaw ang layout */
-  line-height: 1.5em; /* adjust based on your font size */
-  max-height: calc(1.5em * 4); /* fixed height for 4 lines */
-}
+    /* para hindi gumalaw ang layout */
+    line-height: 1.5em;
+    /* adjust based on your font size */
+    max-height: calc(1.5em * 4);
+    /* fixed height for 4 lines */
+  }
 
 
   @keyframes slideFadeIn {
@@ -779,62 +783,110 @@
   }
 
   @media (max-width: 680px) {
-     .carousel-item{
-       width: 100%;
-      transform: scale(0.9);
-    opacity: 1;
-    padding:30px;
+.page-link {
+  font-size: 12px;
+padding: 7px 10px;
+}
+    .follow-section{
+    padding-left: 36px;
+    width: 100%;
+    margin-bottom: 20px;
+        }
     
+    .section-3-trending-wrap-ads{
+     width:100% !important;
+     display: flex;
+     justify-content: center;
+     align-items: center;
+     flex-direction: column;
+     margin-top: 3rem;
   }
-  
-  .btn-next-prev-wrap{
-    opacity: 0.5;
- justify-content: space-between;
+   .section-3-trending-wrap{
+    display:flex; flex-direction:column !important;     padding-left: 0px !important;
+  }
+.section-3-trending-wrap-articles{
+   width:100% !important;
+}
+    .carousel-item {
+      width: 100%;
+      transform: scale(0.9);
+      opacity: 1;
+      padding: 30px;
 
-  }
-  .carousel-btn{
-     transform: scale(0.8);
-  border: 0px !important;
-  background-color: transparent !important;
-  width:0px;
-  padding: 21px;
-  }
- 
-  
+    }
+
+    .btn-next-prev-wrap {
+      opacity: 0.5;
+      justify-content: space-between;
+
+    }
+
+    .carousel-btn {
+      transform: scale(0.8);
+      border: 0px !important;
+      background-color: transparent !important;
+      width: 0px;
+      padding: 21px;
+    }
+
+
     .section-first-details {
       position: absolute;
       z-index: 111;
       width: 100%;
-    padding: 15px !important;
-    font-size: 14px;
+      padding: 15px !important;
+      font-size: 14px;
     }
 
     .section-first-img {
-       width: 100%;
-       opacity: 0.3;
-        min-height: 550px;
-   
+      width: 100%;
+      opacity: 0.3;
+      min-height: 550px;
+
     }
-    .text-blue{
+
+    .text-blue {
       font-size: 32px;
     }
+
     .text-muted {
-         font-size: 14px;
+      font-size: 14px;
     }
-    .fw-bold{
-       font-size: 25px;
+
+    .fw-bold {
+      font-size: 25px;
     }
-     .section-2-card-carousel{
-    /* background-color: red; */
-    margin: 0px !important;
-    padding: 0px !important;
-  }
-  .carousel-item.active {
-    transform: scale(0.9);
-    opacity: 1;
-    /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+
+    .section-2-card-carousel {
+      /* background-color: red; */
+      margin: 0px !important;
+      padding: 0px !important;
+    }
+
+    .carousel-item.active {
+      transform: scale(0.9);
+      opacity: 1;
+      /* box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
         z-index: 2; */
+    }
   }
+  .pagination-wrap{
+    display: flex;
+        justify-content: center;
   }
- 
+  .section-3-trending-wrap{
+    display:flex; flex-direction:row;     padding-left: 140px;
+  }
+  .section-3-trending-wrap-ads{
+width:30%;
+padding-top: 22px;
+     /* height: 30px;  */
+     /* background-color: red; */
+  }
+  .section-3-trending-wrap-articles{
+    width: 70%;
+  }
+  .trending-pagination{
+    padding-top: 22px;
+  }
 </style>
