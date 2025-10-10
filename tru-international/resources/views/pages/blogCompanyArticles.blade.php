@@ -22,7 +22,8 @@
                     <div class="container mt-4">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item "><a href="/blog" class="blogback">Blog</a></li>
+                                <li class="breadcrumb-item "><a href="/blog" class="blogback">Blog /</a></li>
+                                  <div id="test33" style="margin-left:3px;"></div>
                                 <li class="breadcrumb-item active" aria-current="page">
                                     <span id="content-div22" class="content-div22"></span>
                                 </li>
@@ -100,7 +101,7 @@
             const tocDiv = document.getElementById('lesson-toc');
             const latestArticlesContainer = document.getElementById('latest-articles');
             const div22 = document.getElementById("content-div22");
-
+            const div33 = document.getElementById("test33");
             // ===== Load Article by Slug =====
             function loadArticle(slug) {
                 const apiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?slug=${slug}&_embed=true`;
@@ -142,7 +143,21 @@
                         const author = post._embedded?.author?.[0]?.name || "Unknown";
                         const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "";
                         div22.textContent = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+                        const firstCategory = post.class_list.slice(7)
+                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
 
+                        // Optional: make display text "pretty" (replace hyphens with spaces, capitalize)
+                        const displayText = firstCategory
+                        .replace(/-/g, ' ')
+                        .replace(/\b\w/g, c => c.toUpperCase());
+                        // div33.textContent = post.class_list.slice(7) .map(cls => cls.replace(/^category-/, ''))
+                        div33.innerHTML = `<li class="breadcrumb-item">
+  <a href="/blog-category/${firstCategory}" class="blogback" style="margin-right:3px;">${displayText} /</a>
+</li>`;
+                   
+//   .slice(7);
+//   .map(cls => cls.replace(/^category-/, ''));
+                        // div33.textContent = post._embedded?.author?.[0]?.name || "Unknown";
                         // Inject Article
                         contentDiv.innerHTML = `
                                             ${featuredImage ? `<img src="${featuredImage}" class="img-fluid mb-3" alt="${title}">` : ""}

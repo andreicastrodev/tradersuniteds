@@ -12,7 +12,7 @@
 
         <section id="blog-category-first-section" class="blog-category-first-section">
             <!-- <div class="blog-category-first-section-title text-center" style="padding-top: 8rem;">TRU Insights</div> -->
-                <div class="text-center" style="padding-top: 8rem;">
+                <div class="text-center mb-5" style="padding-top: 8rem; ">
                         <span class="blog-category-first-section-title text-center " >TRU Insights</span>
                         <p class=" text-muted m44aa" style="font-size:18px;">Your source for what is happening in the market.</p>
                     </div>
@@ -90,7 +90,7 @@
                         </ul>
                     </nav>
                 </div>
-                <div class=" mt-5">
+                <div class=" mt-3">
                     <div class="filter-card ">
                         <h5 class="filter-title">Filter Topics</h5>
 
@@ -117,8 +117,14 @@
                             <label for="toDate" class="form-label">To:</label>
                             <input type="date" class="form-control" id="toDate">
                         </div>
-                        <button class="btn btn-search">Search</button>
+                        <div style="display:flex; gap:10px">
+                        <button class="btn btn-search">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+  <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+</svg>    
+                        Search</button>
                         <button class="btn btn-clear">Clear Filter</button>
+                        </div>
                     </div>
                 </div>
 
@@ -136,7 +142,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const fromDateInput = document.getElementById('fromDate');
     const toDateInput = document.getElementById('toDate');
 
-    const perPage = 6;
+    const perPage = 8;
     let currentPage = 1;
     let totalPages = 1;
     let currentSearch = '';
@@ -183,7 +189,7 @@ const initialSlug = slug3;
 
     // ===== Fetch Posts (same as before) =====
     async function fetchPosts(page = 1, search = '', category = '', from = '', to = '') {
-        let url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&search=${encodeURIComponent(search)}&_embed=true`;
+        let url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&search=${encodeURIComponent(search)}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
         if (category) url += `&categories=${category}`;
         if (from) url += `&after=${from}T00:00:00`;
         if (to) url += `&before=${to}T23:59:59`;
@@ -219,7 +225,7 @@ const initialSlug = slug3;
                     <div class="blog-category-first-section-first-content row mb-4">
                         <div class="d-flex">
                             <div class="blog-category-first-section-first-content-details col-12 col-lg-8 order-2 order-lg-1">
-                               <a href="/blog/${slug}" target="_blank" class="blog-title-link">
+                               <a href="/blog/${slug}"  class="blog-title-link">
                                     <div class="blog-category-first-section-content-title">${title}</div>
                                 </a>
                                 <div class="blog-category-first-section-details-date"><i>${dateStr} by ${author}</i></div>

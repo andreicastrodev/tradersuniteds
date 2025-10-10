@@ -130,7 +130,7 @@ class publicPageController extends Controller
 public function blogCategoryPage($slug = null)
 {
     // Pass the slug to your view if available
-    return $this->ratingBoard('pages/blogCategory', 'Review - Blog', $slug);
+    return $this->getView('pages/blogCategory', 'Review - Blog', $slug);
 }
 
     // Show the rating view for a specific company

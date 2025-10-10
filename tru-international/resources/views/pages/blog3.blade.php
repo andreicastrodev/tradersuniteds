@@ -336,7 +336,7 @@
             <p class="fst-italic small">By ${author} on ${date}</p><br>
             <p>${excerpt}</p>
             <div class="" style="margin-top:20px;">
-              <a href="/blog/${slug}" class="read-more-btn" target="_blank">Read more</a>
+              <a href="/blog/${slug}" class="read-more-btn" >Read more</a>
             </div>
           </div>`;
       }
@@ -397,7 +397,7 @@
                 <div class="card-body">
                   <h6 class="text-primary-category mb-2">Trust and safety</h6>
                   <h5 class="card-title fw-bold">
-                    <a href="/blog/${slug}" target="_blank">${title}</a>
+                    <a href="/blog/${slug}" >${title}</a>
                   </h5>
                      <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
                 </div>
@@ -535,7 +535,7 @@
               </div>
               <div style="width:60%">
                 <small class="text-muted">News</small>
-                <h5 class="section-3-h1-title"><a href="/blog/${post.slug}" target="_blank">${title}</a></h5>
+                <h5 class="section-3-h1-title"><a href="/blog/${post.slug}" >${title}</a></h5>
                 <div style="margin-bottom:20px;">
                   <small class="text-secondary">By ${author} on ${date}</small>
                 </div>

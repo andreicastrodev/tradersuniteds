@@ -72,3 +72,18 @@ body {
     .btn-clear:hover {
       background-color: #cf9625;
     }
+
+        .btn-search {
+      background-color: #1368a6;
+      color: rgb(255, 255, 255);
+      border: none;
+      border-radius: 20px;
+      width: 100%;
+      padding: 10px;
+      font-weight: bold;
+    }
+
+    .btn-search:hover {
+        background-color: #ffffff;
+      color: #1368a6;
+    }
