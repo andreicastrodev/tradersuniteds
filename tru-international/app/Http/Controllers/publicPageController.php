@@ -127,10 +127,11 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
     }
-   public function blogCategoryPage()
-    {
-        return $this->ratingBoard('pages/blogCategory', 'Review - Blog', "");
-    }
+public function blogCategoryPage($slug = null)
+{
+    // Pass the slug to your view if available
+    return $this->ratingBoard('pages/blogCategory', 'Review - Blog', $slug);
+}
 
     // Show the rating view for a specific company
     public function ratingViewCompany($companyId)

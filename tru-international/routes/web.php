@@ -52,7 +52,8 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
     ->where('companyId', '.*');
 Route::get('/blog/{slug}', [publicPageController::class, 'blogCompanies']);
 Route::get('/blog', [publicPageController::class, 'blog']);
-Route::get('/blog-category', [publicPageController::class, 'blogCategoryPage']);
+// Route::get('/blog-category', [publicPageController::class, 'blogCategoryPage']);
+Route::get('/blog-category/{slug?}', [publicPageController::class, 'blogCategoryPage']);
 Route::get('/review/companies', [publicPageController::class, 'reviewCompanies']);
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
 Route::get('/documents', [publicPageController::class, 'documents']);
