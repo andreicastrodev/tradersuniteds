@@ -4,7 +4,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
 
-class CreateContentTable extends Migration
+return new class extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,10 @@ class CreateContentTable extends Migration
      */
     public function up()
     {
-        Schema::create('contents', function (Blueprint $table) {
-            $table->id();
-            $table->string('content_title');
-            $table->string('content_description');
-            $table->integer('content_tag');
-            $table->timestamps();
+        Schema::create('landing_page_subscribers', function (Blueprint $table) {
+            $table->increments('id');
+            $table->string('email', 225)->nullable();
+            $table->dateTime('created_date')->nullable();
         });
     }
 
@@ -29,6 +27,6 @@ class CreateContentTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contents');
+        // Schema::dropIfExists('landing_page_subscribers');
     }
-}
+};
