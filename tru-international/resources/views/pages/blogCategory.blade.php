@@ -235,10 +235,15 @@
                             console.warn(`Category slug "${initialSlug}" not found in categories.`);
                             fetchPosts(); // fallback
                         }
+                        
                     } else {
                         fetchPosts();
                     }
-
+  categorySelect.addEventListener('change', function() {
+    const modalEl = document.getElementById('filterModal'); // ← gamitin ang ID ng modal mo
+    const modal = bootstrap.Modal.getInstance(modalEl);
+    modal.hide();
+  });
                 } catch (err) {
                     console.error(err);
                     categorySelect.innerHTML = `<option disabled>Error loading categories</option>`;
