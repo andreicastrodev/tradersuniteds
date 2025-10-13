@@ -8,26 +8,24 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('verification_view_log', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('user_id');
-            $table->string('file_name', 225);
-            $table->dateTime('view_date');
-            $table->string('file_url', 225);
-        });
+        if (!Schema::hasTable('verification_view_log')) {
+            Schema::create('verification_view_log', function (Blueprint $table) {
+                $table->increments('id');
+                $table->integer('user_id');
+                $table->string('file_name', 225);
+                $table->string('file_url', 225);
+                $table->dateTime('view_date')->useCurrent();
+            });
+        }
     }
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Schema::dropIfExists('verification_view_log');
     }

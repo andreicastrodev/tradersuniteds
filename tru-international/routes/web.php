@@ -76,9 +76,8 @@ Route::post('/search', [SearchController::class, 'search'])->name('search');
 /* ----------------------------------------- User Pages ---------------------------------------------------------*/
 
 Route::get('/user/dashboard', [privatePageController::class, 'dashboard'])->middleware(['auth'])->name('dashboard');
-Route::get('/user/notification', [privatePageController::class, 'notification'])->middleware(['auth'])->name('notification');
-Route::get('/user/account-settings', [privatePageController::class, 'accountSettings'])->middleware(['auth'])->name('account-setting');
-Route::get('/user/communitrade', [privatePageController::class, 'communitrade'])->middleware(['auth'])->name('user-communitrade');
+Route::get('/user/tradegeek', [privatePageController::class, 'tradegeek'])->middleware(['auth'])->name('tradegeek');
+
 
 Route::get('/user/verification', [PrivatePageController::class, 'verification'])
     ->middleware('auth')
@@ -92,9 +91,6 @@ Route::get('/user/download/{user_id}/{date_time}', [PrivatePageController::class
     ->middleware('auth')
     ->name('user-view-file');
 
-
-// Route::get('/user/transaction', [privatePageController::class, 'transaction'])->middleware(['auth'])->name('transaction');
-// Route::get('/user/techhub', [privatePageController::class, 'techhub'])->middleware(['auth'])->name('techhub');
 
 /* ----------------------------------------- Homepage API ---------------------------------------------------------*/
 
