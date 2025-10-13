@@ -17,7 +17,7 @@
 
         <section id="blog-category-first-section" class="blog-category-first-section">
             <!-- <div class="blog-category-first-section-title text-center" style="padding-top: 8rem;">TRU Insights</div> -->
-            <div class="text-center mb-5" style="padding-top: 2rem; ">
+            <div class="text-center mb-5 pt-4" >
                 <!-- <span class="blog-category-first-section-title text-center ">TRU Insights</span>
                     <p class=" text-muted m44aa" style="font-size:18px;">Your source for what is happening in the market.</p> -->
             </div>
@@ -81,7 +81,7 @@
                                         <input type="date" class="form-control" id="toDate">
                                     </div>
 
-                                    <div style="display:flex; gap:10px">
+                                    <div class="d-flex" style="gap:10px">
                                        
                                         <button class="btn btn-clear">Clear</button>
                                          <button class="btn btn-search" data-bs-dismiss="modal" >
@@ -101,7 +101,7 @@
 
                     <div class="spinner-container text-center my-5" style="display: none;">
                         <div style="display:flex; width:100%; gap:20px;">
-                            <div class="skeliton-wrap-100" style="width:100%">
+                            <div class="skeliton-wrap-100 w100" >
                                 <div>
                                     <div class="skeleton-title"></div>
                                 </div>
@@ -113,7 +113,7 @@
                                     <div class="skeleton-line long"></div>
                                 </div>
                             </div>
-                            <div class="m-skeliton-wrap-100" style="width:100%">
+                            <div class="m-skeliton-wrap-100 w100" >
                                 <div>
                                     <div class="skeleton-title"></div>
                                 </div>
@@ -183,7 +183,7 @@
                             <label for="toDate" class="form-label">To:</label>
                             <input type="date" class="form-control" id="toDate">
                         </div>
-                        <div style="display:flex; gap:10px">
+                        <div class="d-flex gap-3" >
                            
                             <button class="btn btn-clear">Clear Filter</button>
                              <button class="btn btn-search">
@@ -335,7 +335,7 @@
                                         <div class="blog-category-first-section-details-description">${excerpt}</div>
                                     </div>
                                     <div class="blog-category-first-section-first-content-img  ">
-                                        <img src="${img}" alt="${title}" style="width:100%;height:120px;object-fit:cover;object-position:center;">
+                                        <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
                                     </div>
                                 </div>
                                 <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
