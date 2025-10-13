@@ -13,8 +13,8 @@ return new class extends Migration
      */
     public function up()
     {
-        if (!Schema::hasTable('documents_education_level')) {
-            Schema::create('documents_education_level', function (Blueprint $table) {
+        if (!Schema::hasTable('education_level')) {
+            Schema::create('education_level', function (Blueprint $table) {
                 $table->id(); // int(11) AUTO_INCREMENT PRIMARY KEY
                 $table->string('name_level', 225)->nullable(); // varchar(225) NULL
                 $table->integer('education_topic_id')->nullable()->default(0); // int(11) NULL DEFAULT 0

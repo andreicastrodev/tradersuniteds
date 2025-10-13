@@ -13,12 +13,9 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('documents_education_module', function (Blueprint $table) {
+        Schema::create('education_topic', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('name_module', 225)->nullable();
-            $table->integer('education_course_id')->nullable(false);
-            $table->integer('sort_id')->nullable();
-            $table->string('ct_module_id', 245)->nullable();
+            $table->string('name_topic', 225)->nullable();
             $table->integer('delete_flg')->default(0);
             $table->dateTime('created_date')->nullable();
             $table->integer('created_user')->default(0);
@@ -34,6 +31,6 @@ return new class extends Migration
      */
     public function down()
     {
-        // Schema::dropIfExists('documents_education_module');
+        // Schema::dropIfExists('documents_education_topic');
     }
 };

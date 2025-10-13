@@ -12,6 +12,7 @@ $allowed_ipv4 = [
     '136.158.83.139',
     '83.118.90.225',
     '136.158.2.61',
+'192.168.100.142'
     // Add more IPv4 IPs as needed
     // You can use this https://whatismyipaddress.com/ website to get your IPV4
 ];

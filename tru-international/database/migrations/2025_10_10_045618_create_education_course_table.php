@@ -13,26 +13,26 @@ return new class extends Migration
      */
     public function up()
     {
-        if (!Schema::hasTable('documents_education_lesson')) {
-            Schema::create('documents_education_lesson', function (Blueprint $table) {
+        if (!Schema::hasTable('education_course')) {
+            Schema::create('education_course', function (Blueprint $table) {
                 $table->id(); // int(11) AUTO_INCREMENT PRIMARY KEY
-                $table->string('name_lesson', 225); // varchar(225) NOT NULL
-                $table->longText('content_lesson')->nullable(); // longtext NULL
-                $table->integer('time_lesson'); // int(11) NOT NULL
-                $table->integer('education_module_id'); // int(11) NOT NULL
-                $table->string('slug_lesson', 225)->nullable(); // varchar(225) NULL
-                $table->string('meta_title', 225)->nullable(); // varchar(225) NULL
+                $table->string('name_course', 225)->nullable(); // varchar(225) NULL
+                $table->string('description_course', 225)->nullable(); // varchar(225) NULL
+                $table->integer('education_topic_id'); // int(11) NOT NULL
+                $table->integer('education_level_id'); // int(11) NOT NULL
+                $table->longText('course_thumbnail')->nullable(); // longtext NULL
                 $table->string('meta_description', 225)->nullable(); // varchar(225) NULL
+                $table->string('course_slug', 45)->nullable(); // varchar(45) NULL
                 $table->integer('sort_id')->nullable(); // int(11) NULL
-                $table->string('ct_lesson_id', 245)->nullable(); // varchar(245) NULL
                 $table->integer('delete_flg')->default(0); // int(2) NOT NULL DEFAULT 0
                 $table->dateTime('created_date')->nullable(); // datetime NULL
                 $table->integer('created_user')->default(0); // int(11) NOT NULL DEFAULT 0
                 $table->dateTime('updated_date')->nullable(); // datetime NULL
                 $table->integer('updated_user')->default(0); // int(11) NOT NULL DEFAULT 0
 
-                // (Optional) Define relationship if education_module_id references another table
-                // $table->foreign('education_module_id')->references('id')->on('education_modules')->onDelete('cascade');
+                // Optional: define relationships if these IDs reference other tables
+                // $table->foreign('education_topic_id')->references('id')->on('education_topics')->onDelete('cascade');
+                // $table->foreign('education_level_id')->references('id')->on('education_levels')->onDelete('cascade');
             });
         }
     }
@@ -44,7 +44,7 @@ return new class extends Migration
      */
     public function down()
     {
-        // Commented out to protect existing data
-        // Schema::dropIfExists('documents_education_lesson');
+        // Commented out to prevent data loss
+        // Schema::dropIfExists('documents_education_course');
     }
 };
