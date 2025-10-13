@@ -352,6 +352,7 @@
     justify-content: center;
     display: flex;
     flex-direction: row-reverse;
+        padding: 20px;
 }
 
 /* --- Skeleton Loader Styles --- */
@@ -606,5 +607,11 @@ padding: 7px 10px !important;
 }
 .blog-category-first-section-first-content-details {
     padding-right: 10px;
+}
+
+.category-article-container {
+
+        padding: 0px !important;
+        
 }
 }
