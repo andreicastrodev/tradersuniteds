@@ -1,11 +1,16 @@
 @extends('header.subpage')
 
 @section('content')
+  @include('pages.components.pages.category-page-second-section_css')
 
+    @include('pages.components.pages.index-blog_css')
 
+      @include('pages.components.pages.pagination_css')
+
+<!-- 
     <link rel="stylesheet" href="{{ asset('assets/css/RPP/index-blog.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/blog/category-page-second-section.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/blog/pagination.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/blog/pagination.css') }}"> -->
 
 
     <div class="main">
