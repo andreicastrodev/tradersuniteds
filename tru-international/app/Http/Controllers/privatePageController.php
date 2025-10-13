@@ -21,27 +21,12 @@ class PrivatePageController extends Controller
 {
     public function dashboard()
     {
-        return $this->getUserView('pages.user.dashboard', 'TradersUnited - Dashboard');
+        return $this->getUserViewDashboard('pages.user.dashboard', 'TradersUnited - Dashboard');
     }
 
-    public function notification()
+    public function tradegeek()
     {
-        return $this->getUserView('pages.user.notification', 'TradersUnited - Notification');
-    }
-
-    public function techhub()
-    {
-        return $this->getUserView('pages.user.techhub', 'TradersUnited - TechHub');
-    }
-
-    public function accountSettings()
-    {
-        return $this->getUserView('pages.user.account_settings', 'TradersUnited - Account Settings');
-    }
-
-    public function communitrade()
-    {
-        return $this->getUserView('pages.user.communitrade', 'TradersUnited - Communitrade');
+        return $this->getUserViewTradegeek('pages.user.tradegeek', 'TradersUnited - User Tradegeek');
     }
 
     public function verification(Request $request)
@@ -97,23 +82,7 @@ class PrivatePageController extends Controller
         ]);
     }
 
-
-
-    // public function download($user_id, $date_time, Request $request)
-    // {
-    //     $file_name = $request->query('file');
-    //     $path = base_path("../www/verification/{$user_id}/{$date_time}/{$file_name}");
-
-    //     // Check if the file exists
-    //     if (!file_exists($path)) {
-    //         abort(404, "File not found.");
-    //     }
-
-    //     // Download the file
-    //     return response()->file($path, $file_name);
-    // }
-
-    private function getUserView($view, $title)
+    private function getUserViewDashboard($view, $title)
     {
         $user = Auth::user();
         if (!$user) {
@@ -163,6 +132,30 @@ class PrivatePageController extends Controller
             'comunitradeGamification' => $comunitradeGamification,
             'verificationFile' => $verificationFile,
             'verificationFileGrouped' => $verificationFileGrouped
+        ]);
+    }
+
+    private function getUserViewTradegeek($view, $title)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $user_auth = User::with('userInformation')->find($user->id);
+        if (!$user_auth || !$user_auth->userInformation) {
+            return abort(404);
+        }
+
+        $numhashed_id = numhash($user->id);
+        $userInfo = $user_auth->userInformation;
+       
+
+        return view($view, [
+            'title' => $title,
+            'user' => $user_auth,
+            'userInfo' => $userInfo,
+            'last_loggin' => $user->Loggin_start
         ]);
     }
 

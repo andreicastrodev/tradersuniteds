@@ -8,24 +8,26 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('landing_page_subscribers', function (Blueprint $table) {
-            $table->increments('id');
-            $table->string('email', 225)->nullable();
-            $table->dateTime('created_date')->nullable();
-        });
+        // ✅ Create only if table does not already exist
+        if (!Schema::hasTable('landing_page_subscribers')) {
+            Schema::create('landing_page_subscribers', function (Blueprint $table) {
+                $table->increments('id');
+                $table->string('email', 225)->nullable();
+                $table->dateTime('created_date')->nullable();
+            });
+        } else {
+            // Optional: log info message (useful for debugging)
+            info('Table "landing_page_subscribers" already exists — skipping migration.');
+        }
     }
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Schema::dropIfExists('landing_page_subscribers');
     }

@@ -8,30 +8,28 @@ return new class extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('user_ip_address', function (Blueprint $table) {
-            $table->increments('id');
-            $table->integer('user_id')->nullable();
-            $table->string('user_email', 255);
-            $table->string('user_ip', 45);
-            $table->string('ip_country', 100);
-            $table->integer('controller')->default(0);
-            $table->dateTime('created_date')->useCurrent();
-            $table->dateTime('last_login_date');
-            $table->dateTime('last_visit')->useCurrent()->useCurrentOnUpdate();
-        });
+        if (!Schema::hasTable('user_ip_address')) {
+            Schema::create('user_ip_address', function (Blueprint $table) {
+                $table->increments('id');
+                $table->integer('user_id')->nullable();
+                $table->string('user_email', 255)->nullable();
+                $table->string('user_ip', 45)->nullable();
+                $table->string('ip_country', 100)->nullable();
+                $table->integer('controller')->default(0);
+                $table->dateTime('created_date')->useCurrent();
+                $table->dateTime('last_login_date')->nullable();
+                $table->dateTime('last_visit')->useCurrent()->useCurrentOnUpdate();
+            });
+        }
     }
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Schema::dropIfExists('user_ip_address');
     }
