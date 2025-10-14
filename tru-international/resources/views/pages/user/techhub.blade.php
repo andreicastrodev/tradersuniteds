@@ -2,6 +2,649 @@
 
 @section('content')
 
+<style>
+    .wrapper {
+        min-height: 100vh;
+        width: 100%;
+        background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        border-radius: 5px 5px 0px 0px;
+        box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
+        font-family: "Schibsted Grotesk", sans-serif;
 
+    }
+
+
+    .course-nav {
+        height: 40px;
+        padding: 2rem;
+    }
+
+    .course-nav-container {
+        height: 40px;
+        padding: 2rem;
+
+    }
+
+
+    .course-nav-link {
+        height: 40px;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #414141;
+        text-decoration: none;
+        cursor: pointer;
+        font-family: "Schibsted Grotesk", sans-serif;
+        margin-right: .5rem;
+        padding: 0.5rem 1rem;
+        border-radius: 5px;
+        transition: all 0.3s ease;
+    }
+
+    .course-nav-link:hover {
+        background-color: #e0e0e0;
+    }
+
+    .course-nav-link.active {
+        background-color: #333;
+        color: #fff;
+    }
+
+
+    .course-list {
+        margin-top: 2rem;
+        padding: 2rem;
+    }
+
+    .course-list-container {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .course-list-item-container {
+        display: flex;
+        gap: .5rem;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .course-list-item {
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        align-items: center;
+        width: 30%;
+        background-color: #f4f4f4;
+        border-radius: 10px;
+        padding: 1rem;
+        cursor: pointer;
+        user-select: none;
+
+        transition: 0.3s ease-in-out;
+    }
+
+    .course-list-item:hover {
+        background-color: #e0e0e0;
+    }
+
+
+    .course-list-item-img {
+        width: 100px;
+        height: 100px;
+        flex-basis:30%
+    }
+
+    .course-list-item-block {
+        margin-left: .5rem;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        align-items: center;
+        flex-basis: 70%;
+    }
+
+    .course-list-item-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: #414141;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        align-self: start;
+    }
+
+    .course-list-item-description {
+        font-size: .9rem;
+        font-weight: 600;
+        color: #414141;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        align-self: start;
+    }
+
+    .course-progress {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: .5rem;
+        margin-top: .5rem;
+    }
+
+
+    /* .course-progress-info intentionally left for future styles */
+
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+        padding: 1rem;
+    }
+
+    .pagination {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 0.5rem;
+        align-items: center;
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        padding: 0.5rem;
+    }
+
+    .pagination li {
+        display: inline-block;
+    }
+
+    .pagination a, .pagination span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        color: #414141;
+        background-color: transparent;
+        border: 2px solid transparent;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+        font-weight: 500;
+        font-family: "Schibsted Grotesk", sans-serif;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 0.95rem;
+    }
+
+    .pagination a:hover {
+        background-color: #f8f9fa;
+        border-color: #e9ecef;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .pagination .active span {
+        background-color: #333;
+        color: #fff;
+        border-color: #333;
+        font-weight: 600;
+        box-shadow: 0 2px 8px rgba(51,51,51,0.3);
+    }
+
+    .pagination .disabled span {
+        background-color: transparent;
+        color: #adb5bd;
+        border-color: transparent;
+        cursor: not-allowed;
+        opacity: 0.5;
+    }
+
+    .pagination .disabled span:hover {
+        background-color: transparent;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .pagination-container {
+        display: flex;
+        justify-content: center;
+        margin-top: 2rem;
+        padding: 1rem;
+    }
+
+    .pagination {
+        display: flex;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .pagination li {
+        display: inline-block;
+    }
+
+    .pagination a, .pagination span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem 1rem;
+        text-decoration: none;
+        color: #666;
+        background-color: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        transition: all 0.2s ease;
+        font-weight: 500;
+        font-family: "Schibsted Grotesk", sans-serif;
+        min-width: 44px;
+        min-height: 44px;
+        font-size: 0.9rem;
+    }
+
+    .pagination a:hover {
+        background-color: #f8f9fa;
+        border-color: #333;
+        color: #333;
+    }
+
+    .pagination .active span {
+        background-color: #333;
+        color: #fff;
+        border-color: #333;
+        font-weight: 600;
+    }
+
+    .pagination .disabled span {
+        background-color: #f8f9fa;
+        color: #ccc;
+        border-color: #e0e0e0;
+        cursor: not-allowed;
+    }
+
+    /* Completely remove SVG elements */
+    .pagination-container svg {
+        display: none !important;
+    }
+
+    /* Hide mobile Previous/Next buttons */
+    .pagination-container .sm\\:hidden {
+        display: none !important;
+    }
+
+    /* Hide desktop Previous/Next arrows */
+    .pagination-container span[aria-disabled="true"],
+    .pagination-container a[rel="next"] {
+        display: none !important;
+    }
+
+    /* Hide the entire mobile pagination section */
+    .pagination-container .flex.justify-between.flex-1.sm\\:hidden {
+        display: none !important;
+    }
+
+    /* Hide desktop Previous arrow */
+    .pagination-container span[aria-disabled="true"] {
+        display: none !important;
+    }
+
+    /* Hide desktop Next arrow */
+    .pagination-container a[rel="next"] {
+        display: none !important;
+    }
+
+    /* Hide any span with aria-label containing Previous */
+    .pagination-container span[aria-label*="Previous"] {
+        display: none !important;
+    }
+
+    /* Hide any a with aria-label containing Next */
+    .pagination-container a[aria-label*="Next"] {
+        display: none !important;
+    }
+
+    /* Reorder layout - page numbers above results text */
+    .pagination-container nav {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* Target the desktop pagination container and reverse order */
+    .pagination-container .hidden.sm\\:flex-1.sm\\:flex.sm\\:items-center.sm\\:justify-between {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: center !important;
+        width: 100% !important;
+    }
+
+    /* Move results text to bottom */
+    .pagination-container .hidden.sm\\:flex-1.sm\\:flex.sm\\:items-center.sm\\:justify-between > div:first-child {
+        order: 2 !important;
+        margin-top: 1rem !important;
+    }
+
+    /* Move pagination buttons to top */
+    .pagination-container .hidden.sm\\:flex-1.sm\\:flex.sm\\:items-center.sm\\:justify-between > div:last-child {
+        order: 1 !important;
+    }
+
+    /* Custom Pagination Styles */
+    .custom-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .page-numbers {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+    }
+
+    .page-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #e5e7eb;
+        border-radius: 6px;
+        text-decoration: none;
+        color: #374151;
+        font-size: 0.875rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+        background: white;
+    }
+
+    .page-btn:hover {
+        background-color: #f3f4f6;
+        border-color: #d1d5db;
+        color: #111827;
+    }
+
+    .page-btn.active {
+        background-color: #333;
+        color: white;
+        border-color: #333;
+    }
+
+    .results-text {
+        font-size: 0.875rem;
+        color: #6b7280;
+        text-align: center;
+    }
+
+    /* Loading and transition styles */
+    .course-list-container {
+        transition: opacity 0.3s ease-in-out;
+    }
+
+    .course-list-container.loading {
+        opacity: 0.6;
+    }
+
+    .filter-link {
+        transition: all 0.2s ease;
+        position: relative;
+    }
+
+    .filter-link.loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+
+    .filter-link.loading::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 12px;
+        height: 12px;
+        margin: -6px 0 0 -6px;
+        border: 2px solid #ccc;
+        border-top-color: #333;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .page-btn {
+        transition: all 0.2s ease;
+    }
+
+    .page-btn.loading {
+        opacity: 0.7;
+        pointer-events: none;
+    }
+</style>
+
+
+
+
+<div class="wrapper">
+
+    <div class="course-nav">
+        <div class="course-nav-container">
+            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'all' ? 'active' : '' }}" data-filter="all">All</a>
+            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'mine' ? 'active' : '' }}" data-filter="mine">My Courses</a>
+            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'beginner' ? 'active' : '' }}" data-filter="beginner">Beginner</a>
+            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'intermediate' ? 'active' : '' }}" data-filter="intermediate">Intermediate</a>
+            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'expert' ? 'active' : '' }}" data-filter="expert">Expert</a>
+        </div>
+    </div>
+
+
+    <div class="course-list">
+        <div class="course-list-container">
+            @foreach(($courses ?? []) as $course)
+                @include('partials.course-item', ['course' => $course])
+            @endforeach
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination-container">
+        <div class="custom-pagination">
+            <!-- Page Numbers -->
+            <div class="page-numbers" id="pagination-numbers">
+                <!-- Will be populated by JavaScript -->
+            </div>
+            
+            <!-- Results Text -->
+            <div class="results-text" id="results-text">
+                <!-- Will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+    let currentFilter = '{{ $current_filter ?? 'all' }}';
+    let currentPage = {{ $courses_pagination->currentPage() }};
+    let totalPages = {{ $courses_pagination->lastPage() }};
+    
+    // Fix: Ensure currentFilter is never 'null' string
+    if (currentFilter === 'null' || currentFilter === null) {
+        currentFilter = 'all';
+    }
+    
+    console.log('Blade template values:', {
+        raw_current_filter: '{{ $current_filter }}',
+        processed_current_filter: currentFilter,
+        currentPage,
+        totalPages
+    });
+    
+    const filterLinks = document.querySelectorAll('.filter-link');
+    const courseContainer = document.querySelector('.course-list-container');
+    const paginationNumbers = document.getElementById('pagination-numbers');
+    const resultsText = document.getElementById('results-text');
+    
+    // Initialize pagination on page load
+    updatePagination();
+    
+    // Handle filter link clicks
+    filterLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            
+            const filter = link.getAttribute('data-filter');
+            if (filter === currentFilter) return;
+            
+            // Update active state
+            filterLinks.forEach(l => l.classList.remove('active'));
+            link.classList.add('active');
+            
+            // Reset to page 1 when filtering
+            currentFilter = filter;
+            currentPage = 1;
+            
+            // Load courses
+            loadCourses();
+        });
+    });
+    
+    // Function to load courses via AJAX
+    function loadCourses() {
+        console.log('Loading courses with filter:', currentFilter, 'page:', currentPage);
+        
+        // Show loading state
+        courseContainer.classList.add('loading');
+        
+        // Build URL with parameters
+        const url = new URL(window.location.href);
+        url.searchParams.set('filter', currentFilter);
+        url.searchParams.set('page', currentPage);
+        url.searchParams.set('ajax', '1');
+        
+        console.log('AJAX URL:', url.toString());
+        
+        // Update browser URL without page reload
+        updateBrowserURL(currentFilter, currentPage);
+        
+        // Make AJAX request
+        fetch(url.toString(), {
+            method: 'GET',
+            headers: {
+                'X-Requested-With': 'XMLHttpRequest',
+                'Accept': 'application/json',
+            }
+        })
+        .then(response => {
+            console.log('Response status:', response.status);
+            return response.json();
+        })
+        .then(data => {
+            console.log('AJAX response:', data);
+            
+            // Update course list
+            courseContainer.innerHTML = data.courses_html;
+            
+            // Update pagination
+            currentPage = data.current_page;
+            totalPages = data.last_page;
+            updatePagination();
+            
+            // Update results text
+            resultsText.textContent = `Showing ${data.first_item} to ${data.last_item} of ${data.total} results`;
+            
+            // Remove loading state
+            courseContainer.classList.remove('loading');
+        })
+        .catch(error => {
+            console.error('Error loading courses:', error);
+            courseContainer.classList.remove('loading');
+        });
+    }
+    
+    // Function to update browser URL without page reload
+    function updateBrowserURL(filter, page) {
+        const url = new URL(window.location.href);
+        url.searchParams.set('filter', filter);
+        url.searchParams.set('page', page);
+        
+        // Update URL without triggering page reload
+        window.history.pushState(
+            { filter: filter, page: page }, 
+            '', 
+            url.toString()
+        );
+    }
+    
+    // Handle browser back/forward buttons
+    window.addEventListener('popstate', (event) => {
+        if (event.state) {
+            currentFilter = event.state.filter || 'all';
+            currentPage = event.state.page || 1;
+            
+            // Update active filter link
+            filterLinks.forEach(l => l.classList.remove('active'));
+            const activeLink = document.querySelector(`[data-filter="${currentFilter}"]`);
+            if (activeLink) {
+                activeLink.classList.add('active');
+            }
+            
+            // Load courses
+            loadCourses();
+        }
+    });
+    
+    // Function to update pagination
+    function updatePagination() {
+        let paginationHTML = '';
+        
+        // Previous button
+        if (currentPage > 1) {
+            paginationHTML += `<a href="#" class="page-btn" data-page="${currentPage - 1}">‹</a>`;
+        }
+        
+        // Page numbers
+        const startPage = Math.max(1, currentPage - 2);
+        const endPage = Math.min(totalPages, currentPage + 2);
+        
+        for (let i = startPage; i <= endPage; i++) {
+            if (i === currentPage) {
+                paginationHTML += `<span class="page-btn active">${i}</span>`;
+            } else {
+                paginationHTML += `<a href="#" class="page-btn" data-page="${i}">${i}</a>`;
+            }
+        }
+        
+        // Next button
+        if (currentPage < totalPages) {
+            paginationHTML += `<a href="#" class="page-btn" data-page="${currentPage + 1}">›</a>`;
+        }
+        
+        paginationNumbers.innerHTML = paginationHTML;
+        
+        // Add click handlers to pagination buttons
+        paginationNumbers.querySelectorAll('.page-btn[data-page]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = parseInt(btn.getAttribute('data-page'));
+                if (page !== currentPage) {
+                    currentPage = page;
+                    loadCourses();
+                }
+            });
+        });
+    }
+});
+
+// Function to open course lessons
+function openCourseLessons(courseId) {
+    window.location.href = `/user/tradegeek/lessons/${courseId}`;
+}
+</script>
 
 @endsection
