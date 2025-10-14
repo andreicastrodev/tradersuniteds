@@ -76,6 +76,9 @@ Route::post('/search', [SearchController::class, 'search'])->name('search');
 /* ----------------------------------------- User Pages ---------------------------------------------------------*/
 
 Route::get('/user/dashboard', [privatePageController::class, 'dashboard'])->middleware(['auth'])->name('dashboard');
+Route::get('/user/tradegeek', [privatePageController::class, 'tradegeek'])->middleware(['auth'])->name('tradegeek');
+Route::get('/user/tradegeek/lessons/{courseId}', [privatePageController::class, 'tradegeekLessons'])->middleware(['auth'])->name('tradegeekLessons');
+
 
 Route::get('/user/notification', [privatePageController::class, 'notification'])->middleware(['auth'])->name('notification');
 Route::get('/user/account-settings', [privatePageController::class, 'accountSettings'])->middleware(['auth'])->name('account-setting');

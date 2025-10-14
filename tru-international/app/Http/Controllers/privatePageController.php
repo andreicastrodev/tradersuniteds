@@ -58,6 +58,11 @@ class PrivatePageController extends Controller
         return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
     }
 
+    public function tradegeekLessons($courseId)
+    {
+        return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
+    }
+
     public function verification(Request $request)
     {
 
@@ -384,6 +389,7 @@ class PrivatePageController extends Controller
             'progressPercent' => $progressPercent,
         ]);
     }
+
 
     private function getUserViewTradegeekLessons($view, $title, $courseId)
     {
