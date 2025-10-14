@@ -25,37 +25,12 @@ class PrivatePageController extends Controller
 {
     public function dashboard()
     {
-        return $this->getUserView('pages.user.dashboard', 'TradersUnited - Dashboard');
+        return $this->getUserViewDashboard('pages.user.dashboard', 'TradersUnited - Dashboard');
     }
 
-    public function notification()
+    public function tradegeek()
     {
-        return $this->getUserView('pages.user.notification', 'TradersUnited - Notification');
-    }
-
-    public function techhub()
-    {
-        return $this->getUserView('pages.user.techhub', 'TradersUnited - TechHub');
-    }
-
-    public function accountSettings()
-    {
-        return $this->getUserView('pages.user.account_settings', 'TradersUnited - Account Settings');
-    }
-
-    public function communitrade()
-    {
-        return $this->getUserView('pages.user.communitrade', 'TradersUnited - Communitrade');
-    }
-
-    public function tradegeekLessons($courseId)
-    {
-        return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
-    }
-
-    public function tradegeekLessons($courseId)
-    {
-        return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
+        return $this->getUserViewTradegeek('pages.user.tradegeek', 'TradersUnited - User Tradegeek');
     }
 
     public function tradegeekLessons($courseId)
@@ -116,23 +91,7 @@ class PrivatePageController extends Controller
         ]);
     }
 
-
-
-    // public function download($user_id, $date_time, Request $request)
-    // {
-    //     $file_name = $request->query('file');
-    //     $path = base_path("../www/verification/{$user_id}/{$date_time}/{$file_name}");
-
-    //     // Check if the file exists
-    //     if (!file_exists($path)) {
-    //         abort(404, "File not found.");
-    //     }
-
-    //     // Download the file
-    //     return response()->file($path, $file_name);
-    // }
-
-    private function getUserView($view, $title)
+    private function getUserViewDashboard($view, $title)
     {
         $user = Auth::user();
         if (!$user) {
@@ -184,7 +143,6 @@ class PrivatePageController extends Controller
             'verificationFileGrouped' => $verificationFileGrouped
         ]);
     }
-
 
     private function getUserViewTradegeek($view, $title)
     {
@@ -327,93 +285,12 @@ class PrivatePageController extends Controller
             return abort(404);
         }
 
-        // Fetch modules for this course
-        $modules = EducationModule::where('education_course_id', $courseId)
-            ->where('delete_flg', 0)
-            ->orderBy('id', 'asc')
-            ->get();
-
-        // Fetch all lessons for this course
-        $allLessons = EducationLesson::whereIn('education_module_id', $modules->pluck('id'))
-            ->where('delete_flg', 0)
-            ->orderBy('id', 'asc')
-            ->get();
-
-        // Get user's completed lessons for this course
-        $completedLessons = DB::table('user_course_progress')
-            ->where('user_id', $user->id)
-            ->where('education_course_id', $courseId)
-            ->where('is_completed', 1)
-            ->where('delete_flg', 0)
-            ->pluck('education_lesson_id')
-            ->toArray();
-
-        // Calculate progress
-        $totalLessons = $allLessons->count();
-        $completedCount = count($completedLessons);
-        $progressPercent = $totalLessons > 0 ? round(($completedCount / $totalLessons) * 100, 2) : 0;
-
-        // Organize lessons by module
-        $modulesWithLessons = $modules->map(function($module) use ($allLessons, $completedLessons) {
-            $moduleLessons = $allLessons->where('education_module_id', $module->id);
-            
-            $lessons = $moduleLessons->map(function($lesson) use ($completedLessons) {
-                return [
-                    'id' => $lesson->id,
-                    'name' => $lesson->name_lesson,
-                    'slug' => $lesson->lesson_slug,
-                    'order' => $lesson->id,
-                    'is_completed' => in_array($lesson->id, $completedLessons),
-                ];
-            });
-
-            return [
-                'id' => $module->id,
-                'name' => $module->name_module,
-                'slug' => $module->module_slug,
-                'order' => $module->id,
-                'lessons' => $lessons,
-                'lesson_count' => $lessons->count(),
-            ];
-        });
-
-        return view($view, [
-            'title' => $title,
-            'user' => $user_auth,
-            'userInfo' => $userInfo,
-            'last_loggin' => $user->Loggin_start,
-            'course' => $course,
-            'modules' => $modulesWithLessons,
-            'totalLessons' => $totalLessons,
-            'completedLessons' => $completedCount,
-            'progressPercent' => $progressPercent,
-        ]);
-    }
-
-
-    private function getUserViewTradegeekLessons($view, $title, $courseId)
-    {
-        $user = Auth::user();
-        if (!$user) {
-            return redirect()->route('login');
-        }
-
-        $user_auth = User::with('userInformation')->find($user->id);
-        if (!$user_auth || !$user_auth->userInformation) {
-            return abort(404);
-        }
-
-        $userInfo = $user_auth->userInformation;
-
-        // Fetch course data
-        $course = EducationCourse::where('id', $courseId)
+        // Fetch topic data
+        $topic = DB::table('education_topic')
+            ->where('id', $course->education_topic_id)
             ->where('delete_flg', 0)
             ->first();
 
-        if (!$course) {
-            return abort(404);
-        }
-
         // Fetch modules for this course
         $modules = EducationModule::where('education_course_id', $courseId)
             ->where('delete_flg', 0)
@@ -470,6 +347,7 @@ class PrivatePageController extends Controller
             'userInfo' => $userInfo,
             'last_loggin' => $user->Loggin_start,
             'course' => $course,
+            'topic' => $topic,
             'modules' => $modulesWithLessons,
             'totalLessons' => $totalLessons,
             'completedLessons' => $completedCount,

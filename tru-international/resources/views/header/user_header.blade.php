@@ -566,6 +566,16 @@
                                         </div>
                                     </div>
                                 </a>
+                                <a class="side-navbar-nav-link" href="/user/tradegeek">
+                                    <div class="d-flex side-nav-content">
+                                        <svg fill="none" class="side-nav-svg my-auto" width="24" height="24" version="1.1" id="Icons" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 32 32" xml:space="preserve"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <style type="text/css"> .st0{fill:#FFFFFF;} </style> <g> <g> <path d="M26,7H9C8.4,7,8,6.6,8,6s0.4-1,1-1h17c0.6,0,1,0.4,1,1S26.6,7,26,7z"></path> </g> <path d="M26,8h-9v13l-3-1l-3,1V8H9C7.9,8,7,7.1,7,6s0.9-2,2-2h17c0.6,0,1-0.4,1-1s-0.4-1-1-1H9C6.8,2,5,3.8,5,6v20c0,2.2,1.8,4,4,4 h17c0.6,0,1-0.4,1-1V9C27,8.4,26.6,8,26,8z"></path> </g> </g></svg>
+                                        <div class="side-navbar-nav-link-text-div d-flex">
+                                            <div class="side-navbar-nav-link-text my-auto">
+                                                Tradegeek
+                                            </div>
+                                        </div>
+                                    </div>
+                                </a>
                                 <a class="side-navbar-nav-link" onclick="DRSModal()">
                                     <div class="d-flex side-nav-content">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 19 16" fill="none" class="my-auto">
@@ -726,7 +736,13 @@
                     link.classList.remove('active-side-nav-link');
                 });
                 sidenavLinks.forEach(function(link) {
-                    if (link.getAttribute('href') === currentPage) {
+                    var linkHref = link.getAttribute('href');
+                    // Exact match
+                    if (linkHref === currentPage) {
+                        link.classList.add('active-side-nav-link');
+                    }
+                    // Special case for TradeGeek - match any tradegeek subpages
+                    else if (linkHref === '/user/tradegeek' && currentPage.startsWith('/user/tradegeek')) {
                         link.classList.add('active-side-nav-link');
                     }
                 });
