@@ -119,7 +119,7 @@
 
     .blog-category-first-section-div {
 
-        /* min-width: 720px; */
+        min-width: 720px;
         display: flex;
 
         flex-wrap: wrap;
@@ -576,6 +576,12 @@
 
 
     @media (max-width: 800px) {
+        .spinner-container{
+             min-width: 0px !important;
+        }
+            .blog-category-first-section-div {
+                min-width: 0px !important;
+            }
         .blog-category-first-section-div {
             flex-direction: column !important;
         }
@@ -653,5 +659,11 @@
         display: flex;
         justify-content: space-between;
     }
-
+.spinner-container{
+    display: flex;
+     flex-direction: row !important;
+    min-width: 720px;
+    flex-wrap: wrap;
+     
+}
 </style>
