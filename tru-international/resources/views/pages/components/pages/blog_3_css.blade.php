@@ -786,6 +786,12 @@
   }
 
   @media (max-width: 700px) {
+      .m-pagination-wrap {
+      display: flex !important;
+    }
+     .d-pagination-wrap {
+      display: none !important;
+    }
     .section-fifth .news-container {
       flex-direction: column;
     }
@@ -1020,5 +1026,12 @@ padding-top: 22px;
                 rgba(255, 255, 255, 0) 100%);
         transform: translateX(-150%);
         animation: shimmer 1.3s infinite;
+    }
+
+    .m-pagination-wrap {
+      display: none ;
+    }
+     .d-pagination-wrap {
+      display: flex;
     }
 </style>
