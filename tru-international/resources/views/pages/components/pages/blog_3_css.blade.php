@@ -464,6 +464,9 @@
   }
 
   @media (max-width: 768px) {
+  .more-articles{
+        flex-direction: column !important;
+    }
     .section-fourth .hl-section {
       flex-direction: column;
       text-align: center;
@@ -679,7 +682,7 @@
   }
 
   .fake-ad-body {
-    background: linear-gradient(135deg, #1a1a1a, #400000);
+    background: linear-gradient(135deg, #4402dfff, #4c00afff);
     color: #fff;
     padding: 20px;
     text-align: center;
@@ -776,7 +779,7 @@
 
   .card-dan .line {
     margin-top: auto;
-    /* ito magtutulak sa kanya pababa */
+
     height: 1px;
     background-color: #ddd;
     width: 100%;
@@ -921,5 +924,101 @@ padding-top: 22px;
     }
     .section-2-trending-topic{
       color:#E6A400; padding: 22px;
+    }
+     /* --- Skeleton Loader Styles --- */
+    .main-article-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 10px;
+        gap: 20px;
+    }
+
+    .skeleton-image {
+        width: 100%;
+        height: 200px;
+        background: #e0e0e0;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skeleton-title {
+        width: 94px;
+        height: 64px;
+        background: #e0e0e0;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skeleton-line {
+        height: 14px;
+        background: #e0e0e0;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+
+    .skeleton-line.short {
+        width: 40%;
+    }
+
+    .skeleton-line.long {
+        width: 90%;
+    }
+
+    /* ToC Skeleton */
+    .toc-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 5px;
+    }
+
+    .toc-skeleton .skeleton-line {
+        height: 12px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .toc-skeleton .skeleton-line.short {
+        width: 40%;
+    }
+
+    .toc-skeleton .skeleton-line.long {
+        width: 70%;
+    }
+
+    /* Shimmer Animation */
+    @keyframes shimmer {
+        0% {
+            transform: translateX(-150%);
+        }
+
+        100% {
+            transform: translateX(150%);
+        }
+    }
+
+    .skeleton-image::after,
+    .skeleton-title::after,
+    .skeleton-line::after,
+    .toc-skeleton .skeleton-line::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transform: translateX(-150%);
+        animation: shimmer 1.3s infinite;
     }
 </style>
