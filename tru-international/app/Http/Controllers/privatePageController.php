@@ -53,6 +53,11 @@ class PrivatePageController extends Controller
         return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
     }
 
+    public function tradegeekLessons($courseId)
+    {
+        return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
+    }
+
     public function verification(Request $request)
     {
 
@@ -380,6 +385,91 @@ class PrivatePageController extends Controller
         ]);
     }
 
+    private function getUserViewTradegeekLessons($view, $title, $courseId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $user_auth = User::with('userInformation')->find($user->id);
+        if (!$user_auth || !$user_auth->userInformation) {
+            return abort(404);
+        }
+
+        $userInfo = $user_auth->userInformation;
+
+        // Fetch course data
+        $course = EducationCourse::where('id', $courseId)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$course) {
+            return abort(404);
+        }
+
+        // Fetch modules for this course
+        $modules = EducationModule::where('education_course_id', $courseId)
+            ->where('delete_flg', 0)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        // Fetch all lessons for this course
+        $allLessons = EducationLesson::whereIn('education_module_id', $modules->pluck('id'))
+            ->where('delete_flg', 0)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        // Get user's completed lessons for this course
+        $completedLessons = DB::table('user_course_progress')
+            ->where('user_id', $user->id)
+            ->where('education_course_id', $courseId)
+            ->where('is_completed', 1)
+            ->where('delete_flg', 0)
+            ->pluck('education_lesson_id')
+            ->toArray();
+
+        // Calculate progress
+        $totalLessons = $allLessons->count();
+        $completedCount = count($completedLessons);
+        $progressPercent = $totalLessons > 0 ? round(($completedCount / $totalLessons) * 100, 2) : 0;
+
+        // Organize lessons by module
+        $modulesWithLessons = $modules->map(function($module) use ($allLessons, $completedLessons) {
+            $moduleLessons = $allLessons->where('education_module_id', $module->id);
+            
+            $lessons = $moduleLessons->map(function($lesson) use ($completedLessons) {
+                return [
+                    'id' => $lesson->id,
+                    'name' => $lesson->name_lesson,
+                    'slug' => $lesson->lesson_slug,
+                    'order' => $lesson->id,
+                    'is_completed' => in_array($lesson->id, $completedLessons),
+                ];
+            });
+
+            return [
+                'id' => $module->id,
+                'name' => $module->name_module,
+                'slug' => $module->module_slug,
+                'order' => $module->id,
+                'lessons' => $lessons,
+                'lesson_count' => $lessons->count(),
+            ];
+        });
+
+        return view($view, [
+            'title' => $title,
+            'user' => $user_auth,
+            'userInfo' => $userInfo,
+            'last_loggin' => $user->Loggin_start,
+            'course' => $course,
+            'modules' => $modulesWithLessons,
+            'totalLessons' => $totalLessons,
+            'completedLessons' => $completedCount,
+            'progressPercent' => $progressPercent,
+        ]);
+    }
 
     private function shouldShowModal($user)
     {

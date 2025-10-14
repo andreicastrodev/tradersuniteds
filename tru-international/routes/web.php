@@ -83,8 +83,6 @@ Route::get('/user/communitrade', [privatePageController::class, 'communitrade'])
 Route::get('/user/tradegeek', [privatePageController::class, 'tradegeek'])->middleware(['auth'])->name('tradegeek');
 Route::get('/user/tradegeek/lessons/{courseId}', [privatePageController::class, 'tradegeekLessons'])->middleware(['auth'])->name('tradegeekLessons');
 
-
-
 Route::get('/user/verification', [PrivatePageController::class, 'verification'])
     ->middleware('auth')
     ->name('user-verification-file');
