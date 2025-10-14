@@ -687,13 +687,19 @@
         const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
         const author = post._embedded.author?.[0]?.name ?? "Unknown";
         const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
+        const herofirstCategory = post.class_list.slice(7)
+                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+
+      const displayText = herofirstCategory
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase());
         return `
             <div class="section-first-img">
              <div style="background-color:transparent;"></div>
               <img src="${image}" alt="${title}" />
             </div>
             <div class="text-whites section-first-details p-4">
-              <p class="text-uppercase small" style="margin-top:70px">News</p>
+              <p class="text-uppercase small" style="margin-top:70px"><a href="/blog-category/${herofirstCategory}">${displayText}</a></p>
               <h1 class="fw-bold">${title}</h1><br>
               <p class="fst-italic small">By ${author} on ${date}</p><br>
               <p>${excerpt}</p>
@@ -751,13 +757,19 @@
           });
           const author = post._embedded?.author?.[0]?.name ?? "Unknown";
           const itemDiv = document.createElement("div");
+                  const carouselfirstCategory = post.class_list.slice(7)
+                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+
+      const displayText = carouselfirstCategory
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase());
           itemDiv.classList.add("carousel-item");
           itemDiv.innerHTML = `
               <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
                 <div class="card shadow">
                   <img src="${image}" class="card-img-top" alt="${title}">
                   <div class="card-body">
-                    <h6 class="text-primary-category mb-2">Trust and safety</h6>
+                    <h6 class="text-primary-category mb-2"><a href="/blog-category/${carouselfirstCategory}">${displayText}</a></h6>
                     <h5 class="card-title fw-bold">
                       <a href="/blog/${slug}" >${title}</a>
                     </h5>
@@ -932,6 +944,15 @@
         const author = post._embedded?.author?.[0]?.name ?? "Unknown";
         const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
 
+
+         const trendingfirstCategory = post.class_list.slice(7)
+                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+
+      const displayText = trendingfirstCategory
+      .replace(/-/g, ' ')
+      .replace(/\b\w/g, c => c.toUpperCase());
+
+
         const div = document.createElement("div");
         div.classList.add("col-md-6", "card-article");
         div.innerHTML = `
@@ -941,7 +962,7 @@
                 <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
               </div>
               <div style="width:60%">
-                <small class="text-muted">News</small>
+                <small class="text-muted"><a href="/blog-category/${trendingfirstCategory}">${displayText}</a></small>
                 <h5 class="section-3-h1-title">
                   <a href="/blog/${post.slug}">${title}</a>
                 </h5>
