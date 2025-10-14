@@ -240,31 +240,7 @@
                         
                     </div>
 
-                    <nav aria-label="..." class="pagination-div">
-                        <ul class="pagination mx-auto">
-                            <li class="page-item disabled">
-                                <a class="page-link prevBtn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38"
-                                        fill="none">
-                                        <path
-                                            d="M1.23223 17.2322C0.255922 18.2085 0.255922 19.7915 1.23223 20.7678L17.1421 36.6777C18.1184 37.654 19.7014 37.654 20.6777 36.6777C21.654 35.7014 21.654 34.1184 20.6777 33.1421L6.53553 19L20.6777 4.85786C21.654 3.88155 21.654 2.29864 20.6777 1.32233C19.7014 0.34602 18.1184 0.34602 17.1421 1.32233L1.23223 17.2322ZM3 21.5H4V16.5H3V21.5Z"
-                                            fill="black" />
-                                    </svg>
-                                </a>
-                            </li>
-
-                            <li class="page-item">
-                                <a class="page-link nextBtn">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38"
-                                        fill="none">
-                                        <path
-                                            d="M20.7678 17.2322C21.7441 18.2085 21.7441 19.7915 20.7678 20.7678L4.85786 36.6777C3.88155 37.654 2.29864 37.654 1.32233 36.6777C0.34602 35.7014 0.34602 34.1184 1.32233 33.1421L15.4645 19L1.32233 4.85786C0.34602 3.88155 0.34602 2.29864 1.32233 1.32233C2.29864 0.34602 3.88155 0.34602 4.85786 1.32233L20.7678 17.2322ZM19 21.5H18V16.5H19V21.5Z"
-                                            fill="black" />
-                                    </svg>
-                                </a>
-                            </li>
-                        </ul>
-                    </nav>
+                    
                 </div>
                 <div class=" mt-3 filter-topics-categories-wrap">
                     <div class="filter-card ">
@@ -306,8 +282,34 @@
                         </div>
                     </div>
                 </div>
+                
 
             </div>
+            <nav aria-label="..." class="pagination-div">
+                        <ul class="pagination mx-auto">
+                            <li class="page-item disabled">
+                                <a class="page-link prevBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38"
+                                        fill="none">
+                                        <path
+                                            d="M1.23223 17.2322C0.255922 18.2085 0.255922 19.7915 1.23223 20.7678L17.1421 36.6777C18.1184 37.654 19.7014 37.654 20.6777 36.6777C21.654 35.7014 21.654 34.1184 20.6777 33.1421L6.53553 19L20.6777 4.85786C21.654 3.88155 21.654 2.29864 20.6777 1.32233C19.7014 0.34602 18.1184 0.34602 17.1421 1.32233L1.23223 17.2322ZM3 21.5H4V16.5H3V21.5Z"
+                                            fill="black" />
+                                    </svg>
+                                </a>
+                            </li>
+
+                            <li class="page-item">
+                                <a class="page-link nextBtn">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38"
+                                        fill="none">
+                                        <path
+                                            d="M20.7678 17.2322C21.7441 18.2085 21.7441 19.7915 20.7678 20.7678L4.85786 36.6777C3.88155 37.654 2.29864 37.654 1.32233 36.6777C0.34602 35.7014 0.34602 34.1184 1.32233 33.1421L15.4645 19L1.32233 4.85786C0.34602 3.88155 0.34602 2.29864 1.32233 1.32233C2.29864 0.34602 3.88155 0.34602 4.85786 1.32233L20.7678 17.2322ZM19 21.5H18V16.5H19V21.5Z"
+                                            fill="black" />
+                                    </svg>
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
         </section>
     </div>
     <script>
