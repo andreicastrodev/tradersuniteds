@@ -32,7 +32,8 @@
 
     .filter-dropdown select {
         width: 200px;
-        padding: 0.75rem 1rem;
+        padding: 0.75rem 1rem 0.75rem 1rem;
+        padding-right: 2.5rem;
         border: 2px solid #e0e0e0;
         border-radius: 8px;
         background-color: white;
@@ -42,6 +43,13 @@
         color: #414141;
         cursor: pointer;
         transition: all 0.3s ease;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+        background-position: right 0.75rem center;
+        background-repeat: no-repeat;
+        background-size: 1.5em 1.5em;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        appearance: none;
     }
 
     .filter-dropdown select:hover {
@@ -62,11 +70,12 @@
 
     .course-list-container {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
         gap: 1rem;
         width: 100%;
         max-width: 1200px;
         margin: 0 auto;
+        justify-content: start;
     }
 
     .course-list-item-container {
@@ -91,7 +100,6 @@
         transition: 0.3s ease-in-out;
         min-height: 200px;
         justify-content: space-between;
-        margin: 0 auto;
     }
 
     .course-list-item:hover {
@@ -141,6 +149,18 @@
         margin-top: .5rem;
     }
 
+    .course-progress .progress-bar {
+        background: linear-gradient(90deg, #28a745, #20c997);
+    }
+
+    .course-progress-text {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #374151;
+        font-family: "Schibsted Grotesk", sans-serif;
+        text-align: center;
+        margin-top: 0.25rem;
+    }
 
     /* .course-progress-info intentionally left for future styles */
 
@@ -453,6 +473,8 @@
         .filter-dropdown select {
             width: 100%;
             max-width: 300px;
+            padding-right: 2.5rem;
+            background-position: right 0.75rem center;
         }
 
         .course-list {
@@ -521,7 +543,9 @@
 
         .filter-dropdown select {
             padding: 0.5rem;
+            padding-right: 2.5rem;
             font-size: 0.9rem;
+            background-position: right 0.5rem center;
         }
     }
 </style>
