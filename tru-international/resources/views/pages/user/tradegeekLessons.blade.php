@@ -19,6 +19,7 @@
         background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
         color: white;
         border-radius: 5px 5px 0 0;
+        transition: background 0.3s ease;
     }
 
     .course-title {
@@ -298,6 +299,52 @@
 </div>
 
 <script>
+// Complementary gradient generator
+function generateComplementaryGradient(courseId) {
+    // Use course ID as seed for consistent randomization
+    const seed = courseId || 1;
+    
+    // Complementary color pairs that work well together
+    const gradientPairs = [
+        ['#667eea', '#764ba2'], // Purple-Blue
+        ['#f093fb', '#f5576c'], // Pink-Red
+        ['#4facfe', '#00f2fe'], // Blue-Cyan
+        ['#43e97b', '#38f9d7'], // Green-Turquoise
+        ['#fa709a', '#fee140'], // Pink-Yellow
+        ['#a8edea', '#fed6e3'], // Mint-Pink
+        ['#ff9a9e', '#fecfef'], // Coral-Pink
+        ['#ffecd2', '#fcb69f'], // Peach-Orange
+        ['#a18cd1', '#fbc2eb'], // Lavender-Pink
+        ['#fad0c4', '#ffd1ff'], // Cream-Pink
+        ['#ff8a80', '#ffb74d'], // Red-Orange
+        ['#81c784', '#aed581'], // Green-Light Green
+        ['#64b5f6', '#42a5f5'], // Blue-Light Blue
+        ['#f48fb1', '#ce93d8'], // Pink-Purple
+        ['#ffab91', '#ffcc80']  // Orange-Yellow
+    ];
+    
+    // Use course ID to select a consistent gradient
+    const gradientIndex = seed % gradientPairs.length;
+    const [color1, color2] = gradientPairs[gradientIndex];
+    
+    return `linear-gradient(135deg, ${color1} 0%, ${color2} 100%)`;
+}
+
+// Set random gradient on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const courseId = {{ $course->id ?? 1 }};
+    const gradient = generateComplementaryGradient(courseId);
+    
+    // Apply gradient directly to the course header
+    const courseHeader = document.querySelector('.course-header');
+    if (courseHeader) {
+        courseHeader.style.background = gradient;
+        console.log('Applied gradient:', gradient, 'for course ID:', courseId);
+    } else {
+        console.log('Course header not found');
+    }
+});
+
 function toggleModule(moduleId) {
     const content = document.getElementById(`content-${moduleId}`);
     const toggle = document.getElementById(`toggle-${moduleId}`);

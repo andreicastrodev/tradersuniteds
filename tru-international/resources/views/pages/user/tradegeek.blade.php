@@ -17,51 +17,56 @@
 
 
     .course-nav {
-        height: 40px;
-        padding: 2rem;
+        padding: 1rem 2rem;
     }
 
     .course-nav-container {
-        height: 40px;
-        padding: 2rem;
-
+        display: flex;
+        align-items: center;
+        gap: 1rem;
     }
 
+    .filter-dropdown {
+        display: block;
+    }
 
-    .course-nav-link {
-        height: 40px;
-        text-transform: uppercase;
+    .filter-dropdown select {
+        width: 200px;
+        padding: 0.75rem 1rem;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        background-color: white;
+        font-size: 1rem;
+        font-family: "Schibsted Grotesk", sans-serif;
         font-weight: 600;
         color: #414141;
-        text-decoration: none;
         cursor: pointer;
-        font-family: "Schibsted Grotesk", sans-serif;
-        margin-right: .5rem;
-        padding: 0.5rem 1rem;
-        border-radius: 5px;
         transition: all 0.3s ease;
     }
 
-    .course-nav-link:hover {
-        background-color: #e0e0e0;
+    .filter-dropdown select:hover {
+        border-color: #333;
     }
 
-    .course-nav-link.active {
-        background-color: #333;
-        color: #fff;
+    .filter-dropdown select:focus {
+        outline: none;
+        border-color: #333;
+        box-shadow: 0 0 0 3px rgba(51, 51, 51, 0.1);
     }
 
 
     .course-list {
         margin-top: 2rem;
-        padding: 2rem;
+        padding: 1rem 2rem;
     }
 
     .course-list-container {
-        display: flex;
-        flex-direction: row;
-        flex-wrap: wrap;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
         gap: 1rem;
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
     }
 
     .course-list-item-container {
@@ -76,25 +81,29 @@
         flex-direction: column;
         gap: .5rem;
         align-items: center;
-        width: 30%;
+        width: 100%;
+        max-width: 400px;
         background-color: #f4f4f4;
         border-radius: 10px;
         padding: 1rem;
         cursor: pointer;
         user-select: none;
-
         transition: 0.3s ease-in-out;
+        min-height: 200px;
+        justify-content: space-between;
+        margin: 0 auto;
     }
 
     .course-list-item:hover {
         background-color: #e0e0e0;
     }
 
-
     .course-list-item-img {
         width: 100px;
         height: 100px;
-        flex-basis:30%
+        flex-basis: 30%;
+        object-fit: cover;
+        border-radius: 8px;
     }
 
     .course-list-item-block {
@@ -424,6 +433,97 @@
         opacity: 0.7;
         pointer-events: none;
     }
+
+    /* Responsive Design */
+    @media (max-width: 1200px) {
+        .course-list-container {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+    }
+
+    @media (max-width: 768px) {
+        .wrapper {
+            padding: 0;
+        }
+
+        .course-nav {
+            padding: 1rem;
+        }
+
+        .filter-dropdown select {
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .course-list {
+            padding: 1rem;
+        }
+
+        .course-list-container {
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        .course-list-item {
+            min-height: auto;
+            padding: 1rem;
+            max-width: 100%;
+            box-sizing: border-box;
+        }
+
+        .course-list-item-container {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .course-list-item-img {
+            display: none;
+        }
+
+        .course-list-item-block {
+            width: 100%;
+            text-align: center;
+        }
+
+        .course-list-item-title {
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .course-list-item-description {
+            font-size: 0.8rem;
+            line-height: 1.4;
+            margin-bottom: 0.5rem;
+            text-align: left;
+        }
+
+        .course-progress {
+            width: 100%;
+            margin-top: 0.5rem;
+        }
+
+        .pagination-container {
+            padding: 0.5rem;
+        }
+
+        .page-btn {
+            width: 35px;
+            height: 35px;
+            font-size: 0.8rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .course-nav {
+            padding: 0.5rem;
+        }
+
+        .filter-dropdown select {
+            padding: 0.5rem;
+            font-size: 0.9rem;
+        }
+    }
 </style>
 
 
@@ -432,11 +532,16 @@
 
     <div class="course-nav">
         <div class="course-nav-container">
-            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'all' ? 'active' : '' }}" data-filter="all">All</a>
-            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'mine' ? 'active' : '' }}" data-filter="mine">My Courses</a>
-            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'beginner' ? 'active' : '' }}" data-filter="beginner">Beginner</a>
-            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'intermediate' ? 'active' : '' }}" data-filter="intermediate">Intermediate</a>
-            <a href="#" class="course-nav-link filter-link {{ $current_filter === 'expert' ? 'active' : '' }}" data-filter="expert">Expert</a>
+            <!-- Filter Dropdown -->
+            <div class="filter-dropdown">
+                <select id="filter-select">
+                    <option value="all" {{ $current_filter === 'all' ? 'selected' : '' }}>All Courses</option>
+                    <option value="mine" {{ $current_filter === 'mine' ? 'selected' : '' }}>My Courses</option>
+                    <option value="beginner" {{ $current_filter === 'beginner' ? 'selected' : '' }}>Beginner</option>
+                    <option value="intermediate" {{ $current_filter === 'intermediate' ? 'selected' : '' }}>Intermediate</option>
+                    <option value="expert" {{ $current_filter === 'expert' ? 'selected' : '' }}>Expert</option>
+                </select>
+            </div>
         </div>
     </div>
 
@@ -446,8 +551,8 @@
             @foreach(($courses ?? []) as $course)
                 @include('partials.course-item', ['course' => $course])
             @endforeach
-        </div>
-    </div>
+                    </div>
+                </div>
 
     <!-- Pagination -->
     <div class="pagination-container">
@@ -455,7 +560,7 @@
             <!-- Page Numbers -->
             <div class="page-numbers" id="pagination-numbers">
                 <!-- Will be populated by JavaScript -->
-            </div>
+                    </div>
             
             <!-- Results Text -->
             <div class="results-text" id="results-text">
@@ -484,7 +589,7 @@ document.addEventListener('DOMContentLoaded', () => {
         totalPages
     });
     
-    const filterLinks = document.querySelectorAll('.filter-link');
+    const filterSelect = document.getElementById('filter-select');
     const courseContainer = document.querySelector('.course-list-container');
     const paginationNumbers = document.getElementById('pagination-numbers');
     const resultsText = document.getElementById('results-text');
@@ -492,17 +597,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize pagination on page load
     updatePagination();
     
-    // Handle filter link clicks
-    filterLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            
-            const filter = link.getAttribute('data-filter');
+    // Handle filter dropdown change
+    if (filterSelect) {
+        filterSelect.addEventListener('change', (e) => {
+            const filter = e.target.value;
             if (filter === currentFilter) return;
-            
-            // Update active state
-            filterLinks.forEach(l => l.classList.remove('active'));
-            link.classList.add('active');
             
             // Reset to page 1 when filtering
             currentFilter = filter;
@@ -511,7 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
             // Load courses
             loadCourses();
         });
-    });
+    }
     
     // Function to load courses via AJAX
     function loadCourses() {
@@ -586,11 +685,9 @@ document.addEventListener('DOMContentLoaded', () => {
             currentFilter = event.state.filter || 'all';
             currentPage = event.state.page || 1;
             
-            // Update active filter link
-            filterLinks.forEach(l => l.classList.remove('active'));
-            const activeLink = document.querySelector(`[data-filter="${currentFilter}"]`);
-            if (activeLink) {
-                activeLink.classList.add('active');
+            // Update dropdown selection
+            if (filterSelect) {
+                filterSelect.value = currentFilter;
             }
             
             // Load courses
