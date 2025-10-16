@@ -7,8 +7,8 @@
         </div>
     </div>
     <div class="course-progress">
-        <div class="progress" role="progressbar" aria-label="Course progress" aria-valuenow="{{ $course['progress_percent'] }}" aria-valuemin="0" aria-valuemax="100" style="height: 5px">
-            <div class="progress-bar" style="width: {{ $course['progress_percent'] }}%"></div>
+        <div class="progress-bar-container" role="progressbar" aria-label="Course progress" aria-valuenow="{{ $course['progress_percent'] }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar-fill" style="width: {{ $course['progress_percent'] }}%"></div>
         </div>
         <div class="course-progress-info">
             <span class="course-progress-text">
