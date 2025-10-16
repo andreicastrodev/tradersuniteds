@@ -59,65 +59,44 @@
                 </div>
 
                 
-                <!-- Expand Button (shown when overlay is minimized) -->
-                <button class="expand-btn" onclick="expandOverlay()" id="expandBtn">
-                    +
-                </button>
+                @auth
+                    <!-- Expand Button (shown when overlay is minimized) -->
+                    <button class="expand-btn" onclick="expandOverlay()" id="expandBtn">
+                        +
+                    </button>
 
-                <div class="col-12 col-md-2" style="position: relative; padding-left: 0; padding-right: 0;">
-                    <div class="user-overlay" id="userOverlay">
-                        <!-- Minimize Button -->
-                        <button class="minimize-btn" onclick="minimizeOverlay()" id="minimizeBtn">
-                            −
-                        </button>
-                        
-                        <!-- User Profile Section -->
-                        <div class="user-profile-section">
-                            @auth
+                    <div class="col-12 col-md-2" style="position: relative; padding-left: 0; padding-right: 0;">
+                        <div class="user-overlay" id="userOverlay">
+                            <!-- Minimize Button -->
+                            <button class="minimize-btn" onclick="minimizeOverlay()" id="minimizeBtn">
+                                −
+                            </button>
+                            
+                            <!-- User Profile Section -->
+                            <div class="user-profile-section">
                                 <img class="user-profile-image" 
                                      src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" 
                                      alt="User Profile">
-                            @else
-                                <img src="{{ asset('assets/images/user/user/default_person.webp') }}" alt="Guest" class="user-profile-image">
-                            @endauth
-                        </div>
-                        
-                        <!-- Progress Section -->
-                        <div class="progress-section">
-                            <div class="progress-info">
-                                <span>Course Progress</span>
-                                <span>{{ $courseProgress ?? 0 }}%</span>
+                                    </div>
+                            
+                            <!-- Progress Section -->
+                            <div class="progress-section">
+                                <div class="progress-info">
+                                    <span>Course Progress</span>
+                                    <span>{{ $courseProgress ?? 0 }}%</span>
+                                </div>
+                                <div class="progress-bar-container">
+                                    <div class="progress-bar-fill" style="width: {{ $courseProgress ?? 0 }}%;"></div>
+                    </div>
+                </div>
+
+                            <!-- Lessons Completed -->
+                            <div class="lessons-completed">
+                                Lessons Completed: {{ $completedLessons ?? 0 }}/{{ $totalLessons ?? 0 }}
                             </div>
-                            <div class="progress-bar-container">
-                                <div class="progress-bar-fill" style="width: {{ $courseProgress ?? 0 }}%;"></div>
-                            </div>
-                        </div>
-                        
-                        <!-- Lessons Completed -->
-                        <div class="lessons-completed">
-                            Lessons Completed: {{ $completedLessons ?? 0 }}/{{ $totalLessons ?? 0 }}
-                        </div>
-                        
-                        <!-- Navigation Buttons -->
-                        <div class="navigation-buttons">
-                            @guest
-                                @if ($Previous_name)
-                                    <a href="{{ $Previous_slug }}" class="nav-btn nav-btn-secondary">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
-                                        </svg>
-                                        Previous Lesson
-                                    </a>
-                                @endif
-                                @if ($Next_name)
-                                    <a href="{{ $Next_slug }}" class="nav-btn nav-btn-primary">
-                                        Next Lesson
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
-                                        </svg>
-                                    </a>
-                                @endif
-                            @else
+                            
+                            <!-- Navigation Buttons -->
+                            <div class="navigation-buttons">
                                 @if ($Previous_name)
                                     <a href="{{ $Previous_slug }}" class="nav-btn nav-btn-secondary">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
@@ -171,10 +150,10 @@
                                         </svg>
                                     </a>
                                 @endif
-                            @endguest
+                            </div>
                         </div>
                     </div>
-                </div>
+                @endauth
             </div>
         </div>
     </section>
