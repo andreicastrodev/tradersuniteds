@@ -54,7 +54,7 @@
                         <div class="highlight-div-lesson-content"></div>
                     </div>
                 </div>
-                <div class="col-12 col-md-7">
+                <div class="col-12 {{ Auth::check() ? 'col-md-7' : 'col-md-8 col-lg-9' }}">
                     <div id="content-div" class="content-div">{!! $lesson->content_lesson !!}</div>
                 </div>
 
