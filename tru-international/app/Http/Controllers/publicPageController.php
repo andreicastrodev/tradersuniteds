@@ -150,24 +150,23 @@ public function blogCategoryPage($slug = null)
     // {
     //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
     // }
-    
-    // public function blog2()
-    // {
-    //     return $this->getView('pages/blog', 'TradersUnited - Blog', '');
-    // }
+
         public function blog()
-    {
-        return $this->getView('pages/blog3', 'TradersUnited - Blog', '');
-    }
-public function blogCompanies($slug = null)
-{
-    return $this->getView(
-        'pages/blogCompanyArticles',
-        'TradersUnited - Blog Companies',
-        '',
-        compact('slug')
-    );
-}
+        {
+            $metaDescription = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+
+            return $this->getView('pages/blog3', 'TradersUnited - Blog', $metaDescription);
+        }
+
+        public function blogCompanies($slug = null)
+        {
+            return $this->getView(
+                'pages/blogCompanyArticles',
+                'TradersUnited - Blog Companies',
+                '',
+                compact('slug')
+            );
+        }
 
 
     public function helpCenter()

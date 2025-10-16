@@ -144,9 +144,9 @@
     .blog-category-first-section-content-title {
         max-height: 62px;
         color: #000;
-        font-size: 24px;
+        /* font-size: 24px; */
         font-style: normal;
-        font-weight: 700;
+        /* font-weight: 700; */
         line-height: normal;
         text-overflow: ellipsis;
         display: -webkit-box;
@@ -155,6 +155,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         transition: 0.3s;
+        /* margin-top: 20px; */
     }
 
     .blog-category-first-section-content-title:hover {
@@ -182,7 +183,7 @@
 
 
     .blog-category-first-section-details-date {
-        margin-top: 14px;
+        margin-top: 8px;
         color: #959595;
         /* font-family: "Articulat CF"; */
         font-size: 14px;
@@ -192,14 +193,14 @@
     }
 
     .blog-category-first-section-details-description {
-
+ /* margin-bottom: 14px; */
         margin-top: 14px;
         color: #000;
         /* font-family: "Articulat CF"; */
         font-size: 16px;
         font-style: normal;
-        font-weight: 400;
-        line-height: 24px;
+        /* font-weight: 400;
+        line-height: 24px; */
         overflow: hidden;
         text-overflow: ellipsis;
         display: -webkit-box;
@@ -666,4 +667,23 @@
     flex-wrap: wrap;
      
 }
+.category-button-wrap{
+    display: inline-block;
+    border: 1px solid #1a7fc88e;
+    border-radius: 3px;
+    padding: 5px 7px;
+    font-size: 12px;
+    color: #197cc3ff;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    font-size:9px;
+}
+
+.category-button-wrap:hover{
+    background-color: #197cc3ff;
+    color: #ffffffff;
+    transform: scale(1.1);
+    border: 1px solid #197cc3ff;
+}
+
 </style>

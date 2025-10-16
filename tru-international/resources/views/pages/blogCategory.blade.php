@@ -435,20 +435,33 @@
                         const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
                         const link = post.link;
                         const slug = post.slug;
+                        
+                        const trendingfirstCategory = post.class_list.slice(7)
+                                            .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+
+                        const displayText = trendingfirstCategory
+                        .replace(/-/g, ' ')
+                        .replace(/\b\w/g, c => c.toUpperCase());
 
                         const html = `
                                 <div class="blog-category-first-section-first-content  mb-4">
+                                
                                     <div class="d-flex">
+                                    
                                         <div class="blog-category-first-section-first-content-details ">
-                                           <a href="/blog/${slug}"  class="blog-title-link">
-                                                <div class="blog-category-first-section-content-title">${title}</div>
+                                      <a href="/blog-category/${trendingfirstCategory}" class="text-decoration-none ">
+                                               <small class="category-button-wrap">${displayText}</small> </a>
+                                           <a href="/blog/${slug}"  class="blog-title-link ">
+                                                <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
                                             </a>
-                                            <div class="blog-category-first-section-details-date"><i>${dateStr} by ${author}</i></div>
-                                            <div class="blog-category-first-section-details-description">${excerpt}</div>
+                                            <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
+                                            <div class="blog-category-first-section-details-description  ">${excerpt}</div>
+                            
                                         </div>
                                         <div class="blog-category-first-section-first-content-img  ">
                                             <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
                                         </div>
+                                        
                                     </div>
                                     <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
                                 </div>

@@ -641,8 +641,8 @@
                 transform: scale(1);
             }
         }
-        .content-div p{
+        /* .content-div p{
     text-align: justify;
-        }
+        } */
     </style>
 @endsection

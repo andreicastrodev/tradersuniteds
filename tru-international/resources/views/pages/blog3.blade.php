@@ -893,8 +893,7 @@
         showSkeletonLoaders(); // ← Show skeletons while loading
 
         const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
-        const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true`;
-
+   const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
         const res = await fetch(moreUrl);
         const total = res.headers.get("X-WP-TotalPages");
         totalPages = total ? parseInt(total) : 1;
@@ -962,17 +961,19 @@
                 <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
               </div>
               <div style="width:60%">
-                <small class="text-muted"><a href="/blog-category/${trendingfirstCategory}">${displayText}</a></small>
+               <a href="/blog-category/${trendingfirstCategory}" class="text-decoration-none ">
+                                               <small class="category-button-wrap">${displayText}</small> </a>
+                
                 <h5 class="section-3-h1-title">
                   <a href="/blog/${post.slug}">${title}</a>
                 </h5>
-                <div style="margin-bottom:20px;">
-                  <small class="text-secondary">By ${author} on ${date}</small>
+                <div style="margin-bottom:10px; margin-top:10px;">
+                  <small class="text-muted">By ${author} on ${date}</small>
                 </div>
               </div>
             </div>
-            <div class="text-muted pb-2">
-              <p class="mt-2 text-muted">${excerpt}</p>
+            <div class="text-secondary  pb-2 exerpt-paragraph">
+              <p class="mt-2 text-secondary  ">${excerpt}</p>
             </div>
             <div class="line"></div>
           </div>`;
