@@ -285,6 +285,8 @@
     .blog-category-first-section-first-content-img {
         overflow: hidden;
         width: 35%;
+        display: flex;
+        align-items:center;
     }
 
 
