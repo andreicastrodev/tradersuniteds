@@ -26,11 +26,26 @@
         font-size: 2rem;
         font-weight: 700;
         margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
     .course-description {
         font-size: 1.1rem;
         opacity: 0.9;
+        margin-bottom: 0;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .course-header-content {
+        backdrop-filter: blur(10px);
+        background: rgba(255, 255, 255, 0.1);
+        padding: 1.5rem 2rem;
+        border-radius: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
         margin-bottom: 1.5rem;
     }
 
@@ -42,12 +57,22 @@
         text-decoration: none;
         font-weight: 600;
         margin-bottom: 1rem;
-        transition: opacity 0.3s ease;
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        backdrop-filter: blur(8px);
+        background: rgba(255, 255, 255, 0.08);
+        padding: 0.5rem 1rem;
+        border-radius: 6px;
+        border: 1px solid rgba(255, 255, 255, 0.15);
     }
 
     .back-button:hover {
-        opacity: 0.8;
+        opacity: 0.9;
         color: white;
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-1px);
     }
 
     .progress-section {
@@ -246,8 +271,10 @@
         <a href="{{ route('tradegeek') }}" class="back-button">
             ← Back to Courses
         </a>
-        <h1 class="course-title">{{ $course->name_course }}</h1>
-        <p class="course-description">{{ $course->description_course }}</p>
+        <div class="course-header-content">
+            <h1 class="course-title">{{ $course->name_course }}</h1>
+            <p class="course-description">{{ $course->description_course }}</p>
+        </div>
     </div>
 
     <!-- Progress Section -->
@@ -299,29 +326,29 @@
 </div>
 
 <script>
-// Complementary gradient generator
-function generateComplementaryGradient(courseId) {
-    // Use course ID as seed for consistent randomization
-    const seed = courseId || 1;
-    
-    // Complementary color pairs that work well together
-    const gradientPairs = [
-        ['#667eea', '#764ba2'], // Purple-Blue
-        ['#f093fb', '#f5576c'], // Pink-Red
-        ['#4facfe', '#00f2fe'], // Blue-Cyan
-        ['#43e97b', '#38f9d7'], // Green-Turquoise
-        ['#fa709a', '#fee140'], // Pink-Yellow
-        ['#a8edea', '#fed6e3'], // Mint-Pink
-        ['#ff9a9e', '#fecfef'], // Coral-Pink
-        ['#ffecd2', '#fcb69f'], // Peach-Orange
-        ['#a18cd1', '#fbc2eb'], // Lavender-Pink
-        ['#fad0c4', '#ffd1ff'], // Cream-Pink
-        ['#ff8a80', '#ffb74d'], // Red-Orange
-        ['#81c784', '#aed581'], // Green-Light Green
-        ['#64b5f6', '#42a5f5'], // Blue-Light Blue
-        ['#f48fb1', '#ce93d8'], // Pink-Purple
-        ['#ffab91', '#ffcc80']  // Orange-Yellow
-    ];
+        // Complementary gradient generator
+        function generateComplementaryGradient(courseId) {
+            // Use course ID as seed for consistent randomization
+            const seed = courseId || 1;
+            
+            // Darker complementary color pairs that work well together
+            const gradientPairs = [
+                ['#4c63d2', '#5a4fcf'], // Dark Purple-Blue
+                ['#d63384', '#dc2626'], // Dark Pink-Red
+                ['#2563eb', '#0891b2'], // Dark Blue-Cyan
+                ['#16a34a', '#059669'], // Dark Green-Turquoise
+                ['#dc2626', '#d97706'], // Dark Red-Orange
+                ['#7c3aed', '#c026d3'], // Dark Purple-Pink
+                ['#be185d', '#be123c'], // Dark Rose-Red
+                ['#ea580c', '#dc2626'], // Dark Orange-Red
+                ['#7c2d12', '#991b1b'], // Dark Brown-Red
+                ['#1e40af', '#7c2d12'], // Dark Blue-Brown
+                ['#059669', '#0d9488'], // Dark Green-Teal
+                ['#7c3aed', '#9333ea'], // Dark Purple-Violet
+                ['#dc2626', '#b91c1c'], // Dark Red-Crimson
+                ['#1d4ed8', '#1e40af'], // Dark Blue-Navy
+                ['#16a34a', '#15803d']  // Dark Green-Forest
+            ];
     
     // Use course ID to select a consistent gradient
     const gradientIndex = seed % gradientPairs.length;
