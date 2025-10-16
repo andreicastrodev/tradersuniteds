@@ -651,6 +651,7 @@
         height: 120px;
         object-fit: cover;
         object-position: center;
+        border-radius:5px;
     }
 
     .m-blog-category-header-wrap {

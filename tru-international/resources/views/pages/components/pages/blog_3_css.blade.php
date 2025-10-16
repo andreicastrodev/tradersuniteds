@@ -917,10 +917,11 @@ padding-top: 22px;
     padding-top: 22px;
   }
   .section-4-card-img-articles{
-        width: 100%;
+    width: 100%;
     height: 120px;
     object-fit: cover;
     object-position: center;
+    border-radius: 5px;
   }
 
     @media (max-width: 1220px) {
