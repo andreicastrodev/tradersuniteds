@@ -685,5 +685,10 @@
     transform: scale(1.1);
     border: 1px solid #197cc3ff;
 }
-
+.form-label{
+    font-size:14px;
+}
+.form-select{
+    font-size:14px;
+}
 </style>
