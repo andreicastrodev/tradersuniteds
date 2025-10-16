@@ -56,94 +56,323 @@
                 </div>
                 <div class="col-12 col-md-7">
                     <div id="content-div" class="content-div">{!! $lesson->content_lesson !!}</div>
-                    <div class="d-flex justify-content-center navigation-div gap-3">
-                        @guest
-                            @if ($Previous_name)
-                                <a href="{{ $Previous_slug }}" class="previous navigation-btn d-flex me-auto mx-2" >
-                                    <svg  class="my-auto  " xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
-                                        <circle opacity="0.2" cx="18" cy="18" r="18" transform="matrix(0 1 1 0 0 0)" fill="white"/>
-                                        <path d="M21.6504 28.1755C22.2064 28.6528 23.0506 28.597 23.5365 28.0515C24.022 27.5055 23.9652 26.6764 23.4098 26.1991L13.8686 18.0002L23.4103 9.80088C23.9662 9.3236 24.0225 8.49448 23.537 7.94895C23.0511 7.40294 22.2069 7.34718 21.6509 7.82446L10.9602 17.012C10.6699 17.261 10.5036 17.6215 10.5036 18.0002C10.5036 18.379 10.6699 18.739 10.9602 18.9884L21.6504 28.1755Z" fill="white"/>
-                                    </svg>
-                                    <div class="navigation-txt m-auto text-center">
-                                        <span class="fw-bold">Previous Lesson:</span> <br> {{ $Previous_name }} <br>
-                                    </div>
-                                </a>
-                            @endif
-                            @if ($Next_name)
-                            <a href="{{ $Next_slug }}" class="next navigation-btn d-flex ms-auto mx-2">
-                                <div class="navigation-txt text-center m-auto">
-                                    <span class="fw-bold">Next Lesson:</span> <br> {{ $Next_name }} <br>
-                                </div>
-                                <svg class="my-auto ms-auto" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
-                                    <circle opacity="0.2" cx="18" cy="18" r="18" transform="rotate(90 18 18)" fill="white"/>
-                                    <path d="M14.3496 28.1755C13.7936 28.6528 12.9494 28.597 12.4635 28.0515C11.978 27.5055 12.0348 26.6764 12.5902 26.1991L22.1314 18.0002L12.5897 9.80088C12.0338 9.3236 11.9775 8.49448 12.463 7.94895C12.9489 7.40294 13.7931 7.34718 14.3491 7.82446L25.0398 17.012C25.3301 17.261 25.4964 17.6215 25.4964 18.0002C25.4964 18.379 25.3301 18.739 25.0398 18.9884L14.3496 28.1755Z" fill="white"/>
-                                </svg>
-                            </a>
-                            @endif
-                        @else
-                        @if ($Previous_name)
-                        
-                                <a href="{{ $Previous_slug }}" class="previous navigation-btn d-flex me-auto" >
-                                    <svg  class="my-auto  " xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
-                                        <circle opacity="0.2" cx="18" cy="18" r="18" transform="matrix(0 1 1 0 0 0)" fill="white"/>
-                                        <path d="M21.6504 28.1755C22.2064 28.6528 23.0506 28.597 23.5365 28.0515C24.022 27.5055 23.9652 26.6764 23.4098 26.1991L13.8686 18.0002L23.4103 9.80088C23.9662 9.3236 24.0225 8.49448 23.537 7.94895C23.0511 7.40294 22.2069 7.34718 21.6509 7.82446L10.9602 17.012C10.6699 17.261 10.5036 17.6215 10.5036 18.0002C10.5036 18.379 10.6699 18.739 10.9602 18.9884L21.6504 28.1755Z" fill="white"/>
-                                    </svg>
-                                    <div class="navigation-txt m-auto text-center">
-                                        <span class="fw-bold">Previous Lesson:</span> <br> {{ $Previous_name }} <br>
-                                    </div>
-                                </a>
-                            @endif
-
-                        <form id="complete-lesson-form" action="{{ route('lesson.complete') }}" method="POST" style="display:none;">
-                                @csrf
-                                <input type="hidden" name="education_topic_id" value="{{ isset($Topic->id) ? numhash($Topic->id) : '' }}">
-                                <input type="hidden" name="education_course_id" value="{{ isset($course->id) ? numhash($course->id) : '' }}">
-                                <input type="hidden" name="education_module_id" value="{{ isset($module->id) ? numhash($module->id) : '' }}">
-                                <input type="hidden" name="education_lesson_id" value="{{ isset($lesson->id) ? numhash($lesson->id) : '' }}">
-                            </form>
-                            @php 
-                                $completed = isset($isLessonCompleted) && $isLessonCompleted; 
-                                $blocked = isset($hasUnmetPrereqs) && $hasUnmetPrereqs; 
-                            @endphp
-                            <a href="{{ ($completed || $blocked) ? 'javascript:void(0);' : $Next_slug }}" class="next navigation-btn d-flex mx-auto mx-2 complete-lesson-btn {{ ($completed || $blocked) ? 'disabled opacity-50' : '' }}" data-next="{{ $Next_slug }}" {{ ($completed || $blocked) ? 'aria-disabled=true' : '' }}>
-                                <div class="navigation-txt text-center m-auto">
-                                    <span class="fw-bold"> {{ $completed ? 'Completed' : ($blocked ? 'Complete Previous Lessons' : 'Complete Lesson') }}<br>
-                                </div>
-                            </a>
-
-                            @if ($Next_name)
-                            <a href="{{ $Next_slug }}" class="next navigation-btn d-flex ms-auto ">
-                                <div class="navigation-txt text-center m-auto">
-                                    <span class="fw-bold">Next Lesson:</span> <br> {{ $Next_name }} <br>
-                                </div>
-                                <svg class="my-auto ms-auto" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
-                                    <circle opacity="0.2" cx="18" cy="18" r="18" transform="rotate(90 18 18)" fill="white"/>
-                                    <path d="M14.3496 28.1755C13.7936 28.6528 12.9494 28.597 12.4635 28.0515C11.978 27.5055 12.0348 26.6764 12.5902 26.1991L22.1314 18.0002L12.5897 9.80088C12.0338 9.3236 11.9775 8.49448 12.463 7.94895C12.9489 7.40294 13.7931 7.34718 14.3491 7.82446L25.0398 17.012C25.3301 17.261 25.4964 17.6215 25.4964 18.0002C25.4964 18.379 25.3301 18.739 25.0398 18.9884L14.3496 28.1755Z" fill="white"/>
-                                </svg>
-                            </a>
-                            @endif
-                        @endguest
-                    </div>
                 </div>
 
                 <style>
-                    .right-div {
-                        border-radius: 35px;
-                        position: sticky;
-                        z-index: 999px;
-                        top: 100px;
-                    }
-                    .right-div-content {
-                        /* background: #131313; */
-                        min-height: 350px;
+                    .user-overlay {
+                        position: fixed;
+                        top: 95px;
+                        right: 31px;
+                        z-index: 999;
+                        background: white;
                         border-radius: 12px;
+                        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+                        padding: 1.5rem;
+                        width: 280px;
+                        transition: transform 0.3s ease, opacity 0.3s ease;
+                    }
+                    
+                    .user-overlay.hidden {
+                        transform: translateX(100%);
+                        opacity: 0;
+                        pointer-events: none;
+                    }
+                    
+                    .minimize-btn {
+                        position: absolute;
+                        top: 10px;
+                        right: 10px;
+                        width: 30px;
+                        height: 30px;
+                        background: #6c757d;
+                        border: none;
+                        border-radius: 50%;
+                        color: white;
+                        font-size: 1rem;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        transition: all 0.3s ease;
+                    }
+                    
+                    .minimize-btn:hover {
+                        background: #5a6268;
+                        transform: scale(1.1);
+                    }
+                    
+                    .expand-btn {
+                        position: fixed;
+                        top: 95px;
+                        right: 31px;
+                        z-index: 1001;
+                        width: 50px;
+                        height: 50px;
+                        background: #007bff;
+                        border: none;
+                        border-radius: 50%;
+                        color: white;
+                        font-size: 1.5rem;
+                        cursor: pointer;
+                        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
+                        transition: all 0.3s ease;
+                        display: none;
+                        align-items: center;
+                        justify-content: center;
+                    }
+                    
+                    .expand-btn:hover {
+                        background: #0056b3;
+                        transform: scale(1.1);
+                    }
+                    
+                    
+                    .user-profile-section {
+                        text-align: center;
+                        margin-bottom: 1.5rem;
+                    }
+                    
+                    .user-profile-image {
+                        width: 80px;
+                        height: 80px;
+                        border-radius: 50%;
+                        object-fit: cover;
+                        margin: 0 auto;
+                        border: 3px solid #e9ecef;
+                    }
+                    
+                    .progress-section {
+                        margin-bottom: 1.5rem;
+                    }
+                    
+                    .progress-info {
+                        display: flex;
+                        justify-content: space-between;
+                        align-items: center;
+                        margin-bottom: 0.5rem;
+                        font-size: 0.9rem;
+                        color: #666;
+                    }
+                    
+                    .progress-bar-container {
+                        width: 100%;
+                        height: 8px;
+                        background-color: #e9ecef;
+                        border-radius: 4px;
+                        overflow: hidden;
+                    }
+                    
+                    .progress-bar-fill {
+                        height: 100%;
+                        background: linear-gradient(90deg, #007bff, #0056b3);
+                        border-radius: 4px;
+                        transition: width 0.3s ease;
+                    }
+                    
+                    .lessons-completed {
+                        text-align: center;
+                        font-size: 0.9rem;
+                        color: #666;
+                        margin-bottom: 1.5rem;
+                        padding: 0.75rem;
+                        background-color: #f8f9fa;
+                        border-radius: 8px;
+                    }
+                    
+                    .navigation-buttons {
+                        display: flex;
+                        flex-direction: column;
+                        gap: 0.75rem;
+                    }
+                    
+                    .nav-btn {
+                        padding: 0.75rem 1rem;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 0.9rem;
+                        font-weight: 500;
+                        text-decoration: none;
+                        text-align: center;
+                        transition: all 0.3s ease;
+                        cursor: pointer;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
+                        gap: 0.5rem;
+                    }
+                    
+                    .nav-btn-primary {
+                        background: linear-gradient(135deg, #007bff, #0056b3);
+                        color: white;
+                    }
+                    
+                    .nav-btn-primary:hover {
+                        background: linear-gradient(135deg, #0056b3, #004085);
+                        color: white;
+                        transform: translateY(-1px);
+                    }
+                    
+                    .nav-btn-secondary {
+                        background-color: #f8f9fa;
+                        color: #495057;
+                        border: 1px solid #dee2e6;
+                    }
+                    
+                    .nav-btn-secondary:hover {
+                        background-color: #e9ecef;
+                        color: #495057;
+                        transform: translateY(-1px);
+                    }
+                    
+                    .nav-btn:disabled,
+                    .nav-btn.disabled {
+                        opacity: 0.5;
+                        cursor: not-allowed;
+                        transform: none !important;
+                    }
+                    
+                    @media (max-width: 768px) {
+                        .user-overlay {
+                            position: fixed;
+                            top: 80px;
+                            right: 15px;
+                            width: 250px;
+                            padding: 1rem;
+                        }
+                        
+                        .expand-btn {
+                            top: 80px;
+                            right: 15px;
+                            width: 45px;
+                            height: 45px;
+                            font-size: 1.2rem;
+                        }
+                        
+                        .user-profile-image {
+                            width: 60px;
+                            height: 60px;
+                        }
+                        
+                        .nav-btn {
+                            padding: 0.6rem 0.8rem;
+                            font-size: 0.85rem;
+                        }
                     }
                 </style>
                 
-                <div class="col-12 col-md-2"style="position: relative">
-                    <div class="w-100 right-div">
-                        <div class="w-100 right-div-content p-3">
-                            
+                <!-- Expand Button (shown when overlay is minimized) -->
+                <button class="expand-btn" onclick="expandOverlay()" id="expandBtn">
+                    +
+                </button>
+
+                <div class="col-12 col-md-2" style="position: relative; padding-left: 0; padding-right: 0;">
+                    <div class="user-overlay" id="userOverlay">
+                        <!-- Minimize Button -->
+                        <button class="minimize-btn" onclick="minimizeOverlay()" id="minimizeBtn">
+                            −
+                        </button>
+                        
+                        <!-- User Profile Section -->
+                        <div class="user-profile-section">
+                            @auth
+                                <img class="user-profile-image" 
+                                     src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" 
+                                     alt="User Profile">
+                            @else
+                                <img src="{{ asset('assets/images/user/user/default_person.webp') }}" alt="Guest" class="user-profile-image">
+                            @endauth
+                        </div>
+                        
+                        <!-- Progress Section -->
+                        <div class="progress-section">
+                            <div class="progress-info">
+                                <span>Course Progress</span>
+                                <span>{{ $courseProgress ?? 0 }}%</span>
+                            </div>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" style="width: {{ $courseProgress ?? 0 }}%;"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Lessons Completed -->
+                        <div class="lessons-completed">
+                            Lessons Completed: {{ $completedLessons ?? 0 }}/{{ $totalLessons ?? 0 }}
+                        </div>
+                        
+                        <!-- Navigation Buttons -->
+                        <div class="navigation-buttons">
+                            @guest
+                                @if ($Previous_name)
+                                    <a href="{{ $Previous_slug }}" class="nav-btn nav-btn-secondary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                                        </svg>
+                                        Previous Lesson
+                                    </a>
+                                @endif
+                                @if ($Next_name)
+                                    <a href="{{ $Next_slug }}" class="nav-btn nav-btn-primary">
+                                        Next Lesson
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                        </svg>
+                                    </a>
+                                @endif
+                            @else
+                                @if ($Previous_name)
+                                    <a href="{{ $Previous_slug }}" class="nav-btn nav-btn-secondary">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0z"/>
+                                        </svg>
+                                        Previous Lesson
+                                    </a>
+                                @endif
+
+                                <form id="complete-lesson-form" action="{{ route('lesson.complete') }}" method="POST" style="display:none;">
+                                    @csrf
+                                    <input type="hidden" name="education_topic_id" value="{{ isset($Topic->id) ? numhash($Topic->id) : '' }}">
+                                    <input type="hidden" name="education_course_id" value="{{ isset($course->id) ? numhash($course->id) : '' }}">
+                                    <input type="hidden" name="education_module_id" value="{{ isset($module->id) ? numhash($module->id) : '' }}">
+                                    <input type="hidden" name="education_lesson_id" value="{{ isset($lesson->id) ? numhash($lesson->id) : '' }}">
+                                </form>
+                                
+                                @php 
+                                    $completed = isset($isLessonCompleted) && $isLessonCompleted; 
+                                    $blocked = isset($hasUnmetPrereqs) && $hasUnmetPrereqs; 
+                                @endphp
+                                
+                                <a href="{{ ($completed || $blocked) ? 'javascript:void(0);' : $Next_slug }}" 
+                                   class="nav-btn nav-btn-primary complete-lesson-btn {{ ($completed || $blocked) ? 'disabled' : '' }}" 
+                                   data-next="{{ $Next_slug }}" 
+                                   {{ ($completed || $blocked) ? 'aria-disabled=true' : '' }}>
+                                    @if($completed)
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                                        </svg>
+                                        Completed
+                                    @elseif($blocked)
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                            <path d="M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+                                        </svg>
+                                        Complete Previous Lessons
+                                    @else
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                                        </svg>
+                                        Complete Lesson
+                                    @endif
+                                </a>
+
+                                @if ($Next_name)
+                                    <a href="{{ $Next_slug }}" class="nav-btn nav-btn-secondary">
+                                        Next Lesson
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                        </svg>
+                                    </a>
+                                @endif
+                            @endguest
                         </div>
                     </div>
                 </div>
@@ -151,6 +380,24 @@
         </div>
     </section>
     <script async defer>
+        // Minimize overlay function
+        function minimizeOverlay() {
+            const overlay = document.getElementById('userOverlay');
+            const expandBtn = document.getElementById('expandBtn');
+            
+            overlay.classList.add('hidden');
+            expandBtn.style.display = 'flex';
+        }
+
+        // Expand overlay function
+        function expandOverlay() {
+            const overlay = document.getElementById('userOverlay');
+            const expandBtn = document.getElementById('expandBtn');
+            
+            overlay.classList.remove('hidden');
+            expandBtn.style.display = 'none';
+        }
+
         document.addEventListener("DOMContentLoaded", () => {
             OverviewContent();
             const completeBtn = document.querySelector('.complete-lesson-btn');
