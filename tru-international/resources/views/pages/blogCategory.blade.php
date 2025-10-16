@@ -427,47 +427,48 @@
                         return;
                     }
 
-                    posts.forEach(post => {
-                        const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
-                        const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-                        const author = post._embedded?.author?.[0]?.name || 'Unknown';
-                        const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
-                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                        const link = post.link;
-                        const slug = post.slug;
-                        
-                        const trendingfirstCategory = post.class_list.slice(7)
-                                            .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+                   posts.forEach(post => {
+                    const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
+                    const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+                    const author = post._embedded?.author?.[0]?.name || 'Unknown';
+                    const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
+                    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                    const link = post.link;
+                    const slug = post.slug;
+                    const trendingCategories = post.class_list
+                        .slice(7)
+                        .map(cls => cls.replace(/^category-/, ''));
+                    const categoryHTML = trendingCategories.map(cat => {
+                        const displayText = cat
+                            .replace(/-/g, ' ')
+                            .replace(/\b\w/g, c => c.toUpperCase());
+                        return `
+                            <a href="/blog-category/${cat}" class="text-decoration-none">
+                                <small class="category-button-wrap">${displayText}</small>
+                            </a>
+                        `;
+                    }).join(' ');
 
-                        const displayText = trendingfirstCategory
-                        .replace(/-/g, ' ')
-                        .replace(/\b\w/g, c => c.toUpperCase());
-
-                        const html = `
-                                <div class="blog-category-first-section-first-content  mb-4">
-                                
-                                    <div class="d-flex">
-                                    
-                                        <div class="blog-category-first-section-first-content-details ">
-                                      <a href="/blog-category/${trendingfirstCategory}" class="text-decoration-none ">
-                                               <small class="category-button-wrap">${displayText}</small> </a>
-                                           <a href="/blog/${slug}"  class="blog-title-link ">
-                                                <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
-                                            </a>
-                                            <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
-                                            <div class="blog-category-first-section-details-description  ">${excerpt}</div>
-                            
-                                        </div>
-                                        <div class="blog-category-first-section-first-content-img  ">
-                                            <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
-                                        </div>
-                                        
-                                    </div>
-                                    <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                    const html = `
+                        <div class="blog-category-first-section-first-content mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details">
+                                    ${categoryHTML}
+                                    <a href="/blog/${slug}" class="blog-title-link">
+                                        <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
+                                    </a>
+                                    <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
+                                    <div class="blog-category-first-section-details-description">${excerpt}</div>
                                 </div>
-                            `;
-                        container.insertAdjacentHTML("beforeend", html);
-                    });
+                                <div class="blog-category-first-section-first-content-img">
+                                    <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML("beforeend", html);
+                });     
 
                     renderPagination();
                 } catch (err) {

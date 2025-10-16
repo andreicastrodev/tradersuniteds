@@ -911,75 +911,88 @@
 
     // === RENDER ARTICLES ===
     function renderMoreArticles(posts) {
-      moreArticlesContainer.innerHTML = "";
-      posts.forEach((post, index) => {
-        // === INSERT AD ON 5TH ITEM ===
-        if (index === 4) {
-          const adDiv = document.createElement("div");
-          adDiv.classList.add("col-md-6", "card-article");
-          adDiv.innerHTML = `
-            <div class="card-dan border-0 text-center p-3 position-relative"
-                 style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
-              <button class="btn-close position-absolute"
-                      style="top:8px; right:10px; opacity:0.6;"
-                      aria-label="Close"></button>
-              <h6 class="mt-2">Sponsored Ad</h6>
-              <div>
-                <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
-                     alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
-              </div>
-              <div class="text-center mt-2">
-                <a href="#" class="text-muted small report-link"
-                   style="font-size:12px; text-decoration:none;">Report this ad</a>
-              </div>
-            </div>`;
-          moreArticlesContainer.appendChild(adDiv);
-        }
+  moreArticlesContainer.innerHTML = "";
 
-        // === NORMAL ARTICLE CARD ===
-        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-        const excerpt = post.excerpt.rendered;
-        const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-        const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-        const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/500x300?text=No+Image";
-
-
-         const trendingfirstCategory = post.class_list.slice(7)
-                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
-
-      const displayText = trendingfirstCategory
-      .replace(/-/g, ' ')
-      .replace(/\b\w/g, c => c.toUpperCase());
-
-
-        const div = document.createElement("div");
-        div.classList.add("col-md-6", "card-article");
-        div.innerHTML = `
-          <div class="card-dan border-0">
-            <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-              <div style="width:40%">
-                <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
-              </div>
-              <div style="width:60%">
-               <a href="/blog-category/${trendingfirstCategory}" class="text-decoration-none ">
-                                               <small class="category-button-wrap">${displayText}</small> </a>
-                
-                <h5 class="section-3-h1-title">
-                  <a href="/blog/${post.slug}">${title}</a>
-                </h5>
-                <div style="margin-bottom:10px; margin-top:10px;">
-                  <small class="text-muted">By ${author} on ${date}</small>
-                </div>
-              </div>
-            </div>
-            <div class="text-secondary  pb-2 exerpt-paragraph">
-              <p class="mt-2 text-secondary  ">${excerpt}</p>
-            </div>
-            <div class="line"></div>
-          </div>`;
-        moreArticlesContainer.appendChild(div);
-      });
+  posts.forEach((post, index) => {
+    // === INSERT AD ON 5TH ITEM ===
+    if (index === 4) {
+      const adDiv = document.createElement("div");
+      adDiv.classList.add("col-md-6", "card-article");
+      adDiv.innerHTML = `
+        <div class="card-dan border-0 text-center p-3 position-relative"
+             style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
+          <button class="btn-close position-absolute"
+                  style="top:8px; right:10px; opacity:0.6;"
+                  aria-label="Close"></button>
+          <h6 class="mt-2">Sponsored Ad</h6>
+          <div>
+            <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
+                 alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
+          </div>
+          <div class="text-center mt-2">
+            <a href="#" class="text-muted small report-link"
+               style="font-size:12px; text-decoration:none;">Report this ad</a>
+          </div>
+        </div>`;
+      moreArticlesContainer.appendChild(adDiv);
     }
+
+
+    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+    const excerpt = post.excerpt.rendered;
+    const date = new Date(post.date).toLocaleDateString("en-US", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+    });
+    const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+    const image =
+      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+      "https://via.placeholder.com/500x300?text=No+Image";
+
+    const trendingCategories = post.class_list
+      .slice(7)
+      .map(cls => cls.replace(/^category-/, ''));
+
+    const categoryHTML = trendingCategories.map(cat => {
+      const displayText = cat
+        .replace(/-/g, ' ')
+        .replace(/\b\w/g, c => c.toUpperCase());
+      return `
+        <a href="/blog-category/${cat}" class="text-decoration-none">
+          <small class="category-button-wrap">${displayText}</small>
+        </a>
+      `;
+    }).join(' ');
+
+    const div = document.createElement("div");
+    div.classList.add("col-md-6", "card-article");
+    div.innerHTML = `
+      <div class="card-dan border-0">
+        <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+          <div style="width:40%">
+            <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
+          </div>
+          <div style="width:60%">
+            ${categoryHTML}
+            <h5 class="section-3-h1-title">
+              <a href="/blog/${post.slug}">${title}</a>
+            </h5>
+            <div style="margin-bottom:10px; margin-top:10px;">
+              <small class="text-muted">By ${author} on ${date}</small>
+            </div>
+          </div>
+        </div>
+        <div class="text-secondary pb-2 exerpt-paragraph">
+          <p class="mt-2 text-secondary">${excerpt}</p>
+        </div>
+        <div class="line"></div>
+      </div>
+    `;
+
+    moreArticlesContainer.appendChild(div);
+  });
+}
 
  function renderPagination(page) {
   currentPage = page; 
@@ -1026,18 +1039,11 @@ const createPaginationElement = () => {
 
     return ul;
   };
-
-  // Create pagination once
   const paginationTemplate = createPaginationElement();
-
-  // Clear and re-render both pagination containers
   paginationDiv1.innerHTML = "";
   paginationDiv2.innerHTML = "";
-
   paginationDiv1.appendChild(paginationTemplate.cloneNode(true));
   paginationDiv2.appendChild(paginationTemplate.cloneNode(true));
-
-  // Attach synced event handlers
   attachPaginationEvents();
 }
 
@@ -1062,7 +1068,6 @@ function attachPaginationEvents() {
     });
   });
 }
-    // === INITIAL LOAD ===
     await loadHeroPosts?.();
     await loadRecentPosts?.();
     await loadMoreArticles(1);
