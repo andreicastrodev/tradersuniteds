@@ -75,7 +75,8 @@ body {
     }
 
     .btn-clear:hover {
-      background-color: #cf9625;
+      background-color: #ffffff;
+      color: #cf9625;
     }
 
     .btn-search {
