@@ -1070,5 +1070,22 @@ padding-top: 22px;
     transform: scale(1.1);
     border: 1px solid #197cc3ff;
 }
+.hero-category-button{
+    display: inline-block;
+    border: 1px solid #ffffff8e;
+    border-radius: 5px;
+    padding: 3px 5px;
+    font-size: 14px;
+    color: #ffffffff;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    font-size:9px;
+}
+.hero-category-button:hover{
+    background-color: #ffffffff;
+    color: #222222ff !important;
+    transform: scale(1);
+    border: 1px solid #ffffffff;
+}
 
 </style>

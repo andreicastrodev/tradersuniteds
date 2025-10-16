@@ -15,7 +15,7 @@
         <!-- Left Side: Image -->
         <div class="section-first-img">
           <!-- <div style="background-color:transparent;"> </div>
-                <img src="" alt="TED Talk" class=""> -->
+                    <img src="" alt="TED Talk" class=""> -->
         </div>
 
         <!-- Right Side: Text -->
@@ -94,7 +94,7 @@
               <div class="card shadow">
                 <!-- Image Header -->
                 <!-- <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Telkom-shares-today.webp"
-                    class="card-img-top" alt="Header Image"> -->
+                        class="card-img-top" alt="Header Image"> -->
                 <div class="card-img-top skeleton-image"></div>
                 <!-- Card Body -->
                 <div class="card-body">
@@ -188,7 +188,7 @@
 
             </div>
 
-<div class="col-md-6 card-article">
+            <div class="col-md-6 card-article">
               <div class="card-dan border-0">
                 <div style="display:flex; flex-direction:row-reverse; gap:10px;">
                   <div style="width:40%">
@@ -217,7 +217,7 @@
                   </p>
 
                 </div>
-           
+
               </div>
 
             </div>
@@ -284,7 +284,7 @@
                   </p>
 
                 </div>
-          
+
               </div>
 
             </div>
@@ -318,7 +318,7 @@
                   </p>
 
                 </div>
-            
+
               </div>
 
             </div>
@@ -352,74 +352,7 @@
                   </p>
 
                 </div>
-            
-              </div>
 
-            </div>
-<div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-            
-              </div>
-
-            </div>
-            
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-            
               </div>
 
             </div>
@@ -452,7 +385,41 @@
                   </p>
 
                 </div>
-            
+
+              </div>
+
+            </div>
+
+            <div class="col-md-6 card-article">
+              <div class="card-dan border-0">
+                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                  <div style="width:40%">
+                    <div class=" skeleton-image " style="height: 100%;"></div>
+                  </div>
+                  <div style="width:60%">
+                    <small class="text-muted">
+                      <div class="skeleton-line short"></div>
+                    </small>
+                    <h5 class="section-3-h1-title">
+                      <div class="skeleton-line long"></div>
+                      <div class="skeleton-line long"></div>
+                    </h5>
+                    <div>
+                      <small class="text-secondary">
+                        <div class="skeleton-line short"></div>
+                      </small>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-muted pb-2">
+                  <p class="mt-2 text-muted">
+                  <div class="skeleton-line long"></div>
+                  <div class="skeleton-line long"></div>
+                  <div class="skeleton-line short"></div>
+                  </p>
+
+                </div>
+
               </div>
 
             </div>
@@ -485,15 +452,48 @@
                   </p>
 
                 </div>
-            
+
               </div>
 
             </div>
-            
+            <div class="col-md-6 card-article">
+              <div class="card-dan border-0">
+                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                  <div style="width:40%">
+                    <div class=" skeleton-image " style="height: 100%;"></div>
+                  </div>
+                  <div style="width:60%">
+                    <small class="text-muted">
+                      <div class="skeleton-line short"></div>
+                    </small>
+                    <h5 class="section-3-h1-title">
+                      <div class="skeleton-line long"></div>
+                      <div class="skeleton-line long"></div>
+                    </h5>
+                    <div>
+                      <small class="text-secondary">
+                        <div class="skeleton-line short"></div>
+                      </small>
+                    </div>
+                  </div>
+                </div>
+                <div class="text-muted pb-2">
+                  <p class="mt-2 text-muted">
+                  <div class="skeleton-line long"></div>
+                  <div class="skeleton-line long"></div>
+                  <div class="skeleton-line short"></div>
+                  </p>
+
+                </div>
+
+              </div>
+
+            </div>
+
 
           </div>
-        
-        <nav aria-label="..." class=" m-pagination-wrap trending-pagination2"></nav>
+
+          <nav aria-label="..." class=" m-pagination-wrap trending-pagination2"></nav>
           <div class=" m-pagination-wrap  justify-center w-100 align-items-center" style="justify-content: center">
             <a href="/blog-category"> <button class="view-all-btn">View all</button> </a>
           </div>
@@ -557,14 +557,14 @@
 
 
 
-  <nav aria-label="..." class=" d-pagination-wrap trending-pagination1"></nav>
-          <div class="d-flex d-pagination-wrap justify-center w-100 align-items-center" style="justify-content: center">
-            <a href="/blog-category"> <button class="view-all-btn">View all</button> </a>
-          </div>
+        <nav aria-label="..." class=" d-pagination-wrap trending-pagination1"></nav>
+        <div class="d-flex d-pagination-wrap justify-center w-100 align-items-center" style="justify-content: center">
+          <a href="/blog-category"> <button class="view-all-btn">View all</button> </a>
+        </div>
 
         <!-- <div class="w-20">
-                    <button class="view-all-btn">View all</button>
-                  </div> -->
+                        <button class="view-all-btn">View all</button>
+                      </div> -->
       </div>
     </div>
   </section>
@@ -652,8 +652,8 @@
         </div>
 
         <!-- <div class="d-flex justify-center w-100 align-items-center" style="justify-content: center">
-                <button class="view-all-btn">View all</button>
-              </div> -->
+                    <button class="view-all-btn">View all</button>
+                  </div> -->
       </div>
 
     </div>
@@ -684,30 +684,45 @@
         const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
         const excerpt = post.excerpt.rendered;
         const slug = post.slug;
-        const date = new Date(post.date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-        const author = post._embedded.author?.[0]?.name ?? "Unknown";
-        const image = post._embedded["wp:featuredmedia"]?.[0]?.source_url ?? "https://via.placeholder.com/500x300?text=No+Image";
-        const herofirstCategory = post.class_list.slice(7)
-                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
+        const date = new Date(post.date).toLocaleDateString("en-US", {
+          year: "numeric",
+          month: "short",
+          day: "numeric",
+        });
+        const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+        const image =
+          post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
+          "https://via.placeholder.com/500x300?text=No+Image";
 
-      const displayText = herofirstCategory
-      .replace(/-/g, ' ')
-      .replace(/\b\w/g, c => c.toUpperCase());
+        // ✅ Extract all category classes after the first 7
+        const heroCategories = post.class_list
+          .slice(7)
+          .map(cls => cls.replace(/^category-/, ''));
+        const categoryHTML = heroCategories.map(cat => {
+          const displayText = cat
+            .replace(/-/g, ' ')
+            .replace(/\b\w/g, c => c.toUpperCase());
+          return `<a href="/blog-category/${cat}" class="text-white text-decoration-none hero-category-button" >${displayText}</a>`;
+        }).join(' &nbsp;');
         return `
-            <div class="section-first-img">
-             <div style="background-color:transparent;"></div>
-              <img src="${image}" alt="${title}" />
-            </div>
-            <div class="text-whites section-first-details p-4">
-              <p class="text-uppercase small" style="margin-top:70px"><a href="/blog-category/${herofirstCategory}">${displayText}</a></p>
-              <h1 class="fw-bold">${title}</h1><br>
-              <p class="fst-italic small">By ${author} on ${date}</p><br>
-              <p>${excerpt}</p>
-              <div class="" style="margin-top:20px;">
-                <a href="/blog/${slug}" class="read-more-btn" >Read more</a>
-              </div>
-            </div>`;
+      <div class="section-first-img">
+        <div style="background-color:transparent;"></div>
+        <img src="${image}" alt="${title}" />
+      </div>
+      <div class="text-whites section-first-details p-4">
+        <p class="text-uppercase small" style="margin-top:70px; margin-bottom:5px">
+          ${categoryHTML}
+        </p>
+        <h1 class="fw-bold">${title}</h1><br>
+        <p class="fst-italic small">By ${author} on ${date}</p><br>
+        <p>${excerpt}</p>
+        <div style="margin-top:20px;">
+          <a href="/blog/${slug}" class="read-more-btn">Read more</a>
+        </div>
+      </div>
+    `;
       }
+
 
       async function loadHeroPosts() {
         try {
@@ -748,39 +763,62 @@
 
       function renderCarouselItems(items) {
         track.innerHTML = "";
+
         items.forEach(post => {
-          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
+          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+            "https://via.placeholder.com/700x400?text=No+Image";
           const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
           const slug = post.slug;
           const date = new Date(post.date).toLocaleDateString("en-US", {
-            year: "numeric", month: "short", day: "numeric"
+            year: "numeric",
+            month: "short",
+            day: "numeric",
           });
           const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-          const itemDiv = document.createElement("div");
-                  const carouselfirstCategory = post.class_list.slice(7)
-                        .map(cls => cls.replace(/^category-/, ''))[0]; // only first
 
-      const displayText = carouselfirstCategory
-      .replace(/-/g, ' ')
-      .replace(/\b\w/g, c => c.toUpperCase());
+          // ✅ Extract all category classes (skip first 7)
+          const carouselCategories = post.class_list
+            .slice(7)
+            .map(cls => cls.replace(/^category-/, ''));
+
+          // ✅ Build category buttons dynamically
+          const categoryHTML = carouselCategories.map(cat => {
+            const displayText = cat
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, c => c.toUpperCase());
+
+
+            return `<a href="/blog-category/${cat}" class="text-decoration-none">
+              <small class="category-button-wrap" style="font-size:12px;">${displayText}</small>
+            </a>`;
+          }).join(' ');
+
+          // ✅ Build the carousel item
+          const itemDiv = document.createElement("div");
           itemDiv.classList.add("carousel-item");
           itemDiv.innerHTML = `
               <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
                 <div class="card shadow">
                   <img src="${image}" class="card-img-top" alt="${title}">
                   <div class="card-body">
-                    <h6 class="text-primary-category mb-2"><a href="/blog-category/${carouselfirstCategory}">${displayText}</a></h6>
+                    <h6 class="mb-2">${categoryHTML}</h6>
                     <h5 class="card-title fw-bold">
-                      <a href="/blog/${slug}" >${title}</a>
+                      <a href="/blog/${slug}">${title}</a>
                     </h5>
-                       <p class="text-muted small mb-0 paragraph-carousel-card"><b>${author} </b>&nbsp; | &nbsp; ${date}</p>
+                    <p class="text-muted small mb-0 paragraph-carousel-card">
+                      <b>${author}</b> &nbsp; | &nbsp; ${date}
+                    </p>
                   </div>
                 </div>
-              </div>`;
+              </div>
+            `;
+
           track.appendChild(itemDiv);
         });
+
         initializeInfiniteCarousel();
       }
+
 
       // CAROUSEL SETUP
       function initializeInfiniteCarousel() {
@@ -846,233 +884,233 @@
       let totalPages = 1;
 
       function showSkeletonLoaders() {
-      moreArticlesContainer.innerHTML = "";
-      for (let i = 0; i <10; i++) {
-        const skeleton = document.createElement("div");
-        skeleton.classList.add("col-md-6", "card-article");
-        skeleton.innerHTML = `
-     
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
+        moreArticlesContainer.innerHTML = "";
+        for (let i = 0; i < 10; i++) {
+          const skeleton = document.createElement("div");
+          skeleton.classList.add("col-md-6", "card-article");
+          skeleton.innerHTML = `
+
+                  <div class="card-dan border-0">
+                    <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                      <div style="width:40%">
+                        <div class=" skeleton-image " style="height: 100%;"></div>
+                      </div>
+                      <div style="width:60%">
+                        <small class="text-muted">
+                          <div class="skeleton-line short"></div>
+                        </small>
+                        <h5 class="section-3-h1-title">
+                          <div class="skeleton-line long"></div>
+                          <div class="skeleton-line long"></div>
+                        </h5>
+                        <div>
+                          <small class="text-secondary">
+                            <div class="skeleton-line short"></div>
+                          </small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="text-muted pb-2">
+                      <p class="mt-2 text-muted">
+                      <div class="skeleton-line long"></div>
+                      <div class="skeleton-line long"></div>
                       <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
+                      </p>
+
                     </div>
                   </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
 
+            `;
+          moreArticlesContainer.appendChild(skeleton);
+        }
+      }
+
+      // === FETCH MORE ARTICLES ===
+      async function loadMoreArticles(page = 1) {
+        try {
+          showSkeletonLoaders(); // ← Show skeletons while loading
+
+          const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
+          const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+          const res = await fetch(moreUrl);
+          const total = res.headers.get("X-WP-TotalPages");
+          totalPages = total ? parseInt(total) : 1;
+
+          const morePosts = await res.json();
+
+          // Replace skeletons with real posts
+          renderMoreArticles(morePosts);
+          renderPagination(page);
+        } catch (err) {
+          console.error("Error loading more articles:", err);
+          moreArticlesContainer.innerHTML = `<p class="text-danger text-center">Failed to load articles. Please try again later.</p>`;
+        }
+      }
+
+      // === RENDER ARTICLES ===
+      function renderMoreArticles(posts) {
+        moreArticlesContainer.innerHTML = "";
+
+        posts.forEach((post, index) => {
+          // === INSERT AD ON 5TH ITEM ===
+          if (index === 4) {
+            const adDiv = document.createElement("div");
+            adDiv.classList.add("col-md-6", "card-article");
+            adDiv.innerHTML = `
+            <div class="card-dan border-0 text-center p-3 position-relative"
+                 style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
+              <button class="btn-close position-absolute"
+                      style="top:8px; right:10px; opacity:0.6;"
+                      aria-label="Close"></button>
+              <h6 class="mt-2">Sponsored Ad</h6>
+              <div>
+                <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
+                     alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
+              </div>
+              <div class="text-center mt-2">
+                <a href="#" class="text-muted small report-link"
+                   style="font-size:12px; text-decoration:none;">Report this ad</a>
+              </div>
+            </div>`;
+            moreArticlesContainer.appendChild(adDiv);
+          }
+
+
+          const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+          const excerpt = post.excerpt.rendered;
+          const date = new Date(post.date).toLocaleDateString("en-US", {
+            year: "numeric",
+            month: "short",
+            day: "numeric",
+          });
+          const author = post._embedded?.author?.[0]?.name ?? "Unknown";
+          const image =
+            post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+            "https://via.placeholder.com/500x300?text=No+Image";
+
+          const trendingCategories = post.class_list
+            .slice(7)
+            .map(cls => cls.replace(/^category-/, ''));
+
+          const categoryHTML = trendingCategories.map(cat => {
+            const displayText = cat
+              .replace(/-/g, ' ')
+              .replace(/\b\w/g, c => c.toUpperCase());
+            return `
+            <a href="/blog-category/${cat}" class="text-decoration-none">
+              <small class="category-button-wrap">${displayText}</small>
+            </a>
+          `;
+          }).join(' ');
+
+          const div = document.createElement("div");
+          div.classList.add("col-md-6", "card-article");
+          div.innerHTML = `
+          <div class="card-dan border-0">
+            <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+              <div style="width:40%">
+                <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
+              </div>
+              <div style="width:60%">
+                ${categoryHTML}
+                <h5 class="section-3-h1-title">
+                  <a href="/blog/${post.slug}">${title}</a>
+                </h5>
+                <div style="margin-bottom:10px; margin-top:10px;">
+                  <small class="text-muted">By ${author} on ${date}</small>
                 </div>
               </div>
-
-        `;
-        moreArticlesContainer.appendChild(skeleton);
-      }
-    }
-
-    // === FETCH MORE ARTICLES ===
-    async function loadMoreArticles(page = 1) {
-      try {
-        showSkeletonLoaders(); // ← Show skeletons while loading
-
-        const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
-   const moreUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
-        const res = await fetch(moreUrl);
-        const total = res.headers.get("X-WP-TotalPages");
-        totalPages = total ? parseInt(total) : 1;
-
-        const morePosts = await res.json();
-
-        // Replace skeletons with real posts
-        renderMoreArticles(morePosts);
-        renderPagination(page);
-      } catch (err) {
-        console.error("Error loading more articles:", err);
-        moreArticlesContainer.innerHTML = `<p class="text-danger text-center">Failed to load articles. Please try again later.</p>`;
-      }
-    }
-
-    // === RENDER ARTICLES ===
-    function renderMoreArticles(posts) {
-  moreArticlesContainer.innerHTML = "";
-
-  posts.forEach((post, index) => {
-    // === INSERT AD ON 5TH ITEM ===
-    if (index === 4) {
-      const adDiv = document.createElement("div");
-      adDiv.classList.add("col-md-6", "card-article");
-      adDiv.innerHTML = `
-        <div class="card-dan border-0 text-center p-3 position-relative"
-             style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
-          <button class="btn-close position-absolute"
-                  style="top:8px; right:10px; opacity:0.6;"
-                  aria-label="Close"></button>
-          <h6 class="mt-2">Sponsored Ad</h6>
-          <div>
-            <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
-                 alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
-          </div>
-          <div class="text-center mt-2">
-            <a href="#" class="text-muted small report-link"
-               style="font-size:12px; text-decoration:none;">Report this ad</a>
-          </div>
-        </div>`;
-      moreArticlesContainer.appendChild(adDiv);
-    }
-
-
-    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-    const excerpt = post.excerpt.rendered;
-    const date = new Date(post.date).toLocaleDateString("en-US", {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-    const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-    const image =
-      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-      "https://via.placeholder.com/500x300?text=No+Image";
-
-    const trendingCategories = post.class_list
-      .slice(7)
-      .map(cls => cls.replace(/^category-/, ''));
-
-    const categoryHTML = trendingCategories.map(cat => {
-      const displayText = cat
-        .replace(/-/g, ' ')
-        .replace(/\b\w/g, c => c.toUpperCase());
-      return `
-        <a href="/blog-category/${cat}" class="text-decoration-none">
-          <small class="category-button-wrap">${displayText}</small>
-        </a>
-      `;
-    }).join(' ');
-
-    const div = document.createElement("div");
-    div.classList.add("col-md-6", "card-article");
-    div.innerHTML = `
-      <div class="card-dan border-0">
-        <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-          <div style="width:40%">
-            <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
-          </div>
-          <div style="width:60%">
-            ${categoryHTML}
-            <h5 class="section-3-h1-title">
-              <a href="/blog/${post.slug}">${title}</a>
-            </h5>
-            <div style="margin-bottom:10px; margin-top:10px;">
-              <small class="text-muted">By ${author} on ${date}</small>
             </div>
+            <div class="text-secondary pb-2 exerpt-paragraph">
+              <p class="mt-2 text-secondary">${excerpt}</p>
+            </div>
+            <div class="line"></div>
           </div>
-        </div>
-        <div class="text-secondary pb-2 exerpt-paragraph">
-          <p class="mt-2 text-secondary">${excerpt}</p>
-        </div>
-        <div class="line"></div>
-      </div>
-    `;
+        `;
 
-    moreArticlesContainer.appendChild(div);
-  });
-}
+          moreArticlesContainer.appendChild(div);
+        });
+      }
 
- function renderPagination(page) {
-  currentPage = page; 
-const createPaginationElement = () => {
-    const ul = document.createElement("ul");
-    ul.classList.add("pagination", "mx-auto", "pagination-wrap")
+      function renderPagination(page) {
+        currentPage = page;
+        const createPaginationElement = () => {
+          const ul = document.createElement("ul");
+          ul.classList.add("pagination", "mx-auto", "pagination-wrap")
 
-    const prev = document.createElement("li");
-    prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
-    prev.innerHTML = `<a class="page-link" data-action="prev">Prev</a>`;
-    ul.appendChild(prev);
+          const prev = document.createElement("li");
+          prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
+          prev.innerHTML = `<a class="page-link" data-action="prev">Prev</a>`;
+          ul.appendChild(prev);
 
 
-    const maxDisplay = 5;
-    let start = Math.max(1, page - 2);
-    let end = Math.min(totalPages, start + maxDisplay - 1);
-    if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
+          const maxDisplay = 5;
+          let start = Math.max(1, page - 2);
+          let end = Math.min(totalPages, start + maxDisplay - 1);
+          if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
 
-    for (let i = start; i <= end; i++) {
-      const li = document.createElement("li");
-      li.className = `page-item ${i === page ? "active" : ""}`;
-      li.innerHTML = `<a class="page-link" data-page="${i}">${i}</a>`;
-      ul.appendChild(li);
-    }
-
-
-    if (end < totalPages) {
-      const ellipsis = document.createElement("li");
-      ellipsis.classList.add("page-item", "disabled");
-      ellipsis.innerHTML = `<a class="page-link">...</a>`;
-      ul.appendChild(ellipsis);
-
-      const last = document.createElement("li");
-      last.className = `page-item ${page === totalPages ? "active" : ""}`;
-      last.innerHTML = `<a class="page-link" data-page="${totalPages}">${totalPages}</a>`;
-      ul.appendChild(last);
-    }
+          for (let i = start; i <= end; i++) {
+            const li = document.createElement("li");
+            li.className = `page-item ${i === page ? "active" : ""}`;
+            li.innerHTML = `<a class="page-link" data-page="${i}">${i}</a>`;
+            ul.appendChild(li);
+          }
 
 
-    const next = document.createElement("li");
-    next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
-    next.innerHTML = `<a class="page-link" data-action="next">Next</a>`;
-    ul.appendChild(next);
+          if (end < totalPages) {
+            const ellipsis = document.createElement("li");
+            ellipsis.classList.add("page-item", "disabled");
+            ellipsis.innerHTML = `<a class="page-link">...</a>`;
+            ul.appendChild(ellipsis);
 
-    return ul;
-  };
-  const paginationTemplate = createPaginationElement();
-  paginationDiv1.innerHTML = "";
-  paginationDiv2.innerHTML = "";
-  paginationDiv1.appendChild(paginationTemplate.cloneNode(true));
-  paginationDiv2.appendChild(paginationTemplate.cloneNode(true));
-  attachPaginationEvents();
-}
+            const last = document.createElement("li");
+            last.className = `page-item ${page === totalPages ? "active" : ""}`;
+            last.innerHTML = `<a class="page-link" data-page="${totalPages}">${totalPages}</a>`;
+            ul.appendChild(last);
+          }
 
-function attachPaginationEvents() {
-  const allPaginations = document.querySelectorAll(".pagination-wrap");
 
-  allPaginations.forEach(container => {
-    container.querySelectorAll(".page-link").forEach(link => {
-      link.addEventListener("click", e => {
-        e.preventDefault();
-        const action = e.target.getAttribute("data-action");
-        const targetPage = Number(e.target.getAttribute("data-page"));
+          const next = document.createElement("li");
+          next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
+          next.innerHTML = `<a class="page-link" data-action="next">Next</a>`;
+          ul.appendChild(next);
 
-        if (action === "prev" && currentPage > 1) {
-          loadMoreArticles(currentPage - 1);
-        } else if (action === "next" && currentPage < totalPages) {
-          loadMoreArticles(currentPage + 1);
-        } else if (!isNaN(targetPage)) {
-          loadMoreArticles(targetPage);
-        }
-      });
+          return ul;
+        };
+        const paginationTemplate = createPaginationElement();
+        paginationDiv1.innerHTML = "";
+        paginationDiv2.innerHTML = "";
+        paginationDiv1.appendChild(paginationTemplate.cloneNode(true));
+        paginationDiv2.appendChild(paginationTemplate.cloneNode(true));
+        attachPaginationEvents();
+      }
+
+      function attachPaginationEvents() {
+        const allPaginations = document.querySelectorAll(".pagination-wrap");
+
+        allPaginations.forEach(container => {
+          container.querySelectorAll(".page-link").forEach(link => {
+            link.addEventListener("click", e => {
+              e.preventDefault();
+              const action = e.target.getAttribute("data-action");
+              const targetPage = Number(e.target.getAttribute("data-page"));
+
+              if (action === "prev" && currentPage > 1) {
+                loadMoreArticles(currentPage - 1);
+              } else if (action === "next" && currentPage < totalPages) {
+                loadMoreArticles(currentPage + 1);
+              } else if (!isNaN(targetPage)) {
+                loadMoreArticles(targetPage);
+              }
+            });
+          });
+        });
+      }
+      await loadHeroPosts?.();
+      await loadRecentPosts?.();
+      await loadMoreArticles(1);
     });
-  });
-}
-    await loadHeroPosts?.();
-    await loadRecentPosts?.();
-    await loadMoreArticles(1);
-  });
-</script>
+  </script>
 
 
 
