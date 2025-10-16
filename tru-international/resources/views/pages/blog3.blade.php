@@ -981,69 +981,84 @@
       });
     }
 
-   function renderPagination(page) {
-  const ul = document.createElement("ul");
-  ul.classList.add("pagination", "mx-auto", "pagination-wrap");
+ function renderPagination(page) {
+  currentPage = page; 
+const createPaginationElement = () => {
+    const ul = document.createElement("ul");
+    ul.classList.add("pagination", "mx-auto", "pagination-wrap")
 
-  const prev = document.createElement("li");
-  prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
-  prev.innerHTML = `<a class="page-link prevBtn">Prev</a>`;
-  prev.addEventListener("click", () => {
-    if (page > 1) loadMoreArticles(page - 1);
-  });
-  ul.appendChild(prev);
+    const prev = document.createElement("li");
+    prev.className = `page-item ${page === 1 ? "disabled" : ""}`;
+    prev.innerHTML = `<a class="page-link" data-action="prev">Prev</a>`;
+    ul.appendChild(prev);
 
-  const maxDisplay = 5;
-  let start = Math.max(1, page - 2);
-  let end = Math.min(totalPages, start + maxDisplay - 1);
-  if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
 
-  for (let i = start; i <= end; i++) {
-    const li = document.createElement("li");
-    li.className = `page-item ${i === page ? "active" : ""}`;
-    li.innerHTML = `<a class="page-link">${i}</a>`;
-    li.addEventListener("click", () => loadMoreArticles(i));
-    ul.appendChild(li);
-  }
+    const maxDisplay = 5;
+    let start = Math.max(1, page - 2);
+    let end = Math.min(totalPages, start + maxDisplay - 1);
+    if (end - start < maxDisplay - 1) start = Math.max(1, end - maxDisplay + 1);
 
-  if (end < totalPages) {
-    const ellipsis = document.createElement("li");
-    ellipsis.classList.add("page-item", "disabled");
-    ellipsis.innerHTML = `<a class="page-link">...</a>`;
-    ul.appendChild(ellipsis);
+    for (let i = start; i <= end; i++) {
+      const li = document.createElement("li");
+      li.className = `page-item ${i === page ? "active" : ""}`;
+      li.innerHTML = `<a class="page-link" data-page="${i}">${i}</a>`;
+      ul.appendChild(li);
+    }
 
-    const last = document.createElement("li");
-    last.className = `page-item ${page === totalPages ? "active" : ""}`;
-    last.innerHTML = `<a class="page-link">${totalPages}</a>`;
-    last.addEventListener("click", () => loadMoreArticles(totalPages));
-    ul.appendChild(last);
-  }
 
-  const next = document.createElement("li");
-  next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
-  next.innerHTML = `<a class="page-link nextBtn">Next</a>`;
-  next.addEventListener("click", () => {
-    if (page < totalPages) loadMoreArticles(page + 1);
-  });
-  ul.appendChild(next);
+    if (end < totalPages) {
+      const ellipsis = document.createElement("li");
+      ellipsis.classList.add("page-item", "disabled");
+      ellipsis.innerHTML = `<a class="page-link">...</a>`;
+      ul.appendChild(ellipsis);
 
-  // 🧽 Clear existing paginations
+      const last = document.createElement("li");
+      last.className = `page-item ${page === totalPages ? "active" : ""}`;
+      last.innerHTML = `<a class="page-link" data-page="${totalPages}">${totalPages}</a>`;
+      ul.appendChild(last);
+    }
+
+
+    const next = document.createElement("li");
+    next.className = `page-item ${page === totalPages ? "disabled" : ""}`;
+    next.innerHTML = `<a class="page-link" data-action="next">Next</a>`;
+    ul.appendChild(next);
+
+    return ul;
+  };
+
+  // Create pagination once
+  const paginationTemplate = createPaginationElement();
+
+  // Clear and re-render both pagination containers
   paginationDiv1.innerHTML = "";
   paginationDiv2.innerHTML = "";
 
-  // 🧭 Append cloned pagination to both
-paginationDiv1.appendChild(ul.cloneNode(true));
-paginationDiv2.appendChild(ul);
-attachPaginationEvents(paginationDiv1);
-attachPaginationEvents(paginationDiv2);
+  paginationDiv1.appendChild(paginationTemplate.cloneNode(true));
+  paginationDiv2.appendChild(paginationTemplate.cloneNode(true));
+
+  // Attach synced event handlers
+  attachPaginationEvents();
 }
-function attachPaginationEvents(container) {
-  container.querySelectorAll(".page-link").forEach(link => {
-    link.addEventListener("click", e => {
-      const text = e.target.textContent.trim();
-      if (text === "Prev" && currentPage > 1) loadMoreArticles(currentPage - 1);
-      else if (text === "Next" && currentPage < totalPages) loadMoreArticles(currentPage + 1);
-      else if (!isNaN(text)) loadMoreArticles(Number(text));
+
+function attachPaginationEvents() {
+  const allPaginations = document.querySelectorAll(".pagination-wrap");
+
+  allPaginations.forEach(container => {
+    container.querySelectorAll(".page-link").forEach(link => {
+      link.addEventListener("click", e => {
+        e.preventDefault();
+        const action = e.target.getAttribute("data-action");
+        const targetPage = Number(e.target.getAttribute("data-page"));
+
+        if (action === "prev" && currentPage > 1) {
+          loadMoreArticles(currentPage - 1);
+        } else if (action === "next" && currentPage < totalPages) {
+          loadMoreArticles(currentPage + 1);
+        } else if (!isNaN(targetPage)) {
+          loadMoreArticles(targetPage);
+        }
+      });
     });
   });
 }
