@@ -678,7 +678,25 @@ document.addEventListener("DOMContentLoaded", function () {
         .article-content a {
   color: #157AB8;
 }
+.article-content h1 {
+  font-weight: 700;
+}
 
+.article-content h2 {
+  font-weight: 600;
+}
+
+.article-content h3 {
+  font-weight: 600;
+}
+
+.article-content h4 {
+  font-weight: 600;
+}
+
+.article-content h5 {
+  font-weight: 600;
+}
 .article-content a:hover {
   color: #46b8feff;
 }
