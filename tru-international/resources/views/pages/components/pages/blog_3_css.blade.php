@@ -464,6 +464,9 @@
   }
 
   @media (max-width: 768px) {
+  .more-articles{
+        flex-direction: column !important;
+    }
     .section-fourth .hl-section {
       flex-direction: column;
       text-align: center;
@@ -679,7 +682,7 @@
   }
 
   .fake-ad-body {
-    background: linear-gradient(135deg, #1a1a1a, #400000);
+    background: linear-gradient(135deg, #4402dfff, #4c00afff);
     color: #fff;
     padding: 20px;
     text-align: center;
@@ -739,9 +742,9 @@
 
   }
 
-  .text-secondary {
+  /* .text-secondary {
     margin-bottom: 30px !important;
-  }
+  } */
 
   .fw-bold {
     padding-right: 10px;
@@ -776,13 +779,19 @@
 
   .card-dan .line {
     margin-top: auto;
-    /* ito magtutulak sa kanya pababa */
+
     height: 1px;
     background-color: #ddd;
     width: 100%;
   }
 
   @media (max-width: 700px) {
+      .m-pagination-wrap {
+      display: flex !important;
+    }
+     .d-pagination-wrap {
+      display: none !important;
+    }
     .section-fifth .news-container {
       flex-direction: column;
     }
@@ -868,7 +877,7 @@ padding: 7px 10px;
     }
 
     .text-muted {
-      font-size: 14px;
+      font-size: 14px !important;
     }
 
     .fw-bold {
@@ -908,10 +917,11 @@ padding-top: 22px;
     padding-top: 22px;
   }
   .section-4-card-img-articles{
-        width: 100%;
+    width: 100%;
     height: 120px;
     object-fit: cover;
     object-position: center;
+    border-radius: 5px;
   }
 
     @media (max-width: 1220px) {
@@ -922,4 +932,160 @@ padding-top: 22px;
     .section-2-trending-topic{
       color:#E6A400; padding: 22px;
     }
+     /* --- Skeleton Loader Styles --- */
+    .main-article-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-top: 10px;
+        gap: 20px;
+    }
+
+    .skeleton-image {
+        width: 100%;
+        height: 200px;
+        background: #e0e0e0;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skeleton-title {
+        width: 94px;
+        height: 64px;
+        background: #e0e0e0;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .skeleton-line {
+        height: 14px;
+        background: #e0e0e0;
+        border-radius: 6px;
+        position: relative;
+        overflow: hidden;
+        margin-top: 15px;
+    }
+
+    .skeleton-line.short {
+        width: 40%;
+    }
+
+    .skeleton-line.long {
+        width: 90%;
+    }
+
+    /* ToC Skeleton */
+    .toc-skeleton {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding-top: 5px;
+    }
+
+    .toc-skeleton .skeleton-line {
+        height: 12px;
+        background: #e0e0e0;
+        border-radius: 4px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .toc-skeleton .skeleton-line.short {
+        width: 40%;
+    }
+
+    .toc-skeleton .skeleton-line.long {
+        width: 70%;
+    }
+
+    /* Shimmer Animation */
+    @keyframes shimmer {
+        0% {
+            transform: translateX(-150%);
+        }
+
+        100% {
+            transform: translateX(150%);
+        }
+    }
+
+    .skeleton-image::after,
+    .skeleton-title::after,
+    .skeleton-line::after,
+    .toc-skeleton .skeleton-line::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.6) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transform: translateX(-150%);
+        animation: shimmer 1.3s infinite;
+    }
+
+    .m-pagination-wrap {
+      display: none ;
+    }
+     .d-pagination-wrap {
+      display: flex;
+    }
+    .exerpt-paragraph p{
+    
+    display: -webkit-box;        /* Needed for line clamping */
+    -webkit-line-clamp: 3;       /* Number of lines to show */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size:16px;
+    }
+    .section-3-h1-title{
+          display: -webkit-box;        /* Needed for line clamping */
+    -webkit-line-clamp: 3;       /* Number of lines to show */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-top:5px;
+    }
+    .category-button-wrap{
+    display: inline-block;
+    border: 1px solid #1a7fc88e;
+    border-radius: 3px;
+    padding: 5px 7px;
+    font-size: 12px;
+    color: #197cc3ff;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    font-size:9px;
+}
+
+.category-button-wrap:hover{
+    background-color: #197cc3ff;
+    color: #ffffffff;
+    transform: scale(1.1);
+    border: 1px solid #197cc3ff;
+}
+.hero-category-button{
+    display: inline-block;
+    border: 1px solid #ffffff8e;
+    border-radius: 5px;
+    padding: 3px 5px;
+    font-size: 14px;
+    color: #ffffffff;
+    cursor: pointer;
+    transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    font-size:9px;
+}
+.hero-category-button:hover{
+    background-color: #ffffffff;
+    color: #222222ff !important;
+    transform: scale(1);
+    border: 1px solid #ffffffff;
+}
+
 </style>

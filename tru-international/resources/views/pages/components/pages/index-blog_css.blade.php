@@ -57,7 +57,7 @@ body {
       color: #0077c9;
       font-weight: bold;
       text-align: center;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .btn-clear {
@@ -68,16 +68,18 @@ body {
       width: 200%;
       padding: 10px;
       font-weight: bold;
-       white-space: nowrap;        /* ➤ Huwag mag-wrap */
-  overflow: hidden;           /* ➤ Itago lumalabas na text */
-  text-overflow: ellipsis;    /* ➤ Palitan ng “...” kung sobra */
+      white-space: nowrap;       
+      overflow: hidden;       
+      text-overflow: ellipsis;
+      font-size: 14px;    
     }
 
     .btn-clear:hover {
-      background-color: #cf9625;
+      background-color: #ffffff;
+      color: #cf9625;
     }
 
-        .btn-search {
+    .btn-search {
       background-color: #1368a6;
       color: rgb(255, 255, 255);
       border: none;
@@ -85,9 +87,10 @@ body {
       width: 200%;
       padding: 10px;
       font-weight: bold;
-       white-space: nowrap;        /* ➤ Huwag mag-wrap */
-  overflow: hidden;           /* ➤ Itago lumalabas na text */
-  text-overflow: ellipsis;    /* ➤ Palitan ng “...” kung sobra */
+      white-space: nowrap;      
+      overflow: hidden;         
+      text-overflow: ellipsis;   
+      font-size: 14px; 
     }
 
     .btn-search:hover {

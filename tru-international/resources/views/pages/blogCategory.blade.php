@@ -1,45 +1,23 @@
 @extends('header.subpage')
 
 @section('content')
-  @include('pages.components.pages.category-page-second-section_css')
-
+    @include('pages.components.pages.category-page-second-section_css')
     @include('pages.components.pages.index-blog_css')
-
-      @include('pages.components.pages.pagination_css')
-
-<!-- 
-    <link rel="stylesheet" href="{{ asset('assets/css/RPP/index-blog.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/blog/category-page-second-section.css') }}">
-    <link rel="stylesheet" href="{{ asset('assets/css/blog/pagination.css') }}"> -->
-
+    @include('pages.components.pages.pagination_css')
 
     <div class="main">
 
         <section id="blog-category-first-section" class="blog-category-first-section">
-            <!-- <div class="blog-category-first-section-title text-center" style="padding-top: 8rem;">TRU Insights</div> -->
-            <div class="text-center mb-5 pt-4" >
-                <!-- <span class="blog-category-first-section-title text-center ">TRU Insights</span>
-                    <p class=" text-muted m44aa" style="font-size:18px;">Your source for what is happening in the market.</p> -->
+            <div class="text-center mb-5 pt-4">
             </div>
             <div class="m-blog-category-header-wrap">
-
-
-                <!-- <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor" class=" " viewBox="0 0 16 16"> 
-      <path d="M6.75 1a.75.75 0 0 1 .75.75V8a.5.5 0 0 0 1 0V5.467l.086-.004c.317-.012.637-.008.816.027.134.027.294.096.448.182.077.042.15.147.15.314V8a.5.5 0 0 0 1 0V6.435l.106-.01c.316-.024.584-.01.708.04.118.046.3.207.486.43.081.096.15.19.2.259V8.5a.5.5 0 1 0 1 0v-1h.342a1 1 0 0 1 .995 1.1l-.271 2.715a2.5 2.5 0 0 1-.317.991l-1.395 2.442a.5.5 0 0 1-.434.252H6.118a.5.5 0 0 1-.447-.276l-1.232-2.465-2.512-4.185a.517.517 0 0 1 .809-.631l2.41 2.41A.5.5 0 0 0 6 9.5V1.75A.75.75 0 0 1 6.75 1M8.5 4.466V1.75a1.75 1.75 0 1 0-3.5 0v6.543L3.443 6.736A1.517 1.517 0 0 0 1.07 8.588l2.491 4.153 1.215 2.43A1.5 1.5 0 0 0 6.118 16h6.302a1.5 1.5 0 0 0 1.302-.756l1.395-2.441a3.5 3.5 0 0 0 .444-1.389l.271-2.715a2 2 0 0 0-1.99-2.199h-.581a5 5 0 0 0-.195-.248c-.191-.229-.51-.568-.88-.716-.364-.146-.846-.132-1.158-.108l-.132.012a1.26 1.26 0 0 0-.56-.642 2.6 2.6 0 0 0-.738-.288c-.31-.062-.739-.058-1.05-.046zm2.094 2.025"/>
-    </svg> -->
-
-                <!-- <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" fill="currentColor"
-                    class="bi bi-hand-index-thumb-fill hand-icon hand-left  " viewBox="0 0 16 16">
-                    <path
-                        d="M8.5 1.75v2.716l.047-.002c.312-.012.742-.016 1.051.046.28.056.543.18.738.288.273.152.456.385.56.642l.132-.012c.312-.024.794-.038 1.158.108.37.148.689.487.88.716q.113.137.195.248h.582a2 2 0 0 1 1.99 2.199l-.272 2.715a3.5 3.5 0 0 1-.444 1.389l-1.395 2.441A1.5 1.5 0 0 1 12.42 16H6.118a1.5 1.5 0 0 1-1.342-.83l-1.215-2.43L1.07 8.589a1.517 1.517 0 0 1 2.373-1.852L5 8.293V1.75a1.75 1.75 0 0 1 3.5 0" />
-                </svg> -->
                 <div class="m-select-category">
-                 <select class="form-select " id="categorySelect2" width="40" >
-                                            <option selected disabled  >Select a category</option>
-                                        </select>
+                    <select class="form-select " id="categorySelect2" width="40">
+                        <option selected disabled>Loading...</option>
+                    </select>
                 </div>
                 <button type="button" class="btn  btn-filter-category" data-bs-toggle="modal" data-bs-target="#filterModal">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-sliders"
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders"
                         viewBox="0 0 16 16">
                         <path fill-rule="evenodd"
                             d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z" />
@@ -62,8 +40,8 @@
                                 <div class="filter-card-category-dialog">
                                     <div class="mb-3">
                                         <label for="categorySelect" class="form-label">Categories:</label>
-                                        <select class="form-select" id="categorySelect" >
-                                            <option selected disabled  >Select a category</option>
+                                        <select class="form-select" id="categorySelect">
+                                            <option selected disabled>Loading...</option>
                                         </select>
                                     </div>
 
@@ -82,9 +60,9 @@
                                     </div>
 
                                     <div class="d-flex" style="gap:10px">
-                                       
+
                                         <button class="btn btn-clear">Clear</button>
-                                         <button class="btn btn-search" data-bs-dismiss="modal" >
+                                        <button class="btn btn-search" data-bs-dismiss="modal">
                                             Search
                                         </button>
                                     </div>
@@ -99,37 +77,142 @@
 
                 <div class="blog-category-first-section-container row ">
 
-                    <div class="spinner-container text-center my-5" style="display: none;">
-                        <div style="display:flex; width:100%; gap:20px;">
-                            <div class="skeliton-wrap-100 w100" >
-                                <div>
-                                    <div class="skeleton-title"></div>
+                    <div class="spinner-container text-center " style="">
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
                                 </div>
-                                <div>
-                                    <div class="skeleton-line long"></div>
-                                    <div class="skeleton-line"></div>
-                                    <div class="skeleton-line"></div>
-                                    <div class="skeleton-line short"></div>
-                                    <div class="skeleton-line long"></div>
-                                </div>
-                            </div>
-                            <div class="m-skeliton-wrap-100 w100" >
-                                <div>
-                                    <div class="skeleton-title"></div>
-                                </div>
-                                <div>
-                                    <div class="skeleton-line long"></div>
-                                    <div class="skeleton-line"></div>
-                                    <div class="skeleton-line"></div>
-                                    <div class="skeleton-line short"></div>
-                                    <div class="skeleton-line long"></div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
                                 </div>
                             </div>
-
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                        <div class="blog-category-first-section-first-content  mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details ">
+                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+                                    <div class="blog-category-first-section-content-title">
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                    <!-- </a> -->
+                                    <div class="blog-category-first-section-details-date"><i>
+                                            <div class="skeleton-line short"></div>
+                                        </i></div>
+                                    <div class="blog-category-first-section-details-description">
+                                        <div class="skeleton-line long"></div>
+                                        <div class="skeleton-line long"></div>
+                                    </div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img  ">
+                                    <div class="blog-category-first-img-companies skeleton-line"> </div>
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
                         </div>
                     </div>
-                    <div class="blog-category-first-section-div"></div>
-
+                    <div class="blog-category-first-section-div">
+                    </div>
                     <nav aria-label="..." class="pagination-div">
                         <ul class="pagination mx-auto">
                             <li class="page-item disabled">
@@ -163,10 +246,10 @@
                         <div class="mb-3">
                             <label for="categorySelect" class="form-label">Categories:</label>
                             <select class="form-select" id="categorySelect1">
-                                <option selected disabled>Select a category</option>
+                                <option selected disabled>Loading...</option>
                                 <!-- <option>Category 1</option>
-                                        <option>Category 2</option>
-                                        <option>Category 3</option> -->
+                                            <option>Category 2</option>
+                                            <option>Category 3</option> -->
                             </select>
                         </div>
 
@@ -183,10 +266,10 @@
                             <label for="toDate" class="form-label">To:</label>
                             <input type="date" class="form-control" id="toDate">
                         </div>
-                        <div class="d-flex gap-3" >
-                           
+                        <div class="d-flex gap-3">
+
                             <button class="btn btn-clear">Clear Filter</button>
-                             <button class="btn btn-search">
+                            <button class="btn btn-search">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor"
                                     class="bi bi-search" viewBox="0 0 16 16">
                                     <path
@@ -195,9 +278,12 @@
                                 Search</button>
                         </div>
                     </div>
+                    
                 </div>
+                
 
             </div>
+            
         </section>
     </div>
     <script>
@@ -205,11 +291,11 @@
             const container = document.querySelector('.blog-category-first-section-div');
             const paginationDiv = document.querySelector('.pagination');
             const spinner = document.querySelector('.spinner-container');
-         const categorySelects = [
-        document.getElementById('categorySelect'),
-        document.getElementById('categorySelect1'),
-        document.getElementById('categorySelect2')
-    ].filter(Boolean);
+            const categorySelects = [
+                document.getElementById('categorySelect'),
+                document.getElementById('categorySelect1'),
+                document.getElementById('categorySelect2')
+            ].filter(Boolean);
             const clearBtn = document.querySelector('.btn-clear');
             const searchBtn = document.querySelector('.btn-search');
             const fromDateInput = document.getElementById('fromDate');
@@ -232,26 +318,56 @@
             if (!res.ok) throw new Error("Failed to load categories");
             const cats = await res.json();
 
-            // Loop sa lahat ng selects at i-populate pare-pareho
-            categorySelects.forEach(select => {
-                select.innerHTML = `<option value="">All Categories</option>`;
-                cats.forEach(cat => {
-                    select.insertAdjacentHTML('beforeend',
-                        `<option value="${cat.id}" data-slug="${cat.slug}">${cat.name}</option>`);
-                });
-            });
+                    // Loop sa lahat ng selects at i-populate pare-pareho
+                    categorySelects.forEach(select => {
+                        select.innerHTML = `<option value="">All Categories</option>`;
+                        cats.forEach(cat => {
+                            select.insertAdjacentHTML('beforeend',
+                                `<option value="${cat.id}" data-slug="${cat.slug}">${cat.name}</option>`);
+                        });
+                    });
 
-            // Kung may slug sa URL (auto select)
-            if (initialSlug) {
-                const matchedCat = cats.find(cat => cat.slug === initialSlug);
-                if (matchedCat) {
-                    currentCategory = matchedCat.id;
-                    // I-update lahat ng selects sa parehong value
-                    categorySelects.forEach(select => select.value = matchedCat.id);
-                    console.log(`Matched category: ${matchedCat.name} (${matchedCat.id})`);
-                    fetchPosts(1, '', matchedCat.id);
-                } else {
-                    console.warn(`Category slug "${initialSlug}" not found in categories.`);
+                    // Kung may slug sa URL (auto select)
+                    if (initialSlug) {
+                        const matchedCat = cats.find(cat => cat.slug === initialSlug);
+                        if (matchedCat) {
+                            currentCategory = matchedCat.id;
+                            // I-update lahat ng selects sa parehong value
+                            categorySelects.forEach(select => select.value = matchedCat.id);
+                            console.log(`Matched category: ${matchedCat.name} (${matchedCat.id})`);
+                            fetchPosts(1, '', matchedCat.id);
+                        } else {
+                            console.warn(`Category slug "${initialSlug}" not found in categories.`);
+                            fetchPosts(); // fallback
+                        }
+                    } else {
+                        fetchPosts();
+                    }
+
+                    // ✅ Add event listener sa lahat ng selects
+                    categorySelects.forEach(select => {
+                        select.addEventListener('change', function () {
+                            currentCategory = this.value;
+                            console.log('Selected category:', currentCategory);
+                            fetchPosts(1, '', currentCategory);
+
+                            // Kung may Bootstrap modal, isara ito
+                            const modalEl = document.getElementById('filterModal');
+                            if (modalEl) {
+                                const modal = bootstrap.Modal.getInstance(modalEl);
+                                if (modal) modal.hide();
+                            }
+
+                            // Sync lahat ng selects sa parehong value
+                            categorySelects.forEach(sel => sel.value = currentCategory);
+                        });
+                    });
+
+                } catch (err) {
+                    console.error(err);
+                    categorySelects.forEach(select => {
+                        select.innerHTML = `<option disabled>Error loading categories</option>`;
+                    });
                     fetchPosts(); // fallback
                 }
             } else {
@@ -294,7 +410,7 @@
                 if (to) url += `&before=${to}T23:59:59`;
 
                 try {
-                    spinner.style.display = 'block';
+                    spinner.style.display = 'flex';
                     window.scrollTo({
                         top: 0,
                         behavior: 'smooth'
@@ -315,34 +431,48 @@
                         return;
                     }
 
-                    posts.forEach(post => {
-                        const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
-                        const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-                        const author = post._embedded?.author?.[0]?.name || 'Unknown';
-                        const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
-                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                        const link = post.link;
-                        const slug = post.slug;
-
-                        const html = `
-                            <div class="blog-category-first-section-first-content  mb-4">
-                                <div class="d-flex">
-                                    <div class="blog-category-first-section-first-content-details ">
-                                       <a href="/blog/${slug}"  class="blog-title-link">
-                                            <div class="blog-category-first-section-content-title">${title}</div>
-                                        </a>
-                                        <div class="blog-category-first-section-details-date"><i>${dateStr} by ${author}</i></div>
-                                        <div class="blog-category-first-section-details-description">${excerpt}</div>
-                                    </div>
-                                    <div class="blog-category-first-section-first-content-img  ">
-                                        <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
-                                    </div>
-                                </div>
-                                <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
-                            </div>
+                   posts.forEach(post => {
+                    const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
+                    const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+                    const author = post._embedded?.author?.[0]?.name || 'Unknown';
+                    const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
+                    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                    const link = post.link;
+                    const slug = post.slug;
+                    const trendingCategories = post.class_list
+                        .slice(7)
+                        .map(cls => cls.replace(/^category-/, ''));
+                    const categoryHTML = trendingCategories.map(cat => {
+                        const displayText = cat
+                            .replace(/-/g, ' ')
+                            .replace(/\b\w/g, c => c.toUpperCase());
+                        return `
+                            <a href="/blog-category/${cat}" class="text-decoration-none">
+                                <small class="category-button-wrap">${displayText}</small>
+                            </a>
                         `;
-                        container.insertAdjacentHTML("beforeend", html);
-                    });
+                    }).join(' ');
+
+                    const html = `
+                        <div class="blog-category-first-section-first-content mb-4">
+                            <div class="d-flex">
+                                <div class="blog-category-first-section-first-content-details">
+                                    ${categoryHTML}
+                                    <a href="/blog/${slug}" class="blog-title-link">
+                                        <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
+                                    </a>
+                                    <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
+                                    <div class="blog-category-first-section-details-description">${excerpt}</div>
+                                </div>
+                                <div class="blog-category-first-section-first-content-img">
+                                    <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
+                                </div>
+                            </div>
+                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
+                        </div>
+                    `;
+                    container.insertAdjacentHTML("beforeend", html);
+                });     
 
                     renderPagination();
                 } catch (err) {
