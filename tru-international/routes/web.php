@@ -47,9 +47,12 @@ Route::get('/rating-board', [publicPageController::class, 'rating']);
 
 
 Route::get('/rating-board/companies', [publicPageController::class, 'ratingCompanies']);
-Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
+// Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
 Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
     ->where('companyId', '.*');
+
+
+
 Route::get('/blog/{slug}', [publicPageController::class, 'blogCompanies']);
 Route::get('/blog', [publicPageController::class, 'blog']);
 // Route::get('/blog-category', [publicPageController::class, 'blogCategoryPage']);
@@ -187,6 +190,7 @@ Route::get('/communitrade-user-details', function () {
 
 Route::post('/submit-company', [RatingBoardController::class, 'addCompany']);
 Route::get('/get-all-company', [RatingBoardController::class, 'getCompany']);
+Route::get('/get-search-company', [RatingBoardController::class, 'searchCompany']);
 
 /* ----------------------------------------- Document API --------------------------------------------------------- */
 
@@ -229,3 +233,5 @@ Auth::routes(['verify' => true]);
 require __DIR__.'/auth.php';
 
 require __DIR__.'/user.php';
+
+require __DIR__.'/lesson.php';

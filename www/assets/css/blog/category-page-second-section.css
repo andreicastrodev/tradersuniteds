@@ -352,6 +352,7 @@
     justify-content: center;
     display: flex;
     flex-direction: row-reverse;
+        padding: 20px;
 }
 
 /* --- Skeleton Loader Styles --- */
@@ -493,6 +494,10 @@
     .filter-topics-categories-wrap {
         display: none;
     }
+    .m-select-category{
+    display: block !important;
+    width: 250px;
+}
 
     .btn-filter-category {
         display: flex !important;
@@ -607,4 +612,25 @@ padding: 7px 10px !important;
 .blog-category-first-section-first-content-details {
     padding-right: 10px;
 }
+
+.category-article-container {
+
+        padding: 0px !important;
+        
+}
+
+}
+.m-select-category{
+    display: none;
+}
+@media (max-width: 456px) {
+.m-select-category{
+    display: none !important;
+}
+.m-blog-category-header-wrap{
+  justify-content: flex-end !important;
+}
+}
+.m-blog-category-header-wrap{
+    width:100%; padding:5px 15px;     align-items: center; display:flex;     justify-content: space-between;
 }

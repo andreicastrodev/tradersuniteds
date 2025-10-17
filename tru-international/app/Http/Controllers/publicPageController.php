@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Carbon;
@@ -113,7 +114,7 @@ class publicPageController extends Controller
     }
     public function rating()
     {
-        return $this->ratingBoard('pages/rating', 'Rating Board - TradersUnited', "");
+        return $this->ratingBoard('pages/rating-board', 'Rating Board - TradersUnited', "");
     }
     public function ratingSearch()
     {
@@ -861,6 +862,45 @@ public function blogCompanies($slug = null)
                 $comunitradeCourseTrack = null;
             }
             
+            $isLessonCompleted = DB::table('user_course_progress')
+                ->where([
+                    'user_id' => $user->id,
+                    'education_course_id' => $educationCourse->id,
+                    'education_module_id' => $educationModule->id,
+                    'education_lesson_id' => $educationLesson->id,
+                    'education_topic_id' => $educationTopic->id,
+                    'delete_flg' => 0,
+                ])->value('is_completed') == 1;
+
+            // Determine if user has unmet prerequisites (any previous lessons in course)
+            $priorModuleIds = EducationModule::where('education_course_id', $educationCourse->id)
+                ->where('delete_flg', 0)
+                ->where('sort_id', '<', $educationModule->sort_id)
+                ->pluck('id');
+
+            $lessonIdsInPriorModules = EducationLesson::whereIn('education_module_id', $priorModuleIds)
+                ->where('delete_flg', 0)
+                ->pluck('id');
+
+            $lessonIdsInSameModuleBefore = EducationLesson::where('education_module_id', $educationModule->id)
+                ->where('delete_flg', 0)
+                ->where('sort_id', '<', $educationLesson->sort_id)
+                ->pluck('id');
+
+            $requiredLessonIds = $lessonIdsInPriorModules->merge($lessonIdsInSameModuleBefore)->unique()->values();
+            $requiredCount = $requiredLessonIds->count();
+
+            $completedCount = $requiredCount > 0
+                ? DB::table('user_course_progress')
+                    ->where('user_id', $user->id)
+                    ->whereIn('education_lesson_id', $requiredLessonIds)
+                    ->where('is_completed', 1)
+                    ->where('delete_flg', 0)
+                    ->count()
+                : 0;
+
+            $hasUnmetPrereqs = $requiredCount > 0 && $completedCount < $requiredCount;
+
             return view($view, [
                 'title' => "TradersUnited - $educationLesson->meta_title",
                 'user_id' => $numhashed_id,
@@ -879,7 +919,9 @@ public function blogCompanies($slug = null)
                 'Previous_slug' => $Previous_educationLesson_slug, 
                 'Previous_name' => $Previous_educationLesson_name, 
                 'Next_slug' => $Next_educationLesson_slug, 
-                'Next_name' => $Next_educationLesson_name
+                'Next_name' => $Next_educationLesson_name,
+                'isLessonCompleted' => $isLessonCompleted,
+                'hasUnmetPrereqs' => $hasUnmetPrereqs,
             ]);
 
         } else {

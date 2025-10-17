@@ -39,6 +39,7 @@
         display:flex
     }
     .navbar{
+        z-index: 999999;
         padding: 15.2px 20px;
         height: 69px;
         margin: 8px;

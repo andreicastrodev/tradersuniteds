@@ -7,6 +7,8 @@ use Illuminate\Http\Request;
 // use App\Models\EducationCourse;
 use App\Models\EducationLesson;
 use Illuminate\Support\Carbon; // Import Carbon
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 
 class EducationLessonController extends Controller
@@ -180,6 +182,70 @@ class EducationLessonController extends Controller
 
         // Return a success message or perform any other action
         return 0;
+    }
+
+    public function completeLesson(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json(['message' => 'Unauthorized'], 401);
+        }
+
+        $courseIdHashed = $request->input('education_course_id');
+        $moduleIdHashed = $request->input('education_module_id');
+        $lessonIdHashed = $request->input('education_lesson_id');
+        $topicIdHashed  = $request->input('education_topic_id');
+
+        if (!$courseIdHashed || !$lessonIdHashed) {
+            return response()->json(['message' => 'education_course_id and education_lesson_id are required'], 422);
+        }
+
+        $courseId = numhash($courseIdHashed);
+        $moduleId = $moduleIdHashed ? numhash($moduleIdHashed) : null;
+        $lessonId = numhash($lessonIdHashed);
+        $topicId  = $topicIdHashed ? numhash($topicIdHashed) : null;
+
+        $now = Carbon::now();
+
+        $where = [
+            'user_id' => $user->id,
+            'education_course_id' => $courseId,
+            'education_module_id' => $moduleId,
+            'education_lesson_id' => $lessonId,
+            'education_topic_id' => $topicId,
+        ];
+
+        $existing = DB::table('user_course_progress')->where($where)->first();
+
+        if ($existing) {
+            DB::table('user_course_progress')->where('id', $existing->id)->update([
+                'last_accessed_date' => $now,
+                'is_completed' => 1,
+                'progress_percent' => 100.00,
+                'completion_date' => $existing->completion_date ?: $now,
+                'delete_flg' => 0,
+                'updated_date' => $now,
+            ]);
+        } else {
+            DB::table('user_course_progress')->insert([
+                'user_id' => $user->id,
+                'education_course_id' => $courseId,
+                'education_module_id' => $moduleId,
+                'education_lesson_id' => $lessonId,
+                'education_topic_id' => $topicId,
+                'first_accessed_date' => $now,
+                'last_accessed_date' => $now,
+                'is_completed' => 1,
+                'progress_percent' => 100.00,
+                'start_date' => $now,
+                'completion_date' => $now,
+                'delete_flg' => 0,
+                'created_date' => $now,
+                'updated_date' => $now,
+            ]);
+        }
+
+        return response()->json(['message' => 'Lesson progress saved']);
     }
 
 }

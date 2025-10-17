@@ -56,10 +56,10 @@
                 </div>
                 <div class="col-12 col-md-7">
                     <div id="content-div" class="content-div">{!! $lesson->content_lesson !!}</div>
-                    <div class="d-flex justify-content-center navigation-div">
+                    <div class="d-flex justify-content-center navigation-div gap-3">
                         @guest
                             @if ($Previous_name)
-                                <a href="{{ $Previous_slug }}" class="previous navigation-btn d-flex me-auto" >
+                                <a href="{{ $Previous_slug }}" class="previous navigation-btn d-flex me-auto mx-2" >
                                     <svg  class="my-auto  " xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
                                         <circle opacity="0.2" cx="18" cy="18" r="18" transform="matrix(0 1 1 0 0 0)" fill="white"/>
                                         <path d="M21.6504 28.1755C22.2064 28.6528 23.0506 28.597 23.5365 28.0515C24.022 27.5055 23.9652 26.6764 23.4098 26.1991L13.8686 18.0002L23.4103 9.80088C23.9662 9.3236 24.0225 8.49448 23.537 7.94895C23.0511 7.40294 22.2069 7.34718 21.6509 7.82446L10.9602 17.012C10.6699 17.261 10.5036 17.6215 10.5036 18.0002C10.5036 18.379 10.6699 18.739 10.9602 18.9884L21.6504 28.1755Z" fill="white"/>
@@ -70,7 +70,7 @@
                                 </a>
                             @endif
                             @if ($Next_name)
-                            <a href="{{ $Next_slug }}" class="next navigation-btn d-flex ms-auto">
+                            <a href="{{ $Next_slug }}" class="next navigation-btn d-flex ms-auto mx-2">
                                 <div class="navigation-txt text-center m-auto">
                                     <span class="fw-bold">Next Lesson:</span> <br> {{ $Next_name }} <br>
                                 </div>
@@ -81,7 +81,47 @@
                             </a>
                             @endif
                         @else
-                            <div>Hello</div>
+                        @if ($Previous_name)
+                        
+                                <a href="{{ $Previous_slug }}" class="previous navigation-btn d-flex me-auto" >
+                                    <svg  class="my-auto  " xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
+                                        <circle opacity="0.2" cx="18" cy="18" r="18" transform="matrix(0 1 1 0 0 0)" fill="white"/>
+                                        <path d="M21.6504 28.1755C22.2064 28.6528 23.0506 28.597 23.5365 28.0515C24.022 27.5055 23.9652 26.6764 23.4098 26.1991L13.8686 18.0002L23.4103 9.80088C23.9662 9.3236 24.0225 8.49448 23.537 7.94895C23.0511 7.40294 22.2069 7.34718 21.6509 7.82446L10.9602 17.012C10.6699 17.261 10.5036 17.6215 10.5036 18.0002C10.5036 18.379 10.6699 18.739 10.9602 18.9884L21.6504 28.1755Z" fill="white"/>
+                                    </svg>
+                                    <div class="navigation-txt m-auto text-center">
+                                        <span class="fw-bold">Previous Lesson:</span> <br> {{ $Previous_name }} <br>
+                                    </div>
+                                </a>
+                            @endif
+
+                        <form id="complete-lesson-form" action="{{ route('lesson.complete') }}" method="POST" style="display:none;">
+                                @csrf
+                                <input type="hidden" name="education_topic_id" value="{{ isset($Topic->id) ? numhash($Topic->id) : '' }}">
+                                <input type="hidden" name="education_course_id" value="{{ isset($course->id) ? numhash($course->id) : '' }}">
+                                <input type="hidden" name="education_module_id" value="{{ isset($module->id) ? numhash($module->id) : '' }}">
+                                <input type="hidden" name="education_lesson_id" value="{{ isset($lesson->id) ? numhash($lesson->id) : '' }}">
+                            </form>
+                            @php 
+                                $completed = isset($isLessonCompleted) && $isLessonCompleted; 
+                                $blocked = isset($hasUnmetPrereqs) && $hasUnmetPrereqs; 
+                            @endphp
+                            <a href="{{ ($completed || $blocked) ? 'javascript:void(0);' : $Next_slug }}" class="next navigation-btn d-flex mx-auto mx-2 complete-lesson-btn {{ ($completed || $blocked) ? 'disabled opacity-50' : '' }}" data-next="{{ $Next_slug }}" {{ ($completed || $blocked) ? 'aria-disabled=true' : '' }}>
+                                <div class="navigation-txt text-center m-auto">
+                                    <span class="fw-bold"> {{ $completed ? 'Completed' : ($blocked ? 'Complete Previous Lessons' : 'Complete Lesson') }}<br>
+                                </div>
+                            </a>
+
+                            @if ($Next_name)
+                            <a href="{{ $Next_slug }}" class="next navigation-btn d-flex ms-auto ">
+                                <div class="navigation-txt text-center m-auto">
+                                    <span class="fw-bold">Next Lesson:</span> <br> {{ $Next_name }} <br>
+                                </div>
+                                <svg class="my-auto ms-auto" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 36 36" fill="none">
+                                    <circle opacity="0.2" cx="18" cy="18" r="18" transform="rotate(90 18 18)" fill="white"/>
+                                    <path d="M14.3496 28.1755C13.7936 28.6528 12.9494 28.597 12.4635 28.0515C11.978 27.5055 12.0348 26.6764 12.5902 26.1991L22.1314 18.0002L12.5897 9.80088C12.0338 9.3236 11.9775 8.49448 12.463 7.94895C12.9489 7.40294 13.7931 7.34718 14.3491 7.82446L25.0398 17.012C25.3301 17.261 25.4964 17.6215 25.4964 18.0002C25.4964 18.379 25.3301 18.739 25.0398 18.9884L14.3496 28.1755Z" fill="white"/>
+                                </svg>
+                            </a>
+                            @endif
                         @endguest
                     </div>
                 </div>
@@ -113,6 +153,38 @@
     <script async defer>
         document.addEventListener("DOMContentLoaded", () => {
             OverviewContent();
+            const completeBtn = document.querySelector('.complete-lesson-btn');
+            if (completeBtn) {
+                if (completeBtn.classList.contains('disabled')) {
+                    completeBtn.addEventListener('click', (e) => e.preventDefault());
+                    return; // already completed, no submission
+                }
+                completeBtn.addEventListener('click', async (e) => {
+                    e.preventDefault();
+                    const form = document.getElementById('complete-lesson-form');
+                    const nextUrl = completeBtn.getAttribute('data-next');
+                    try {
+                        const formData = new FormData(form);
+                        const response = await fetch(form.action, {
+                            method: 'POST',
+                            headers: {
+                                'X-Requested-With': 'XMLHttpRequest'
+                            },
+                            body: formData
+                        });
+                        if (response.ok) {
+                            window.location.href = nextUrl;
+                        } else if (response.status === 401) {
+                            window.location.reload();
+                        } else {
+                            // Fallback redirect even if API fails
+                            window.location.href = nextUrl;
+                        }
+                    } catch (err) {
+                        window.location.href = nextUrl;
+                    }
+                });
+            }
         });
         function OverviewContent() {
             const lessonContent = document.querySelector('.highlight-div-lesson-content');
