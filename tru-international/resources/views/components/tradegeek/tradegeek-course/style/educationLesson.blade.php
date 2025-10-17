@@ -173,6 +173,18 @@
     transform: none !important;
 }
 
+.nav-btn.scroll-disabled {
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+    transform: none !important;
+    pointer-events: none;
+}
+
+.nav-btn.scroll-disabled:hover {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+    transform: none !important;
+}
+
 /* Mobile Responsive Styles */
 @media (max-width: 768px) {
     .user-overlay {
