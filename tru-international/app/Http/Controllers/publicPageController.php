@@ -114,7 +114,7 @@ class publicPageController extends Controller
     }
     public function rating()
     {
-        return $this->ratingBoard('pages/rating', 'Rating Board - TradersUnited', "");
+        return $this->ratingBoard('pages/rating-board', 'Rating Board - TradersUnited', "");
     }
     public function ratingSearch()
     {

@@ -311,12 +311,12 @@
             const slug3 = window.location.pathname.replace('/blog-category/', '');
 
             const initialSlug = slug3;
-            async function fetchCategories() {
-                const url = `https://blog.tradersunited.org/wp-json/wp/v2/categories?per_page=100`;
-                try {
-                    const res = await fetch(url);
-                    if (!res.ok) throw new Error("Failed to load categories");
-                    const cats = await res.json();
+          async function fetchCategories() {
+        const url = `https://blog.tradersunited.org/wp-json/wp/v2/categories?per_page=100`;
+        try {
+            const res = await fetch(url);
+            if (!res.ok) throw new Error("Failed to load categories");
+            const cats = await res.json();
 
                     // Loop sa lahat ng selects at i-populate pare-pareho
                     categorySelects.forEach(select => {
@@ -370,7 +370,37 @@
                     });
                     fetchPosts(); // fallback
                 }
+            } else {
+                fetchPosts();
             }
+
+            // ✅ Add event listener sa lahat ng selects
+            categorySelects.forEach(select => {
+                select.addEventListener('change', function () {
+                    currentCategory = this.value;
+                    console.log('Selected category:', currentCategory);
+                    fetchPosts(1, '', currentCategory);
+
+                    // Kung may Bootstrap modal, isara ito
+                    const modalEl = document.getElementById('filterModal');
+                    if (modalEl) {
+                        const modal = bootstrap.Modal.getInstance(modalEl);
+                        if (modal) modal.hide();
+                    }
+
+                    // Sync lahat ng selects sa parehong value
+                    categorySelects.forEach(sel => sel.value = currentCategory);
+                });
+            });
+
+        } catch (err) {
+            console.error(err);
+            categorySelects.forEach(select => {
+                select.innerHTML = `<option disabled>Error loading categories</option>`;
+            });
+            fetchPosts(); // fallback
+        }
+    }
 
             // ===== Fetch Posts (same as before) =====
             async function fetchPosts(page = 1, search = '', category = '', from = '', to = '') {
