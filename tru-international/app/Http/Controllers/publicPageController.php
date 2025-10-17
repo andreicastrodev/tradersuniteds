@@ -900,6 +900,34 @@ public function blogCategoryPage($slug = null)
 
             $hasUnmetPrereqs = $requiredCount > 0 && $completedCount < $requiredCount;
 
+            // Calculate course progress from user_course_progress table
+            $courseProgress = 0;
+            $completedLessons = 0;
+            $totalLessons = 0;
+            
+            if ($user) {
+                // Get all lessons in this course
+                $allCourseModules = EducationModule::where('education_course_id', $educationCourse->id)
+                    ->where('delete_flg', 0)
+                    ->get();
+                
+                $allCourseLessons = EducationLesson::whereIn('education_module_id', $allCourseModules->pluck('id'))
+                    ->where('delete_flg', 0)
+                    ->get();
+                
+                $totalLessons = $allCourseLessons->count();
+                
+                // Get completed lessons for this course
+                $completedLessons = DB::table('user_course_progress')
+                    ->where('user_id', $user->id)
+                    ->where('education_course_id', $educationCourse->id)
+                    ->where('is_completed', 1)
+                    ->where('delete_flg', 0)
+                    ->count();
+                
+                $courseProgress = $totalLessons > 0 ? round(($completedLessons / $totalLessons) * 100, 1) : 0;
+            }
+
             return view($view, [
                 'title' => "TradersUnited - $educationLesson->meta_title",
                 'user_id' => $numhashed_id,
@@ -921,6 +949,9 @@ public function blogCategoryPage($slug = null)
                 'Next_name' => $Next_educationLesson_name,
                 'isLessonCompleted' => $isLessonCompleted,
                 'hasUnmetPrereqs' => $hasUnmetPrereqs,
+                'courseProgress' => $courseProgress,
+                'completedLessons' => $completedLessons,
+                'totalLessons' => $totalLessons,
             ]);
 
         } else {

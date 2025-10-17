@@ -736,7 +736,13 @@
                     link.classList.remove('active-side-nav-link');
                 });
                 sidenavLinks.forEach(function(link) {
-                    if (link.getAttribute('href') === currentPage) {
+                    var linkHref = link.getAttribute('href');
+                    // Exact match
+                    if (linkHref === currentPage) {
+                        link.classList.add('active-side-nav-link');
+                    }
+                    // Special case for TradeGeek - match any tradegeek subpages
+                    else if (linkHref === '/user/tradegeek' && currentPage.startsWith('/user/tradegeek')) {
                         link.classList.add('active-side-nav-link');
                     }
                 });

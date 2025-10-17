@@ -14,6 +14,10 @@ use App\Models\verification_view_log;
 use App\Models\verification_file;
 
 use App\Models\User;
+use App\Models\EducationCourse;
+use App\Models\EducationModule;
+use App\Models\EducationLesson;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 
 
@@ -27,6 +31,11 @@ class PrivatePageController extends Controller
     public function tradegeek()
     {
         return $this->getUserViewTradegeek('pages.user.tradegeek', 'TradersUnited - User Tradegeek');
+    }
+
+    public function tradegeekLessons($courseId)
+    {
+        return $this->getUserViewTradegeekLessons('pages.user.tradegeekLessons', 'TradersUnited - TradeGeek Lessons', $courseId);
     }
 
     public function verification(Request $request)
@@ -150,15 +159,201 @@ class PrivatePageController extends Controller
         $numhashed_id = numhash($user->id);
         $userInfo = $user_auth->userInformation;
        
+        // Get filter parameters from request
+        $filter = request()->get('filter', 'all');
+        $perPage = 6;
+        
+        // Build query based on filter
+        $query = EducationCourse::where('delete_flg', 0);
+        
+        if ($filter === 'mine') {
+            // Only courses where user has progress - using subquery
+            $query->whereIn('id', function($subquery) use ($user) {
+                $subquery->select('education_course_id')
+                    ->from('user_course_progress')
+                    ->where('user_id', $user->id)
+                    ->where('delete_flg', 0);
+            });
+        } elseif (in_array($filter, ['beginner', 'intermediate', 'expert'])) {
+            $levelMap = [
+                'beginner' => 1,
+                'intermediate' => 2,
+                'expert' => 3
+            ];
+            $query->where('education_level_id', $levelMap[$filter]);
+        }
+        
+        // Fetch courses with pagination
+        $courses = $query->paginate($perPage);
+
+        // Preload modules and lessons counts per course
+        $courseProgressData = [];
+        foreach ($courses as $course) {
+            // Total lessons in the course
+            $moduleIds = EducationModule::where('education_course_id', $course->id)
+                ->where('delete_flg', 0)
+                ->pluck('id');
+
+            $totalLessons = 0;
+            if ($moduleIds->isNotEmpty()) {
+                $totalLessons = EducationLesson::whereIn('education_module_id', $moduleIds)
+                    ->where('delete_flg', 0)
+                    ->count();
+            }
+
+            // Completed lessons for this user in this course
+            $completedLessons = DB::table('user_course_progress')
+                ->where('user_id', $user->id)
+                ->where('education_course_id', $course->id)
+                ->where('is_completed', 1)
+                ->where('delete_flg', 0)
+                ->count();
+
+            $progressPercent = $totalLessons > 0
+                ? round(($completedLessons / $totalLessons) * 100, 2)
+                : 0.0;
+
+            // Determine if this course is in user's list (any progress rows)
+            $hasAnyProgress = DB::table('user_course_progress')
+                ->where('user_id', $user->id)
+                ->where('education_course_id', $course->id)
+                ->where('delete_flg', 0)
+                ->exists();
+
+            $courseProgressData[] = [
+                'id' => $course->id,
+                'name' => $course->name_course ?? 'Untitled Course',
+                'slug' => $course->course_slug ?? null,
+                'description' => $course->description_course ?? '',
+                'image' => $course->course_thumbnail ?? '',
+                'progress_percent' => $progressPercent,
+                'is_mine' => $hasAnyProgress,
+                'education_level_id' => $course->education_level_id,
+            ];
+        }
+
+        // Check if this is an AJAX request
+        if (request()->ajax()) {
+            // Generate courses HTML
+            $coursesHtml = '';
+            foreach ($courseProgressData as $course) {
+                $coursesHtml .= view('partials.course-item', ['course' => $course])->render();
+            }
+            
+            return response()->json([
+                'courses_html' => $coursesHtml,
+                'current_page' => $courses->currentPage(),
+                'last_page' => $courses->lastPage(),
+                'first_item' => $courses->firstItem(),
+                'last_item' => $courses->lastItem(),
+                'total' => $courses->total(),
+                'filter' => $filter,
+            ]);
+        }
 
         return view($view, [
             'title' => $title,
             'user' => $user_auth,
             'userInfo' => $userInfo,
-            'last_loggin' => $user->Loggin_start
+            'last_loggin' => $user->Loggin_start,
+            'courses' => $courseProgressData,
+            'courses_pagination' => $courses,
+            'current_filter' => $filter,
         ]);
     }
 
+    private function getUserViewTradegeekLessons($view, $title, $courseId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $user_auth = User::with('userInformation')->find($user->id);
+        if (!$user_auth || !$user_auth->userInformation) {
+            return abort(404);
+        }
+
+        $userInfo = $user_auth->userInformation;
+
+        // Fetch course data
+        $course = EducationCourse::where('id', $courseId)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$course) {
+            return abort(404);
+        }
+
+        // Fetch topic data
+        $topic = DB::table('education_topic')
+            ->where('id', $course->education_topic_id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        // Fetch modules for this course
+        $modules = EducationModule::where('education_course_id', $courseId)
+            ->where('delete_flg', 0)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        // Fetch all lessons for this course
+        $allLessons = EducationLesson::whereIn('education_module_id', $modules->pluck('id'))
+            ->where('delete_flg', 0)
+            ->orderBy('id', 'asc')
+            ->get();
+
+        // Get user's completed lessons for this course
+        $completedLessons = DB::table('user_course_progress')
+            ->where('user_id', $user->id)
+            ->where('education_course_id', $courseId)
+            ->where('is_completed', 1)
+            ->where('delete_flg', 0)
+            ->pluck('education_lesson_id')
+            ->toArray();
+
+        // Calculate progress
+        $totalLessons = $allLessons->count();
+        $completedCount = count($completedLessons);
+        $progressPercent = $totalLessons > 0 ? round(($completedCount / $totalLessons) * 100, 2) : 0;
+
+        // Organize lessons by module
+        $modulesWithLessons = $modules->map(function($module) use ($allLessons, $completedLessons) {
+            $moduleLessons = $allLessons->where('education_module_id', $module->id);
+            
+            $lessons = $moduleLessons->map(function($lesson) use ($completedLessons) {
+                return [
+                    'id' => $lesson->id,
+                    'name' => $lesson->name_lesson,
+                    'slug' => $lesson->lesson_slug,
+                    'order' => $lesson->id,
+                    'is_completed' => in_array($lesson->id, $completedLessons),
+                ];
+            });
+
+            return [
+                'id' => $module->id,
+                'name' => $module->name_module,
+                'slug' => $module->module_slug,
+                'order' => $module->id,
+                'lessons' => $lessons,
+                'lesson_count' => $lessons->count(),
+            ];
+        });
+
+        return view($view, [
+            'title' => $title,
+            'user' => $user_auth,
+            'userInfo' => $userInfo,
+            'last_loggin' => $user->Loggin_start,
+            'course' => $course,
+            'topic' => $topic,
+            'modules' => $modulesWithLessons,
+            'totalLessons' => $totalLessons,
+            'completedLessons' => $completedCount,
+            'progressPercent' => $progressPercent,
+        ]);
+    }
 
     private function shouldShowModal($user)
     {
