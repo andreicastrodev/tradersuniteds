@@ -358,6 +358,12 @@
             -webkit-overflow-scrolling: touch;     /* momentum scrolling */
             position: relative;
         }
+        /* On small screens, hide the separate comparison table */
+        #offers-benefits-section { display: none !important; }
+        /* And show the per-card benefits again for better usability */
+        #offers-second-section [class^="offers-second-section-card-second-div-"] { display: flex !important; }
+        #offers-second-section [class^="offers-second-section-card-second-div-"] .d-none { display: block !important; }
+        #offers-second-section [class^="offers-second-section-card-second-div-"] p { font-size: 15px !important; line-height: 1.55 !important; }
         /* create subtle edge fade to hint scroll */
         #offers-benefits-section .table-responsive:after {
             content: "";
@@ -406,6 +412,10 @@
     font-weight: 800;
     color: #0f172a; /* deeper heading color to match header contrast */
     margin-bottom: 16px;
+    display: flex;                 /* align amount and span in one row */
+    align-items: center;           /* vertically center the span */
+    gap: 6px;                      /* space between amount and span */
+    text-align: left;              /* keep left alignment overall */
 }
 
 /* Unified /year span color */
@@ -416,6 +426,8 @@
     font-size: 16px;
     font-weight: 500;
     color: #6b7280;
+    line-height: 1;                /* avoid vertical misalignment */
+    display: inline-block;         /* allow proper centering with flex */
 }
 
 /* Unified button base styles */
