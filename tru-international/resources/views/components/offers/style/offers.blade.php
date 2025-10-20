@@ -86,14 +86,14 @@
     }
     
     .plan-option:hover {
-        border-color: #635bff;
-        box-shadow: 0 4px 12px rgba(99, 91, 255, 0.1);
+        border-color: #0d6efd;
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.12);
     }
     
     .plan-option:has(input[type="radio"]:checked) {
-        border-color: #635bff;
-        background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
-        box-shadow: 0 4px 12px rgba(99, 91, 255, 0.15);
+        border-color: #0d6efd;
+        background: linear-gradient(135deg, #f0f6ff 0%, #e6f0ff 100%);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.18);
     }
     
     .plan-header {
@@ -106,7 +106,7 @@
         margin-right: 12px;
         width: 18px;
         height: 18px;
-        accent-color: #635bff;
+        accent-color: #0d6efd;
     }
     
     .plan-header label {
@@ -218,19 +218,19 @@
     }
     
     #planConfirmationModal .btn-primary {
-        background: linear-gradient(135deg, #635bff 0%, #5a52ff 100%);
+        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
         border: none;
-        color: white;
+        color: #ffffff;
         font-weight: 600;
         padding: 12px 24px;
         border-radius: 8px;
         transition: all 0.2s ease;
-        box-shadow: 0 2px 8px rgba(99, 91, 255, 0.3);
+        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
     }
     
     #planConfirmationModal .btn-primary:hover {
-        background: linear-gradient(135deg, #5a52ff 0%, #5048ff 100%);
-        box-shadow: 0 4px 12px rgba(99, 91, 255, 0.4);
+        background: linear-gradient(135deg, #0b5ed7 0%, #0a53be 100%);
+        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.45);
         transform: translateY(-1px);
     }
     
@@ -368,7 +368,7 @@
 #offers-second-section-card-pro .offers-second-section-card-price {
     font-size: 36px;
     font-weight: 800;
-    color: #374151;
+    color: #0f172a; /* deeper heading color to match header contrast */
     margin-bottom: 16px;
 }
 
@@ -387,7 +387,7 @@
 #offers-second-section-card-standard .offers-second-section-card-btn-standard,
 #offers-second-section-card-prime .offers-second-section-card-btn-prime,
 #offers-second-section-card-pro .offers-second-section-card-btn-pro {
-    background: #374151;
+    background: #0d6efd; /* primary */
     border-radius: 8px;
     padding: 14px 24px;
     transition: all 0.2s ease;
@@ -399,7 +399,7 @@
 #offers-second-section-card-standard .offers-second-section-card-btn-standard:hover,
 #offers-second-section-card-prime .offers-second-section-card-btn-prime:hover,
 #offers-second-section-card-pro .offers-second-section-card-btn-pro:hover {
-    background: #1f2937;
+    background: #0b5ed7; /* hover */
     transform: translateY(-1px);
 }
 
@@ -453,7 +453,7 @@
     }
 
     #offers-second-section-card-free .offers-second-section-card-btn-free {
-        background: #374151;
+        background: #0d6efd;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -461,7 +461,7 @@
     }
 
     #offers-second-section-card-free .offers-second-section-card-btn-free:hover {
-        background: #1f2937;
+        background: #0b5ed7;
         transform: translateY(-1px);
     }
 
@@ -503,7 +503,7 @@
     }
 
     #offers-second-section-card-standard .offers-second-section-card-btn-standard {
-        background: #374151;
+        background: #0d6efd;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -511,7 +511,7 @@
     }
 
     #offers-second-section-card-standard .offers-second-section-card-btn-standard:hover {
-        background: #1f2937;
+        background: #0b5ed7;
         transform: translateY(-1px);
     }
 
@@ -553,7 +553,7 @@
     }
 
     #offers-second-section-card-prime .offers-second-section-card-btn-prime {
-        background: #374151;
+        background: #0d6efd;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -561,7 +561,7 @@
     }
 
     #offers-second-section-card-prime .offers-second-section-card-btn-prime:hover {
-        background: #1f2937;
+        background: #0b5ed7;
         transform: translateY(-1px);
     }
 
@@ -620,7 +620,7 @@
     }
 
     #offers-second-section-card-pro .offers-second-section-card-btn-pro {
-        background: #374151;
+        background: #0d6efd;
         color: #ffffff;
         border-radius: 8px;
         padding: 14px 24px;
@@ -629,7 +629,7 @@
     }
 
     #offers-second-section-card-pro .offers-second-section-card-btn-pro:hover {
-        background: #1f2937;
+        background: #0b5ed7;
         transform: translateY(-1px);
     }
 

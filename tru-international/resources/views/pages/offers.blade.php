@@ -83,7 +83,7 @@
                     <div class="offers-second-section-card-content" id="offers-second-section-card-free">
                         <div class="offers-second-section-card-free" >
                             <h2 class="offers-second-section-card-title">
-                                Free 
+                                Free
                             </h2>
                             <p class="offers-second-section-card-description">
                                 Full member access, AI guide, TradeGeek courses, TRU points & member webinars.
