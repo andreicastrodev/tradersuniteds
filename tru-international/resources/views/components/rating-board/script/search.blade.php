@@ -113,7 +113,7 @@
                 class="dropdown-item d-flex align-items-center gap-3 dropdown-related-search-item"
                 style="padding:6px 24px;font-size:16px;color:#414141;">
                     <div class="d-flex" style="width:50px;height:50px;border-radius:8px;border:1px solid #adb5bd;overflow:hidden;">
-                        <img class="m-auto" style="width:100%;" src="http://192.168.202.70:4000/${imageUrl}" alt="${name}">
+                        <img class="m-auto" style="width:100%;" src="http://192.168.202.86:8001/${imageUrl}" alt="${name}">
                     </div>
 
                     <div class="d-flex flex-column justify-content-center">
