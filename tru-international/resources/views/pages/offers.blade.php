@@ -83,16 +83,14 @@
                     <div class="offers-second-section-card-content" id="offers-second-section-card-free">
                         <div class="offers-second-section-card-free" >
                             <h2 class="offers-second-section-card-title">
-                                Free
+                                Free 
                             </h2>
                             <p class="offers-second-section-card-description">
-                                <i>
-                                    Join TradersUnited and experience its essential services for free. Upgrade anytime. 
-                                </i>
+                                Full member access, AI guide, TradeGeek courses, TRU points & member webinars.
                             </p>
                             <div class="mt-auto" id="annual-price-free">
                                 <div class="offers-second-section-card-price text-center">
-                                    $0
+                                    $0<span> free</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-free">
                                     <div class="offers-second-section-card-btn-txt text-center">
@@ -102,10 +100,10 @@
                             </div>
                         </div>
 
-                        <div class="offers-second-section-card-second-div-free">
+                        <div class="offers-second-section-card-second-div-free d-none">
                             <div class="d-flex mb-3">
                                 <div class="offers-second-section-card-second-div-first-txt"> 
-                                    Basic Benifits:
+                                    Basic Benefits:
                                 </div>
                             </div>
                             <div class="d-flex mb-3">
@@ -178,14 +176,12 @@
                                 Standard
                             </h2>
                             <p class="offers-second-section-card-description">
-                                <i>
-                                    Enjoy premium services of Trader United to unlock full trading potential. 
-                                </i>
+                                30% profit share, priority DRS agent help, premium courses, full welcome bonus.
                             </p>
 
                             <div class="mt-auto" id="annual-price-standard">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $12<span>/year</span>
+                                    $12<span> per year</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-standard">
                                     <div class="offers-second-section-card-btn-txt text-center">
@@ -196,7 +192,7 @@
 
                             <div class="mt-auto" id="two-year-price-standard">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $10<span>/year</span>
+                                    $10<span> per year</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-standard">
                                     <div class="offers-second-section-card-btn-txt text-center">
@@ -205,7 +201,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="offers-second-section-card-second-div-standard">
+                        <div class="offers-second-section-card-second-div-standard d-none">
                             <div class="d-flex mb-3">
                                 <div class="offers-second-section-card-second-div-first-txt"> 
                                     Everything in Free, plus;
@@ -271,14 +267,12 @@
                                 Prime
                             </h2>
                             <p class="offers-second-section-card-description">
-                                <i>
-                                    Confidently enter the market with high-priority trading support.
-                                </i>
+                                High‑priority DRS, premium & prime content, first‑in‑line events, 2x TRU points.
                             </p>
 
                             <div class="mt-auto" id="annual-price-prime">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $42<span>/year</span>
+                                    $42<span> per year</span>
                                 </div>
 
                                 <div class="offers-second-section-card-btn-prime">
@@ -290,7 +284,7 @@
 
                             <div class="mt-auto" id="two-year-price-prime">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $39<span>/year</span>
+                                    $39<span> per year</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-prime">
                                     <div class="offers-second-section-card-btn-txt text-center">
@@ -299,7 +293,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="offers-second-section-card-second-div-prime">
+                        <div class="offers-second-section-card-second-div-prime d-none">
 
                             <div class="d-flex mb-3">
                                 <p class="offers-second-section-card-second-div-first-txt"> 
@@ -366,14 +360,12 @@
                                 Pro
                             </h2>
                             <p class="offers-second-section-card-description">
-                                <i>
-                                    Maximize premium services of Trader United to unlock full trading potential. 
-                                </i>
+                                Leader access, top‑priority DRS, all exclusive content, 3x TRU points, 50% discounts.
                             </p>
 
                             <div class="mt-auto" id="annual-price-pro">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $62<span>/year</span>
+                                    $62<span> per year</span>
                                 </div>
 
                                 <div class="offers-second-section-card-btn-pro">
@@ -385,7 +377,7 @@
 
                             <div class="mt-auto" id="two-year-price-pro">
                                 <div class="offers-second-section-card-price text-center mt-auto">
-                                    $55<span>/year</span>
+                                    $55<span> per year</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-pro">
                                     <div class="offers-second-section-card-btn-txt text-center">
@@ -394,7 +386,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="offers-second-section-card-second-div-pro">
+                        <div class="offers-second-section-card-second-div-pro d-none">
                             <div class="d-flex mb-3">
                                 <div class="offers-second-section-card-second-div-first-txt"> 
                                     Everything in Prime, plus;
@@ -453,6 +445,133 @@
                             </div>
                         </div>
                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- New consolidated benefits section below the cards -->
+        <section id="offers-benefits-section" class="offers-benefits-section py-5">
+            <div class="offers-benefits-container mx-auto px-4" style="max-width: 80vw;">
+                <h2 class="offers-second-section-third-txt mb-4">Plan Benefits</h2>
+                <div class="table-responsive">
+                    <table id="benefits-table" class="table align-middle w-100">
+                        <thead>
+                            <tr>
+                                <th class="text-uppercase small text-secondary">Benefits</th>
+                                <th class="text-center">Free</th>
+                                <th class="text-center">Standard</th>
+                                <th class="text-center">Prime</th>
+                                <th class="text-center">Pro</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Full member access to CommuniTrade</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Independent Resolution Guide with Travis AI Chat</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Unlimited access to TradeGeek courses</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Redeem limited welcome bonus (TRU Alliance)</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                            </tr>
+                            <tr>
+                                <td>Full welcome bonus from TRU broker‑members</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Earn TRU points and cash out (TRU Rewards)</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Access to members‑only webinar and paid education events</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Share up to 30% of company profit</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>DSR live agent assistance</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Premium / exclusive TradeGeek content</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>First‑in‑Line admission to seminars / events</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>2x TRU Reward points</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                                <td class="text-center">—</td>
+                            </tr>
+                            <tr>
+                                <td>3x TRU Reward points</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                            <tr>
+                                <td>Discount on Educational Events & Webinars</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">20%</td>
+                                <td class="text-center">35%</td>
+                                <td class="text-center">50%</td>
+                            </tr>
+                            <tr>
+                                <td>Leader Access in CommuniTrade</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">—</td>
+                                <td class="text-center">✓</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
             </div>
         </section>
@@ -549,7 +668,7 @@
             </div>
             </div>
         </section>
-        <section id="ct-seventh-section" class="ct-seventh-section">
+        <!-- <section id="ct-seventh-section" class="ct-seventh-section">
             <div class="ct-seventh-section-container row mx-auto" data-aos="zoom-in-up" data-aos-duration="2000">
                 <div class="ct-seventh-section-first-div row">
                     <div class="ct-seventh-section-first-content d-flex col-12 col-md-6 order-2 order-md-1">
@@ -576,268 +695,80 @@
                     </div>
                 </div>
             </div>
-        </section>
+        </section> -->
     </div>
+    
+    @include('components.offers.style.offers')
+    
     @include('pages.payment.modal-payment')
-    <script async defer>
-        document.addEventListener('DOMContentLoaded', function() {
-            const individualButton = document.getElementById('individual-button');
-            const corporateButton = document.getElementById('corporate-button');
-            const secondSection = document.getElementById('offers-second-section');
-            const thirdSection = document.getElementById('ct-third-section');
-            const TwoYearCheck = document.getElementById('Modal-two-year-check');
-            const AnnualCheck = document.getElementById('Modal-annual-check');
-            AnnualCheck.checked = true;
-            individualButton.classList.add('offer-landing-active-btn');
-            secondSection.style.display = 'block';
-            thirdSection.style.display = 'none';
-            individualButton.addEventListener('click', function() {
-                toggleActiveClass(individualButton, corporateButton);
-                toggleSections('individual');
-            });
-            corporateButton.addEventListener('click', function() {
-                toggleActiveClass(corporateButton, individualButton);
-                toggleSections('corporate');
-            });
-            function toggleActiveClass(activeButton, inactiveButton) {
-                activeButton.classList.add('offer-landing-active-btn');
-                inactiveButton.classList.remove('offer-landing-active-btn');
-            }
-            function toggleSections(membershipType) {
-                if (membershipType === 'individual') {
-                    secondSection.style.display = 'block';
-                    thirdSection.style.display = 'none';
-                } else if (membershipType === 'corporate') {
-                    secondSection.style.display = 'none';
-                    thirdSection.style.display = 'block';
-                }
-            }
-            const AnnualButton = document.getElementById('Annual-button');
-            const TwoYearButton = document.getElementById('Two-Year-button');
-            const Annual_standard_price = document.getElementById('annual-price-standard');
-            const Annual_prime_price = document.getElementById('annual-price-prime');
-            const Annual_pro_price = document.getElementById('annual-price-pro');
-            const Two_year_standard_price = document.getElementById('two-year-price-standard');
-            const Two_year_prime_price = document.getElementById('two-year-price-prime');
-            const Two_year_pro_price = document.getElementById('two-year-price-pro');
-            AnnualButton.classList.add('offers-second-active-btn');
-            AnnualButton.addEventListener('click', function() {
-                toggleActiveSession(AnnualButton, TwoYearButton);
-                togglePrice('Annual');
-            });
-            TwoYearButton.addEventListener('click', function() {
-                toggleActiveSession(TwoYearButton, AnnualButton);
-                togglePrice('Two_Years');
-            });
-            function toggleActiveSession(activeButton, inactiveButton) {
-                activeButton.classList.add('offers-second-active-btn');
-                inactiveButton.classList.remove('offers-second-active-btn');
-            }
-            function togglePrice(Price_Session) {
-                if (Price_Session === 'Annual') {
-                    AnnualCheck.checked = true;
-                    Annual_standard_price.style.display = 'block';
-                    Annual_prime_price.style.display = 'block';
-                    Annual_pro_price.style.display = 'block';
-                    Two_year_standard_price.style.display = 'none';
-                    Two_year_prime_price.style.display = 'none';
-                    Two_year_pro_price.style.display = 'none';
-                } else if (Price_Session === 'Two_Years') {
-                    TwoYearCheck.checked = true;
-                    Two_year_standard_price.style.display = 'block';
-                    Two_year_prime_price.style.display = 'block';
-                    Two_year_pro_price.style.display = 'block';
-                    Annual_standard_price.style.display = 'none';
-                    Annual_prime_price.style.display = 'none';
-                    Annual_pro_price.style.display = 'none';
-                }
-            }
-            const FreeButton = document.getElementById('offers-second-section-card-free');
-            const StandardButton = document.getElementById('offers-second-section-card-standard');
-            const PrimeButton = document.getElementById('offers-second-section-card-prime');
-            const ProButton = document.getElementById('offers-second-section-card-pro');
-            FreeButton.addEventListener('click', function() {
-                @guest
-                    window.location.href = "/register";
-                @else
-                    window.location.href='/user/dashboard';
-                @endguest
-            });
-            StandardButton.addEventListener('click', function() {
-                @guest
-                    window.location.href = "/register";
-                @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#EDB137';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#9B721D';
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Standard Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Enjoy premium services of Trader United to unlock full trading potential.";
-                    // document.querySelector('.two-year-price').innerHTML = "$12.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$10.00/year";
-                    // document.getElementById('two-year-price-modal').value = 10;
-                    // document.getElementById('annual-price-modal').value = 12;
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
-                    // if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // } else if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
-                @endguest
-            });
-            PrimeButton.addEventListener('click', function() {
-                @guest
-                    window.location.href = "/register";
-                @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#2DA9ED';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#0A72AD';
-
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Prime Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Confidently enter the market with high-priority trading support.";
-
-                    // document.querySelector('.two-year-price').innerHTML = "$42.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$39.00/year";
-
-                    // document.getElementById('two-year-price-modal').value = 39;
-                    // document.getElementById('annual-price-modal').value = 42;
-
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
-
-                    // if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // } else if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
-                @endguest
-            });
-
-            ProButton.addEventListener('click', function() {
-                @guest
-                    window.location.href = "/register";
-                @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#3AD024';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#2A981A';
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Professional Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Maximize premium services of Trader United to unlock full trading potential.";
-                    // document.querySelector('.two-year-price').innerHTML = "$62.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$55.00/year";
-                    // document.getElementById('two-year-price-modal').value = 55;
-                    // document.getElementById('annual-price-modal').value = 62;
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
-                    // if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // } else if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
-                @endguest
-            });
-            const myModal = new bootstrap.Modal(document.getElementById('toggleMyModal'));
-            const CancelButton = document.getElementById('exit-modal');
-            const Payment_selection_division = document.querySelector(".Payment-Selected");
-            const Payment_method_division = document.querySelector(".Payment-method");
-            const Payment_Authorization = document.querySelector(".Payment-authorization-checkbox");
-            const paymentSummaryBtn = document.getElementById('Payment-summary-btn');
-            const paymentSubmitBtn = document.getElementById('Payment-submit-btn');
-            const backBtn = document.getElementById('back-modal');
-            CancelButton.addEventListener('click', () => {
-                myModal.hide();
-                Payment_selection_division.style.display = "block";
-                Payment_method_division.style.display = "none";
-                Payment_Authorization.style.display = "none";
-                paymentSummaryBtn.style.display = "block";
-                paymentSubmitBtn.style.display = "none";
-                backBtn.style.display = "none";    
-            });
-            paymentSummaryBtn.addEventListener('click', () => {
-                Payment_selection_division.style.display = "none";
-                Payment_method_division.style.display = "block";
-                Payment_Authorization.style.display = "block";
-                paymentSummaryBtn.style.display = "none";
-                paymentSubmitBtn.style.display = "block";
-                backBtn.style.display = "block";    
-            });
-            backBtn.addEventListener('click', () => {
-                Payment_selection_division.style.display = "block";
-                Payment_method_division.style.display = "none";
-                Payment_Authorization.style.display = "none";
-                paymentSummaryBtn.style.display = "block";
-                paymentSubmitBtn.style.display = "none";
-                backBtn.style.display = "none";    
-            });
-        });
-        function toggleFAQ() {
-            var hiddenElements = document.querySelectorAll('.faq-hidden');
-            var showMoreButton = document.querySelector('.ct-sixth-section-show-more');
-            hiddenElements.forEach(function(element) {
-                if (element.style.display === 'none' || element.style.display === '') { 
-                    element.style.display = 'block';
-                    showMoreButton.textContent = 'Show less';
-                } else {
-                    element.style.display = 'none';
-                    showMoreButton.textContent = 'Show more';
-                }
-            });
-        }
-    </script>
+    
+    <!-- Plan Confirmation Modal -->
+    <div class="modal fade" id="planConfirmationModal" tabindex="-1" aria-labelledby="planConfirmationModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="planConfirmationModalLabel">Confirm Your Plan</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="plan-selection-card">
+                                <h4 id="selectedPlanName">Standard Plan</h4>
+                                <div class="plan-option" id="annualOption">
+                                    <div class="plan-header">
+                                        <input type="radio" name="planDuration" value="annual" id="annualRadio" checked>
+                                        <label for="annualRadio">
+                                            <strong>Annual Membership</strong>
+                                        </label>
+                                    </div>
+                                    <div class="plan-price">
+                                        <span class="price-amount" id="annualPrice">$12</span>
+                                        <span class="price-period"> per year</span>
+                                    </div>
+                                    <div class="plan-description">
+                                        Billed annually, cancel anytime
+                                    </div>
+                                </div>
+                                
+                                <div class="plan-option" id="twoYearOption">
+                                    <div class="plan-header">
+                                        <input type="radio" name="planDuration" value="two_year" id="twoYearRadio">
+                                        <label for="twoYearRadio">
+                                            <strong>Two-Year Membership</strong>
+                                            <span class="discount-badge">17% OFF</span>
+                                        </label>
+                                    </div>
+                                    <div class="plan-price">
+                                        <span class="price-amount" id="twoYearPrice">$10</span>
+                                        <span class="price-period"> per year</span>
+                                        <span class="original-price" id="originalTwoYearPrice">$12</span>
+                                    </div>
+                                    <div class="plan-description">
+                                        Billed annually for 2 years, cancel anytime
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-md-6">
+                            <div class="plan-benefits">
+                                <h5>What's included:</h5>
+                                <p id="planShortDesc" class="text-muted" style="margin-bottom:12px"></p>
+                                <ul id="planBenefitsList">
+                                    <!-- Benefits will be populated by JavaScript -->
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" id="proceedToCheckoutBtn">Proceed to Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    @include('components.offers.js.offers')
 @endsection

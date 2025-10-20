@@ -268,56 +268,70 @@
         input.value = input.value.replace(/\D/g, '');
     }
     function validateForm() {
-        const cardNumber = document.getElementById('card_number').value;
-        const expirationDate = document.getElementById('expiration_Date').value;
-        const cardHolderName = document.getElementById('card_holder_name').value;
-        const cvv = document.getElementById('cvv').value;
-        const address_line_1 = document.getElementById('address_line_1').value;
-        const state = document.getElementById('state').value;
-        const city = document.getElementById('city').value;
-        const country = document.getElementById('address-country').value;
-        const zip_code = document.getElementById('zip_code').value;
-        const cardNumberPattern = /^\d{4}-\d{4}-\d{4}-\d{4}$/;
-        const expirationDatePattern = /^(0[1-9]|1[0-2])\/\d{4}$/;
-        const cvvPattern = /^\d{3,4}$/;
-        if (!cardNumberPattern.test(cardNumber)) {
-            alert('Please enter a valid card number in the format 0000-0000-0000-0000.');
-            return false;
+        const submitButton = document.getElementById('Payment-submit-btn');
+        const twoYearCheck = document.getElementById('Modal-two-year-check');
+        const annualCheck = document.getElementById('Modal-annual-check');
+        
+        // Determine plan and duration
+        let plan = '';
+        let duration = '';
+        
+        // Get plan from modal title
+        const planTitle = document.querySelector('.Purchase-modal-text-title').innerHTML.toLowerCase();
+        if (planTitle.includes('standard')) {
+            plan = 'standard';
+        } else if (planTitle.includes('prime')) {
+            plan = 'prime';
+        } else if (planTitle.includes('professional') || planTitle.includes('pro')) {
+            plan = 'pro';
         }
-        if (!expirationDatePattern.test(expirationDate)) {
-            alert('Please enter a valid expiration date in the format MM/YYYY.');
-            return false;
+        
+        // Determine duration
+        if (twoYearCheck.checked) {
+            duration = 'two_year';
+        } else if (annualCheck.checked) {
+            duration = 'annual';
         }
-        if (cardHolderName.trim() === '') {
-            alert('Please enter the cardholder name.');
-            return false;
-        }
-        if (!cvvPattern.test(cvv)) {
-            alert('Please enter a valid CVV (3 or 4 digits).');
-            return false;
-        }
-        if (address_line_1.trim() === '') {
-            alert('Please enter the address line 1.');
-            return false;
-        }
-        if (state.trim() === '') {
-            alert('Please enter the state.');
-            return false;
-        }
-        if (city.trim() === '') {
-            alert('Please enter the city.');
-            return false;
-        }
-        if (country.trim() === '') {
-            alert('Please enter the country.');
-            return false;
-        }
-        if (zip_code.trim() === '') {
-            alert('Please enter a valid zip code.');
-            return false;
-        }
-        alert('Form submitted successfully!');
-        return true;
+        
+        // Get price
+        const twoYearValue = document.getElementById('two-year-price-modal').value;
+        const annualValue = document.getElementById('annual-price-modal').value;
+        const price = twoYearCheck.checked ? twoYearValue : annualValue;
+        
+        // Disable submit button and show loading
+        submitButton.disabled = true;
+        submitButton.innerHTML = 'Processing...';
+        
+        // Create checkout session
+        fetch('/stripe/create-checkout-session', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+            },
+            body: JSON.stringify({
+                plan: plan,
+                duration: duration,
+                price: parseFloat(price)
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.checkout_url) {
+                // Redirect to Stripe Checkout
+                window.location.href = data.checkout_url;
+            } else {
+                throw new Error(data.error || 'Failed to create checkout session');
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Payment processing failed. Please try again.');
+            submitButton.disabled = false;
+            submitButton.innerHTML = 'Submit';
+        });
+        
+        return false; // Prevent form submission
     }
 </script>
 

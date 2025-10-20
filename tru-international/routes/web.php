@@ -20,6 +20,7 @@ use App\Http\Controllers\Documents\DocumentsContentController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RatingBoardController;
 use App\Http\Controllers\UserIPController;
+use App\Http\Controllers\StripeController;
 
 use Illuminate\Support\Facades\Http;
 
@@ -230,6 +231,16 @@ Route::get('/clear-cache', function() {
 // });
 
 Auth::routes(['verify' => true]);
+
+/* ----------------------------------------- Stripe Payment Routes --------------------------------------------------------- */
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/stripe/create-checkout-session', [StripeController::class, 'createCheckoutSession'])->name('stripe.checkout');
+    Route::get('/payment/success', [StripeController::class, 'paymentSuccess'])->name('payment.success');
+    Route::get('/payment/cancel', [StripeController::class, 'paymentCancel'])->name('payment.cancel');
+});
+
+Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook'])->name('stripe.webhook');
 
 require __DIR__.'/auth.php';
 
