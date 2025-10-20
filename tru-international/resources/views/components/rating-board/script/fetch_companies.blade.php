@@ -1,15 +1,24 @@
+
+
 <script defer>
 document.addEventListener('DOMContentLoaded', async function () {
     const companyDiv = document.querySelector('.rating-second-section-first-div');
 
     function getRatingColor(rating) {
-        if (rating >= 8) return '#08C165';
-        if (rating >= 5) return '#E7AA2D';
-        return '#E74C3C';
+        const value = parseFloat(rating);
+        if (isNaN(value) || value <= 0) return '#CCCCCC'; // N/A or 0
+        if (value >= 9) return '#08C165';
+        if (value >= 7) return '#7FE100';
+        if (value >= 5) return '#D9E600';
+        if (value >= 3) return '#F3A600';
+        if (value >= 1) return '#D12020';
+        return '#CCCCCC';
     }
 
+    // ✅ Format number, 0 or invalid -> N/A
     function fmt(val) {
-        return val !== null && !isNaN(val) ? parseFloat(val).toFixed(2) : 'N/A';
+        const num = parseFloat(val);
+        return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
     }
 
     function renderCompanies(data) {
@@ -49,9 +58,9 @@ document.addEventListener('DOMContentLoaded', async function () {
             const showButton = textLength > 180; // ✅ show button only if more than 180 characters
 
             const companyHTML = `
-                <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3">
-                    <div class="col-8 rating-second-section-third-content-search-item-header">
-                        <div class="d-flex gap-2" style="margin-bottom: 12px;">
+                <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px;">
+                    <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
+                        <div class="d-flex gap-2 my-auto">
                             <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
                                 <img src="${details.image ? `http://192.168.202.70:4000${details.image}` : '/placeholder.png'}" 
                                     class="w-100 my-auto" alt="${company.company_name} logo">
@@ -63,76 +72,58 @@ document.addEventListener('DOMContentLoaded', async function () {
                                         ?.replace(/^https?:\/\//, 'www.')
                                         .replace(/\/$/, '') || ''}
                                 </div>
-                                <div class="d-flex gap-2 mt-2">
-                                    <div class="rating-second-section-third-content-item-member-rating">
-                                        COR:
-                                        <span style="font-size:14px;font-weight:700;border-radius:8px;color:${corColor};border:1px solid ${corColor};padding:3px 10px;">
-                                            ${fmt(cor)}
-                                        </span>
-                                    </div>
-                                    <div class="rating-second-section-third-content-item-organization-Rating">
-                                        MCR:
-                                        <span style="font-size:14px;font-weight:700;border-radius:8px;color:${mcrColor};border:1px solid ${mcrColor};padding:3px 10px;">
-                                            ${fmt(mcr)}
-                                        </span>
-                                    </div>
+                                <div class="d-flex gap-2">
+                                    <a href="/rating/${details.company_directory || company.company_directory}/review"
+                                        style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Leave&nbsp;Review</a>
+                                    <a href="/rating/${details.company_directory || company.company_directory}"
+                                        style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #E7AA2D;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Read&nbsp;Review</a>
                                 </div>
-                            </div>
-                        </div>
-                        <ul class="nav nav-pills mb-3 flex-nowrap overflow-auto d-flex" id="pills-tab-${company.id}" role="tablist">
-                            <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#overview-${company.id}" type="button">Overview</button></li>
-                            <li class="nav-item"><button  class="nav-link d-flex gap-2" data-bs-toggle="pill" data-bs-target="#countries-${company.id}" type="button"> 
-                                <svg width="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                                <div class="my-auto" style="font-size: 14px; font-weight: 600;">Countries</div>
-                            </button></li>
-                            <li class="nav-item"><button class="nav-link d-flex gap-2" data-bs-toggle="pill" data-bs-target="#regulatory-${company.id}" type="button">
-                                <svg width="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M9 12L11 14L15 9.99999M20 12C20 16.4611 14.54 19.6937 12.6414 20.683C12.4361 20.79 12.3334 20.8435 12.191 20.8712C12.08 20.8928 11.92 20.8928 11.809 20.8712C11.6666 20.8435 11.5639 20.79 11.3586 20.683C9.45996 19.6937 4 16.4611 4 12V8.21759C4 7.41808 4 7.01833 4.13076 6.6747C4.24627 6.37113 4.43398 6.10027 4.67766 5.88552C4.9535 5.64243 5.3278 5.50207 6.0764 5.22134L11.4382 3.21067C11.6461 3.13271 11.75 3.09373 11.857 3.07827C11.9518 3.06457 12.0482 3.06457 12.143 3.07827C12.25 3.09373 12.3539 3.13271 12.5618 3.21067L17.9236 5.22134C18.6722 5.50207 19.0465 5.64243 19.3223 5.88552C19.566 6.10027 19.7537 6.37113 19.8692 6.6747C20 7.01833 20 7.41808 20 8.21759V12Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-                                </svg>
-                                <div class="my-auto" style="font-size: 14px; font-weight: 600;">Regulatory Body</div>
-                            </button></li>
-                        </ul>
-
-                        <div class="tab-content" id="pills-tabContent-${company.id}">
-                            <div class="tab-pane fade show active" id="overview-${company.id}">
-                                <div class="overview-content" id="overviewText-${company.id}" 
-                                    style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 2;">
-                                    ${overviewText}
-                                </div>
-                                <button class="toggleOverviewBtn" data-target="overviewText-${company.id}"
-                                    style="border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
-                                    Show more
-                                </button>
-                            </div>
-
-                            <div class="tab-pane fade" id="countries-${company.id}">
-                                <div class="d-flex gap-2 flex-wrap mt-2">${countriesHTML || 'No countries listed.'}</div>
-                            </div>
-
-                            <div class="tab-pane fade" id="regulatory-${company.id}">
-                                <div class="d-flex gap-2 flex-wrap mt-2">${regulatoryHTML || 'No regulatory data.'}</div>
                             </div>
                         </div>
                     </div>
                     <div class="col-4 rating-second-section-third-content-search-item-description d-flex" style="padding: 24px;flex-direction: column;">
                         <div class="d-flex mx-auto flex-column">
                             <div class="d-flex gap-2 mx-auto">
-                                <svg width="32" viewBox="0 0 24 24" fill="none">
+                                <svg width="24" viewBox="0 0 24 24" fill="none">
                                     <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="${truColor}"></path>
                                 </svg>
-                                <h3 class="text-center" style="font-size: 64px;font-weight:700;">${truRating}</h3>
+                                <h3 class="text-center" style="font-size: 36px;font-weight:700;">${truRating}</h3>
                             </div>
                             <h2 class="text-center" style="font-size: 16px;font-weight: 600;margin-bottom: 12px;">TRU Rating</h2>
                         </div>
-                        <div class="w-100 mt-auto">
-                            <a href="/rating/${details.company_directory || company.company_directory}/review"
-                                style="width:100%;margin: 6px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:600;padding:12px;display:block;text-align:center;text-decoration:none;">Leave Review</a>
-                            <a href="/rating/${details.company_directory || company.company_directory}"
-                                style="width:100%;margin: 6px;border-radius: 6px;border: none;background: #E7AA2D;color: #FFF;font-size: 16px;font-weight:600;padding:12px;display:block;text-align:center;text-decoration:none;">Read Review</a>
+                        <div class="d-flex mx-auto" style="flex-direction: column;">
+                            <div>
+                                <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
+                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px;">
+                                        ${fmt(cor)}
+                                    </span>
+                                    <div class="my-auto ms-auto" style="width: 110px;">
+                                        Comprehensive Organization Rating
+                                    </div>
+                                </div>
+                                <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2"">
+                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;">
+                                        ${fmt(mcr)}
+                                    </span>
+                                    <div class="my-auto ms-auto" style="width: 110px;">
+                                        Members Collective Rating
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                    </div>
+                    <div class="col-12 rating-second-section-third-content-search-item-description" style="padding:24px;border-top: 1px solid #E6E7E7;">
+
+                        <h3 style="font-size: 18px;font-weight: 600;">Overview</h3>
+
+                        <div class="overview-content" id="overviewText-${company.id}" 
+                            style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
+                            ${overviewText}
+                        </div>
+                        <button class="toggleOverviewBtn" data-target="overviewText-${company.id}"
+                            style="font-size:14px;border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
+                            Show more
+                        </button>
                     </div>
                 </div>
             `;
@@ -149,7 +140,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                     target.style.overflow = 'visible';
                     this.textContent = 'Show less';
                 } else {
-                    target.style['-webkit-line-clamp'] = '2';
+                    target.style['-webkit-line-clamp'] = '3';
                     target.style.overflow = 'hidden';
                     this.textContent = 'Show more';
                 }
@@ -168,3 +159,98 @@ document.addEventListener('DOMContentLoaded', async function () {
     }
 });
 </script>
+
+<!-- <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px;">
+    <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
+    <div class="d-flex gap-2 my-auto">
+        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
+            <img src="${details.image ? `http://192.168.202.70:4000${details.image}` : '/placeholder.png'}" 
+                class="w-100 my-auto" alt="${company.company_name} logo">
+        </div>                          
+        <div class="rating-second-section-third-content-search-item-header-details my-auto">
+            <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
+            <div style="font-size: 18px;">
+                ${company.company_website
+                    ?.replace(/^https?:\/\//, 'www.')
+                    .replace(/\/$/, '') || ''}
+            </div>
+            <div class="d-flex gap-2">
+                <a href="/rating/${details.company_directory || company.company_directory}/review"
+                    style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Leave&nbsp;Review</a>
+                <a href="/rating/${details.company_directory || company.company_directory}"
+                    style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #E7AA2D;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Read&nbsp;Review</a>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="col-4 rating-second-section-third-content-search-item-description d-flex" style="padding: 24px;flex-direction: column;">
+    <div class="d-flex mx-auto flex-column">
+        <div class="d-flex gap-2 mx-auto">
+            <svg width="24" viewBox="0 0 24 24" fill="none">
+                <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="${truColor}"></path>
+            </svg>
+            <h3 class="text-center" style="font-size: 36px;font-weight:700;">${truRating}</h3>
+        </div>
+        <h2 class="text-center" style="font-size: 16px;font-weight: 600;margin-bottom: 12px;">TRU Rating</h2>
+    </div>
+    <div class="d-flex mx-auto" style="flex-direction: column;">
+        <div>
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
+                <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px;">
+                    ${fmt(cor)}
+                </span>
+                <div class="my-auto ms-auto" style="width: 110px;">
+                    Comprehensive Organization Rating
+                </div>
+            </div>
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2"">
+                <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;">
+                    ${fmt(mcr)}
+                </span>
+                <div class="my-auto ms-auto" style="width: 110px;">
+                    Members Collective Rating
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    <div class="col-12 rating-second-section-third-content-search-item-description" style="padding:24px;border-top: 1px solid #E6E7E7;">
+    <ul class="nav nav-pills mb-3 flex-nowrap overflow-auto d-flex" id="pills-tab-${company.id}" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#overview-${company.id}" type="button">Overview</button></li>
+        <li class="nav-item"><button  class="nav-link d-flex gap-2" data-bs-toggle="pill" data-bs-target="#countries-${company.id}" type="button"> 
+            <svg width="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 21C15.5 17.4 19 14.1764 19 10.2C19 6.22355 15.866 3 12 3C8.13401 3 5 6.22355 5 10.2C5 14.1764 8.5 17.4 12 21Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+                <path d="M12 12C13.1046 12 14 11.1046 14 10C14 8.89543 13.1046 8 12 8C10.8954 8 10 8.89543 10 10C10 11.1046 10.8954 12 12 12Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="my-auto" style="font-size: 14px; font-weight: 600;">Countries</div>
+        </button></li>
+        <li class="nav-item"><button class="nav-link d-flex gap-2" data-bs-toggle="pill" data-bs-target="#regulatory-${company.id}" type="button">
+            <svg width="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 12L11 14L15 9.99999M20 12C20 16.4611 14.54 19.6937 12.6414 20.683C12.4361 20.79 12.3334 20.8435 12.191 20.8712C12.08 20.8928 11.92 20.8928 11.809 20.8712C11.6666 20.8435 11.5639 20.79 11.3586 20.683C9.45996 19.6937 4 16.4611 4 12V8.21759C4 7.41808 4 7.01833 4.13076 6.6747C4.24627 6.37113 4.43398 6.10027 4.67766 5.88552C4.9535 5.64243 5.3278 5.50207 6.0764 5.22134L11.4382 3.21067C11.6461 3.13271 11.75 3.09373 11.857 3.07827C11.9518 3.06457 12.0482 3.06457 12.143 3.07827C12.25 3.09373 12.3539 3.13271 12.5618 3.21067L17.9236 5.22134C18.6722 5.50207 19.0465 5.64243 19.3223 5.88552C19.566 6.10027 19.7537 6.37113 19.8692 6.6747C20 7.01833 20 7.41808 20 8.21759V12Z" stroke="#6E7275" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <div class="my-auto" style="font-size: 14px; font-weight: 600;">Regulatory Body</div>
+        </button></li>
+    </ul>
+
+    <div class="tab-content" id="pills-tabContent-${company.id}">
+        <div class="tab-pane fade show active" id="overview-${company.id}">
+            <div class="overview-content" id="overviewText-${company.id}" 
+                style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;">
+                ${overviewText}
+            </div>
+            <button class="toggleOverviewBtn" data-target="overviewText-${company.id}"
+                style="border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
+                Show more
+            </button>
+        </div>
+
+        <div class="tab-pane fade" id="countries-${company.id}">
+            <div class="d-flex gap-2 flex-wrap mt-2">${countriesHTML || 'No countries listed.'}</div>
+        </div>
+
+        <div class="tab-pane fade" id="regulatory-${company.id}">
+            <div class="d-flex gap-2 flex-wrap mt-2">${regulatoryHTML || 'No regulatory data.'}</div>
+        </div>
+    </div>
+    </div>
+    </div> -->

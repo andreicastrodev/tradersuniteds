@@ -433,8 +433,8 @@
     .rating-second-section-third-content-search-item-header-img {
         border-radius: 12px; 
         border: 2px solid var(--subtle-light, #AFB1B6);
-        width:125px; 
-        height:125px;
+        width:150px; 
+        height:150px;
         overflow: hidden;
     }
 
