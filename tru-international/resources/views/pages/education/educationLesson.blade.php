@@ -58,6 +58,8 @@
                     <div id="content-div" class="content-div">{!! $lesson->content_lesson !!}</div>
                 </div>
 
+                @include('components.tradegeek.tradegeek-course.login-popup')
+
                 
                 @auth
                     <!-- Expand Button (shown when overlay is minimized) -->
@@ -87,8 +89,8 @@
                                 </div>
                                 <div class="progress-bar-container">
                                     <div class="progress-bar-fill" style="width: {{ $courseProgress ?? 0 }}%;"></div>
-                    </div>
-                </div>
+                                </div>
+                            </div>
 
                             <!-- Lessons Completed -->
                             <div class="lessons-completed">
@@ -158,5 +160,7 @@
         </div>
     </section>
     @include('components.tradegeek.tradegeek-course.educationLesson')
+    @include('components.tradegeek.tradegeek-course.style.login-popup')
+    @include('components.tradegeek.tradegeek-course.js.login-popup')
 
 @endsection
