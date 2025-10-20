@@ -350,6 +350,42 @@
 #benefits-table td:first-child { width: 48%; }
 #offers-benefits-section .table-responsive { border: 1px solid #e5e7eb; border-radius: 12px; overflow: hidden; background: #ffffff; }
 #benefits-table { background: #ffffff; }
+
+    /* Mobile responsiveness for benefits table */
+    @media (max-width: 768px) {
+        #offers-benefits-section .table-responsive {
+            overflow-x: auto !important;          /* enable horizontal scroll */
+            -webkit-overflow-scrolling: touch;     /* momentum scrolling */
+            position: relative;
+        }
+        /* create subtle edge fade to hint scroll */
+        #offers-benefits-section .table-responsive:after {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; width: 24px; height: 100%;
+            pointer-events: none;
+            background: linear-gradient(270deg, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 100%);
+        }
+        #benefits-table {
+            min-width: 720px;                      /* wider than viewport to allow scroll */
+        }
+        #benefits-table th, #benefits-table td {
+            padding-top: 14px !important;
+            padding-bottom: 14px !important;
+            padding-left: 12px !important;
+            padding-right: 12px !important;
+            font-size: 14px !important;
+        }
+        #benefits-table thead th { font-size: 14px !important; }
+        /* keep first column sticky on mobile too */
+        #benefits-table thead th:first-child,
+        #benefits-table tbody td:first-child {
+            left: 0;
+            position: sticky;
+            background: #ffffff;
+            z-index: 3;
+        }
+    }
 /* Unified title styles */
 #offers-second-section-card-free .offers-second-section-card-title,
 #offers-second-section-card-standard .offers-second-section-card-title,
@@ -437,11 +473,11 @@
     color: #6b7280;
     font-size: 14px;
     line-height: 1.6 !important;       /* consistent line height */
-    min-height: 68px !important;       /* 3 lines x 1.6 x 14px ≈ 67.2px */
-    max-height: 68px !important;       /* fixed height so buttons align */
+    min-height: 90px !important;       /* 4 lines x 1.6 x 14px ≈ 89.6px */
+    max-height: 90px !important;       /* fixed height so buttons align */
     overflow: hidden;                  /* hide overflow text */
     display: -webkit-box !important;   /* enable multiline clamp */
-    -webkit-line-clamp: 3;             /* show up to 3 lines */
+    -webkit-line-clamp: 4;             /* show up to 4 lines */
     -webkit-box-orient: vertical;      
 }
 
