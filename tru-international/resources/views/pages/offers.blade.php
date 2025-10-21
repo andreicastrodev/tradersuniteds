@@ -89,7 +89,7 @@
                                 Full member access, AI guide, TradeGeek courses, TRU points & member webinars.
                             </p>
                             <div class="mt-auto" id="annual-price-free">
-                                <div class="offers-second-section-card-price text-center">
+                                <div class="offers-second-section-card-price text-center mt-auto">
                                     $0<span> free</span>
                                 </div>
                                 <div class="offers-second-section-card-btn-free">

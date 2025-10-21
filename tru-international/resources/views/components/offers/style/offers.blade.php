@@ -218,19 +218,19 @@
     }
     
     #planConfirmationModal .btn-primary {
-        background: linear-gradient(135deg, #0d6efd 0%, #0a58ca 100%);
+        background: #0a6ca0;
         border: none;
         color: #ffffff;
         font-weight: 600;
         padding: 12px 24px;
         border-radius: 8px;
         transition: all 0.2s ease;
-        box-shadow: 0 2px 8px rgba(13, 110, 253, 0.35);
+        box-shadow: 0 2px 8px rgba(10, 108, 160, 0.35);
     }
     
     #planConfirmationModal .btn-primary:hover {
-        background: linear-gradient(135deg, #0b5ed7 0%, #0a53be 100%);
-        box-shadow: 0 4px 12px rgba(13, 110, 253, 0.45);
+        background: #085a8a;
+        box-shadow: 0 4px 12px rgba(10, 108, 160, 0.45);
         transform: translateY(-1px);
     }
     
@@ -281,6 +281,7 @@
         min-height: 380px;              /* reduced height for a tighter layout */
         display: flex;
         flex-direction: column;
+        justify-content: space-between;  /* push button to bottom */
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
         position: relative;
         flex: 1 1 0;                   /* Grow to fill available width evenly */
@@ -301,7 +302,7 @@
     padding: 24px 20px;
     text-align: left;
     border-radius: 12px 12px 0 0;
-    border: 1px solid #9ca3af !important;
+    border: none !important;           /* remove header border to avoid doubling */
     border-bottom: none !important;
 }
 
@@ -414,8 +415,9 @@
     margin-bottom: 16px;
     display: flex;                 /* align amount and span in one row */
     align-items: center;           /* vertically center the span */
+    justify-content: center;       /* center the price */
     gap: 6px;                      /* space between amount and span */
-    text-align: left;              /* keep left alignment overall */
+    text-align: center;            /* center alignment overall */
 }
 
 /* Unified /year span color */
@@ -428,6 +430,8 @@
     color: #6b7280;
     line-height: 1;                /* avoid vertical misalignment */
     display: inline-block;         /* allow proper centering with flex */
+    text-transform: uppercase;     /* make span uppercase */
+    letter-spacing: 0.5px;         /* add letter spacing */
 }
 
 /* Unified button base styles */
@@ -435,7 +439,7 @@
 #offers-second-section-card-standard .offers-second-section-card-btn-standard,
 #offers-second-section-card-prime .offers-second-section-card-btn-prime,
 #offers-second-section-card-pro .offers-second-section-card-btn-pro {
-    background: #0d6efd; /* primary */
+    background: #0a6ca0; /* primary */
     border-radius: 8px;
     padding: 14px 24px;
     transition: all 0.2s ease;
@@ -447,7 +451,7 @@
 #offers-second-section-card-standard .offers-second-section-card-btn-standard:hover,
 #offers-second-section-card-prime .offers-second-section-card-btn-prime:hover,
 #offers-second-section-card-pro .offers-second-section-card-btn-pro:hover {
-    background: #0b5ed7; /* hover */
+    background: #085a8a; /* hover */
     transform: translateY(-1px);
 }
 
@@ -457,7 +461,6 @@
         padding: 24px 20px;
         text-align: left;
         border-radius: 12px 12px 0 0;
-        border: 1px solid #9ca3af !important;
         border-bottom: none !important;
         height: auto !important;        /* ensure no fixed height */
         min-height: auto !important;    /* ensure no min-height */
@@ -501,7 +504,7 @@
     }
 
     #offers-second-section-card-free .offers-second-section-card-btn-free {
-        background: #0d6efd;
+        background: #0a6ca0;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -509,7 +512,7 @@
     }
 
     #offers-second-section-card-free .offers-second-section-card-btn-free:hover {
-        background: #0b5ed7;
+        background: #085a8a;
         transform: translateY(-1px);
     }
 
@@ -519,7 +522,6 @@
         padding: 24px 20px;
         text-align: left;
         border-radius: 12px 12px 0 0;
-        border: 1px solid #9ca3af !important;   /* lighter neutral border */
         border-bottom: none !important;
         height: auto !important;
         min-height: auto !important;
@@ -551,7 +553,7 @@
     }
 
     #offers-second-section-card-standard .offers-second-section-card-btn-standard {
-        background: #0d6efd;
+        background: #0a6ca0;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -559,7 +561,7 @@
     }
 
     #offers-second-section-card-standard .offers-second-section-card-btn-standard:hover {
-        background: #0b5ed7;
+        background: #085a8a;
         transform: translateY(-1px);
     }
 
@@ -569,7 +571,6 @@
         padding: 24px 20px;
         text-align: left;
         border-radius: 12px 12px 0 0;
-        border: 1px solid #9ca3af !important;
         border-bottom: none !important;
         height: auto !important;
         min-height: auto !important;
@@ -601,7 +602,7 @@
     }
 
     #offers-second-section-card-prime .offers-second-section-card-btn-prime {
-        background: #0d6efd;
+        background: #0a6ca0;
         border-radius: 8px;
         padding: 14px 24px;
         transition: all 0.2s ease;
@@ -609,14 +610,13 @@
     }
 
     #offers-second-section-card-prime .offers-second-section-card-btn-prime:hover {
-        background: #0b5ed7;
+        background: #085a8a;
         transform: translateY(-1px);
     }
 
     /* Pro Plan - Clean White (no highlight) */
     #offers-second-section-card-pro .offers-second-section-card-content {
         background: #ffffff;
-        border: 1px solid #9ca3af !important;   /* lighter neutral border */
         box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     }
 
@@ -630,7 +630,6 @@
         padding: 24px 20px;
         text-align: left;
         border-radius: 12px 12px 0 0;
-        border: 1px solid #9ca3af !important;
         border-bottom: none !important;
         height: auto !important;
         min-height: auto !important;
@@ -668,7 +667,7 @@
     }
 
     #offers-second-section-card-pro .offers-second-section-card-btn-pro {
-        background: #0d6efd;
+        background: #0a6ca0;
         color: #ffffff;
         border-radius: 8px;
         padding: 14px 24px;
@@ -677,7 +676,7 @@
     }
 
     #offers-second-section-card-pro .offers-second-section-card-btn-pro:hover {
-        background: #0b5ed7;
+        background: #085a8a;
         transform: translateY(-1px);
     }
 
@@ -695,7 +694,7 @@
         flex: 1;
         display: flex;
         flex-direction: column;
-        border: 1px solid #9ca3af !important;   /* lighter neutral border */
+        border: none !important;              /* remove border to avoid doubling */
         border-top: none !important;         /* connect with header panel */
         border-radius: 0 0 12px 12px;
         margin-top: 8px !important;          /* tighten gap from button */
