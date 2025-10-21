@@ -414,23 +414,48 @@ class StripeController extends Controller
             // Get or create Stripe customer
             $customer = $this->getOrCreateStripeCustomer(Auth::user());
             
-            // Create invoice item
+            // Get plan details for better description
+            $planDetails = $this->getPlanDetails($transaction->plan_name, $transaction->plan_duration);
+            
+            // Create invoice item with detailed plan information
             $invoiceItem = InvoiceItem::create([
                 'customer' => $customer->id,
                 'amount' => $transaction->amount * 100, // Convert to cents
                 'currency' => $transaction->currency,
-                'description' => $transaction->plan_name . ' (' . $transaction->plan_duration . ')',
+                'description' => $planDetails['name'] . ' Subscription',
+                'metadata' => [
+                    'plan_name' => $transaction->plan_name,
+                    'plan_duration' => $transaction->plan_duration,
+                    'plan_description' => $planDetails['description'] ?? '',
+                    'subscription_period' => ucfirst($transaction->plan_duration),
+                ],
             ]);
             
-            // Create invoice
+            // Create invoice with detailed plan information
             $invoice = Invoice::create([
                 'customer' => $customer->id,
                 'collection_method' => 'send_invoice',
                 'days_until_due' => 0,
+                'custom_fields' => [
+                    [
+                        'name' => 'Plan Details',
+                        'value' => $planDetails['name'] . ' (' . ucfirst($transaction->plan_duration) . ')'
+                    ],
+                    [
+                        'name' => 'Subscription Period',
+                        'value' => $transaction->subscription_start ? 
+                            $transaction->subscription_start->format('M d, Y') . ' - ' . 
+                            $transaction->subscription_end->format('M d, Y') : 'N/A'
+                    ]
+                ],
                 'metadata' => [
                     'transaction_id' => $transaction->id,
                     'plan_name' => $transaction->plan_name,
                     'plan_duration' => $transaction->plan_duration,
+                    'plan_display_name' => $planDetails['name'],
+                    'plan_description' => $planDetails['description'] ?? '',
+                    'subscription_start' => $transaction->subscription_start ? $transaction->subscription_start->format('Y-m-d') : null,
+                    'subscription_end' => $transaction->subscription_end ? $transaction->subscription_end->format('Y-m-d') : null,
                 ],
             ]);
             
