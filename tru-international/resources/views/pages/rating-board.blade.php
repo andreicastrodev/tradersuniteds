@@ -87,6 +87,9 @@
                                         <li class="rating-landing-section-search-btn-div">
                                             <button id="show-all-search-result" class="btn btn-primary rating-landing-section-search-btn w-100 rating-landing-section-all-search-btn" onclick="searchRedirect()">Show all results</button>
                                         </li>
+                                        <li class="rating-landing-section-search-btn-div">
+                                            <button id="add-company-button" class="btn btn-primary rating-landing-section-add-btn-company w-100 rating-landing-section-all-search-btn" onclick="AddaCompany()" style="display: none;">Add a Company</button>
+                                        </li>
                                     </div>
                                 </ul>
                             </div>
@@ -381,9 +384,24 @@
         </section>
     </div>
 
-    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-        aria-labelledby="staticBackdropLabel" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="11"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true" >
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" >
             <div class="modal-content">
                 <div class="modal-header">
                     <h1 class="modal-title" id="staticBackdropLabel">Add a Company</h1>

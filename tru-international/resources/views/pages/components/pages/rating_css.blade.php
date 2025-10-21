@@ -170,6 +170,16 @@
         color: #fff !important;
     }
 
+        .rating-landing-section-add-btn-company {
+        border-radius: 9999px;
+        background: linear-gradient(90deg, #FFC400 -1.92%, #F17727 63.45%);
+        border: none;
+        padding: 12px 24px;
+        font-weight: 400;
+        color: #fff !important;
+    }
+
+
     .rating-landing-section-all-search-btn {
         display: none;
     }
@@ -1860,6 +1870,7 @@
             flex: none !important;
             width: 100% !important;
         }
+ratingboard_newrevision
 
         .m-w-100p {
             width: 100% !important;
@@ -2042,7 +2053,7 @@
         }
 
         .rating-second-section-third-content-search-item-description-num {
-            padding: 15px !important;
+            /* padding: 15px !important; */
             border-top: 1px solid #E6E7E7;
 
         }
@@ -2453,6 +2464,9 @@
     .wrap-review-btn2 {
         display: none;
     }
-
-    /* .rating-second-section{ background-color: #f6f6f6;} */
+    
+    #AddCompany_modal{
+      z-index: 11111;
+    background-color: #0000004d;
+    }
 </style>

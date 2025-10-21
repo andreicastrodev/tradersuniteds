@@ -3,6 +3,8 @@
     const dropdown = document.querySelector('.rating-landing-section-search-div-dropdown');
     const overlay = document.querySelector('.darker-background');
     const input = document.getElementById('search-company-value');
+    const addCompanyBtn = document.getElementById('add-company-button');
+
 
     function showDropdown() {
         dropdown.style.display = 'block';
@@ -73,26 +75,27 @@
         return url;
     }
 
-    function renderCompanies(companies) {
-        if (!searchDropdown) return;
-        searchDropdown.innerHTML = ''; // clear old results
+function renderCompanies(companies) {
+    if (!searchDropdown) return;
+    searchDropdown.innerHTML = ''; // clear old results
 
-        const showAllBtn = document.querySelector('.rating-landing-section-all-search-btn');
+    const showAllBtn = document.querySelector('.rating-landing-section-all-search-btn');
 
-        // 🧹 Hide the button by default
-        showAllBtn.style.display = 'none';
-
-        // 🧹 Hide the button by default
+    // Hide both by default
+    showAllBtn.style.display = 'none';
+    // 🧹 Hide the button by default
         // showAllBtn.style.display = 'none';
 
-        // if (companies.length === 0) {
-        //     searchDropdown.innerHTML = `
-        //         <div class="p-3 text-muted text-center" style="font-size:16px;">
-        //             No matching companies found
-        //         </div>
-        //     `;
-        //     return;
-        // }
+        if (companies.length === 0) {
+            searchDropdown.innerHTML = `
+                <div class="p-3 text-muted text-center" style="font-size:16px;">
+                    No matching companies found
+                </div>
+            `;
+                     if (addCompanyBtn) addCompanyBtn.style.display = 'block';
+
+    return;
+        }
 
         // Show only the first 3 companies in the dropdown
         const maxDisplay = 3;
