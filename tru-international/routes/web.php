@@ -236,8 +236,15 @@ Auth::routes(['verify' => true]);
 
 Route::middleware(['auth'])->group(function () {
     Route::post('/stripe/create-checkout-session', [StripeController::class, 'createCheckoutSession'])->name('stripe.checkout');
+    Route::post('/stripe/generate-invoice', [StripeController::class, 'generateInvoice'])->name('stripe.invoice');
     Route::get('/payment/success', [StripeController::class, 'paymentSuccess'])->name('payment.success');
     Route::get('/payment/cancel', [StripeController::class, 'paymentCancel'])->name('payment.cancel');
+    
+    // Transaction Management Routes
+    Route::get('/transactions', [App\Http\Controllers\TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/{id}', [App\Http\Controllers\TransactionController::class, 'show'])->name('transactions.show');
+    Route::get('/api/transactions', [App\Http\Controllers\TransactionController::class, 'getTransactions'])->name('api.transactions');
+    Route::get('/api/subscription', [App\Http\Controllers\TransactionController::class, 'getCurrentSubscription'])->name('api.subscription');
 });
 
 Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook'])->name('stripe.webhook');

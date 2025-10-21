@@ -8,7 +8,10 @@ use Illuminate\Support\Facades\Http;
 use Stripe\Stripe;
         use Stripe\Checkout\Session;
         use Stripe\Exception\ApiErrorException;
+        use Stripe\Invoice;
+        use Stripe\InvoiceItem;
         use App\Models\User;
+use App\Models\Transaction;
 
 class StripeController extends Controller
 {
@@ -75,8 +78,28 @@ class StripeController extends Controller
 
                     $checkout_session = Session::create($sessionParams);
 
+            // Create transaction record
+            $transaction = Transaction::create([
+                'user_id' => $user->id,
+                'stripe_session_id' => $checkout_session->id,
+                'plan_name' => $request->plan,
+                'plan_duration' => $request->duration,
+                'amount' => $request->price,
+                'currency' => 'usd',
+                'status' => 'pending',
+                'payment_method' => 'card',
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'stripe_metadata' => [
+                    'plan_details' => $planDetails,
+                    'user_email' => $user->email,
+                ]
+            ]);
+
             return response()->json([
-                'checkout_url' => $checkout_session->url
+                'checkout_url' => $checkout_session->url,
+                'session_id' => $checkout_session->id,
+                'transaction_id' => $transaction->id
             ]);
 
         } catch (ApiErrorException $e) {
@@ -127,6 +150,19 @@ class StripeController extends Controller
                 $user = Auth::user();
                 $metadata = $session->metadata;
                 
+                // Find and update transaction
+                $transaction = Transaction::where('stripe_session_id', $sessionId)->first();
+                if ($transaction) {
+                    $transaction->update([
+                        'status' => 'completed',
+                        'payment_date' => now(),
+                        'stripe_customer_id' => $session->customer,
+                        'stripe_payment_intent_id' => $session->payment_intent,
+                        'subscription_start' => now(),
+                        'subscription_end' => $this->calculateSubscriptionEnd($metadata['duration']),
+                    ]);
+                }
+                
                 // Update user subscription status
                 $this->updateUserSubscription($user, $metadata);
                 
@@ -138,7 +174,8 @@ class StripeController extends Controller
                     'session' => $session,
                     'plan' => $metadata['plan'],
                     'duration' => $metadata['duration'],
-                    'communityInfo' => $communityInfo
+                    'communityInfo' => $communityInfo,
+                    'transaction' => $transaction
                 ]);
             }
             
@@ -249,23 +286,88 @@ class StripeController extends Controller
      */
     private function updateUserSubscription($user, $metadata)
     {
-        // Add your subscription logic here
-        // This could involve updating a subscriptions table or user model
+        $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
+        
+        // Map plan names to numeric codes
+        $planMapping = [
+            'free' => 1,
+            'standard' => 2,
+            'pro' => 3,
+            'prime' => 4,
+        ];
+        
+        $membershipType = $planMapping[$metadata['plan']] ?? 1; // Default to free if unknown
+        
         $user->update([
-            'subscription_plan' => $metadata['plan'],
-            'subscription_duration' => $metadata['duration'],
-            'subscription_status' => 'active',
-            'subscription_started_at' => now(),
+            'membership_type' => $membershipType,
+            'membership_created' => now(),
+            'membership_end' => $subscriptionEnd,
+            'updated_date' => now(),
+            'updated_user' => $user->id,
         ]);
     }
 
     /**
-     * Handle checkout session completed
+     * Calculate subscription end date based on duration
+     */
+    private function calculateSubscriptionEnd($duration)
+    {
+        if ($duration === 'two_year') {
+            return now()->addYears(2);
+        }
+        return now()->addYear();
+    }
+
+    /**
+     * Handle checkout session completed via webhook
      */
     private function handleCheckoutCompleted($session)
     {
-        // Additional logic for when checkout is completed
-        // This runs after the webhook is received
+        try {
+            // Find the transaction by session ID
+            $transaction = Transaction::where('stripe_session_id', $session->id)->first();
+            
+            if (!$transaction) {
+                \Log::warning('Transaction not found for session: ' . $session->id);
+                return;
+            }
+            
+            // Update transaction status
+            $transaction->update([
+                'status' => 'completed',
+                'payment_date' => now(),
+                'stripe_customer_id' => $session->customer,
+                'stripe_payment_intent_id' => $session->payment_intent,
+                'subscription_start' => now(),
+                'subscription_end' => $this->calculateSubscriptionEnd($session->metadata['duration']),
+            ]);
+            
+            // Find user by customer ID or session metadata
+            $user = null;
+            if ($session->customer) {
+                $user = User::where('stripe_customer_id', $session->customer)->first();
+            }
+            
+            if (!$user && isset($session->metadata['user_id'])) {
+                $user = User::find($session->metadata['user_id']);
+            }
+            
+            if ($user) {
+                // Store Stripe customer ID for future reference
+                if ($session->customer && !$user->stripe_customer_id) {
+                    $user->update(['stripe_customer_id' => $session->customer]);
+                }
+                
+                // Update user subscription status
+                $this->updateUserSubscription($user, $session->metadata);
+                \Log::info('User subscription updated via webhook for user: ' . $user->id);
+            } else {
+                \Log::warning('User not found for session: ' . $session->id);
+            }
+            
+        } catch (\Exception $e) {
+            \Log::error('Error handling checkout completed webhook: ' . $e->getMessage());
+        }
     }
 
     /**
@@ -290,5 +392,91 @@ class StripeController extends Controller
     private function handleSubscriptionCancelled($subscription)
     {
         // Handle subscription cancellations
+    }
+    
+    /**
+     * Generate invoice using Stripe API
+     */
+    public function generateInvoice(Request $request)
+    {
+        try {
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $transactionId = $request->input('transaction_id');
+            $transaction = Transaction::where('id', $transactionId)
+                ->where('user_id', Auth::id())
+                ->first();
+            
+            if (!$transaction) {
+                return response()->json(['error' => 'Transaction not found'], 404);
+            }
+            
+            // Get or create Stripe customer
+            $customer = $this->getOrCreateStripeCustomer(Auth::user());
+            
+            // Create invoice item
+            $invoiceItem = InvoiceItem::create([
+                'customer' => $customer->id,
+                'amount' => $transaction->amount * 100, // Convert to cents
+                'currency' => $transaction->currency,
+                'description' => $transaction->plan_name . ' (' . $transaction->plan_duration . ')',
+            ]);
+            
+            // Create invoice
+            $invoice = Invoice::create([
+                'customer' => $customer->id,
+                'collection_method' => 'send_invoice',
+                'days_until_due' => 0,
+                'metadata' => [
+                    'transaction_id' => $transaction->id,
+                    'plan_name' => $transaction->plan_name,
+                    'plan_duration' => $transaction->plan_duration,
+                ],
+            ]);
+            
+            // Finalize the invoice
+            $invoice->finalizeInvoice();
+            
+            // Return the invoice URL
+            return response()->json([
+                'success' => true,
+                'invoice_url' => $invoice->hosted_invoice_url,
+                'invoice_pdf' => $invoice->invoice_pdf,
+            ]);
+            
+        } catch (\Exception $e) {
+            \Log::error('Invoice generation error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate invoice'], 500);
+        }
+    }
+    
+    /**
+     * Get or create Stripe customer
+     */
+    private function getOrCreateStripeCustomer($user)
+    {
+        try {
+            if ($user->stripe_customer_id) {
+                return \Stripe\Customer::retrieve($user->stripe_customer_id);
+            }
+            
+            $customer = \Stripe\Customer::create([
+                'email' => $user->email,
+                'name' => $user->CommuniTrade_Name ?? $user->email,
+                'metadata' => [
+                    'user_id' => $user->id,
+                ],
+            ]);
+            
+            // Save customer ID to user
+            $user->stripe_customer_id = $customer->id;
+            $user->save();
+            
+            return $customer;
+            
+        } catch (\Exception $e) {
+            \Log::error('Customer creation error: ' . $e->getMessage());
+            throw $e;
+        }
     }
 }

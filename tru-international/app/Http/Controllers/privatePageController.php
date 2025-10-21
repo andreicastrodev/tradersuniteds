@@ -17,6 +17,7 @@ use App\Models\User;
 use App\Models\EducationCourse;
 use App\Models\EducationModule;
 use App\Models\EducationLesson;
+use App\Models\Transaction;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 
@@ -131,6 +132,12 @@ class PrivatePageController extends Controller
             return \Carbon\Carbon::parse($date->file_upload_date)->toDateString(); // Get only the date (YYYY-MM-DD)
         })->sortKeysDesc(); // Sort the groups by date in descending order (newest first)
 
+        // Fetch user transactions
+        $transactions = Transaction::where('user_id', $user->id)
+            ->orderBy('created_at', 'desc')
+            ->limit(10)
+            ->get();
+
         return view($view, [
             'title' => $title,
             'user_id' => $numhashed_id,
@@ -140,7 +147,8 @@ class PrivatePageController extends Controller
             'communityInfo' => $communityInfo,
             'comunitradeGamification' => $comunitradeGamification,
             'verificationFile' => $verificationFile,
-            'verificationFileGrouped' => $verificationFileGrouped
+            'verificationFileGrouped' => $verificationFileGrouped,
+            'transactions' => $transactions
         ]);
     }
 
