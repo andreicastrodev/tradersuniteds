@@ -668,7 +668,7 @@
             </div>
             </div>
         </section>
-        <!-- <section id="ct-seventh-section" class="ct-seventh-section">
+        <section id="ct-seventh-section" class="ct-seventh-section">
             <div class="ct-seventh-section-container row mx-auto" data-aos="zoom-in-up" data-aos-duration="2000">
                 <div class="ct-seventh-section-first-div row">
                     <div class="ct-seventh-section-first-content d-flex col-12 col-md-6 order-2 order-md-1">
@@ -695,7 +695,7 @@
                     </div>
                 </div>
             </div>
-        </section> -->
+        </section>
     </div>
     
     @include('components.offers.style.offers')
