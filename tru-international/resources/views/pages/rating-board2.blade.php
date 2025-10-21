@@ -104,6 +104,33 @@
 
         <section class="rating-second-section" id="listofcompany">
             <div class="rating-second-section-container row mx-auto">
+               <div class="d-flex gap-3">
+                <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100" >
+                    
+                    <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal" data-bs-target="#filterModal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
+                            <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/>
+                            </svg>
+                            <div class="d-flex justify-content-center">Filter</div>
+                        </button>
+
+                    <div class="ms-auto row  fl33">
+                        <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
+                            <div class="col-auto">
+                                <label for="rating-search-sort" class="col-form-label">Sort By:</label>
+                            </div>
+                            <div class="col-auto">
+                                <select id="rating-search-sort" class="form-select rating-search-sort"
+                                    aria-label="Default select example">
+                                    <option selected>TRU Rating</option>
+                                    <option>Organization Rating</option>
+                                    <option>Members Rating</option>
+                                </select>
+                            </div>
+                            <!-- </div> -->
+                    </div>
+                </div>
+            </div>
                 <!-- <div class="d-flex gap-3">
                     <div class="d-flex mb-2 ms-auto">
                         <div class="ms-auto row g-3 align-items-center">
@@ -171,6 +198,48 @@
         </div>
     </div>
 
+    
+<!-- Modal -->
+<div class="modal fade" id="filterModal" tabindex="1111" aria-labelledby="filterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 id="filterModalLabel" class="modal-title">Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="d-flex flex-column gap-3">
+          <select class="form-select rating-search-category">
+            <option selected>Claimed</option>
+            <option value="1">Unclaim</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Regulatory Body</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Country Registered</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+          <select class="form-select rating-search-category">
+            <option selected>Asset Classes Available</option>
+            <option value="1">One</option>
+            <option value="2">Two</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="rating-search-category-btn">Apply Filter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style scoped>
+ 
+</style>
     @include('components.rating-board.script.rating_color')
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies_for_more_result')

@@ -1981,6 +1981,9 @@
     }
 
     @media (max-width: 599px) {
+         .filter-sort-wrap{
+            align-items: flex-end;
+    }
         .ct-sixth-section-title {
             padding-top: 32px;
             font-size: 32px;
@@ -2498,4 +2501,31 @@
         z-index: 11111;
         background-color: #0000004d;
     }
+       .rating-search-category-btn334{
+            color:rgb(59, 59, 59);
+        text-align: center;
+        font-style: normal;
+        border-radius: 5px;
+        border: 1px solid #ced4da;
+        background:none;
+        padding: 7px 12px;
+        width: 100px;
+        display:flex;
+        justify-content: space-around;
+        align-items:center;
+
+    }
+        .rating-search-sort{
+             border: 1px solid #ced4da !important;
+             background-color: transparent;
+        padding-right: 42px;
+    }
+    
+     #filterModal {
+        z-index: 11111;
+        background-color: #0000004d;
+    }
+    /* #filterModal .modal-dialog{
+        background-color: red;
+    } */
 </style>
