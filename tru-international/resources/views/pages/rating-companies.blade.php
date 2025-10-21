@@ -198,9 +198,8 @@
         </div>
     </div>
 
-    
-<!-- Modal -->
-<div class="modal fade" id="filterModal" tabindex="1111" aria-labelledby="filterModalLabel" aria-hidden="true">
+ <!-- Modal -->
+<!-- <div class="modal fade" id="filterModal" tabindex="1111" aria-labelledby="filterModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
       <div class="modal-header">
@@ -208,34 +207,87 @@
         <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
       </div>
       <div class="modal-body">
-        <div class="d-flex flex-column gap-3">
-          <select class="form-select rating-search-category">
-            <option selected>Claimed</option>
-            <option value="1">Unclaim</option>
-          </select>
-          <select class="form-select rating-search-category">
+        <div class="d-flex flex-column gap-3"> -->
+          <!-- Claimed filter -->
+          <!-- <select class="form-select rating-search-category" id="claimedFilter">
+            <option selected value="">Claimed</option>
+            <option value="true">Claimed</option>
+            <option value="false">Unclaimed</option>
+          </select> -->
+
+          <!-- Regulatory Body filter -->
+          <!-- <select class="form-select rating-search-category" id="regulatoryBodyFilter">
             <option selected>Regulatory Body</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
-          <select class="form-select rating-search-category">
+            <option value="ASIC">ASIC</option>
+            <option value="CIRO">CIRO</option>
+            <option value="CySEC">CySEC</option>
+            <option value="AMF">AMF</option>
+            <option value="BaFin">BaFin</option> -->
+            <!-- Add more regulatory bodies here -->
+          <!-- </select> -->
+
+          <!-- Country Registered filter -->
+          <!-- <select class="form-select rating-search-category" id="countryFilter">
             <option selected>Country Registered</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
-          <select class="form-select rating-search-category">
-            <option selected>Asset Classes Available</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
+            <option value="US">United States</option>
+            <option value="PH">Philippines</option>
+            <option value="DE">Germany</option> -->
+            <!-- Add more countries here -->
+          <!-- </select>
         </div>
       </div>
       <div class="modal-footer">
-        <button class="rating-search-category-btn">Apply Filter</button>
+        <button class="rating-search-category-btn" id="applyFilterBtn">Apply Filter</button>
       </div>
     </div>
   </div>
+</div> -->
+
+<!-- Modal -->
+<div class="modal fade" id="filterModal" tabindex="1111" aria-labelledby="filterModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      
+      <!-- Header -->
+      <div class="modal-header">
+        <h5 id="filterModalLabel" class="modal-title">Filters</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+
+      <!-- Body -->
+      <div class="modal-body">
+        <div class="d-flex flex-column gap-3">
+
+          <!-- Claimed filter -->
+          <select class="form-select rating-search-category" id="claimedFilter">
+            <option selected value="">Claimed</option>
+            <option value="true">Claimed</option>
+            <option value="false">Unclaimed</option>
+          </select>
+
+          <!-- Regulatory Body filter (dynamically populated) -->
+          <select class="form-select rating-search-category" id="regulatoryBodyFilter">
+            <!-- Options will be inserted via JavaScript -->
+          </select>
+
+          <!-- Country Registered filter (dynamically populated) -->
+          <select class="form-select rating-search-category" id="countryFilter">
+            <!-- Options will be inserted via JavaScript -->
+          </select>
+
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="modal-footer">
+        <button class="rating-search-category-btn" id="applyFilterBtn">Apply Filter</button>
+      </div>
+      
+    </div>
+  </div>
 </div>
+
+
 
 <style scoped>
  
@@ -244,5 +296,6 @@
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies_for_more_result')
     @include('components.rating-board.script.add_company')
+     @include('components.rating-board.script.filtler_companies')
 
 @endsection

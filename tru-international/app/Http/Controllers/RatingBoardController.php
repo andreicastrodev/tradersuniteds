@@ -107,7 +107,6 @@ $companies = $companiesQuery->get();
     $companyDetails = rating_board_companies_details::whereIn('company_id', $companies->pluck('id'))
         ->get()
         ->keyBy('company_id');
-
     $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companies->pluck('id'))
         ->get()
         ->groupBy('company_id');
@@ -137,6 +136,7 @@ $companies = $companiesQuery->get();
                 'name'      => $details->name ?? null,
                 'address'   => $details->registered_address ?? null,
                 'overview'  => $details->overview ?? null,
+                'claimed' => $details->claimed == 1 ? true : false,
                 'image'     => $details->image_url ?? null,
                 'regulatory_reputation' => $reputation->map(function ($rep) {
                     return [
