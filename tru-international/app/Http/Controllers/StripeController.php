@@ -439,7 +439,7 @@ class StripeController extends Controller
                 'custom_fields' => [
                     [
                         'name' => 'Plan Details',
-                        'value' => $planDetails['name'] . ' (' . ucfirst($transaction->plan_duration) . ')'
+                        'value' => $planDetails['name']
                     ],
                     [
                         'name' => 'Subscription Period',
