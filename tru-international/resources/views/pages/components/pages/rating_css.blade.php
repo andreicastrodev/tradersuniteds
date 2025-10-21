@@ -170,7 +170,7 @@
         color: #fff !important;
     }
 
-        .rating-landing-section-add-btn-company {
+    .rating-landing-section-add-btn-company {
         border-radius: 9999px;
         background: linear-gradient(90deg, #FFC400 -1.92%, #F17727 63.45%);
         border: none;
@@ -1808,7 +1808,7 @@
     }
 
     @media (max-width: 767px) {
-      
+
         .wrap-review-btn2 {
             display: block !important;
             margin-top: 12px;
@@ -1870,24 +1870,26 @@
             flex: none !important;
             width: 100% !important;
         }
-ratingboard_newrevision
 
-        .m-w-100p {
+        ratingboard_newrevision .m-w-100p {
             width: 100% !important;
         }
     }
 
     @media (max-width: 425px) {
-        .leave-btn-review{
+        .leave-btn-review {
             padding: 10px !important;
         }
-        .read-btn-review{
-             padding: 10px !important;
+
+        .read-btn-review {
+            padding: 10px !important;
         }
-          .m-btn-wrap {
+
+        .m-btn-wrap {
             gap: 3px !important;
             flex-direction: column;
         }
+
         .rating-second-section-third-content-search-item-description-num h3 {
             font-size: 30px !important;
         }
@@ -2106,6 +2108,32 @@ ratingboard_newrevision
     }
 
     @media (max-width: 599px) {
+        .rating-landing-section-first-content-sub-description {
+
+            display: flex;
+            flex-direction: column;
+        }
+
+        .fifth-section-header {
+            font-size: 36px;
+        }
+
+        .rating-fourth-section-first-content-title {
+            font-size: 36px;
+        }
+
+        .rating-fourth-section-content-description {
+            font-size: 14px;
+        }
+
+        .rating-third-section-first-content-title {
+            font-size: 36px;
+        }
+
+        .rating-third-section-first-content-description {
+            font-size: 14px;
+        }
+
         .ct-third-section-container {
             padding-top: 32px;
         }
@@ -2400,51 +2428,52 @@ ratingboard_newrevision
         width: 100%;
     }
 
-  .read-btn-review {
-    width: 100%;
-    border-radius: 6px;
-    border: none;
-    background: #E7AA2D;
-    color: #FFF;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 8px;
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    transition: all 0.5s ease;
-    border: 2px solid #E7AA2D;
-}
+    .read-btn-review {
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+        background: #E7AA2D;
+        color: #FFF;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 8px;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.5s ease;
+        border: 2px solid #E7AA2D;
+    }
 
-.read-btn-review:hover {
-    background: #FFF;
-    color: #E7AA2D;
-    border: 2px solid #E7AA2D;
-    transform: scale(1.05);
-}
+    .read-btn-review:hover {
+        background: #FFF;
+        color: #E7AA2D;
+        border: 2px solid #E7AA2D;
+        transform: scale(1.05);
+    }
 
-.leave-btn-review {
-    width: 100%;
-    border-radius: 6px;
-    border: none;
-    background: #1681C2;
-    color: #FFF;
-    font-size: 16px;
-    font-weight: 600;
-    padding: 8px;
-    display: block;
-    text-align: center;
-    text-decoration: none;
-    transition: all 0.5s ease;
-    border: 2px solid #1681C2;
-}
+    .leave-btn-review {
+        width: 100%;
+        border-radius: 6px;
+        border: none;
+        background: #1681C2;
+        color: #FFF;
+        font-size: 16px;
+        font-weight: 600;
+        padding: 8px;
+        display: block;
+        text-align: center;
+        text-decoration: none;
+        transition: all 0.5s ease;
+        border: 2px solid #1681C2;
+    }
 
-.leave-btn-review:hover {
-    background: #FFF;
-    color: #1681C2;
-    border: 2px solid #1681C2;
-    transform: scale(1.05);
-}
+    .leave-btn-review:hover {
+        background: #FFF;
+        color: #1681C2;
+        border: 2px solid #1681C2;
+        transform: scale(1.05);
+    }
+
     .rating-second-section-third-content-search-item-header-wrap-2 {
         display: flex;
         justify-content: row;
@@ -2464,9 +2493,9 @@ ratingboard_newrevision
     .wrap-review-btn2 {
         display: none;
     }
-    
-    #AddCompany_modal{
-      z-index: 11111;
-    background-color: #0000004d;
+
+    #AddCompany_modal {
+        z-index: 11111;
+        background-color: #0000004d;
     }
 </style>
