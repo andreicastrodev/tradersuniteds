@@ -234,10 +234,16 @@
         font-style: normal;
         font-weight: 600;
         border-radius: 5px;
-        border: 2px solid #4171daff;
-        background: var(--white, #4171daff);
+        border: 2px solid #1681C2;
+        background: var(--white, #1681C2);
         padding: 10px 12px;
+        transition: 0.3s;
     }
+       .rating-search-category-btn:hover {
+        background: var(--white, #0e5581ff);
+   
+    }
+
 
     .rating-search-sort {
         border: none;

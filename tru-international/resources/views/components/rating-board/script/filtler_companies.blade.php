@@ -1,18 +1,18 @@
 <script defer>
-  document.addEventListener("DOMContentLoaded", function() {
-    // Authorities list
-    const authorities = [
+document.addEventListener("DOMContentLoaded", function () {
+
+  const authorities = [
     { acronym: "ASIC", name: "Australian Securities & Investments Commission (ASIC)" },
-      { acronym: "CIRO", name: "Canadian Investment Regulatory Organization (CIRO) (formerly IIROC)" },
-      { acronym: "CySEC", name: "Cyprus Securities and Exchange Commission (CySEC)" },
-      { acronym: "AMF", name: "Autorité des Marchés Financiers (AMF)" },
-      { acronym: "BaFin", name: "Federal Financial Supervisory Authority (BaFin)" },
-      { acronym: "SFC", name: "Securities and Futures Commission (SFC)" },
-      { acronym: "CONSOB", name: "Commissione Nazionale per le Società e la Borsa (CONSOB)" },
-      { acronym: "JFSA", name: "Japan Financial Services Agency (JFSA)" },
-      { acronym: "AFM", name: "Netherlands Authority for the Financial Markets (AFM)" },
-      { acronym: "FMA", name: "Financial Markets Authority (FMA)" },
-      { acronym: "MAS", name: "Monetary Authority of Singapore (MAS)" },
+    { acronym: "CIRO", name: "Canadian Investment Regulatory Organization (CIRO) (formerly IIROC)" },
+    { acronym: "CySEC", name: "Cyprus Securities and Exchange Commission (CySEC)" },
+    { acronym: "AMF", name: "Autorité des Marchés Financiers (AMF)" },
+    { acronym: "BaFin", name: "Federal Financial Supervisory Authority (BaFin)" },
+    { acronym: "SFC", name: "Securities and Futures Commission (SFC)" },
+    { acronym: "CONSOB", name: "Commissione Nazionale per le Società e la Borsa (CONSOB)" },
+    { acronym: "JFSA", name: "Japan Financial Services Agency (JFSA)" },
+    { acronym: "AFM", name: "Netherlands Authority for the Financial Markets (AFM)" },
+    { acronym: "FMA", name: "Financial Markets Authority (FMA)" },
+    { acronym: "MAS", name: "Monetary Authority of Singapore (MAS)" },
       { acronym: "CNMV", name: "Comisión Nacional del Mercado de Valores (CNMV)" },
       { acronym: "FINMA", name: "Swiss Financial Market Supervisory Authority (FINMA)" },
       { acronym: "FCA", name: "Financial Conduct Authority (FCA)" },
@@ -66,21 +66,20 @@
       { acronym: "VFSC", name: "Vanuatu Financial Services Commission (VFSC)" },
       { acronym: "SBV", name: "State Bank of Vietnam (SBV)" }
   
-    ];
+  ];
 
-    // Country list
-const countries = [
+  const countries = [
   { code: "AE", name: "United Arab Emirates" },
   { code: "AF", name: "Afghanistan" },
   { code: "AL", name: "Albania" },
   { code: "AM", name: "Armenia" },
   { code: "AR", name: "Argentina" },
   { code: "AT", name: "Austria" },
-  { code: "AU", name: "Australia" },
+    { code: "AU", name: "Australia" },
   { code: "BE", name: "Belgium" },
   { code: "BG", name: "Bulgaria" },
   { code: "BR", name: "Brazil" },
-  { code: "CA", name: "Canada" },
+    { code: "CA", name: "Canada" },
   { code: "CH", name: "Switzerland" },
   { code: "CN", name: "China" },
   { code: "DE", name: "Germany" },
@@ -99,7 +98,7 @@ const countries = [
   { code: "IL", name: "Israel" },
   { code: "IN", name: "India" },
   { code: "IT", name: "Italy" },
-  { code: "JP", name: "Japan" },
+    { code: "JP", name: "Japan" },
   { code: "KR", name: "South Korea" },
   { code: "KW", name: "Kuwait" },
   { code: "LU", name: "Luxembourg" },
@@ -115,77 +114,129 @@ const countries = [
   { code: "RU", name: "Russia" },
   { code: "SA", name: "Saudi Arabia" },
   { code: "SE", name: "Sweden" },
-  { code: "SG", name: "Singapore" },
+    { code: "SG", name: "Singapore" },
   { code: "TH", name: "Thailand" },
   { code: "TR", name: "Turkey" },
-  { code: "US", name: "United States" },
+    { code: "US", name: "United States" },
   { code: "ZA", name: "South Africa" }
-];
+  ];
 
-    // Populate Regulatory Body dropdown
-    const regulatorySelect = document.getElementById("regulatoryBodyFilter");
-    regulatorySelect.innerHTML = '<option selected value="">Regulatory Body</option>';
-    authorities.sort((a, b) => a.name.localeCompare(b.name)).forEach(authority => {
-      const option = document.createElement("option");
-      option.value = authority.acronym;
-      option.textContent = authority.name;
-      regulatorySelect.appendChild(option);
+ 
+  const selectedRegulatory = new Set();
+  const selectedCountries = new Set();
+
+
+  const regulatorySelect = document.getElementById("regulatoryBodyFilter");
+  const countrySelect = document.getElementById("countryFilter");
+  const regulatoryChips = document.getElementById("regulatoryChips");
+  const countryChips = document.getElementById("countryChips");
+  const claimedSelect = document.getElementById("claimedFilter");
+  const applyBtn = document.getElementById("applyFilterBtn");
+  const clearBtn = document.getElementById("clearAllBtn");
+  const summary = document.getElementById("filterSummary");
+
+
+  function populateSelect(select, items, key) {
+    select.innerHTML = '<option selected value="">-- Select --</option>';
+    items.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = item[key];
+      opt.textContent = item.name;
+      select.appendChild(opt);
     });
+  }
 
-    // Populate Country dropdown
-    const countrySelect = document.getElementById("countryFilter");
-    countrySelect.innerHTML = '<option selected value="">Country Registered</option>';
-    countries.sort((a, b) => a.name.localeCompare(b.name)).forEach(country => {
-      const option = document.createElement("option");
-      option.value = country.code;
-      option.textContent = country.name;
-      countrySelect.appendChild(option);
+  populateSelect(regulatorySelect, authorities, "acronym");
+  populateSelect(countrySelect, countries, "code");
+
+
+  function createChip(label, id, container, removeFn) {
+    const chip = document.createElement("div");
+    chip.className = "border rounded-pill px-3 py-1 d-flex align-items-center";
+    chip.style.gap = "8px";
+    chip.style.background = "#f8f9fa";
+
+    const text = document.createElement("span");
+    text.textContent = label;
+    text.className = "small text-dark";
+
+    const close = document.createElement("button");
+    close.type = "button";
+    close.innerHTML = "&times;";
+    close.className = "btn btn-sm p-0 border-0 text-muted";
+    close.style.fontSize = "14px";
+    close.addEventListener("click", () => removeFn(id));
+
+    chip.appendChild(text);
+    chip.appendChild(close);
+    container.appendChild(chip);
+  }
+
+  function renderChips(set, list, key, labelKey, container, removeFn) {
+    container.innerHTML = "";
+    set.forEach(id => {
+      const item = list.find(i => i[key] === id);
+      if (item) createChip(item.name, id, container, removeFn);
     });
+    updateSummary();
+  }
 
-    // Apply filter button click
-    document.getElementById("applyFilterBtn").addEventListener("click", function() {
-      const claimed = document.getElementById("claimedFilter").value;
-      const regulatoryBody = document.getElementById("regulatoryBodyFilter").value;
-      const country = document.getElementById("countryFilter").value;
 
-      let queryParams = [];
+  function addRegulatory(value) {
+    if (!value) return;
+    selectedRegulatory.add(value);
+    renderChips(selectedRegulatory, authorities, "acronym", "name", regulatoryChips, removeRegulatory);
+    regulatorySelect.value = "";
+  }
 
-      if (claimed) queryParams.push(`claimed=${claimed}`);
-       if (regulatoryBody) queryParams.push(`regulatory_body=${regulatoryBody}`);
-      if (country) queryParams.push(`country=${country}`);
+  function removeRegulatory(value) {
+    selectedRegulatory.delete(value);
+    renderChips(selectedRegulatory, authorities, "acronym", "name", regulatoryChips, removeRegulatory);
+  }
 
-      const queryString = queryParams.length > 0 ? `?${queryParams.join('&')}` : '';
+  function addCountry(value) {
+    if (!value) return;
+    selectedCountries.add(value);
+    renderChips(selectedCountries, countries, "code", "name", countryChips, removeCountry);
+    countrySelect.value = "";
+  }
 
-      // Fetch filtered companies from your API
-      fetch(`/get-all-company${queryString}`)
-        .then(response => response.json())
-        .then(data => {
-          // Handle the response data here (e.g., update the DOM)
-          console.log("Filtered Companies:", data);
-          // Example: you might want to call a function like updateCompanyList(data);
-        })
-        .catch(error => {
-          console.error("Error fetching companies:", error);
-        });
-    });
+  function removeCountry(value) {
+    selectedCountries.delete(value);
+    renderChips(selectedCountries, countries, "code", "name", countryChips, removeCountry);
+  }
 
-    // OPTIONAL: intl-tel-input phone input setup (if needed)
-    const phoneInput = document.createElement('input');
-    phoneInput.type = 'tel';
-    phoneInput.id = 'phoneInput';
-    phoneInput.style.display = 'none'; // Hide from view if not needed on UI
-    document.body.appendChild(phoneInput);
 
-    const iti = window.intlTelInput(phoneInput, {
-      initialCountry: 'auto',
-      geoIpLookup: callback => {
-        fetch("https://ipapi.co/json")
-          .then(res => res.json())
-          .then(data => callback(data.country_code))
-          .catch(() => callback("us"));
-      },
-      loadUtils: () =>
-        import("https://cdn.jsdelivr.net/npm/intl-tel-input@25.10.12/build/js/utils.js"),
-    });
+  regulatorySelect.addEventListener("change", e => addRegulatory(e.target.value));
+  countrySelect.addEventListener("change", e => addCountry(e.target.value));
+  claimedSelect.addEventListener("change", updateSummary);
+
+  clearBtn.addEventListener("click", () => {
+    selectedCountries.clear();
+    selectedRegulatory.clear();
+    claimedSelect.value = "";
+    renderChips(selectedRegulatory, authorities, "acronym", "name", regulatoryChips, removeRegulatory);
+    renderChips(selectedCountries, countries, "code", "name", countryChips, removeCountry);
+    updateSummary();
   });
+
+
+  function updateSummary() {
+    const filters = [];
+    if (claimedSelect.value) filters.push(claimedSelect.value === "true" ? "Claimed" : "Unclaimed");
+    if (selectedRegulatory.size) filters.push(`Regulatory (${selectedRegulatory.size})`);
+    if (selectedCountries.size) filters.push(`Country (${selectedCountries.size})`);
+    summary.textContent = filters.length ? `Selected: ${filters.join(" • ")}` : "No filters selected";
+  }
+
+
+  applyBtn.addEventListener("click", () => {
+    const params = new URLSearchParams();
+    if (claimedSelect.value) params.set("claimed", claimedSelect.value);
+    if (selectedRegulatory.size) params.set("regulatory_body", Array.from(selectedRegulatory).join(","));
+    if (selectedCountries.size) params.set("country", Array.from(selectedCountries).join(","));
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    window.location.href = `/rating-board/companies${qs}`;
+  });
+});
 </script>

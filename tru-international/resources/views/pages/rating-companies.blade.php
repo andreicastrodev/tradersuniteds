@@ -153,8 +153,8 @@
                 </div>
             </div>
         </section>
-
-        <section id="rating-third-section" class="rating-third-section">
+  
+         <section id="rating-third-section" class="rating-third-section">
             <div class="rating-third-section-container row mx-auto">
                 <div class="rating-third-section-first-div row">
                     <div class="rating-third-section-first-content d-flex col-12">
@@ -242,12 +242,10 @@
     </div>
   </div>
 </div> -->
-
-<!-- Modal -->
-<div class="modal fade" id="filterModal" tabindex="1111" aria-labelledby="filterModalLabel" aria-hidden="true">
+<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
-      
+
       <!-- Header -->
       <div class="modal-header">
         <h5 id="filterModalLabel" class="modal-title">Filters</h5>
@@ -256,33 +254,44 @@
 
       <!-- Body -->
       <div class="modal-body">
-        <div class="d-flex flex-column gap-3">
+        <div class="d-flex flex-column gap-4">
 
-          <!-- Claimed filter -->
-          <select class="form-select rating-search-category" id="claimedFilter">
-            <option selected value="">Claimed</option>
-            <option value="true">Claimed</option>
-            <option value="false">Unclaimed</option>
-          </select>
+          <!-- Claimed Filter -->
+          <div>
+            <label class="form-label fw-semibold small">Claimed</label>
+            <select class="form-select" id="claimedFilter">
+              <option selected value="">-- Claimed --</option>
+              <option value="true">Claimed</option>
+              <option value="false">Unclaimed</option>
+            </select>
+          </div>
 
-          <!-- Regulatory Body filter (dynamically populated) -->
-          <select class="form-select rating-search-category" id="regulatoryBodyFilter">
-            <!-- Options will be inserted via JavaScript -->
-          </select>
+          <!-- Regulatory Body Filter -->
+          <div>
+            <label class="form-label fw-semibold small">Regulatory Body</label>
+            <select class="form-select" id="regulatoryBodyFilter"></select>
+            <div id="regulatoryChips" class="mt-2 d-flex flex-wrap gap-2"></div>
+          </div>
 
-          <!-- Country Registered filter (dynamically populated) -->
-          <select class="form-select rating-search-category" id="countryFilter">
-            <!-- Options will be inserted via JavaScript -->
-          </select>
+          <!-- Country Filter -->
+          <div>
+            <label class="form-label fw-semibold small">Country Registered</label>
+            <select class="form-select" id="countryFilter"></select>
+            <div id="countryChips" class="mt-2 d-flex flex-wrap gap-2"></div>
+          </div>
 
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="modal-footer">
-        <button class="rating-search-category-btn" id="applyFilterBtn">Apply Filter</button>
+      <div class="modal-footer d-flex flex-column align-items-start">
+        <div id="filterSummary" class="mb-2 text-muted small">No filters selected</div>
+        <div class="w-100 d-flex justify-content-between">
+          <button class="btn btn-sm btn-outline-secondary" id="clearAllBtn" type="button">Clear All</button>
+          <button class="btn btn-primary btn-sm" id="applyFilterBtn" type="button">Apply Filter</button>
+        </div>
       </div>
-      
+
     </div>
   </div>
 </div>
