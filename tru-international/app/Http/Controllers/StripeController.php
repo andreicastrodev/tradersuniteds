@@ -44,38 +44,45 @@ class StripeController extends Controller
             // Define plan details
             $planDetails = $this->getPlanDetails($request->plan, $request->duration);
             
-                    $sessionParams = [
-                        'payment_method_types' => ['card'],
-                        'line_items' => [[
-                            'price_data' => [
-                                'currency' => 'usd',
-                                'product_data' => [
-                                    'name' => $planDetails['name'],
-                                    'description' => $planDetails['description'],
-                                    'images' => ['https://your-domain.com/assets/images/logo.png'], // Add your logo
-                                ],
-                                'unit_amount' => $planDetails['price'] * 100, // Convert to cents
-                                'recurring' => [
-                                    'interval' => 'year',
-                                    // Bill every year. For two-year plans we charge the discounted
-                                    // annual price and can auto-cancel after 2 cycles via webhook.
-                                    'interval_count' => 1,
-                                ],
-                            ],
-                            'quantity' => 1,
-                        ]],
-                        'mode' => 'subscription',
-                        'success_url' => route('payment.success') . '?session_id={CHECKOUT_SESSION_ID}',
-                        'cancel_url' => route('payment.cancel'),
-                        'customer_email' => $user->email,
-                        'billing_address_collection' => 'required', // Collect billing address
-                        'allow_promotion_codes' => true, // Allow discount codes
-                        'metadata' => [
-                            'user_id' => $user->id,
-                            'plan' => $request->plan,
-                            'duration' => $request->duration,
+            // Prepare session parameters
+            $sessionParams = [
+                'payment_method_types' => ['card'],
+                'line_items' => [[
+                    'price_data' => [
+                        'currency' => 'usd',
+                        'product_data' => [
+                            'name' => $planDetails['name'],
+                            'description' => $planDetails['description'],
+                            'images' => ['https://your-domain.com/assets/images/logo.png'], // Add your logo
                         ],
-                    ];
+                        'unit_amount' => $planDetails['price'] * 100, // Convert to cents
+                        'recurring' => [
+                            'interval' => 'year',
+                            // Bill every year. For two-year plans we charge the discounted
+                            // annual price and can auto-cancel after 2 cycles via webhook.
+                            'interval_count' => 1,
+                        ],
+                    ],
+                    'quantity' => 1,
+                ]],
+                'mode' => 'subscription',
+                'success_url' => route('payment.success') . '?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('payment.cancel'),
+                'billing_address_collection' => 'required', // Collect billing address
+                'allow_promotion_codes' => true, // Allow discount codes
+                'metadata' => [
+                    'user_id' => $user->id,
+                    'plan' => $request->plan,
+                    'duration' => $request->duration,
+                ],
+            ];
+
+            // Use existing customer ID if available, otherwise use email
+            if ($user->stripe_customer_id) {
+                $sessionParams['customer'] = $user->stripe_customer_id;
+            } else {
+                $sessionParams['customer_email'] = $user->email;
+            }
 
                     $checkout_session = Session::create($sessionParams);
 
@@ -166,7 +173,7 @@ class StripeController extends Controller
                 }
                 
                 // Store Stripe customer ID for future reference
-                if ($session->customer && !$user->stripe_customer_id) {
+                if ($session->customer) {
                     $user->update(['stripe_customer_id' => $session->customer]);
                 }
                 
@@ -377,7 +384,7 @@ class StripeController extends Controller
             
             if ($user) {
                 // Store Stripe customer ID for future reference
-                if ($session->customer && !$user->stripe_customer_id) {
+                if ($session->customer) {
                     $user->update(['stripe_customer_id' => $session->customer]);
                 }
                 
