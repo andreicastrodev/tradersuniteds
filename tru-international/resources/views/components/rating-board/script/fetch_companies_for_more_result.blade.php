@@ -118,10 +118,6 @@ document.addEventListener('DOMContentLoaded', async function () {
                                         </div>`
                                 }
                                 </div>
-
-
-
-
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 <div style="font-size: 18px;">
                                     ${company.company_website
@@ -165,10 +161,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                                         ${fmt(mcr)}
                                     </span>
                                     <div class="my-auto ms-auto" style="width: 110px;">
-                                       
-
                                           <div class="longtext-desc">   Members Collective Rating </div>
-                                       
                                     </div>
                                 </div>
                             </div>

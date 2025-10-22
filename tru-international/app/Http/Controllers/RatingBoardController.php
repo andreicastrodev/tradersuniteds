@@ -17,6 +17,8 @@ use App\Models\rating_board_sub_factor_comment;
 use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
+use App\Models\rating_board_company_rankings;
+
 
 class RatingBoardController extends Controller
 {
@@ -388,4 +390,76 @@ if (!empty($country)) {
             'total' => $companies->count()
         ]);
     }
+
+
+public function getCompanyWithRanking(Request $request)
+{
+    $perPage = $request->query('per_page', 10); 
+    $page = $request->query('page', 1);
+
+ 
+    $paginatedRankings = rating_board_company_rankings::orderBy('rank_position', 'asc')
+        ->paginate($perPage, ['*'], 'page', $page);
+
+    $rankings = $paginatedRankings->items(); 
+
+    $companyIds = collect($rankings)->pluck('company_id');
+
+    $companyDetails = rating_board_companies_details::whereIn('company_id', $companyIds)
+        ->get()
+        ->keyBy('company_id');
+
+    $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companyIds)
+        ->get()
+        ->groupBy('company_id');
+
+    $companyCountries = rating_board_companies_countries::whereIn('company_id', $companyIds)
+        ->get()
+        ->groupBy('company_id');
+
+    foreach ($rankings as $ranking) {
+        $company = $ranking->company;
+
+        $details = $companyDetails->get($company->id);
+        $reputation = $companyReputations->get($company->id) ?? collect();
+        $countries = $companyCountries->get($company->id) ?? collect();
+
+        if ($details) {
+            $company->setAttribute('details', [
+                'name'      => $details->name ?? null,
+                'address'   => $details->registered_address ?? null,
+                'overview'  => $details->overview ?? null,
+                'claimed'   => ($details->claimed == 1),
+                'image'     => $details->image_url ?? null,
+                'regulatory_reputation' => $reputation->map(function ($rep) {
+                    return [
+                        'name'    => $rep->name,
+                        'acronym' => $rep->acronym ?? null,
+                    ];
+                })->values(),
+                'countries' => $countries->map(function ($country) {
+                    $code = strtolower($country->country_code);
+                    return [
+                        'name'         => $country->name,
+                        'country_code' => $country->country_code,
+                        'flag'         => "https://flagcdn.com/w40/{$code}.png",
+                    ];
+                })->values(),
+            ]);
+        }
+
+        $company->setAttribute('rank_position', $ranking->rank_position);
+    }
+
+    // Step 4: Return paginated response
+    return response()->json([
+        'items' => collect($rankings)->pluck('company'),
+        'total' => $paginatedRankings->total(),
+        'current_page' => $paginatedRankings->currentPage(),
+        'last_page' => $paginatedRankings->lastPage(),
+        'per_page' => $paginatedRankings->perPage(),
+    ]);
+}
+
+
 }
