@@ -2534,4 +2534,143 @@
     /* #filterModal .modal-dialog{
         background-color: red;
     } */
+
+
+
+
+
+/* for board but temporary */
+
+
+
+.cbx-company-card-wrap {
+    padding: 10px;
+    max-width: 325px;
+}
+
+.cbx-company-card {
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #E6E7E7;
+}
+
+.cbx-card-header {
+    display: flex;
+    gap: 12px;
+    border-bottom: 1px solid #E6E7E7;
+    padding-bottom: 12px;
+    width: 100%;
+}
+
+.cbx-logo-section {
+    border-radius: 12px;
+    border: 2px solid #AFB1B6;
+    width: 120px;
+    height: 120px;
+    overflow: hidden;
+}
+
+.cbx-company-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cbx-info-section {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cbx-info-content {
+    display: flex;
+    flex-direction: column;
+    /* gap: 8px; */
+}
+
+.cbx-rating-row {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.cbx-rating-score {
+    font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* .cbx-company-name {
+    font-weight: 600;
+}
+
+.cbx-company-website {
+    font-size: 14px;
+    color: #555;
+} */
+    .cbx-company-name {
+    font-weight: 600;
+    max-width: 140px;       /* adjust based on your card width */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cbx-company-website {
+    font-size: 14px;
+    color: #555;
+    max-width: 140px;       /* match the name width */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cbx-claimed-status-text span {
+    font-weight: 600;
+}
+
+.cbx-claimed {
+    color: #E7AA2D;
+}
+
+.cbx-unclaimed {
+    color: #878686;
+}
+
+.cbx-overview-text {
+    font-size: 14px;
+    color: #555;
+    display: -webkit-box;    
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;       
+    overflow: hidden;           
+    text-overflow: ellipsis;    
+}
+
+.cbx-company-name a {
+    font-weight: 600;
+
+    text-decoration: none;
+    
+    display: inline-block;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.cbx-company-name a:hover {
+       color: #1681C2;
+    text-decoration: underline;
+}
+
+
+
+
+
+
+
+
+
+
 </style>

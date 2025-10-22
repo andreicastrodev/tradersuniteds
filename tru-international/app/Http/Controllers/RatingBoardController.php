@@ -394,50 +394,50 @@ if (!empty($country)) {
 
 public function getCompanyWithRanking(Request $request)
 {
-    $perPage = $request->query('per_page', 10); 
-    $page = $request->query('page', 1);
+    $perPage = $request->query('per_page', 10);
+    $page    = $request->query('page', 1);
 
- 
+    // 1. Retrieve paginated ranking records
     $paginatedRankings = rating_board_company_rankings::orderBy('rank_position', 'asc')
         ->paginate($perPage, ['*'], 'page', $page);
 
-    $rankings = $paginatedRankings->items(); 
-
+    $rankings   = $paginatedRankings->items();
     $companyIds = collect($rankings)->pluck('company_id');
 
-    $companyDetails = rating_board_companies_details::whereIn('company_id', $companyIds)
-        ->get()
-        ->keyBy('company_id');
-
+    // 2. Gather related data for companies having those rankings
+    $companyDetails     = rating_board_companies_details::whereIn('company_id', $companyIds)
+                              ->get()->keyBy('company_id');
     $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companyIds)
-        ->get()
-        ->groupBy('company_id');
+                              ->get()->groupBy('company_id');
+    $companyCountries   = rating_board_companies_countries::whereIn('company_id', $companyIds)
+                              ->get()->groupBy('company_id');
 
-    $companyCountries = rating_board_companies_countries::whereIn('company_id', $companyIds)
-        ->get()
-        ->groupBy('company_id');
+    $allFactors          = rating_board_factor::where('delete_flg', 0)->get();
+    $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
 
+    // 3. For each ranking record, compute the score and build output
+    $items = [];
     foreach ($rankings as $ranking) {
-        $company = $ranking->company;
+        $company = $ranking->company;  // assuming relation still exists
 
-        $details = $companyDetails->get($company->id);
-        $reputation = $companyReputations->get($company->id) ?? collect();
-        $countries = $companyCountries->get($company->id) ?? collect();
+        $details     = $companyDetails->get($company->id);
+        $reputation  = $companyReputations->get($company->id) ?? collect();
+        $countries   = $companyCountries->get($company->id)  ?? collect();
 
         if ($details) {
             $company->setAttribute('details', [
-                'name'      => $details->name ?? null,
+                'name'      => $details->name      ?? null,
                 'address'   => $details->registered_address ?? null,
-                'overview'  => $details->overview ?? null,
+                'overview'  => $details->overview   ?? null,
                 'claimed'   => ($details->claimed == 1),
                 'image'     => $details->image_url ?? null,
-                'regulatory_reputation' => $reputation->map(function ($rep) {
+                'regulatory_reputation' => $reputation->map(function($rep){
                     return [
                         'name'    => $rep->name,
                         'acronym' => $rep->acronym ?? null,
                     ];
                 })->values(),
-                'countries' => $countries->map(function ($country) {
+                'countries' => $countries->map(function($country){
                     $code = strtolower($country->country_code);
                     return [
                         'name'         => $country->name,
@@ -448,16 +448,65 @@ public function getCompanyWithRanking(Request $request)
             ]);
         }
 
+        // compute score:
+        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+                    ->with(['criteria.sub_factor.factor'])
+                    ->get();
+
+        $factorResults = [];
+        foreach ($scores as $score) {
+            $criteria = $score->criteria;
+            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
+                continue;
+            }
+
+            $subFactor     = $criteria->sub_factor;
+            $factor        = $subFactor->factor;
+            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+            $factorWeight    = $factor->rating_factor_weight       ?? 1;
+
+            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+            if (!isset($factorResults[$factor->id])) {
+                $factorResults[$factor->id] = [
+                    'factor_id'            => $factor->id,
+                    'factor_name'          => $factor->rating_factor_name,
+                    'total_weighted_score' => 0,
+                    'factor_weight'        => $factorWeight,
+                ];
+            }
+            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+        }
+
+        $overallScoreNumerator = 0;
+        foreach ($allFactors as $factor) {
+            $twScore   = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+            $percentage = ($factor->rating_factor_weight > 0)
+                          ? ($twScore / $factor->rating_factor_weight) * 100
+                          : 0;
+
+            $overallScoreNumerator += ($percentage * $factor->rating_factor_weight);
+        }
+
+        $overallPercentage   = ($totalPossibleWeight > 0)
+                              ? ($overallScoreNumerator / $totalPossibleWeight)
+                              : 0;
+        $overallValueOutOf10 = $overallPercentage / 10;
+
+        $company->setAttribute('overall_score', round($overallValueOutOf10, 2));
         $company->setAttribute('rank_position', $ranking->rank_position);
+
+        $items[] = $company;
     }
 
-    // Step 4: Return paginated response
+    // 4. Return paginated response
     return response()->json([
-        'items' => collect($rankings)->pluck('company'),
-        'total' => $paginatedRankings->total(),
+        'items'        => $items,
+        'total'        => $paginatedRankings->total(),
         'current_page' => $paginatedRankings->currentPage(),
-        'last_page' => $paginatedRankings->lastPage(),
-        'per_page' => $paginatedRankings->perPage(),
+        'last_page'    => $paginatedRankings->lastPage(),
+        'per_page'     => $paginatedRankings->perPage(),
     ]);
 }
 

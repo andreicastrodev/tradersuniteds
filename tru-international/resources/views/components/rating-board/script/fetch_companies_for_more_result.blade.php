@@ -119,11 +119,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                                 }
                                 </div>
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
-                                <div style="font-size: 18px;">
-                                    ${company.company_website
-                        ?.replace(/^https?:\/\//, 'www.')
-                        .replace(/\/$/, '') || ''}
-                                </div>
+                                
                                 <div class="d-flex gap-2 wrap-review-btn">
                                     <a href="/rating/${details.company_directory || company.company_directory}/review"
                                       class="leave-btn-review"

@@ -1,6 +1,7 @@
 @extends('header.subpage')
 @section('additional-head-content')
     @include('pages.components.pages.rating_css')
+    
 @endsection
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -153,7 +154,17 @@
                 </div>
             </div>
         </section>
-  
+
+
+        
+  <section class="d-flex" style="justify-content:center; align-items: center;">
+    <div class="rating-second-section-container d-flex">
+        <div class="company-container d-flex flex-wrap "></div>
+    </div>
+  </section>
+
+
+
          <section id="rating-third-section" class="rating-third-section">
             <div class="rating-third-section-container row mx-auto">
                 <div class="rating-third-section-first-div row">
@@ -173,6 +184,8 @@
                 </div>
             </div>
         </section>
+
+
     </div>
     <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="11"
         aria-labelledby="staticBackdropLabel" aria-hidden="true" >
@@ -304,6 +317,7 @@
     @include('components.rating-board.script.rating_color')
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies_for_more_result')
+     @include('components.rating-board.script.fetch_companies_top_rank')
     @include('components.rating-board.script.add_company')
      @include('components.rating-board.script.filtler_companies')
 
