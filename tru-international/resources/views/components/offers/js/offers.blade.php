@@ -310,10 +310,24 @@
             // Hide modal smoothly without repositioning
             planConfirmationModal.hide();
             
+            // Capture currentPlan value to avoid scope issues
+            const planName = currentPlan;
+            
+            // Debug logging
+            console.log('Proceeding to checkout with plan:', planName, 'duration:', selectedDuration, 'price:', price);
+            
+            if (!planName) {
+                console.error('currentPlan is not defined!');
+                button.textContent = originalText;
+                button.disabled = false;
+                button.style.opacity = '1';
+                return;
+            }
+            
             // Show redirect feedback
             setTimeout(() => {
                 showRedirectFeedback(plan.name, selectedDuration);
-                createStripeCheckout(currentPlan, selectedDuration, price, button, originalText);
+                createStripeCheckout(planName, selectedDuration, price, button, originalText);
             }, 300); // Wait for modal to close
         });
         const myModal = new bootstrap.Modal(document.getElementById('toggleMyModal'));
@@ -366,6 +380,8 @@
 
     // Stripe Checkout Function
     function createStripeCheckout(plan, duration, price, triggerEl, originalText) {
+        console.log('createStripeCheckout called with:', { plan, duration, price });
+        
         // Loading state is already handled by caller for modal button
         // For card buttons, handle loading state here
         let button = null;

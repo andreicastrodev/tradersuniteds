@@ -42,7 +42,7 @@
                             <td class="transaction-date">{{ $transaction->payment_date ? $transaction->payment_date->format('M d, Y') : 'N/A' }}</td>
                             <td class="transaction-expiry">{{ $transaction->subscription_end ? $transaction->subscription_end->format('M d, Y') : 'N/A' }}</td>
                             <td class="transaction-actions">
-                                @if($transaction->status === 'completed')
+                                @if($transaction->status === 'completed' || $transaction->status === 'cancelled')
                                     <button class="btn-print-invoice" onclick="printInvoice({{ $transaction->id }})" title="Print Invoice">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M6 9V2H18V9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>

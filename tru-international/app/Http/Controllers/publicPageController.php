@@ -48,6 +48,17 @@ class publicPageController extends Controller
 
     public function offers()
     {
+        // Check if user is authenticated and has paid membership
+        // if (Auth::check()) {
+        //     $user = Auth::user();
+        //     $membershipType = $user->membership_type;
+            
+        //     // Redirect paid members to dashboard
+        //     if (in_array($membershipType, [2, 3, 4])) { // 2=standard, 3=pro, 4=prime
+        //         return redirect()->route('dashboard')->with('info', 'You already have an active membership. Manage your subscription in the dashboard.');
+        //     }
+        // }
+        
         return $this->getView('pages/offers', 'Membership Plan - TradersUnited', 'Explore TRU individual and corporate membership plans. Upgrade your membership to experience reliable, credible, and competitive resources and support!');
     }
 

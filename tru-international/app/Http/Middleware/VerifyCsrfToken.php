@@ -14,5 +14,6 @@ class VerifyCsrfToken extends Middleware
     protected $except = [
         'circle-loggin',
         'communitrade-user-details',
+        'stripe/webhook',
     ];
 }
