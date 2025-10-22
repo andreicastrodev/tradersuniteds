@@ -2593,10 +2593,12 @@
     display: flex;
     gap: 8px;
     align-items: center;
+    flex-direction: row;
+    justify-content: flex-end;
 }
 
 .cbx-rating-score {
-    font-size: 18px;
+    font-size: 24px;
     font-weight: 700;
     margin: 0;
 }
@@ -2650,6 +2652,7 @@
 
 .cbx-company-name a {
     font-weight: 600;
+    height: 14px;
 
     text-decoration: none;
     

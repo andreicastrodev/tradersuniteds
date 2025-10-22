@@ -157,8 +157,11 @@
 
 
         
-  <section class="d-flex" style="justify-content:center; align-items: center;">
-    <div class="rating-second-section-container d-flex">
+  <section class="d-flex mt-5" style="justify-content:center; align-items: center;">
+    <div class="rating-second-section-container d-flex" style="flex-direction:column;">
+        <div class=" mb-2" style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
+                    People also looked at
+                </div>
         <div class="company-container d-flex flex-wrap "></div>
     </div>
   </section>
