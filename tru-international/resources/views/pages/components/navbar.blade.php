@@ -57,7 +57,7 @@
     }
     @font-face{
         font-family:"Schibsted Grotesk";
-        src:url({{asset("assets/font/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2")}})format("woff2");
+   src:url({{asset("assets/font/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2")}})format("woff2");
         font-weight:400 900;
         font-style:normal,italic;
         font-display:swap;

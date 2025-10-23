@@ -192,6 +192,7 @@ Route::get('/communitrade-user-details', function () {
 Route::post('/submit-company', [RatingBoardController::class, 'addCompany']);
 Route::get('/get-all-company', [RatingBoardController::class, 'getCompany']);
 Route::get('/get-search-company', [RatingBoardController::class, 'searchCompany']);
+Route::get('/get-rank-company', [RatingBoardController::class, 'getCompanyWithRanking']);
 
 /* ----------------------------------------- Document API --------------------------------------------------------- */
 
