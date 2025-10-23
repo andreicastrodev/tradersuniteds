@@ -15,7 +15,6 @@ class Transaction extends Model
         'stripe_session_id',
         'stripe_customer_id',
         'stripe_subscription_id',
-        'stripe_payment_intent_id',
         'plan_name',
         'plan_duration',
         'amount',

@@ -44,25 +44,20 @@ class StripeController extends Controller
             // Define plan details
             $planDetails = $this->getPlanDetails($request->plan, $request->duration);
             
+            // Get the correct price ID for this plan and duration
+            try {
+                $priceId = $this->getPriceId($request->plan, $request->duration);
+                Log::info('Price ID found', ['plan' => $request->plan, 'duration' => $request->duration, 'price_id' => $priceId]);
+            } catch (\Exception $e) {
+                Log::error('Price ID lookup failed', ['plan' => $request->plan, 'duration' => $request->duration, 'error' => $e->getMessage()]);
+                return response()->json(['error' => 'Invalid plan or duration selected'], 400);
+            }
+            
             // Prepare session parameters
             $sessionParams = [
                 'payment_method_types' => ['card'],
                 'line_items' => [[
-                    'price_data' => [
-                        'currency' => 'usd',
-                        'product_data' => [
-                            'name' => $planDetails['name'],
-                            'description' => $planDetails['description'],
-                            'images' => ['https://your-domain.com/assets/images/logo.png'], // Add your logo
-                        ],
-                        'unit_amount' => $planDetails['price'] * 100, // Convert to cents
-                        'recurring' => [
-                            'interval' => 'year',
-                            // Bill every year. For two-year plans we charge the discounted
-                            // annual price and can auto-cancel after 2 cycles via webhook.
-                            'interval_count' => 1,
-                        ],
-                    ],
+                    'price' => $priceId, // Use the actual Stripe price ID
                     'quantity' => 1,
                 ]],
                 'mode' => 'subscription',
@@ -84,7 +79,15 @@ class StripeController extends Controller
                 $sessionParams['customer_email'] = $user->email;
             }
 
-                    $checkout_session = Session::create($sessionParams);
+            Log::info('Creating Stripe checkout session', ['session_params' => $sessionParams]);
+            
+            try {
+                $checkout_session = Session::create($sessionParams);
+                Log::info('Stripe checkout session created successfully', ['session_id' => $checkout_session->id]);
+            } catch (\Stripe\Exception\InvalidRequestException $e) {
+                Log::error('Stripe checkout session creation failed', ['error' => $e->getMessage()]);
+                return response()->json(['error' => 'Failed to create checkout session: ' . $e->getMessage()], 400);
+            }
 
             // Create transaction record
             $transaction = Transaction::create([
@@ -155,8 +158,15 @@ class StripeController extends Controller
             $session = Session::retrieve($sessionId);
             
             if ($session->payment_status === 'paid') {
-                $user = Auth::user();
                 $metadata = $session->metadata;
+                
+                // Find user by customer ID or user_id from metadata
+                $user = null;
+                if (isset($metadata['user_id'])) {
+                    $user = User::find($metadata['user_id']);
+                } elseif ($session->customer) {
+                    $user = User::where('stripe_customer_id', $session->customer)->first();
+                }
                 
                 // Find and update transaction
                 $transaction = Transaction::where('stripe_session_id', $sessionId)->first();
@@ -166,22 +176,20 @@ class StripeController extends Controller
                         'payment_date' => now(),
                         'stripe_customer_id' => $session->customer,
                         'stripe_subscription_id' => $session->subscription,
-                        'stripe_payment_intent_id' => $session->payment_intent,
                         'subscription_start' => now(),
                         'subscription_end' => $this->calculateSubscriptionEnd($metadata['duration']),
                     ]);
                 }
                 
-                // Store Stripe customer ID for future reference
-                if ($session->customer) {
+                // Store Stripe customer ID for future reference and update user subscription
+                if ($user && $session->customer) {
                     $user->update(['stripe_customer_id' => $session->customer]);
+                    // Update user subscription status
+                    $this->updateUserSubscription($user, $metadata);
                 }
                 
-                // Update user subscription status
-                $this->updateUserSubscription($user, $metadata);
-                
-                // Fetch community info
-                $communityInfo = $this->getCommunityInfo($user);
+                // Fetch community info if user exists
+                $communityInfo = $user ? $this->getCommunityInfo($user) : null;
                 
                 return view('pages.payment.success', [
                     'title' => 'Payment Successful - TradersUnited',
@@ -213,6 +221,8 @@ class StripeController extends Controller
      */
     public function handleWebhook(Request $request)
     {
+        Log::info('Webhook received', ['headers' => $request->headers->all()]);
+        
         $payload = $request->getContent();
         $sigHeader = $request->header('Stripe-Signature');
         $endpointSecret = config('services.stripe.webhook_secret');
@@ -349,6 +359,64 @@ class StripeController extends Controller
     }
 
     /**
+     * Get Stripe product ID for TradersUnited
+     */
+    private function getStripeProductId()
+    {
+        return config('stripe.product_id');
+    }
+
+    /**
+     * Get available price IDs for all plans
+     */
+    private function getAvailablePriceIds()
+    {
+        return array_values(config('stripe.price_ids'));
+    }
+
+    /**
+     * Get the correct Stripe price ID for a plan and duration
+     */
+    private function getPriceId($plan, $duration)
+    {
+        $priceIds = config('stripe.price_ids');
+        
+        $key = $plan . '_' . $duration;
+        
+        if (!isset($priceIds[$key])) {
+            throw new \Exception("Price ID not found for plan: {$plan}, duration: {$duration}");
+        }
+        
+        return $priceIds[$key];
+    }
+
+    /**
+     * Get plan and duration information from a Stripe price ID
+     */
+    private function getPlanFromPriceId($priceId)
+    {
+        $priceIds = config('stripe.price_ids');
+        
+        // Reverse lookup: find the key that matches this price ID
+        foreach ($priceIds as $key => $id) {
+            if ($id === $priceId) {
+                // Split the key to get plan and duration
+                $parts = explode('_', $key);
+                if (count($parts) >= 2) {
+                    $plan = $parts[0];
+                    $duration = $parts[1] . (isset($parts[2]) ? '_' . $parts[2] : '');
+                    return [
+                        'plan' => $plan,
+                        'duration' => $duration
+                    ];
+                }
+            }
+        }
+        
+        return null;
+    }
+
+    /**
      * Handle checkout session completed via webhook
      */
     private function handleCheckoutCompleted($session)
@@ -366,7 +434,7 @@ class StripeController extends Controller
                 'status' => 'completed',
                 'payment_date' => now(),
                 'stripe_customer_id' => $session->customer,
-                'stripe_payment_intent_id' => $session->payment_intent,
+                'stripe_subscription_id' => $session->subscription,
                 'subscription_start' => now(),
                 'subscription_end' => $this->calculateSubscriptionEnd($session->metadata['duration']),
             ]);
@@ -408,7 +476,8 @@ class StripeController extends Controller
         if ($user) {
             // Update transaction status to completed
             Transaction::where('user_id', $user->id)
-                ->where('stripe_payment_intent_id', $invoice->payment_intent)
+                ->where('stripe_customer_id', $invoice->customer)
+                ->where('status', 'pending')
                 ->update(['status' => 'completed']);
         }
     }
@@ -424,7 +493,8 @@ class StripeController extends Controller
         if ($user) {
             // Update transaction status to failed
             Transaction::where('user_id', $user->id)
-                ->where('stripe_payment_intent_id', $invoice->payment_intent)
+                ->where('stripe_customer_id', $invoice->customer)
+                ->where('status', 'pending')
                 ->update(['status' => 'failed']);
         }
     }
@@ -467,29 +537,104 @@ class StripeController extends Controller
      */
     private function handleSubscriptionUpdated($subscription)
     {
+        Log::info('Handling subscription updated webhook', ['subscription_id' => $subscription->id, 'customer_id' => $subscription->customer]);
+        
         // Find the user by customer ID
         $user = User::where('stripe_customer_id', $subscription->customer)->first();
         
         if ($user && $subscription->status === 'active') {
-            // Update user's membership based on the new plan
-            $planMapping = [
-                'standard' => 2,
-                'prime' => 3,
-                'pro' => 4
-            ];
+            // Get plan information from the subscription's price ID
+            $priceId = $subscription->items->data[0]->price->id;
+            $planInfo = $this->getPlanFromPriceId($priceId);
             
-            $planName = strtolower($subscription->metadata->plan ?? 'standard');
-            $membershipType = $planMapping[$planName] ?? 2; // Default to standard
-            
-            $user->update([
-                'membership_type' => $membershipType,
-                'membership_end' => $this->calculateSubscriptionEnd($subscription->metadata->duration ?? 'monthly'),
-                'updated_date' => now(),
-                'updated_user' => 0
-            ]);
+            if ($planInfo) {
+                $planMapping = [
+                    'standard' => 2,
+                    'prime' => 3,
+                    'pro' => 4
+                ];
+                
+                $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
+                
+                $user->update([
+                    'membership_type' => $membershipType,
+                    'membership_end' => $this->calculateSubscriptionEnd($planInfo['duration']),
+                    'updated_date' => now(),
+                    'updated_user' => 0
+                ]);
+                
+                // Create a new transaction record for the plan change
+                $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                
+                Log::info('User subscription updated via webhook', [
+                    'user_id' => $user->id,
+                    'plan' => $planInfo['plan'],
+                    'duration' => $planInfo['duration'],
+                    'membership_type' => $membershipType
+                ]);
+            }
         }
     }
     
+    /**
+     * Create a new transaction record for plan changes
+     */
+    private function createPlanChangeTransaction($user, $subscription, $planInfo)
+    {
+        try {
+            // Set API key for Stripe operations
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            // Get the price details from Stripe
+            $price = \Stripe\Price::retrieve($subscription->items->data[0]->price->id);
+            
+            // Calculate the new subscription end date
+            $subscriptionEnd = $this->calculateSubscriptionEnd($planInfo['duration']);
+            
+            // Create new transaction record
+            Transaction::create([
+                'user_id' => $user->id,
+                'stripe_session_id' => 'plan_change_' . $subscription->id . '_' . time(), // Add timestamp for uniqueness
+                'stripe_customer_id' => $subscription->customer,
+                'stripe_subscription_id' => $subscription->id,
+                'plan_name' => $planInfo['plan'],
+                'plan_duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100, // Convert from cents
+                'currency' => $price->currency,
+                'status' => 'completed',
+                'payment_method' => 'card', // Use same as regular payments
+                'payment_date' => now(),
+                'subscription_start' => now(),
+                'subscription_end' => $subscriptionEnd,
+                'stripe_metadata' => [
+                    'change_type' => 'plan_upgrade',
+                    'previous_subscription_id' => $subscription->id,
+                    'plan_details' => [
+                        'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
+                        'price' => $price->unit_amount / 100,
+                        'description' => 'Plan change via Customer Portal'
+                    ]
+                ],
+                'notes' => 'Plan changed via Stripe Customer Portal',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+            ]);
+            
+            Log::info('Plan change transaction created', [
+                'user_id' => $user->id,
+                'plan' => $planInfo['plan'],
+                'duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to create plan change transaction', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+
     /**
      * Handle subscription pauses
      */
@@ -536,22 +681,33 @@ class StripeController extends Controller
             // Use the customer from the actual payment transaction
             $customer = \Stripe\Customer::retrieve($latestTransaction->stripe_customer_id);
             
-            // Create customer portal session
+            // Create customer portal session (simplified version)
             try {
                 $session = \Stripe\BillingPortal\Session::create([
                     'customer' => $customer->id,
                     'return_url' => route('dashboard'),
                 ]);
             } catch (\Stripe\Exception\InvalidRequestException $e) {
+                // Log the full error for debugging
+                Log::error('Customer Portal Error', [
+                    'error' => $e->getMessage(),
+                    'customer_id' => $customer->id,
+                    'user_id' => $user->id,
+                ]);
+                
                 // If no default configuration exists, try to create a basic one
                 if (strpos($e->getMessage(), 'No configuration provided') !== false) {
-                    Log::warning('No Stripe Customer Portal configuration found. Please set up Customer Portal in Stripe Dashboard.');
                     return response()->json([
-                        'error' => 'Customer Portal not configured. Please contact support.',
-                        'details' => 'Customer Portal needs to be configured in Stripe Dashboard first.'
+                        'error' => 'Customer Portal not configured',
+                        'details' => 'Please activate Customer Portal in Stripe Dashboard: Settings > Billing > Customer Portal'
                     ], 400);
                 }
-                throw $e;
+                
+                // Return more specific error information
+                return response()->json([
+                    'error' => 'Failed to create customer portal session',
+                    'details' => $e->getMessage()
+                ], 400);
             }
             
             return response()->json([
