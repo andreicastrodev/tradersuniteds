@@ -2602,6 +2602,11 @@
     font-weight: 700;
     margin: 0;
 }
+.cbx-rating-score-sm{
+     font-size: 18px;
+    font-weight: 700;
+    margin: 0;
+}
 
 /* .cbx-company-name {
     font-weight: 600;
@@ -2666,6 +2671,7 @@
        color: #1681C2;
     text-decoration: underline;
 }
+
 
 
 
