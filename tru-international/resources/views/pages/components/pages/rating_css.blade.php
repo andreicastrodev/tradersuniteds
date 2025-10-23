@@ -1802,6 +1802,9 @@
     }
 
     @media (max-width: 1024px) {
+        .cbx-company-card-wrap {
+            width: 50% !important;
+        }
         .ct-seventh-section-first-content-title {
             font-size: 42px;
         }
@@ -2103,6 +2106,9 @@
     }
 
     @media (max-width: 767px) {
+           .cbx-company-card-wrap {
+            width: 100% !important;
+        }
         .wrap-review-btn {
             display: none !important;
         }
@@ -2542,10 +2548,15 @@
 /* for board but temporary */
 
 
+ .rating-second-company-section-container {
+        max-width: 1100px;
+        height: 100%;
+    }
 
 .cbx-company-card-wrap {
     padding: 10px;
-    max-width: 325px;
+    /* max-width: 366px; */
+    width: 33.3%;
 }
 
 .cbx-company-card {
@@ -2558,7 +2569,7 @@
     display: flex;
     gap: 12px;
     border-bottom: 1px solid #E6E7E7;
-    padding-bottom: 12px;
+    padding-bottom: 5px;
     width: 100%;
 }
 
@@ -2580,13 +2591,15 @@
     flex: 1;
     display: flex;
     justify-content: center;
-    align-items: center;
+    
+        align-items: flex-start;
 }
 
 .cbx-info-content {
     display: flex;
     flex-direction: column;
     /* gap: 8px; */
+    padding-left: 50px;
 }
 
 .cbx-rating-row {
@@ -2603,9 +2616,10 @@
     margin: 0;
 }
 .cbx-rating-score-sm{
-     font-size: 18px;
+     font-size: 22px;
     font-weight: 700;
     margin: 0;
+     max-width: 31px;
 }
 
 /* .cbx-company-name {
@@ -2618,10 +2632,7 @@
 } */
     .cbx-company-name {
     font-weight: 600;
-    max-width: 140px;       /* adjust based on your card width */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    
 }
 
 .cbx-company-website {
@@ -2647,24 +2658,25 @@
 
 .cbx-overview-text {
     font-size: 14px;
-    color: #555;
+    /* color: #555; */
     display: -webkit-box;    
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 3;       
     overflow: hidden;           
     text-overflow: ellipsis;    
+    margin-top: 0.3rem;
 }
 
 .cbx-company-name a {
     font-weight: 600;
-    height: 14px;
-
+    /* height: 14px; */
+    font-size: 18px;
     text-decoration: none;
     
-    display: inline-block;
+    /* display: inline-block;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;
+    text-overflow: ellipsis; */
 }
 
 .cbx-company-name a:hover {
@@ -2672,8 +2684,81 @@
     text-decoration: underline;
 }
 
+.cbx-info-vertical {
+  flex-direction: column;
+  padding: 7px;
+}
 
+.cbx-rating-label {
+  font-size: 12px;
+  text-align: right;
+  font-weight: 600;
+}
 
+.cbx-subrating {
+  width: 100%;
+  margin-top: 8px;
+}
+
+.cbx-subrating-item {
+  display: flex;
+  flex-direction: row;
+  gap: 19px;
+  align-items: flex-start;
+margin-left: 10px;
+align-items: center;
+}
+
+.cbx-subrating-label {
+  font-size: 12px;
+  text-align: left;
+  line-height: 1.2;
+  margin-left: 7px;
+  
+}
+
+.cbx-company-footer {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+      padding: 4px;
+}
+
+.cbx-claimed-box,
+.cbx-unclaimed-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border: 1px solid #E6E7E7;
+  padding: 3px 6px;
+  border-radius: 6px;
+  max-width: fit-content;
+}
+
+.cbx-claimed-text {
+  font-weight: 600;
+  font-size: 10px;
+  /* color: #E7AA2D; */
+}
+
+.cbx-unclaimed-text {
+  font-weight: 600;
+   font-size: 10px;
+  opacity: 0.6;
+
+  color: #878686;
+}
+/* @font-face {
+    font-family: 'Schibsted Grotesk';
+    src: url('../../font/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2') format('woff2');
+    font-weight: 400 900;
+    font-style: normal, italic;
+    font-display: swap;
+} */
 
 
 

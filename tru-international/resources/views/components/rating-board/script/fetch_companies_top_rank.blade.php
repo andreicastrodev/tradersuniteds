@@ -2,7 +2,7 @@
 document.addEventListener('DOMContentLoaded', async function () {
     const companyContainer = document.querySelector('.company-container');
 
-    // ✅ Fetch companies from /get-rank-company
+    // ✅ Fetch companies
     async function fetchCompanies() {
         try {
             const response = await fetch('/get-rank-company');
@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
     }
 
-    // ✅ Render companies with new card layout
+    // ✅ Render companies with corrected color logic
     function renderCompanies(data) {
         companyContainer.innerHTML = '';
 
@@ -42,57 +42,57 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         data.items.forEach(company => {
             const details = company.details || {};
-            const cor = parseFloat(company.overall_score) || 0;
-            const mcr = parseFloat(details.company_mcr_rating) || 0;
-            const truRating = ((cor + mcr) / 2).toFixed(2);
+            const cor = parseFloat(company.overall_score) || 0; // Comprehensive Org Rating
+            const mcr = parseFloat(details.company_mcr_rating) || 0; // Members Collective Rating
+            const truRating = ((cor + mcr) / 2).toFixed(2); // TRU Rating
+
+            const corColor = getRatingColor(cor);
+            const mcrColor = getRatingColor(mcr);
             const truColor = getRatingColor(truRating);
 
-           const companyHTML = `
+            const companyHTML = `
 <div class="cbx-company-card-wrap">
-    <div class="cbx-company-card">
-        <div class="cbx-card-header">
-            <div class="cbx-logo-section">
-                <img class="cbx-company-img" alt="${details.name || company.company_name}" 
-                     src="${details.image ? `http://localhost:8001${details.image}` : '/placeholder.png'}">
-            </div>
-            <div class="cbx-info-section" style="flex-direction: column;     padding: 7px;">
-                <div class="cbx-info-content" >
-                    <div class="cbx-rating-row">
-                        <svg class="cbx-star-icon" width="25" viewBox="0 0 24 24">
-                            <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="${truColor}"></path>
-                        </svg>
-                        <h3 class="cbx-rating-score">${cor}</h3>  
-                    </div>
-                    <div style="font-size:12px; text-align:right; font-weight:600; "> TRU Rating</div>
-               
-                </div>
+  <div class="cbx-company-card">
+    <div class="cbx-card-header">
+      <div class="cbx-logo-section">
+        <img
+          class="cbx-company-img"
+          alt="${details.name || company.company_name}"
+          src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}"
+        >
+      </div>
 
-                <div style=" width:100%;" class="mt-2"> 
-                <div class="d-flex " style="flex-direction:row; gap: 8px;" > <h3 class="cbx-rating-score-sm">${truRating}</h3>        <div style="font-size:10px; text-align:left;  "> Comprehensive <br> Organization Rating</div> </div> 
-                     
-                </div>
- <div style=" width:100%;" class="mt-2"> 
-                <div class="d-flex " style="flex-direction:row; gap: 8px;" > <h3 class="cbx-rating-score-sm">${truRating}</h3>        <div style="font-size:10px; text-align:left;  ">  Members Collective Rating </div> </div> 
-                     
-                </div>
-               
-
-            </div>
+      <div class="cbx-info-section cbx-info-vertical">
+        <div class="cbx-info-content">
+          <div class="cbx-rating-row">
+            <svg class="cbx-star-icon" width="20" viewBox="0 0 24 24">
+              <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="${truColor}"></path>
+            </svg>
+            <h3 class="cbx-rating-score">${fmt(truRating)}</h3>
+          </div>
+          <div class="cbx-rating-label">TRU Rating</div>
         </div>
-        <div class="mt-2">
-        <div class="w-100 mb-2" style="    display: flex
-;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;">
-           <div class="cbx-company-name">
-    <a href="${company.company_website || '#'}" target="_blank" rel="noopener noreferrer" title="${company.company_website || ''}">
-        ${details.name || company.company_name}
-    </a>
-</div>
-<div class="claimed-status d-flex align-items-center gap-1" style="border: 1px solid #E6E7E7;padding: 3px 6px;border-radius: 6px;  max-width: fit-content;">
-                                ${details.claimed 
-                                    ? ` <svg class="rating-view-landing-section-first-content-item-tag" width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+        <div class="cbx-subrating">
+          <div class="cbx-subrating-item">
+            <h3 class="cbx-rating-score-sm" style="color:${corColor}">${fmt(cor)}</h3>
+            <div class="cbx-subrating-label">Comprehensive <br> Organization Rating</div>
+          </div>
+        </div>
+
+        <div class="cbx-subrating">
+          <div class="cbx-subrating-item">
+            <h3 class="cbx-rating-score-sm" style="color:${mcrColor}">${fmt(mcr)}</h3>
+            <div class="cbx-subrating-label">Members Collective <br> Rating</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cbx-company-footer">
+    <div class="claimed-status ${details.claimed ? 'cbx-claimed-box' : 'cbx-unclaimed-box'}">
+        ${details.claimed
+          ? ` <svg class="rating-view-landing-section-first-content-item-tag" width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <mask id="mask0_6122_3768" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
                                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
                                             </mask>
@@ -101,10 +101,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                                             </g>
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
                                         </svg>
-                                          <div class="my-auto rating-view-landing-section-first-content-item-tag-name" style="font-weight: 600;font-size: 14px;">
-                                            Claimed
-                                        </div>`
-                                    : `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+             <div class="cbx-claimed-text">Claimed</div>`
+          : `<svg width="10" height="10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <mask id="mask0_6157_4206" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.00037H20.9671V22.356H4.00024V2.00037Z" fill="white"/>
                                             </mask>
@@ -112,19 +110,25 @@ document.addEventListener('DOMContentLoaded', async function () {
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#878686"/>
                                             </g>
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#878686"/>
-                                        </svg>  <div class="my-auto rating-view-landing-section-first-content-item-tag-name" style="font-weight: 600;font-size: 14px; opacity:0.6;">
-                                            Unclaimed
-                                        </div>`
-                                }
-                                </div>
-                                </div>
-</div>
-        <div class="cbx-overview-text">
-            ${details.overview || 'No overview provided.'}
-        </div>
+                                        </svg>             <div class="cbx-unclaimed-text">Unclaimed</div>`
+        }
+      </div>
+      <div class="cbx-company-name">
+        <a href="${company.company_website || '#'}" target="_blank" rel="noopener noreferrer">
+          ${details.name || company.company_name}
+        </a>
+      </div>
+
+      
+       <div class="cbx-overview-text">
+      ${details.overview || 'No overview provided.'}
     </div>
-</div>
-`;
+    </div>
+
+   
+  </div>
+</div>`;
+            
             companyContainer.insertAdjacentHTML('beforeend', companyHTML);
         });
     }
