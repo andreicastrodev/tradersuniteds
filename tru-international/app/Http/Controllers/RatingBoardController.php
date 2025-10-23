@@ -56,222 +56,223 @@ class RatingBoardController extends Controller
             ], 409);
         }
         $company = rating_board_companies::create([
-            'company_name'    => $companyName,
+            'company_name' => $companyName,
             'company_website' => $finalUrl,
             'company_directory' => $companyDirectory,
-            'created_date'    => Carbon::now('UTC'),
-            'updated_date'   => Carbon::now('UTC')
+            'created_date' => Carbon::now('UTC'),
+            'updated_date' => Carbon::now('UTC')
         ]);
         rating_board_companies_details::create([
-            'company_id'   => $company->id,
-            'name'         => $companyName,
-            'created_date'   => Carbon::now('UTC'),
-            'updated_date'   => Carbon::now('UTC')
+            'company_id' => $company->id,
+            'name' => $companyName,
+            'created_date' => Carbon::now('UTC'),
+            'updated_date' => Carbon::now('UTC')
         ]);
         return response()->json([
             'message' => 'Company added successfully.',
             'data' => [
-                'id'               => $company->id,
-                'company_name'     => $companyName,
-                'company_website'  => $finalUrl,
-                'company_directory'=> $companyDirectory
+                'id' => $company->id,
+                'company_name' => $companyName,
+                'company_website' => $finalUrl,
+                'company_directory' => $companyDirectory
             ]
         ], 201);
     }
 
-   public function getCompany(Request $request)
-{
+    public function getCompany(Request $request)
+    {
 
-    $companyIdsWithScores = rating_board_score::distinct()
-        ->pluck('rating_board_company_id');
+        $companyIdsWithScores = rating_board_score::distinct()
+            ->pluck('rating_board_company_id');
 
-    $companiesQuery = rating_board_companies::whereIn('id', $companyIdsWithScores)
-        ->orderBy('created_date', 'desc');
-
-
-    $searchTerm = $request->query('query');
-    $claimed = $request->query('claimed');
-    $regulatoryBody = $request->query('regulatory_body');
-    $country = $request->query('country');
+        $companiesQuery = rating_board_companies::whereIn('id', $companyIdsWithScores)
+            ->orderBy('created_date', 'desc');
 
 
-    if (!empty($searchTerm)) {
-        $companyIdsMatchingSearch = rating_board_companies_details::where('name', 'like', "%{$searchTerm}%")
-            ->pluck('company_id');
-        $companiesQuery->whereIn('id', $companyIdsMatchingSearch);
-    }
+        $searchTerm = $request->query('query');
+        $claimed = $request->query('claimed');
+        $regulatoryBody = $request->query('regulatory_body');
+        $country = $request->query('country');
 
 
-    if (!is_null($claimed)) {
-        $claimedValue = filter_var($claimed, FILTER_VALIDATE_BOOLEAN);
-        $claimedCompanyIds = rating_board_companies_details::where('claimed', $claimedValue ? 1 : 0)
-            ->pluck('company_id');
-        $companiesQuery->whereIn('id', $claimedCompanyIds);
-    }
-
-if (!empty($regulatoryBody)) {
-    $regulatoryValues = array_map('trim', explode(',', $regulatoryBody)); 
-
-    $regulatoryCompanyIds = rating_board_companies_regulatory_reputation::where(function ($query) use ($regulatoryValues) {
-        foreach ($regulatoryValues as $value) {
-            $query->orWhere(function ($subQuery) use ($value) {
-                $subQuery->where('acronym', $value)
-                         ->orWhere('name', 'like', '%' . $value . '%');
-            });
-        }
-    })
-    ->distinct()
-    ->pluck('company_id');
-
-    $companiesQuery->whereIn('id', $regulatoryCompanyIds);
-}
-
-if (!empty($country)) {
-    $countryValues = array_map('trim', explode(',', $country)); 
-
-    $countryCompanyIds = rating_board_companies_countries::where(function ($query) use ($countryValues) {
-        foreach ($countryValues as $value) {
-            $query->orWhere(function ($subQuery) use ($value) {
-                $subQuery->where('country_code', strtoupper($value))
-                         ->orWhere('name', 'like', '%' . $value . '%');
-            });
-        }
-    })
-    ->distinct()
-    ->pluck('company_id');
-
-    $companiesQuery->whereIn('id', $countryCompanyIds);
-}
-
-    $companies = $companiesQuery->get();
-
-    $allFactors = rating_board_factor::where('delete_flg', 0)->get();
-    $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
-
-    $creatorIds = $companies->pluck('created_user')->filter()->unique();
-    $creators = rating_board_user::whereIn('id', $creatorIds)->get()->keyBy('id');
-
-    $companyDetails = rating_board_companies_details::whereIn('company_id', $companies->pluck('id'))
-        ->get()
-        ->keyBy('company_id');
-
-    $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companies->pluck('id'))
-        ->get()
-        ->groupBy('company_id');
-
-    $companyCountries = rating_board_companies_countries::whereIn('company_id', $companies->pluck('id'))
-        ->get()
-        ->groupBy('company_id');
-
-    foreach ($companies as $company) {
-        $createdUser = $creators->get($company->created_user);
-        $company->setAttribute(
-            'created_user_name',
-            $createdUser ? trim($createdUser->first_name . ' ' . $createdUser->last_name) : null
-        );
-
-        if (!empty($company->assigned_users)) {
-            $assignedUserIds = explode(',', $company->assigned_users);
-            $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
+        if (!empty($searchTerm)) {
+            $companyIdsMatchingSearch = rating_board_companies_details::where('name', 'like', "%{$searchTerm}%")
+                ->pluck('company_id');
+            $companiesQuery->whereIn('id', $companyIdsMatchingSearch);
         }
 
-        $details = $companyDetails->get($company->id);
-        $reputation = $companyReputations->get($company->id) ?? collect();
-        $countries = $companyCountries->get($company->id) ?? collect();
 
-        if ($details) {
-            $company->setAttribute('details', [
-                'name'      => $details->name ?? null,
-                'address'   => $details->registered_address ?? null,
-                'overview'  => $details->overview ?? null,
-                'claimed'   => $details->claimed == 1 ? true : false,
-                'image'     => $details->image_url ?? null,
-                'regulatory_reputation' => $reputation->map(function ($rep) {
-                    return [
-                        'name'    => $rep->name,
-                        'acronym' => $rep->acronym ?? null
-                    ];
-                })->values(),
-                'countries' => $countries->map(function ($country) {
-                    $code = strtolower($country->country_code);
-                    return [
-                        'name' => $country->name,
-                        'country_code' => $country->country_code,
-                        'flag' => "https://flagcdn.com/w40/{$code}.png"
-                    ];
-                })->values(),
-            ]);
+        if (!is_null($claimed)) {
+            $claimedValue = filter_var($claimed, FILTER_VALIDATE_BOOLEAN);
+            $claimedCompanyIds = rating_board_companies_details::where('claimed', $claimedValue ? 1 : 0)
+                ->pluck('company_id');
+            $companiesQuery->whereIn('id', $claimedCompanyIds);
         }
 
-        $scores = rating_board_score::where('rating_board_company_id', $company->id)
-            ->with(['criteria.sub_factor.factor'])
-            ->get();
+        if (!empty($regulatoryBody)) {
+            $regulatoryValues = array_map('trim', explode(',', $regulatoryBody));
 
-        $factorResults = [];
-        foreach ($scores as $score) {
-            $criteria = $score->criteria;
-            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+            $regulatoryCompanyIds = rating_board_companies_regulatory_reputation::where(function ($query) use ($regulatoryValues) {
+                foreach ($regulatoryValues as $value) {
+                    $query->orWhere(function ($subQuery) use ($value) {
+                        $subQuery->where('acronym', $value)
+                            ->orWhere('name', 'like', '%' . $value . '%');
+                    });
+                }
+            })
+                ->distinct()
+                ->pluck('company_id');
 
-            $subFactor = $criteria->sub_factor;
-            $factor = $subFactor->factor;
+            $companiesQuery->whereIn('id', $regulatoryCompanyIds);
+        }
 
-            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
-            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
-            $factorWeight = $factor->rating_factor_weight ?? 1;
+        if (!empty($country)) {
+            $countryValues = array_map('trim', explode(',', $country));
 
-            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+            $countryCompanyIds = rating_board_companies_countries::where(function ($query) use ($countryValues) {
+                foreach ($countryValues as $value) {
+                    $query->orWhere(function ($subQuery) use ($value) {
+                        $subQuery->where('country_code', strtoupper($value))
+                            ->orWhere('name', 'like', '%' . $value . '%');
+                    });
+                }
+            })
+                ->distinct()
+                ->pluck('company_id');
 
-            if (!isset($factorResults[$factor->id])) {
-                $factorResults[$factor->id] = [
-                    'factor_id' => $factor->id,
-                    'factor_name' => $factor->rating_factor_name,
-                    'total_weighted_score' => 0,
-                    'factor_weight' => $factorWeight
-                ];
+            $companiesQuery->whereIn('id', $countryCompanyIds);
+        }
+
+        $companies = $companiesQuery->get();
+
+        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+
+        $creatorIds = $companies->pluck('created_user')->filter()->unique();
+        $creators = rating_board_user::whereIn('id', $creatorIds)->get()->keyBy('id');
+
+        $companyDetails = rating_board_companies_details::whereIn('company_id', $companies->pluck('id'))
+            ->get()
+            ->keyBy('company_id');
+
+        $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companies->pluck('id'))
+            ->get()
+            ->groupBy('company_id');
+
+        $companyCountries = rating_board_companies_countries::whereIn('company_id', $companies->pluck('id'))
+            ->get()
+            ->groupBy('company_id');
+
+        foreach ($companies as $company) {
+            $createdUser = $creators->get($company->created_user);
+            $company->setAttribute(
+                'created_user_name',
+                $createdUser ? trim($createdUser->first_name . ' ' . $createdUser->last_name) : null
+            );
+
+            if (!empty($company->assigned_users)) {
+                $assignedUserIds = explode(',', $company->assigned_users);
+                $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
             }
 
-            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
-        }
+            $details = $companyDetails->get($company->id);
+            $reputation = $companyReputations->get($company->id) ?? collect();
+            $countries = $companyCountries->get($company->id) ?? collect();
 
-        $overallScoreNumerator = 0;
-        foreach ($allFactors as $factor) {
-            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
-            $percentage = ($factor->rating_factor_weight > 0)
-                ? ($totalWeightedScore / $factor->rating_factor_weight) * 100
+            if ($details) {
+                $company->setAttribute('details', [
+                    'name' => $details->name ?? null,
+                    'address' => $details->registered_address ?? null,
+                    'overview' => $details->overview ?? null,
+                    'claimed' => $details->claimed == 1 ? true : false,
+                    'image' => $details->image_url ?? null,
+                    'regulatory_reputation' => $reputation->map(function ($rep) {
+                        return [
+                            'name' => $rep->name,
+                            'acronym' => $rep->acronym ?? null
+                        ];
+                    })->values(),
+                    'countries' => $countries->map(function ($country) {
+                        $code = strtolower($country->country_code);
+                        return [
+                            'name' => $country->name,
+                            'country_code' => $country->country_code,
+                            'flag' => "https://flagcdn.com/w40/{$code}.png"
+                        ];
+                    })->values(),
+                ]);
+            }
+
+            $scores = rating_board_score::where('rating_board_company_id', $company->id)
+                ->with(['criteria.sub_factor.factor'])
+                ->get();
+
+            $factorResults = [];
+            foreach ($scores as $score) {
+                $criteria = $score->criteria;
+                if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor)
+                    continue;
+
+                $subFactor = $criteria->sub_factor;
+                $factor = $subFactor->factor;
+
+                $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+                $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+                $factorWeight = $factor->rating_factor_weight ?? 1;
+
+                $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+                if (!isset($factorResults[$factor->id])) {
+                    $factorResults[$factor->id] = [
+                        'factor_id' => $factor->id,
+                        'factor_name' => $factor->rating_factor_name,
+                        'total_weighted_score' => 0,
+                        'factor_weight' => $factorWeight
+                    ];
+                }
+
+                $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+            }
+
+            $overallScoreNumerator = 0;
+            foreach ($allFactors as $factor) {
+                $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+                $percentage = ($factor->rating_factor_weight > 0)
+                    ? ($totalWeightedScore / $factor->rating_factor_weight) * 100
+                    : 0;
+
+                $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
+            }
+
+            $overallPercentage = ($totalPossibleWeight > 0)
+                ? ($overallScoreNumerator / $totalPossibleWeight)
                 : 0;
 
-            $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
+            $overallValueOutOf10 = $overallPercentage / 10;
+            $company->setAttribute('overall_score', round($overallValueOutOf10, 2));
+            $company->id = numhash($company->id);
         }
+        $sortedCompanies = $companies->sortByDesc('overall_score')->values();
+        $top10 = $sortedCompanies->take(10);
 
-        $overallPercentage = ($totalPossibleWeight > 0)
-            ? ($overallScoreNumerator / $totalPossibleWeight)
-            : 0;
-
-        $overallValueOutOf10 = $overallPercentage / 10;
-        $company->setAttribute('overall_score', round($overallValueOutOf10, 2));
-        $company->id = numhash($company->id);
+        return response()->json([
+            'items' => $top10,
+            'total' => $sortedCompanies->count()
+        ]);
     }
-    $sortedCompanies = $companies->sortByDesc('overall_score')->values();
-    $top10 = $sortedCompanies->take(10);
-
-    return response()->json([
-        'items' => $top10,
-        'total' => $sortedCompanies->count()
-    ]);
-}
 
     public function searchCompany(Request $request)
     {
         $query = trim($request->query('query', ''));
 
         $companiesQuery = rating_board_companies::query()
-        ->when($query, function ($q) use ($query) {
-            $q->join('rating_board_companies_details as d', 'd.company_id', '=', 'rating_board_companies.id')
-            ->where('d.name', 'like', "%{$query}%")
-            ->select('rating_board_companies.*');
-        })
-        ->orderBy('rating_board_companies.created_date', 'desc')
-        ->take(5);
+            ->when($query, function ($q) use ($query) {
+                $q->join('rating_board_companies_details as d', 'd.company_id', '=', 'rating_board_companies.id')
+                    ->where('d.name', 'like', "%{$query}%")
+                    ->select('rating_board_companies.*');
+            })
+            ->orderBy('rating_board_companies.created_date', 'desc')
+            ->take(5);
 
         $companies = $companiesQuery->get();
 
@@ -321,14 +322,14 @@ if (!empty($country)) {
                     }
                 }
                 $company->setAttribute('details', [
-                    'name'      => $details->name ?? null,
-                    'address'   => $details->registered_address ?? null,
-                    'overview'  => $details->overview ?? null,
-                    'image'     => $details->image_url ?? null,
-                    'website'   => $website,
+                    'name' => $details->name ?? null,
+                    'address' => $details->registered_address ?? null,
+                    'overview' => $details->overview ?? null,
+                    'image' => $details->image_url ?? null,
+                    'website' => $website,
                     'regulatory_reputation' => $reputation->map(function ($rep) {
                         return [
-                            'name'    => $rep->name,
+                            'name' => $rep->name,
                             'acronym' => $rep->acronym ?? null
                         ];
                     })->values(),
@@ -341,7 +342,8 @@ if (!empty($country)) {
             $factorResults = [];
             foreach ($scores as $score) {
                 $criteria = $score->criteria;
-                if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+                if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor)
+                    continue;
 
                 $subFactor = $criteria->sub_factor;
                 $factor = $subFactor->factor;
@@ -392,123 +394,115 @@ if (!empty($country)) {
     }
 
 
-public function getCompanyWithRanking(Request $request)
-{
-    $perPage = $request->query('per_page', 10);
-    $page    = $request->query('page', 1);
+    public function getCompanyWithRanking(Request $request)
+    {
+        $perPage = $request->query('per_page', 10);
+        $page = $request->query('page', 1);
+        $paginatedRankings = rating_board_company_rankings::orderBy('rank_position', 'asc')
+            ->paginate($perPage, ['*'], 'page', $page);
+        $rankings = $paginatedRankings->items();
+        $companyIds = collect($rankings)->pluck('company_id');
+        $companyDetails = rating_board_companies_details::whereIn('company_id', $companyIds)
+            ->get()->keyBy('company_id');
+        $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companyIds)
+            ->get()->groupBy('company_id');
+        $companyCountries = rating_board_companies_countries::whereIn('company_id', $companyIds)
+            ->get()->groupBy('company_id');
 
-    // 1. Retrieve paginated ranking records
-    $paginatedRankings = rating_board_company_rankings::orderBy('rank_position', 'asc')
-        ->paginate($perPage, ['*'], 'page', $page);
+        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
 
-    $rankings   = $paginatedRankings->items();
-    $companyIds = collect($rankings)->pluck('company_id');
+        $items = [];
+        foreach ($rankings as $ranking) {
+            $company = $ranking->company;
 
-    // 2. Gather related data for companies having those rankings
-    $companyDetails     = rating_board_companies_details::whereIn('company_id', $companyIds)
-                              ->get()->keyBy('company_id');
-    $companyReputations = rating_board_companies_regulatory_reputation::whereIn('company_id', $companyIds)
-                              ->get()->groupBy('company_id');
-    $companyCountries   = rating_board_companies_countries::whereIn('company_id', $companyIds)
-                              ->get()->groupBy('company_id');
+            $details = $companyDetails->get($company->id);
+            $reputation = $companyReputations->get($company->id) ?? collect();
+            $countries = $companyCountries->get($company->id) ?? collect();
 
-    $allFactors          = rating_board_factor::where('delete_flg', 0)->get();
-    $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
-
-    // 3. For each ranking record, compute the score and build output
-    $items = [];
-    foreach ($rankings as $ranking) {
-        $company = $ranking->company;  // assuming relation still exists
-
-        $details     = $companyDetails->get($company->id);
-        $reputation  = $companyReputations->get($company->id) ?? collect();
-        $countries   = $companyCountries->get($company->id)  ?? collect();
-
-        if ($details) {
-            $company->setAttribute('details', [
-                'name'      => $details->name      ?? null,
-                'address'   => $details->registered_address ?? null,
-                'overview'  => $details->overview   ?? null,
-                'claimed'   => ($details->claimed == 1),
-                'image'     => $details->image_url ?? null,
-                'regulatory_reputation' => $reputation->map(function($rep){
-                    return [
-                        'name'    => $rep->name,
-                        'acronym' => $rep->acronym ?? null,
-                    ];
-                })->values(),
-                'countries' => $countries->map(function($country){
-                    $code = strtolower($country->country_code);
-                    return [
-                        'name'         => $country->name,
-                        'country_code' => $country->country_code,
-                        'flag'         => "https://flagcdn.com/w40/{$code}.png",
-                    ];
-                })->values(),
-            ]);
-        }
-
-        // compute score:
-        $scores = rating_board_score::where('rating_board_company_id', $company->id)
-                    ->with(['criteria.sub_factor.factor'])
-                    ->get();
-
-        $factorResults = [];
-        foreach ($scores as $score) {
-            $criteria = $score->criteria;
-            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
-                continue;
+            if ($details) {
+                $company->setAttribute('details', [
+                    'name' => $details->name ?? null,
+                    'address' => $details->registered_address ?? null,
+                    'overview' => $details->overview ?? null,
+                    'claimed' => ($details->claimed == 1),
+                    'image' => $details->image_url ?? null,
+                    'regulatory_reputation' => $reputation->map(function ($rep) {
+                        return [
+                            'name' => $rep->name,
+                            'acronym' => $rep->acronym ?? null,
+                        ];
+                    })->values(),
+                    'countries' => $countries->map(function ($country) {
+                        $code = strtolower($country->country_code);
+                        return [
+                            'name' => $country->name,
+                            'country_code' => $country->country_code,
+                            'flag' => "https://flagcdn.com/w40/{$code}.png",
+                        ];
+                    })->values(),
+                ]);
             }
 
-            $subFactor     = $criteria->sub_factor;
-            $factor        = $subFactor->factor;
-            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
-            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
-            $factorWeight    = $factor->rating_factor_weight       ?? 1;
+            $scores = rating_board_score::where('rating_board_company_id', $company->id)
+                ->with(['criteria.sub_factor.factor'])
+                ->get();
 
-            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+            $factorResults = [];
+            foreach ($scores as $score) {
+                $criteria = $score->criteria;
+                if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
+                    continue;
+                }
 
-            if (!isset($factorResults[$factor->id])) {
-                $factorResults[$factor->id] = [
-                    'factor_id'            => $factor->id,
-                    'factor_name'          => $factor->rating_factor_name,
-                    'total_weighted_score' => 0,
-                    'factor_weight'        => $factorWeight,
-                ];
+                $subFactor = $criteria->sub_factor;
+                $factor = $subFactor->factor;
+                $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+                $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+                $factorWeight = $factor->rating_factor_weight ?? 1;
+
+                $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+                if (!isset($factorResults[$factor->id])) {
+                    $factorResults[$factor->id] = [
+                        'factor_id' => $factor->id,
+                        'factor_name' => $factor->rating_factor_name,
+                        'total_weighted_score' => 0,
+                        'factor_weight' => $factorWeight,
+                    ];
+                }
+                $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
             }
-            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+
+            $overallScoreNumerator = 0;
+            foreach ($allFactors as $factor) {
+                $twScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+                $percentage = ($factor->rating_factor_weight > 0)
+                    ? ($twScore / $factor->rating_factor_weight) * 100
+                    : 0;
+
+                $overallScoreNumerator += ($percentage * $factor->rating_factor_weight);
+            }
+
+            $overallPercentage = ($totalPossibleWeight > 0)
+                ? ($overallScoreNumerator / $totalPossibleWeight)
+                : 0;
+            $overallValueOutOf10 = $overallPercentage / 10;
+
+            $company->setAttribute('overall_score', round($overallValueOutOf10, 2));
+            $company->setAttribute('rank_position', $ranking->rank_position);
+
+            $items[] = $company;
         }
 
-        $overallScoreNumerator = 0;
-        foreach ($allFactors as $factor) {
-            $twScore   = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
-            $percentage = ($factor->rating_factor_weight > 0)
-                          ? ($twScore / $factor->rating_factor_weight) * 100
-                          : 0;
-
-            $overallScoreNumerator += ($percentage * $factor->rating_factor_weight);
-        }
-
-        $overallPercentage   = ($totalPossibleWeight > 0)
-                              ? ($overallScoreNumerator / $totalPossibleWeight)
-                              : 0;
-        $overallValueOutOf10 = $overallPercentage / 10;
-
-        $company->setAttribute('overall_score', round($overallValueOutOf10, 2));
-        $company->setAttribute('rank_position', $ranking->rank_position);
-
-        $items[] = $company;
+        return response()->json([
+            'items' => $items,
+            'total' => $paginatedRankings->total(),
+            'current_page' => $paginatedRankings->currentPage(),
+            'last_page' => $paginatedRankings->lastPage(),
+            'per_page' => $paginatedRankings->perPage(),
+        ]);
     }
-
-    // 4. Return paginated response
-    return response()->json([
-        'items'        => $items,
-        'total'        => $paginatedRankings->total(),
-        'current_page' => $paginatedRankings->currentPage(),
-        'last_page'    => $paginatedRankings->lastPage(),
-        'per_page'     => $paginatedRankings->perPage(),
-    ]);
-}
 
 
 }
