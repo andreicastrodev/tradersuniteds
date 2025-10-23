@@ -2,7 +2,6 @@
 document.addEventListener('DOMContentLoaded', async function () {
     const companyContainer = document.querySelector('.company-container');
 
-    // ✅ Fetch companies
     async function fetchCompanies() {
         try {
             const response = await fetch('/get-rank-company');
@@ -14,7 +13,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
-    // ✅ Rating color helper
     function getRatingColor(rating) {
         const value = parseFloat(rating);
         if (isNaN(value) || value <= 0) return '#CCCCCC';
@@ -31,7 +29,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
     }
 
-    // ✅ Render companies with corrected color logic
     function renderCompanies(data) {
         companyContainer.innerHTML = '';
 
@@ -42,9 +39,9 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         data.items.forEach(company => {
             const details = company.details || {};
-            const cor = parseFloat(company.overall_score) || 0; // Comprehensive Org Rating
-            const mcr = parseFloat(details.company_mcr_rating) || 0; // Members Collective Rating
-            const truRating = ((cor + mcr) / 2).toFixed(2); // TRU Rating
+            const cor = parseFloat(company.overall_score) || 0; 
+            const mcr = parseFloat(details.company_mcr_rating) || 0; 
+            const truRating = ((cor + mcr) / 2).toFixed(2); 
 
             const corColor = getRatingColor(cor);
             const mcrColor = getRatingColor(mcr);
