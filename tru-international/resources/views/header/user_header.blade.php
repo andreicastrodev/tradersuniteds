@@ -595,9 +595,26 @@
                                     </div>
                                 </a>
                             </div>
+                            @php
+                                // Check if user has Pro Two Year plan
+                                $hasProTwoYear = false;
+                                if ($user && $user->membership_type == 4) {
+                                    $latestTransaction = \App\Models\Transaction::where('user_id', $user->id)
+                                        ->where('status', 'completed')
+                                        ->orderBy('created_at', 'desc')
+                                        ->first();
+                                    
+                                    if ($latestTransaction && $latestTransaction->plan_duration === 'two_year') {
+                                        $hasProTwoYear = true;
+                                    }
+                                }
+                            @endphp
+                            
+                            @if(!$hasProTwoYear)
                             <div class="d-flex w-100">
-                                <a class="btn-upgrade-membership mx-auto" href="/membership-plans">Upgrade Membership</a>
+                                <button id="upgradeMembershipBtn" class="btn-upgrade-membership mx-auto">Upgrade Membership</button>
                             </div>
+                            @endif
                             <div class="side-nav-div">
                                 <div class="side-navbar-nav-link-div">
                                     <a class="side-navbar-nav-link" onclick="HelpModal()">
@@ -909,5 +926,49 @@
     <noscript>
         <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-5LRR3TGP" height="0" width="0" style="display:none;visibility:hidden"></iframe>
     </noscript> -->
+
+    <script>
+        // Upgrade Membership Button Handler
+        document.addEventListener('DOMContentLoaded', function() {
+            const upgradeMembershipBtn = document.getElementById('upgradeMembershipBtn');
+            
+            if (upgradeMembershipBtn) {
+                upgradeMembershipBtn.addEventListener('click', function() {
+                    const button = this;
+                    const originalText = button.textContent;
+                    
+                    // Show loading state
+                    button.textContent = 'Opening...';
+                    button.disabled = true;
+                    
+                    // Create customer portal session
+                    fetch('/stripe/customer-portal', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                        }
+                    })
+                    .then(response => response.json())
+                    .then(data => {
+                        if (data.success) {
+                            // Redirect to Stripe Customer Portal
+                            window.location.href = data.url;
+                        } else {
+                            alert('Failed to open subscription management: ' + (data.error || 'Unknown error'));
+                            button.textContent = originalText;
+                            button.disabled = false;
+                        }
+                    })
+                    .catch(error => {
+                        console.error('Error opening customer portal:', error);
+                        alert('Failed to open subscription management. Please try again.');
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    });
+                });
+            }
+        });
+    </script>
 
 </html>

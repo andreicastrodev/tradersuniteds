@@ -169,9 +169,7 @@
 <div class="d-flex mb-3">
     <div class="user-info-description">
         {{ \Carbon\Carbon::parse($user->membership_end)->format('F j, Y') }}
-        @if(\Carbon\Carbon::parse($user->membership_end)->isFuture())
-            <span class="text-muted">({{ \Carbon\Carbon::parse($user->membership_end)->diffForHumans() }})</span>
-        @else
+        @if(!\Carbon\Carbon::parse($user->membership_end)->isFuture())
             <span class="text-danger">(Expired)</span>
         @endif
     </div>

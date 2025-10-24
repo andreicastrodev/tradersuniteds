@@ -184,8 +184,23 @@ class StripeController extends Controller
                 // Store Stripe customer ID for future reference and update user subscription
                 if ($user && $session->customer) {
                     $user->update(['stripe_customer_id' => $session->customer]);
-                    // Update user subscription status
-                    $this->updateUserSubscription($user, $metadata);
+                    
+                    // Get the actual subscription from Stripe to use real end date
+                    $stripeSubscription = null;
+                    if ($session->subscription) {
+                        try {
+                            $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
+                            Log::info('Retrieved Stripe subscription for payment success', [
+                                'subscription_id' => $session->subscription,
+                                'current_period_end' => $stripeSubscription->current_period_end
+                            ]);
+                        } catch (\Exception $e) {
+                            Log::error('Failed to retrieve Stripe subscription in payment success', ['error' => $e->getMessage()]);
+                        }
+                    }
+                    
+                    // Update user subscription status with Stripe data
+                    $this->updateUserSubscription($user, $metadata, $stripeSubscription);
                 }
                 
                 // Fetch community info if user exists
@@ -324,9 +339,38 @@ class StripeController extends Controller
     /**
      * Update user subscription status
      */
-    private function updateUserSubscription($user, $metadata)
+    private function updateUserSubscription($user, $metadata, $stripeSubscription = null)
     {
-        $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
+        Log::info('Updating user subscription', ['user_id' => $user->id, 'metadata' => $metadata]);
+        
+        // Calculate subscription end date based on plan type
+        $subscriptionEnd = null;
+        
+        if ($metadata['duration'] === 'two_year') {
+            // For two-year plans, calculate total 2-year commitment end date
+            if ($stripeSubscription && isset($stripeSubscription->created)) {
+                // Use Stripe subscription start date + 2 years
+                $subscriptionStart = \Carbon\Carbon::createFromTimestamp($stripeSubscription->created);
+                $subscriptionEnd = $subscriptionStart->addYears(2);
+                Log::info('Two-year plan: Using Stripe start date + 2 years', [
+                    'stripe_start' => $subscriptionStart,
+                    'total_end_date' => $subscriptionEnd
+                ]);
+            } else {
+                // Fallback: calculate 2 years from now
+                $subscriptionEnd = now()->addYears(2);
+                Log::info('Two-year plan: Using calculated 2 years from now', ['calculated_end_date' => $subscriptionEnd]);
+            }
+        } else {
+            // For annual plans, use current billing period end
+            if ($stripeSubscription && isset($stripeSubscription->current_period_end)) {
+                $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($stripeSubscription->current_period_end);
+                Log::info('Annual plan: Using Stripe current period end', ['stripe_end_date' => $subscriptionEnd]);
+            } else {
+                $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
+                Log::info('Annual plan: Using calculated subscription end date', ['calculated_end_date' => $subscriptionEnd]);
+            }
+        }
         
         // Map plan names to numeric codes
         $planMapping = [
@@ -345,6 +389,14 @@ class StripeController extends Controller
             'updated_date' => now(),
             'updated_user' => $user->id,
         ]);
+        
+        Log::info('User subscription updated', [
+            'user_id' => $user->id,
+            'membership_type' => $membershipType,
+            'membership_end' => $subscriptionEnd,
+            'plan' => $metadata['plan'],
+            'duration' => $metadata['duration']
+        ]);
     }
 
     /**
@@ -352,10 +404,17 @@ class StripeController extends Controller
      */
     private function calculateSubscriptionEnd($duration)
     {
+        Log::info('Calculating subscription end date', ['duration' => $duration]);
+        
         if ($duration === 'two_year') {
-            return now()->addYears(2);
+            $endDate = now()->addYears(2);
+            Log::info('Two-year subscription calculated', ['end_date' => $endDate]);
+            return $endDate;
         }
-        return now()->addYear();
+        
+        $endDate = now()->addYear();
+        Log::info('Annual subscription calculated', ['end_date' => $endDate]);
+        return $endDate;
     }
 
     /**
@@ -456,8 +515,23 @@ class StripeController extends Controller
                     $user->update(['stripe_customer_id' => $session->customer]);
                 }
                 
-                // Update user subscription status
-                $this->updateUserSubscription($user, $session->metadata);
+                // Get the actual subscription from Stripe to use real end date
+                $stripeSubscription = null;
+                if ($session->subscription) {
+                    try {
+                        Stripe::setApiKey(config('services.stripe.secret'));
+                        $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
+                        Log::info('Retrieved Stripe subscription for checkout completion', [
+                            'subscription_id' => $session->subscription,
+                            'current_period_end' => $stripeSubscription->current_period_end
+                        ]);
+                    } catch (\Exception $e) {
+                        Log::error('Failed to retrieve Stripe subscription', ['error' => $e->getMessage()]);
+                    }
+                }
+                
+                // Update user subscription status with Stripe data
+                $this->updateUserSubscription($user, $session->metadata, $stripeSubscription);
             }
             
         } catch (\Exception $e) {
@@ -542,26 +616,53 @@ class StripeController extends Controller
         // Find the user by customer ID
         $user = User::where('stripe_customer_id', $subscription->customer)->first();
         
-        if ($user && $subscription->status === 'active') {
-            // Get plan information from the subscription's price ID
-            $priceId = $subscription->items->data[0]->price->id;
-            $planInfo = $this->getPlanFromPriceId($priceId);
-            
-            if ($planInfo) {
-                $planMapping = [
-                    'standard' => 2,
-                    'prime' => 3,
-                    'pro' => 4
-                ];
+            if ($user && $subscription->status === 'active') {
+                // Get plan information from the subscription's price ID
+                $priceId = $subscription->items->data[0]->price->id;
+                $planInfo = $this->getPlanFromPriceId($priceId);
                 
-                $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
-                
-                $user->update([
-                    'membership_type' => $membershipType,
-                    'membership_end' => $this->calculateSubscriptionEnd($planInfo['duration']),
-                    'updated_date' => now(),
-                    'updated_user' => 0
-                ]);
+                if ($planInfo) {
+                    // Calculate subscription end date based on plan type
+                    $subscriptionEnd = null;
+                    
+                    if ($planInfo['duration'] === 'two_year') {
+                        // For two-year plans, calculate total 2-year commitment end date
+                        $subscriptionStart = \Carbon\Carbon::createFromTimestamp($subscription->created);
+                        $subscriptionEnd = $subscriptionStart->addYears(2);
+                        Log::info('Webhook: Two-year plan total end date calculated', [
+                            'stripe_start' => $subscriptionStart,
+                            'total_end_date' => $subscriptionEnd
+                        ]);
+                    } else {
+                        // For annual plans, use current billing period end
+                        $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
+                        Log::info('Webhook: Annual plan using current period end', [
+                            'stripe_end_date' => $subscriptionEnd
+                        ]);
+                    }
+                    
+                    $planMapping = [
+                        'standard' => 2,
+                        'prime' => 3,
+                        'pro' => 4
+                    ];
+                    
+                    $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
+                    
+                    $user->update([
+                        'membership_type' => $membershipType,
+                        'membership_end' => $subscriptionEnd,
+                        'updated_date' => now(),
+                        'updated_user' => 0
+                    ]);
+                    
+                    Log::info('User subscription updated via webhook', [
+                        'user_id' => $user->id,
+                        'plan' => $planInfo['plan'],
+                        'duration' => $planInfo['duration'],
+                        'membership_type' => $membershipType,
+                        'subscription_end' => $subscriptionEnd
+                    ]);
                 
                 // Create a new transaction record for the plan change
                 $this->createPlanChangeTransaction($user, $subscription, $planInfo);
