@@ -120,11 +120,14 @@ document.addEventListener('DOMContentLoaded', async function () {
                                 </div>
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
+
+
+                                
                                 <div class="d-flex gap-2 wrap-review-btn">
-                                    <a href="/rating/${details.company_directory || company.company_directory}/review"
+                                    <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
                                       class="leave-btn-review"
                                         style="">Leave&nbsp;Review</a>
-                                    <a href="/rating/${details.company_directory || company.company_directory}"
+                                    <a href="/rating-board/companies/${details.company_directory || company.company_directory}"
                                     class="read-btn-review"
                                         style="">Read&nbsp;Review</a>
                                 </div>

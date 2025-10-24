@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 use App\Models\rating_board_user;
 use App\Models\rating_board_companies;
@@ -18,6 +19,7 @@ use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\rating_board_company_rankings;
+use App\Models\rating_board_companies_reviews;
 
 
 class RatingBoardController extends Controller
@@ -503,6 +505,155 @@ class RatingBoardController extends Controller
             'per_page' => $paginatedRankings->perPage(),
         ]);
     }
+    
+    public function getSpecificCompany($directory)
+    {
+        // Find the company by its directory name
+        $company = rating_board_companies::where('company_directory', $directory)->first();
+
+        if (!$company) {
+            return response()->json(['error' => 'Company not found'], 404);
+        }
+
+        // Get all factors for weight computation
+        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+
+        // Get creator
+        $creator = rating_board_user::find($company->created_user);
+        $company->created_user_name = $creator
+            ? trim($creator->first_name . ' ' . $creator->last_name)
+            : null;
+
+        // Mask assigned user IDs
+        if (!empty($company->assigned_users)) {
+            $assignedUserIds = explode(',', $company->assigned_users);
+            $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
+        }
+
+        // ✅ Attach details, reputation, and countries
+        $details = rating_board_companies_details::where('company_id', $company->id)->first();
+        $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)->get();
+        $countries = rating_board_companies_countries::where('company_id', $company->id)->get();
+
+        if ($details) {
+            $company->details = [
+                'name'      => $details->name ?? null,
+                'address'   => $details->registered_address ?? null,
+                'overview'  => $details->overview ?? null,
+                'image'     => $details->image_url ?? null,
+                'regulatory_reputation' => $reputation->map(function ($rep) {
+                    return [
+                        'name'    => $rep->name,
+                        'acronym' => $rep->acronym ?? null,
+                    ];
+                })->values(),
+                'countries' => $countries->map(function ($country) {
+                    $code = strtolower($country->country_code);
+                    return [
+                        'name' => $country->name,
+                        'country_code' => $country->country_code,
+                        'flag' => "https://flagcdn.com/w40/{$code}.png",
+                    ];
+                })->values(),
+            ];
+        }
+
+        // ✅ Compute the overall rating
+        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+            ->with(['criteria.sub_factor.factor'])
+            ->get();
+
+        $factorResults = [];
+
+        foreach ($scores as $score) {
+            $criteria = $score->criteria;
+            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+
+            $subFactor = $criteria->sub_factor;
+            $factor = $subFactor->factor;
+
+            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+            $factorWeight = $factor->rating_factor_weight ?? 1;
+
+            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+            if (!isset($factorResults[$factor->id])) {
+                $factorResults[$factor->id] = [
+                    'total_weighted_score' => 0,
+                    'factor_weight' => $factorWeight,
+                ];
+            }
+
+            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+        }
+
+        $overallScoreNumerator = 0;
+        foreach ($allFactors as $factor) {
+            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+            $percentage = ($factor->rating_factor_weight > 0)
+                ? ($totalWeightedScore / $factor->rating_factor_weight) * 100
+                : 0;
+
+            $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
+        }
+
+        $overallPercentage = ($totalPossibleWeight > 0)
+            ? ($overallScoreNumerator / $totalPossibleWeight)
+            : 0;
+
+        $overallValueOutOf10 = $overallPercentage / 10;
+
+        $company->overall_score = round($overallValueOutOf10, 2);
+        $company->id = numhash($company->id);
+
+        return response()->json($company);
+    }
 
 
+    public function submitReview(Request $request)
+    {
+        if (!Auth::check()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'User needs to log in before submitting a review.',
+            ], 401);
+        }
+
+        $user = Auth::user();
+
+        $company_id = numhash($request->company_id);
+        $rating = $request->rating;
+        $reviewText = $request->reviewText;
+        $reviewTitle = $request->reviewTitle;
+        $isOngoing = $request->isOngoing;
+        $experience_start = $request->experience_start;
+        $experience_end = $request->experience_end;
+        $fileDispute = $request->fileDispute;
+        $isAnonymous = $request->isAnonymous;
+
+        $review = rating_board_companies_reviews::create([
+            'company_id'       => $company_id,
+            'user_id'          => $user->id,
+            'review_title'     => $reviewTitle,
+            'review_body'      => $reviewText,
+            'is_ongoing'       => $isOngoing,
+            'experience_start' => $experience_start,
+            'experience_end'   => $experience_end ?? null,
+            'file_dispute'     => $fileDispute,
+            'is_anonymous'     => $isAnonymous,
+            'rating'           => $rating,
+            'created_date'     => Carbon::now('UTC'),
+            'created_user'     => $user->id,
+            'updated_date'     => Carbon::now('UTC'),
+            'updated_user'     => $user->id,
+            'delete_flg'       => 0,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => '✅ Review successfully submitted.'
+        ], 200);
+    }
 }

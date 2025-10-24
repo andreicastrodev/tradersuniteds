@@ -55,6 +55,6 @@ return new class extends  Migration
      */
     public function down()
     {
-        Schema::dropIfExists('user_course_progress');
+        // Schema::dropIfExists('user_course_progress');
     }
 };

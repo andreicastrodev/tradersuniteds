@@ -41,8 +41,7 @@
                                         <h5
                                             style="padding: 12px 24px 12px 24px;font-size: 16px;color: rgb(10, 10, 10);opacity: 0.5;">
                                             Trending Search</h5>
-                                            
-                                           <div id="trendingList"></div>
+                                        <div id="trendingList"></div>
                                         <li class="rating-landing-section-search-btn-div">
                                             <button id="show-all-search-result"
                                                 class="btn btn-primary rating-landing-section-search-btn w-100 rating-landing-section-all-search-btn"
