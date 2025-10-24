@@ -632,6 +632,7 @@
                                 elseif ($score >= 5) $color = '#D9E600';
                                 elseif ($score >= 3) $color = '#F3A600';
                                 elseif ($score >= 1) $color = '#D12020';
+                                 else  $color = '#eeeeeeff';
                             @endphp
 
                             <div class="d-flex rating-view-landing-section-second-content-div-content-category">
