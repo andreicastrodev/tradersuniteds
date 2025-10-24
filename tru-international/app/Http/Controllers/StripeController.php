@@ -192,7 +192,7 @@ class StripeController extends Controller
                             $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
                             Log::info('Retrieved Stripe subscription for payment success', [
                                 'subscription_id' => $session->subscription,
-                                'current_period_end' => $stripeSubscription->current_period_end
+                                'current_period_end' => $stripeSubscription->current_period_end ?? 'not_available'
                             ]);
                         } catch (\Exception $e) {
                             Log::error('Failed to retrieve Stripe subscription in payment success', ['error' => $e->getMessage()]);
@@ -243,7 +243,8 @@ class StripeController extends Controller
         $endpointSecret = config('services.stripe.webhook_secret');
 
         // If no webhook secret is configured, skip signature verification for testing
-        if (!$endpointSecret) {
+        if (!$endpointSecret || empty($endpointSecret)) {
+            Log::info('Skipping webhook signature verification for testing');
             $event = json_decode($payload, true);
             $event = (object) $event; // Convert to object for compatibility
         } else {
@@ -283,6 +284,8 @@ class StripeController extends Controller
             case 'customer.subscription.paused':
                 $subscription = $event->data->object;
                 $this->handleSubscriptionPaused($subscription);
+                break;
+            default:
                 break;
         }
 
@@ -523,7 +526,7 @@ class StripeController extends Controller
                         $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
                         Log::info('Retrieved Stripe subscription for checkout completion', [
                             'subscription_id' => $session->subscription,
-                            'current_period_end' => $stripeSubscription->current_period_end
+                            'current_period_end' => $stripeSubscription->current_period_end ?? 'not_available'
                         ]);
                     } catch (\Exception $e) {
                         Log::error('Failed to retrieve Stripe subscription', ['error' => $e->getMessage()]);
@@ -635,10 +638,19 @@ class StripeController extends Controller
                         ]);
                     } else {
                         // For annual plans, use current billing period end
-                        $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
-                        Log::info('Webhook: Annual plan using current period end', [
-                            'stripe_end_date' => $subscriptionEnd
-                        ]);
+                        if (isset($subscription->current_period_end)) {
+                            $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
+                            Log::info('Webhook: Annual plan using current period end', [
+                                'stripe_end_date' => $subscriptionEnd
+                            ]);
+                        } else {
+                            // Fallback: calculate 1 year from now
+                            $subscriptionEnd = now()->addYear();
+                            Log::warning('Webhook: current_period_end not available, using calculated fallback', [
+                                'subscription_id' => $subscription->id ?? 'unknown',
+                                'calculated_end_date' => $subscriptionEnd
+                            ]);
+                        }
                     }
                     
                     $planMapping = [
