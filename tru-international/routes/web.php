@@ -237,6 +237,7 @@ Auth::routes(['verify' => true]);
 Route::middleware(['auth'])->group(function () {
     Route::post('/stripe/create-checkout-session', [StripeController::class, 'createCheckoutSession'])->name('stripe.checkout');
     Route::post('/stripe/generate-invoice', [StripeController::class, 'generateInvoice'])->name('stripe.invoice');
+    Route::get('/stripe/debug-invoices', [StripeController::class, 'debugInvoices'])->name('stripe.debug');
     Route::post('/stripe/customer-portal', [StripeController::class, 'createCustomerPortalSession'])->name('stripe.customer-portal');
     Route::get('/payment/success', [StripeController::class, 'paymentSuccess'])->name('payment.success');
     Route::get('/payment/cancel', [StripeController::class, 'paymentCancel'])->name('payment.cancel');

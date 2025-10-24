@@ -1,5 +1,6 @@
 <style>
-    * {
+    /* Global reset - scoped to offers page only */
+    .main * {
         margin: 0;
         padding: 0;
         box-sizing: border-box;

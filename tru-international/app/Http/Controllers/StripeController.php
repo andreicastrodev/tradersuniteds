@@ -588,6 +588,17 @@ class StripeController extends Controller
             // Get the price details from Stripe
             $price = \Stripe\Price::retrieve($subscription->items->data[0]->price->id);
             
+            // Get the latest invoice for this subscription (the proration invoice)
+            $invoices = \Stripe\Invoice::all([
+                'subscription' => $subscription->id,
+                'limit' => 1
+            ]);
+            
+            $latestInvoice = null;
+            if (!empty($invoices->data)) {
+                $latestInvoice = $invoices->data[0];
+            }
+            
             // Calculate the new subscription end date
             $subscriptionEnd = $this->calculateSubscriptionEnd($planInfo['duration']);
             
@@ -609,6 +620,7 @@ class StripeController extends Controller
                 'stripe_metadata' => [
                     'change_type' => 'plan_upgrade',
                     'previous_subscription_id' => $subscription->id,
+                    'invoice_id' => $latestInvoice ? $latestInvoice->id : null, // Store the invoice ID
                     'plan_details' => [
                         'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
                         'price' => $price->unit_amount / 100,
@@ -624,7 +636,8 @@ class StripeController extends Controller
                 'user_id' => $user->id,
                 'plan' => $planInfo['plan'],
                 'duration' => $planInfo['duration'],
-                'amount' => $price->unit_amount / 100
+                'amount' => $price->unit_amount / 100,
+                'invoice_id' => $latestInvoice ? $latestInvoice->id : 'none'
             ]);
             
         } catch (\Exception $e) {
@@ -722,6 +735,60 @@ class StripeController extends Controller
     }
 
     /**
+     * Debug endpoint to see transaction and invoice data
+     */
+    public function debugInvoices(Request $request)
+    {
+        try {
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $user = Auth::user();
+            $planChangeTransactions = Transaction::where('user_id', $user->id)
+                ->where('stripe_session_id', 'like', 'plan_change_%')
+                ->orderBy('created_at', 'asc')
+                ->get();
+            
+            $debugData = [];
+            
+            foreach ($planChangeTransactions as $index => $transaction) {
+                $subscription = \Stripe\Subscription::retrieve($transaction->stripe_subscription_id);
+                $invoices = \Stripe\Invoice::all([
+                    'subscription' => $subscription->id,
+                    'limit' => 20
+                ]);
+                
+                $paidInvoices = array_filter($invoices->data, function($invoice) {
+                    return $invoice->status === 'paid';
+                });
+                
+                $paidInvoices = array_reverse(array_values($paidInvoices));
+                
+                $debugData[] = [
+                    'transaction_id' => $transaction->id,
+                    'transaction_created_at' => $transaction->created_at,
+                    'plan_name' => $transaction->plan_name,
+                    'amount' => $transaction->amount,
+                    'position' => $index,
+                    'total_invoices' => count($paidInvoices),
+                    'invoices' => array_map(function($invoice) {
+                        return [
+                            'id' => $invoice->id,
+                            'created' => date('Y-m-d H:i:s', $invoice->created),
+                            'amount_paid' => $invoice->amount_paid,
+                            'status' => $invoice->status
+                        ];
+                    }, $paidInvoices)
+                ];
+            }
+            
+            return response()->json($debugData);
+            
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
      * Generate invoice using Stripe API
      */
     public function generateInvoice(Request $request)
@@ -743,6 +810,184 @@ class StripeController extends Controller
                 return response()->json(['error' => 'Invoice not available for this transaction status'], 400);
             }
             
+            // Debug logging
+            Log::info('Invoice generation debug', [
+                'transaction_id' => $transaction->id,
+                'stripe_session_id' => $transaction->stripe_session_id,
+                'is_plan_change' => strpos($transaction->stripe_session_id, 'plan_change_') === 0
+            ]);
+            
+            // For plan change transactions, handle differently
+            if (strpos($transaction->stripe_session_id, 'plan_change_') === 0) {
+                Log::info('Using plan change invoice method');
+                return $this->generatePlanChangeInvoice($transaction);
+            }
+            
+            // For regular transactions, get the subscription invoice
+            Log::info('Using subscription invoice method');
+            return $this->generateSubscriptionInvoice($transaction);
+            
+        } catch (\Exception $e) {
+            Log::error('Invoice generation error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate invoice'], 500);
+        }
+    }
+    
+    /**
+     * Generate invoice for plan change transactions
+     */
+    private function generatePlanChangeInvoice($transaction)
+    {
+        try {
+            // Check if we have the invoice ID stored in metadata
+            $metadata = $transaction->stripe_metadata ?? [];
+            $invoiceId = $metadata['invoice_id'] ?? null;
+            
+            if ($invoiceId) {
+                // Use the stored invoice ID
+                $invoice = \Stripe\Invoice::retrieve($invoiceId);
+                
+                Log::info('Using stored invoice ID', [
+                    'transaction_id' => $transaction->id,
+                    'invoice_id' => $invoiceId
+                ]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $invoice->hosted_invoice_url,
+                    'invoice_pdf' => $invoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $invoice->id
+                ]);
+            }
+            
+            // For existing transactions without stored invoice ID, use transaction order approach
+            Log::info('No stored invoice ID, using transaction order approach', [
+                'transaction_id' => $transaction->id,
+                'transaction_created_at' => $transaction->created_at
+            ]);
+            
+            // Get all plan change transactions for this user, ordered by creation time
+            $planChangeTransactions = Transaction::where('user_id', $transaction->user_id)
+                ->where('stripe_session_id', 'like', 'plan_change_%')
+                ->orderBy('created_at', 'asc')
+                ->get();
+            
+            // Find the position of this transaction in the sequence
+            $transactionPosition = 0;
+            foreach ($planChangeTransactions as $index => $t) {
+                if ($t->id === $transaction->id) {
+                    $transactionPosition = $index;
+                    break;
+                }
+            }
+            
+            Log::info('Transaction position in sequence', [
+                'transaction_id' => $transaction->id,
+                'position' => $transactionPosition,
+                'total_plan_changes' => $planChangeTransactions->count()
+            ]);
+            
+            // Get the subscription to find proration invoices
+            $subscription = \Stripe\Subscription::retrieve($transaction->stripe_subscription_id);
+            
+            // Get all invoices for this subscription, ordered by date (newest first)
+            $invoices = \Stripe\Invoice::all([
+                'subscription' => $subscription->id,
+                'limit' => 20
+            ]);
+            
+            // Filter to only paid invoices
+            $paidInvoices = array_filter($invoices->data, function($invoice) {
+                return $invoice->status === 'paid';
+            });
+            
+            // Convert to array - Stripe returns newest first, so we need oldest first
+            $paidInvoices = array_values($paidInvoices);
+            // Reverse to get oldest first (original subscription invoice first, then proration invoices)
+            $paidInvoices = array_reverse($paidInvoices);
+            
+            Log::info('Found paid invoices', [
+                'total_paid_invoices' => count($paidInvoices),
+                'transaction_position' => $transactionPosition
+            ]);
+            
+            // For plan changes, we want the PRORATION invoice (the one with proration billing_reason)
+            $targetInvoice = null;
+            
+            Log::info('Looking for proration invoice', [
+                'transaction_id' => $transaction->id,
+                'plan_name' => $transaction->plan_name,
+                'total_invoices' => count($paidInvoices)
+            ]);
+            
+            foreach ($paidInvoices as $invoice) {
+                Log::info('Checking invoice details', [
+                    'invoice_id' => $invoice->id,
+                    'billing_reason' => $invoice->billing_reason ?? 'unknown',
+                    'amount_paid' => $invoice->amount_paid,
+                    'created' => date('Y-m-d H:i:s', $invoice->created)
+                ]);
+                
+                // Look for proration invoices (subscription_update billing_reason)
+                if (isset($invoice->billing_reason) && $invoice->billing_reason === 'subscription_update') {
+                    $targetInvoice = $invoice;
+                    Log::info('Found proration invoice', ['invoice_id' => $invoice->id]);
+                    break;
+                }
+            }
+            
+            // If no proration invoice found, get the most recent one (should be the proration)
+            if (!$targetInvoice && !empty($paidInvoices)) {
+                $targetInvoice = $paidInvoices[count($paidInvoices) - 1]; // Last one (most recent)
+                Log::info('Using most recent invoice as fallback', ['invoice_id' => $targetInvoice->id]);
+            }
+            
+            if ($targetInvoice) {
+                Log::info('Selected invoice for plan change', [
+                    'transaction_id' => $transaction->id,
+                    'invoice_id' => $targetInvoice->id,
+                    'billing_reason' => $targetInvoice->billing_reason ?? 'unknown',
+                    'amount_paid' => $targetInvoice->amount_paid
+                ]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $targetInvoice->hosted_invoice_url,
+                    'invoice_pdf' => $targetInvoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $targetInvoice->id
+                ]);
+            }
+            
+            // Fallback: return the most recent paid invoice
+            if (!empty($paidInvoices)) {
+                $targetInvoice = end($paidInvoices);
+                Log::info('Using fallback invoice', ['invoice_id' => $targetInvoice->id]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $targetInvoice->hosted_invoice_url,
+                    'invoice_pdf' => $targetInvoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $targetInvoice->id
+                ]);
+            }
+            
+            return response()->json(['error' => 'No invoice found for this plan change'], 400);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to generate plan change invoice: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate plan change invoice'], 500);
+        }
+    }
+    
+    /**
+     * Generate invoice for regular subscription transactions
+     */
+    private function generateSubscriptionInvoice($transaction)
+    {
+        try {
             // Get the original Stripe checkout session
             $session = Session::retrieve($transaction->stripe_session_id);
             
@@ -761,11 +1006,12 @@ class StripeController extends Controller
                 'success' => true,
                 'invoice_url' => $invoice->hosted_invoice_url,
                 'invoice_pdf' => $invoice->invoice_pdf,
+                'invoice_type' => 'subscription'
             ]);
             
         } catch (\Exception $e) {
-            Log::error('Invoice generation error: ' . $e->getMessage());
-            return response()->json(['error' => 'Failed to generate invoice'], 500);
+            Log::error('Failed to generate subscription invoice: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate subscription invoice'], 500);
         }
     }
     

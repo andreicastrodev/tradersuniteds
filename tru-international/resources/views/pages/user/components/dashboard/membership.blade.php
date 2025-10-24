@@ -164,6 +164,19 @@
         </button>
     @endif
 </div>
+@if(in_array($membershipType, [2, 3, 4]) && $user->membership_end)
+<div class="user-info-title">Subscription Expires</div>
+<div class="d-flex mb-3">
+    <div class="user-info-description">
+        {{ \Carbon\Carbon::parse($user->membership_end)->format('F j, Y') }}
+        @if(\Carbon\Carbon::parse($user->membership_end)->isFuture())
+            <span class="text-muted">({{ \Carbon\Carbon::parse($user->membership_end)->diffForHumans() }})</span>
+        @else
+            <span class="text-danger">(Expired)</span>
+        @endif
+    </div>
+</div>
+@endif
 <div class="user-info-title">Gamification</div>
 <div class="d-flex mb-2">
     <a href="https://communitrade.tradersunited.org/leaderboard/" class="d-flex gamification-button px-3 py-1" style="text-decoration: none;">

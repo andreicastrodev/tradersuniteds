@@ -39,7 +39,8 @@
         const Two_year_standard_price = document.getElementById('two-year-price-standard');
         const Two_year_prime_price = document.getElementById('two-year-price-prime');
         const Two_year_pro_price = document.getElementById('two-year-price-pro');
-        AnnualButton.classList.add('offers-second-active-btn');
+        TwoYearButton.classList.add('offers-second-active-btn');
+        togglePrice('Two_Years');
         AnnualButton.addEventListener('click', function() {
             toggleActiveSession(AnnualButton, TwoYearButton);
             togglePrice('Annual');
@@ -88,7 +89,7 @@
                 name: 'Standard Plan',
                 annualPrice: 12,
                 twoYearPrice: 10,
-                description: 'Enjoy premium services of Trader United to unlock full trading potential.',
+                description: '30% profit share, priority DRS agent help, premium courses, full welcome bonus.',
                 benefits: [
                     'Get a share up to 30% of company profit',
                     'Live agent assistance for Dispute Resolution Service (DSR) with high priority',
@@ -101,7 +102,7 @@
                 name: 'Prime Plan',
                 annualPrice: 42,
                 twoYearPrice: 39,
-                description: 'Confidently enter the market with high-priority trading support.',
+                description: 'High‑priority DRS, premium & prime content, first‑in‑line events, 2x TRU points.',
                 benefits: [
                     'High-priority DRS live agent assistance',
                     'Exclusive access to premium and prime TradeGeek content',
@@ -114,7 +115,7 @@
                 name: 'Pro Plan',
                 annualPrice: 62,
                 twoYearPrice: 55,
-                description: 'Maximize premium services of Trader United to unlock full trading potential.',
+                description: 'Leader access, top priority DRS, all exclusive content, 3x TRU points, 50% discount.',
                 benefits: [
                     'Leader Access in CommuniTrade',
                     'Top priority DRS live agent assistance',
@@ -126,7 +127,7 @@
         };
 
         let currentPlan = null;
-        const planConfirmationModal = new bootstrap.Modal(document.getElementById('planConfirmationModal'), {
+        const paymentModal = new bootstrap.Modal(document.getElementById('toggleMyModal'), {
             backdrop: true,
             keyboard: true,
             focus: true,
@@ -179,190 +180,204 @@
                 return;
             }
             
-            // Update modal content
-            document.getElementById('selectedPlanName').textContent = plan.name;
-            document.getElementById('annualPrice').textContent = '$' + plan.annualPrice;
-            document.getElementById('twoYearPrice').textContent = '$' + plan.twoYearPrice;
-            document.getElementById('originalTwoYearPrice').textContent = '$' + plan.annualPrice;
-            // Inject short description above benefits list
-            const shortDescEl = document.getElementById('planShortDesc');
-            if (shortDescEl) {
-                shortDescEl.textContent = plan.description || '';
-            }
+            // Update modal content for the existing payment modal
+            document.querySelector('.Purchase-modal-text-title').textContent = plan.name;
+            document.querySelector('.Purchase-modal-text-paragraph').textContent = plan.description;
+            
+            // Set the hidden price inputs
+            document.getElementById('annual-price-modal').value = plan.annualPrice;
+            document.getElementById('two-year-price-modal').value = plan.twoYearPrice;
+            
+            // Update the price display elements
+            document.querySelector('.annual-price').textContent = `US $${plan.annualPrice}/year`;
+            document.querySelector('.two-year-price').textContent = `US $${plan.twoYearPrice}/year`;
             
             // Detect which duration tab is currently active on the main page
             const isTwoYearTabActive = TwoYearButton.classList.contains('offers-second-active-btn');
             
             // Pre-select the radio button based on active tab
-            const annualRadio = document.getElementById('annualRadio');
-            const twoYearRadio = document.getElementById('twoYearRadio');
+            const annualCheck = document.getElementById('Modal-annual-check');
+            const twoYearCheck = document.getElementById('Modal-two-year-check');
             
             if (isTwoYearTabActive) {
-                twoYearRadio.checked = true;
-                annualRadio.checked = false;
+                twoYearCheck.checked = true;
+                annualCheck.checked = false;
+                // Update payment summary
+                document.getElementById('payment-summary-total').innerHTML = `US $${plan.twoYearPrice}/year`;
             } else {
-                annualRadio.checked = true;
-                twoYearRadio.checked = false;
+                annualCheck.checked = true;
+                twoYearCheck.checked = false;
+                // Update payment summary
+                document.getElementById('payment-summary-total').innerHTML = `US $${plan.annualPrice}/year`;
             }
             
-            // Make entire plan cards clickable to toggle radios
-            const annualCard = document.getElementById('annualOption');
-            const twoYearCard = document.getElementById('twoYearOption');
-
-            annualCard.onclick = function(e) {
-                // Avoid double toggling if radio itself clicked
-                if (e.target !== annualRadio) {
-                    annualRadio.checked = true;
-                    twoYearRadio.checked = false;
-                }
-            };
-            twoYearCard.onclick = function(e) {
-                if (e.target !== twoYearRadio) {
-                    twoYearRadio.checked = true;
-                    annualRadio.checked = false;
-                }
-            };
-
-            // Update benefits list
-            const benefitsList = document.getElementById('planBenefitsList');
-            benefitsList.innerHTML = '';
-            plan.benefits.forEach(benefit => {
-                const li = document.createElement('li');
-                li.textContent = benefit;
-                benefitsList.appendChild(li);
-            });
+            // Also call the selectMembership function to ensure proper state
+            if (isTwoYearTabActive) {
+                window.selectMembership('Modal-two-year-check');
+            } else {
+                window.selectMembership('Modal-annual-check');
+            }
             
-            // Show modal
-            console.log('Attempting to show modal');
-            planConfirmationModal.show();
-            console.log('Modal show() called');
+            // Show modal using pure JavaScript with plan-specific styling
+            console.log('Attempting to show payment modal');
+            openModal(currentPlan);
+            console.log('Payment modal opened with pure JavaScript');
         }
 
-        // Show redirect feedback
-        function showRedirectFeedback(planName, duration) {
-            // Create overlay
-            const overlay = document.createElement('div');
-            overlay.style.cssText = `
+        // Stripe checkout function for the payment modal
+        window.proceedToStripeCheckout = function() {
+            const twoYearCheck = document.getElementById('Modal-two-year-check');
+            const annualCheck = document.getElementById('Modal-annual-check');
+            
+            // Determine plan and duration
+            let plan = '';
+            let duration = '';
+            
+            // Get plan from modal title
+            const planTitle = document.querySelector('.Purchase-modal-text-title').innerHTML.toLowerCase();
+            if (planTitle.includes('standard')) {
+                plan = 'standard';
+            } else if (planTitle.includes('prime')) {
+                plan = 'prime';
+            } else if (planTitle.includes('professional') || planTitle.includes('pro')) {
+                plan = 'pro';
+            }
+            
+            // Determine duration
+            if (twoYearCheck.checked) {
+                duration = 'two_year';
+            } else if (annualCheck.checked) {
+                duration = 'annual';
+            }
+            
+            // Get price
+            const twoYearValue = document.getElementById('two-year-price-modal').value;
+            const annualValue = document.getElementById('annual-price-modal').value;
+            const price = twoYearCheck.checked ? twoYearValue : annualValue;
+            
+            // Show loading spinner instead of payment form
+            showStripeLoadingSpinner();
+            
+            // Create checkout session
+            fetch('/stripe/create-checkout-session', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                },
+                body: JSON.stringify({
+                    plan: plan,
+                    duration: duration,
+                    price: parseFloat(price)
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.checkout_url) {
+                    // Redirect to Stripe Checkout
+                    window.location.href = data.checkout_url;
+                } else {
+                    throw new Error(data.error || 'Failed to create checkout session');
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                hideStripeLoadingSpinner();
+                alert('Payment processing failed. Please try again.');
+            });
+            
+            return false; // Prevent default behavior
+        };
+
+        // Show loading spinner for Stripe checkout
+        function showStripeLoadingSpinner() {
+            // Create full-screen loading spinner overlay
+            const spinnerOverlay = document.createElement('div');
+            spinnerOverlay.id = 'stripe-loading-overlay';
+            spinnerOverlay.style.cssText = `
                 position: fixed;
                 top: 0;
                 left: 0;
-                width: 100%;
-                height: 100%;
+                width: 100vw;
+                height: 100vh;
                 background: rgba(0, 0, 0, 0.8);
                 display: flex;
+                flex-direction: column;
                 align-items: center;
                 justify-content: center;
                 z-index: 9999;
                 backdrop-filter: blur(5px);
             `;
             
-            // Create feedback card
-            const card = document.createElement('div');
-            card.style.cssText = `
-                background: white;
-                border-radius: 16px;
-                padding: 40px;
-                text-align: center;
-                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-                max-width: 400px;
-                width: 90%;
-            `;
-            
-            card.innerHTML = `
-                <div style="margin-bottom: 20px;">
-                    <div style="width: 60px; height: 60px; border: 4px solid #635bff; border-top: 4px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+            spinnerOverlay.innerHTML = `
+                <div style="background: white; border-radius: 20px; padding: 60px 80px; text-align: center; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3); max-width: 500px; width: 90%;">
+                    <div style="margin-bottom: 32px;">
+                        <div style="width: 80px; height: 80px; border: 6px solid #0a6ca0; border-top: 6px solid transparent; border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto;"></div>
+                    </div>
+                    <h2 style="color: #1f2937; margin-bottom: 16px; font-size: 28px; font-family: 'Schibsted Grotesk', sans-serif; font-weight: 700;">Processing Payment</h2>
+                    <p style="color: #6b7280; margin-bottom: 12px; font-size: 18px; font-family: 'Schibsted Grotesk', sans-serif;">Redirecting to secure checkout...</p>
+                    <p style="color: #6b7280; font-size: 16px; font-family: 'Schibsted Grotesk', sans-serif;">Please wait while we prepare your subscription</p>
                 </div>
-                <h3 style="color: #1a1a1a; margin-bottom: 12px; font-size: 24px;">Redirecting to Checkout</h3>
-                <p style="color: #6b7280; margin-bottom: 8px;">Preparing your ${planName}</p>
-                <p style="color: #6b7280; font-size: 14px;">${duration === 'two_year' ? 'Two-Year' : 'Annual'} subscription</p>
             `;
             
-            // Add spinner animation
-            const style = document.createElement('style');
-            style.textContent = `
-                @keyframes spin {
-                    0% { transform: rotate(0deg); }
-                    100% { transform: rotate(360deg); }
-                }
-            `;
-            document.head.appendChild(style);
-            
-            overlay.appendChild(card);
-            document.body.appendChild(overlay);
-            
-            // Store reference for cleanup
-            window.redirectOverlay = overlay;
-        }
-
-        // Handle proceed to checkout
-        document.getElementById('proceedToCheckoutBtn').addEventListener('click', function(e) {
-            const selectedDuration = document.querySelector('input[name="planDuration"]:checked').value;
-            const plan = planData[currentPlan];
-            const price = selectedDuration === 'two_year' ? plan.twoYearPrice : plan.annualPrice;
-            
-            // Show loading state immediately
-            const button = e.currentTarget;
-            const originalText = button.textContent;
-            button.textContent = 'Processing...';
-            button.disabled = true;
-            button.style.opacity = '0.7';
-            
-            // Hide modal smoothly without repositioning
-            planConfirmationModal.hide();
-            
-            // Capture currentPlan value to avoid scope issues
-            const planName = currentPlan;
-            
-            // Debug logging
-            console.log('Proceeding to checkout with plan:', planName, 'duration:', selectedDuration, 'price:', price);
-            
-            if (!planName) {
-                console.error('currentPlan is not defined!');
-                button.textContent = originalText;
-                button.disabled = false;
-                button.style.opacity = '1';
-                return;
+            // Add spinner animation CSS
+            if (!document.getElementById('stripe-spinner-styles')) {
+                const style = document.createElement('style');
+                style.id = 'stripe-spinner-styles';
+                style.textContent = `
+                    @keyframes spin {
+                        0% { transform: rotate(0deg); }
+                        100% { transform: rotate(360deg); }
+                    }
+                `;
+                document.head.appendChild(style);
             }
             
-            // Show redirect feedback
-            setTimeout(() => {
-                showRedirectFeedback(plan.name, selectedDuration);
-                createStripeCheckout(planName, selectedDuration, price, button, originalText);
-            }, 300); // Wait for modal to close
-        });
-        const myModal = new bootstrap.Modal(document.getElementById('toggleMyModal'));
-        const CancelButton = document.getElementById('exit-modal');
-        const Payment_selection_division = document.querySelector(".Payment-Selected");
-        const Payment_method_division = document.querySelector(".Payment-method");
-        const Payment_Authorization = document.querySelector(".Payment-authorization-checkbox");
-        const paymentSummaryBtn = document.getElementById('Payment-summary-btn');
-        const paymentSubmitBtn = document.getElementById('Payment-submit-btn');
-        const backBtn = document.getElementById('back-modal');
-        CancelButton.addEventListener('click', () => {
-            myModal.hide();
-            Payment_selection_division.style.display = "block";
-            Payment_method_division.style.display = "none";
-            Payment_Authorization.style.display = "none";
-            paymentSummaryBtn.style.display = "block";
-            paymentSubmitBtn.style.display = "none";
-            backBtn.style.display = "none";    
-        });
-        paymentSummaryBtn.addEventListener('click', () => {
-            Payment_selection_division.style.display = "none";
-            Payment_method_division.style.display = "block";
-            Payment_Authorization.style.display = "block";
-            paymentSummaryBtn.style.display = "none";
-            paymentSubmitBtn.style.display = "block";
-            backBtn.style.display = "block";    
-        });
-        backBtn.addEventListener('click', () => {
-            Payment_selection_division.style.display = "block";
-            Payment_method_division.style.display = "none";
-            Payment_Authorization.style.display = "none";
-            paymentSummaryBtn.style.display = "block";
-            paymentSubmitBtn.style.display = "none";
-            backBtn.style.display = "none";    
-        });
+            // Insert spinner into body
+            document.body.appendChild(spinnerOverlay);
+        }
+
+        // Hide loading spinner
+        function hideStripeLoadingSpinner() {
+            const spinnerOverlay = document.getElementById('stripe-loading-overlay');
+            if (spinnerOverlay) {
+                spinnerOverlay.remove();
+            }
+        }
+
+        // Pure JavaScript modal functions - no Bootstrap dependency
+        function openModal(planType = null) {
+            console.log('Opening modal with pure JavaScript for plan:', planType);
+            const modalElement = document.getElementById('toggleMyModal');
+            
+            // Remove any existing plan classes
+            modalElement.classList.remove('modal-standard', 'modal-prime', 'modal-pro');
+            
+            // Add plan-specific class if provided
+            if (planType) {
+                modalElement.classList.add(`modal-${planType}`);
+                console.log(`Added modal-${planType} class to modal`);
+            }
+            
+            // Show the modal
+            modalElement.style.display = 'block';
+            modalElement.classList.add('show');
+            modalElement.setAttribute('aria-modal', 'true');
+            modalElement.setAttribute('role', 'dialog');
+            modalElement.removeAttribute('aria-hidden');
+            
+            // Add body classes
+            document.body.classList.add('modal-open');
+            document.body.style.overflow = 'hidden';
+            
+            // Add backdrop
+            const backdrop = document.createElement('div');
+            backdrop.className = 'modal-backdrop fade show';
+            backdrop.style.cssText = 'position: fixed; top: 0; left: 0; z-index: 1040; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.5);';
+            document.body.appendChild(backdrop);
+            
+            console.log('Modal opened successfully with pure JavaScript');
+        }
     });
     function toggleFAQ() {
         var hiddenElements = document.querySelectorAll('.faq-hidden');
@@ -378,74 +393,5 @@
         });
     }
 
-    // Stripe Checkout Function
-    function createStripeCheckout(plan, duration, price, triggerEl, originalText) {
-        console.log('createStripeCheckout called with:', { plan, duration, price });
-        
-        // Loading state is already handled by caller for modal button
-        // For card buttons, handle loading state here
-        let button = null;
-        if (!triggerEl && typeof event !== 'undefined' && event.target) {
-            button = event.target.closest('.offers-second-section-card-btn-standard, .offers-second-section-card-btn-prime, .offers-second-section-card-btn-pro');
-            if (button) {
-                const textEl = button.querySelector('.offers-second-section-card-btn-txt');
-                if (textEl) {
-                    originalText = textEl.textContent;
-                    textEl.textContent = 'Processing...';
-                }
-                button.style.pointerEvents = 'none';
-            }
-        }
-
-        // Create checkout session
-        fetch('/stripe/create-checkout-session', {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json',
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
-            },
-            body: JSON.stringify({
-                plan: plan,
-                duration: duration,
-                price: parseFloat(price)
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.checkout_url) {
-                // Clean up redirect overlay
-                if (window.redirectOverlay) {
-                    document.body.removeChild(window.redirectOverlay);
-                    window.redirectOverlay = null;
-                }
-                // Redirect to Stripe Checkout
-                window.location.href = data.checkout_url;
-            } else {
-                throw new Error(data.error || 'Failed to create checkout session');
-            }
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            
-            // Clean up redirect overlay
-            if (window.redirectOverlay) {
-                document.body.removeChild(window.redirectOverlay);
-                window.redirectOverlay = null;
-            }
-            
-            alert('Payment processing failed. Please try again.');
-            
-            // Restore button state
-            if (triggerEl) {
-                triggerEl.textContent = originalText || 'Proceed to Checkout';
-                triggerEl.disabled = false;
-                triggerEl.style.opacity = '1';
-                triggerEl.style.pointerEvents = 'auto';
-            } else if (button) {
-                const textEl = button.querySelector('.offers-second-section-card-btn-txt');
-                if (textEl) textEl.textContent = originalText;
-                button.style.pointerEvents = 'auto';
-            }
-        });
-    }
+    // Stripe Checkout Function - REMOVED: Using existing payment modal instead
 </script>

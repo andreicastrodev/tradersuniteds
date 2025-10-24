@@ -26,7 +26,7 @@
                         <th>Status</th>
                         <th>Payment Date</th>
                         <th>Expires</th>
-                        <th>Actions</th>
+                        {{-- <th>Actions</th> --}}
                     </tr>
                 </thead>
                 <tbody>
@@ -40,8 +40,14 @@
                                 <span class="status-badge {{ $transaction->status }}">{{ ucfirst($transaction->status) }}</span>
                             </td>
                             <td class="transaction-date">{{ $transaction->payment_date ? $transaction->payment_date->format('M d, Y') : 'N/A' }}</td>
-                            <td class="transaction-expiry">{{ $transaction->subscription_end ? $transaction->subscription_end->format('M d, Y') : 'N/A' }}</td>
-                            <td class="transaction-actions">
+                            <td class="transaction-expiry">
+                                @if($transaction->status === 'changed' || ($loop->index > 0 && $transactions[$loop->index - 1]->status === 'completed'))
+                                    ---
+                                @else
+                                    {{ $transaction->subscription_end ? $transaction->subscription_end->format('M d, Y') : 'N/A' }}
+                                @endif
+                            </td>
+                            {{-- <td class="transaction-actions">
                                 @if($transaction->status === 'completed' || $transaction->status === 'cancelled')
                                     <button class="btn-print-invoice" onclick="printInvoice({{ $transaction->id }})" title="Print Invoice">
                                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -54,11 +60,11 @@
                                 @else
                                     <span class="text-muted">-</span>
                                 @endif
-                            </td>
+                            </td> --}}
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="8" class="no-transactions-cell" id="empty-state-row">
+                            <td colspan="7" class="no-transactions-cell" id="empty-state-row">
                                 <div class="empty-state">
                                     <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <circle cx="12" cy="12" r="10" stroke="#9ca3af" stroke-width="2"/>
@@ -74,7 +80,7 @@
                     
                     <!-- Dynamic empty state for filtering -->
                     <tr id="filter-empty-state-row" style="display: none;">
-                        <td colspan="8" class="no-transactions-cell">
+                        <td colspan="7" class="no-transactions-cell">
                             <div class="empty-state">
                                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <circle cx="12" cy="12" r="10" stroke="#9ca3af" stroke-width="2"/>
