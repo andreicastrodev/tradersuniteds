@@ -548,7 +548,7 @@
                 </div>
             </div> -->
 
-            <div style="margin-top: 24px;padding: 0px 24px;">
+            <!-- <div style="margin-top: 24px;padding: 0px 24px;">
                 <h2 style="font-size: 24px;font-weight: 700;margin-bottom: 12px;">Recent Review</h2>
                 <div class="d-flex" style="gap:24px;">
                     <div style="border-radius:12px;padding:10px;border: 1px solid #E6E7E7;max-width:376px;">
@@ -587,7 +587,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </section>
 
@@ -661,8 +661,18 @@
 
                         @foreach ($company->reviews as $review)
                             @php
-                                $reviewerName = $review->is_anonymous ? 'TRU Member' : ($review->user->name ?? 'Anonymous');
-                                $country = 'Philippines'; // You can replace this dynamically if you store user country
+                                // Determine display name based on anonymity
+                                if ($review->is_anonymous) {
+                                    $reviewerName = 'TRU Member';
+                                } elseif (!empty($review->user['full_name'])) {
+                                    $reviewerName = $review->user['full_name'];
+                                } else {
+                                    $reviewerName = 'Anonymous';
+                                }
+
+                                $avatarPath = $review->user['communiTrade_avatar'] ?? 'default-avatar.png'; 
+                                $userImage = "https://communitrade.tradersunited.org/{$avatarPath}";
+                                $country = $review->user['country'] ?? '';
                                 $timeAgo = \Carbon\Carbon::parse($review->created_date)->diffForHumans();
                                 $rating = $review->rating ?? 0;
 
@@ -684,21 +694,48 @@
                             data-rating="{{ $review->rating ?? 0 }}"
                             style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:24px; display:block; text-decoration:none;">
                                 {{-- Header --}}
-                                <div class="d-flex" style="gap:24px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
-                                    <div class="review-user-images d-flex" style="width:100px; height:100px; border-radius:12px; overflow:hidden; background:#131313;">
-                                        <svg class="m-auto" width="75" height="75" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#ffffff"/>
-                                        </svg>
-                                    </div>
+                                <div class="d-flex" style="gap:12px; padding: 24px; border-bottom: 1px solid #E6E7E7;">
+                                    @php
+                                        // Random soft background colors (contrasts white)
+                                        $bgColors = ['#1681C2', '#EF8A00', '#008F4C', '#7FCF3F', '#D34343', '#5C5CE7'];
+                                        $randomBg = $bgColors[array_rand($bgColors)];
+
+                                        $firstLetter = strtoupper(substr($review->user['first_name'] ?? 'T', 0, 1));
+                                    @endphp
+
+                                    @if ($review->is_anonymous)
+                                        {{-- 🟢 Anonymous user avatar --}}
+                                        <div class="review-user-images d-flex" 
+                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:{{ $randomBg }};">
+                                            <svg class="m-auto" width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z"
+                                                    fill="#fff"/>
+                                            </svg>
+                                        </div>
+                                    @elseif(empty($review->user['communiTrade_avatar']))
+                                        {{-- 🟡 No avatar but not anonymous → show first letter --}}
+                                        <div class="review-user-images d-flex" 
+                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:{{ $randomBg }}; justify-content:center; align-items:center;">
+                                            <span style="font-size:42px; font-weight:700; color:#fff;">{{ $firstLetter }}</span>
+                                        </div>
+                                    @else
+                                        {{-- 🔵 Regular user with avatar --}}
+                                        <div class="review-user-images d-flex" 
+                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:#131313; border: 2px solid var(--subtle-light, #AFB1B6);">
+                                            <img class="w-100 m-auto" src="{{ $userImage }}" alt="{{ $reviewerName }}">
+                                        </div>
+                                    @endif
+
 
                                     <div class="review-user-details my-auto">
-                                        <h3 style="font-size:24px; font-weight:700; margin-bottom:3px;">{{ $reviewerName }}</h3>
-                                        <h4 style="font-size:14px; color:#878686; margin-bottom:6px;">{{ $country }} • 1 review</h4>
+                                        <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313">{{ $reviewerName }}</h3>
+                                        <h4 style="font-size:14px; color:#878686; margin-bottom:3px;">{{ $country }}</h4>
 
                                         {{-- ⭐ Stars --}}
                                         <div class="review-rating d-flex gap-1">
                                             @for ($i = 1; $i <= 5; $i++)
-                                                <svg width="20" viewBox="0 0 24 24" 
+                                                <svg width="16" viewBox="0 0 24 24" 
                                                     fill="{{ $i <= $rating ? $ratingColor : 'none' }}" 
                                                     stroke="{{ $ratingColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
                                                     <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
@@ -711,10 +748,10 @@
                                 {{-- Body --}}
                                 <div class="d-flex" style="padding: 24px; gap: 24px;">
                                     <div>
-                                        <h2 style="font-size:18px; font-weight:600; color:#1681C2; margin-bottom:6px;">
+                                        <h2 style="font-size:16px; font-weight:500; color:#1681C2; margin-bottom:6px;">
                                             {{ $review->review_title }}
                                         </h2>
-                                        <h3 style="margin-bottom:12px; font-size:14px; font-weight:500; color:#878686;">{{ $timeAgo }}</h3>
+                                        <h3 style="margin-bottom:12px; font-size:12px; font-weight:500; color:#878686;">{{ $timeAgo }}</h3>
                                         <p style="font-size:14px;">{{ $review->review_body }}</p>
                                     </div>
                                 </div>

@@ -20,6 +20,7 @@ use App\Models\PageContent;
 use App\Models\EducationCourse;
 
 use App\Models\rating_board_user;
+use App\Models\communitrade_members;
 use App\Models\rating_board_companies;
 use App\Models\rating_board_companies_details;
 use App\Models\rating_board_companies_support;
@@ -281,7 +282,36 @@ class publicPageController extends Controller
             : 0;
 
 
-        $reviews = rating_board_companies_reviews::where('company_id', $company->id)->where('delete_flg', 0)->get();
+        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+            ->where('delete_flg', 0)
+            ->get()
+            ->map(function ($review) {
+                // 🔹 Get the base user (from users table)
+                $user = User::find($review->created_user);
+
+                // 🔹 Get extra info from userInformation (if exists)
+                $userInfo =  userInformation::where('user_id', $user->id)->first();
+
+                if ($user) {
+                    // 🔹 Match user with communitrade member record
+                    $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+
+                    $review->user = [
+                        'id' => numhash($user->id),
+                        'user_id' => $user->CommuniTrade_ID,
+                        'first_name' => $userInfo->first_name ?? '',
+                        'last_name' => $userInfo->last_name ?? '',
+                        'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                        'country' => $userInfo->country ?? null,
+                        'verification_status' => $userInfo->verification_status ?? null,
+                        'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+                    ];
+                } else {
+                    $review->user = null;
+                }
+
+                return $review;
+            });
 
         $company->cor_score = round($overallValueOutOf10, 2);
         $company->id = numhash($company->id);
@@ -1245,3 +1275,7 @@ class publicPageController extends Controller
     
 
 }
+
+
+
+
