@@ -1,12 +1,11 @@
 @extends('header.subpage')
 @section('additional-head-content')
-    @include('pages.components.pages.rating_companies_css')
+    @include('pages.components.pages.rating_css')
 
 @endsection
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <script src="https://cdn.jsdelivr.net/npm/fuse.js@6.6.2"></script>
-
+    <div class="darker-background"></div>
     <div class="main">
         <section id="rating-landing-section" class="rating-landing-section">
             <div class="rating-landing-section-container row mx-auto">
@@ -19,105 +18,69 @@
                             <div class="rating-landing-section-first-content-description my-3 text-center">
                                 Authentic ratings. Verified reviews. Better choices.
                             </div>
-                            <div class="d-flex rating-landing-section-search-div mx-auto">
-                                <img class="my-auto" fetchpriority="high" src="/assets/images/circum_search.webp"
-                                    alt="An icon of a magnifying glass represents search engine" width="20" height="20">
-                                <input type="text" class="rating-landing-section-search-input my-auto" id="search-company"
-                                    placeholder="Search a Company..">
-                                <div class="my-auto ms-auto">
-                                    <button id="search-button" class="rating-landing-section-search-btn">Search</button>
+                            <div class="dropdown w-100 rating-landing-section-search-div mx-auto">
+                                <div class="d-flex align-items-center position-relative"
+                                    style="height:56px; width:100%; padding-left:18px; padding-right:6px; border-radius:28px;z-index: 999;">
+                                    <img class="my-auto" fetchpriority="high" src="/assets/images/circum_search.webp"
+                                        alt="An icon of a magnifying glass represents search engine" width="20" height="20">
+
+                                    <input type="text"
+                                        class="form-control border-0 shadow-none flex-grow-1 rating-landing-section-search-input"
+                                        id="search-company-value" placeholder="Search a Company.." aria-expanded="false"
+                                        autocomplete="off">
+
+                                    <div class="my-auto ms-auto">
+                                        <button id="search-button" class="btn btn-primary rating-landing-section-search-btn"
+                                            onclick="searchRedirect()">Search</button>
+                                    </div>
                                 </div>
+                                <ul class="dropdown-menu w-100 rating-landing-section-search-div-dropdown"
+                                    id="search-results">
+                                    <div style="border-top: 1px solid #E6E7E7;">
+                                        <div class="dropdown-related-search"></div>
+                                        <h5
+                                            style="padding: 12px 24px 12px 24px;font-size: 16px;color: rgb(10, 10, 10);opacity: 0.5;">
+                                            Trending Search</h5>
+                                        <div id="trendingList"></div>
+                                        <li class="rating-landing-section-search-btn-div">
+                                            <button id="show-all-search-result"
+                                                class="btn btn-primary rating-landing-section-search-btn w-100 rating-landing-section-all-search-btn"
+                                                onclick="searchRedirect()">Show all results</button>
+                                        </li>
+                                        <li class="rating-landing-section-search-btn-div">
+                                            <button id="add-company-button"
+                                                class="btn btn-primary rating-landing-section-add-btn-company w-100 rating-landing-section-all-search-btn"
+                                                onclick="AddaCompany()" style="display: none;">Add a Company</button>
+                                        </li>
+                                    </div>
+                                </ul>
                             </div>
                             <div class="rating-landing-section-first-content-sub-description my-3 text-center">
-                               <div> Have an experience to share? </div> <div> <a href="">Write a review now</a> </div>
+                                Have an experience to share? <a href="">Write a review now</a>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-    </div>
 
-    <section class="rating-second-section" id="listofcompany">
-        <div class="rating-second-section-container-wrap" >
-        <div class="rating-second-section-containers row mx-auto">
-            <!-- <div class="d-flex gap-2 ">
-                <div class=" d-flex  re">
-                    <div class="d-flex">
-                        <select class="form-select rating-search-category my-auto" aria-label="Default select example">
-                            <option selected>Claimed</option>
-                            <option value="1">Unclaim</option>
-                        </select>
-                    </div>
+        <section class="rating-second-section" id="listofcompany">
+            <div class="rating-second-section-container row mx-auto">
+                <div class="d-flex gap-3">
+                    <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100">
 
-                    <div class="d-flex">
-                        <select class="form-select rating-search-category my-auto" aria-label="Default select example">
-                            <option selected>Country Registered</option>
-                            <option value="1">One</option>
-                            <option value="2">Two</option>
-                            <option value="3">Three</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="d-flex ">
-                    <button class="rating-search-category-btn">Apply Filter</button>
-                </div> -->
-
-                <!-- Filter Button -->
-
-
-<!-- Modal -->
-<div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
-  <div class="modal-dialog">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 id="filterModalLabel" class="modal-title">Filters</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      <div class="modal-body">
-        <div class="d-flex flex-column gap-3">
-          <select class="form-select rating-search-category">
-            <option selected>Claimed</option>
-            <option value="1">Unclaim</option>
-          </select>
-          <select class="form-select rating-search-category">
-            <option selected>Regulatory Body</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
-          <select class="form-select rating-search-category">
-            <option selected>Country Registered</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
-          <select class="form-select rating-search-category">
-            <option selected>Asset Classes Available</option>
-            <option value="1">One</option>
-            <option value="2">Two</option>
-          </select>
-        </div>
-      </div>
-      <div class="modal-footer">
-        <button class="rating-search-category-btn">Apply Filter</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-            </div>
-
-            <div class="d-flex gap-3">
-                <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100" style="padding-left:15px; padding-right:15px;">
-                    
-                    <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal" data-bs-target="#filterModal">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-sliders" viewBox="0 0 16 16">
-                            <path fill-rule="evenodd" d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z"/>
+                        <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal"
+                            data-bs-target="#filterModal">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
+                                class="bi bi-sliders" viewBox="0 0 16 16">
+                                <path fill-rule="evenodd"
+                                    d="M11.5 2a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M9.05 3a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0V3zM4.5 7a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3M2.05 8a2.5 2.5 0 0 1 4.9 0H16v1H6.95a2.5 2.5 0 0 1-4.9 0H0V8zm9.45 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m-2.45 1a2.5 2.5 0 0 1 4.9 0H16v1h-2.05a2.5 2.5 0 0 1-4.9 0H0v-1z" />
                             </svg>
                             <div class="d-flex justify-content-center">Filter</div>
                         </button>
 
-                    <div class="ms-auto row  fl33">
-                        <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
+                        <div class="ms-auto row  fl33">
+                            <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                             </div>
@@ -129,239 +92,52 @@
                                     <option>Members Rating</option>
                                 </select>
                             </div>
-                            <!-- </div> -->
-                    </div>
-                </div>
-            </div>
 
-            <div class="rating-second-section-first-div row">
-                <div class="rating-second-section-third-content-search col-12 my-2 row">
-                    <div class="rating-second-section-third-content-search-item row col-12 my-3"
-                        style="width: 25%; margin: 3px;">
-                        <div class="col-6 rating-second-section-third-content-search-item-header d-flex">
-                            <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex"
-                                style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;width: 150px;height:150px;">
-                                <svg width="150" class="w-100 my-auto" fill="#000000" viewBox="-12 -12 48.00 48.00"
-                                    xmlns="http://www.w3.org/2000/svg">
-                                    <path
-                                        d="M22,7H13V2a1,1,0,0,0-1-1H2A1,1,0,0,0,1,2V22a1,1,0,0,0,1,1H22a1,1,0,0,0,1-1V8A1,1,0,0,0,22,7ZM11,13H3V11h8Zm0-5V9H3V7h8ZM3,15h8v2H3ZM11,3V5H3V3ZM3,19h8v2H3Zm18,2H13V9h8Zm-5-5H14V14h2Zm0,4H14V18h2Zm4-4H18V14h2Zm-4-4H14V10h2Zm4,0H18V10h2Zm0,8H18V18h2Z">
-                                    </path>
-                                </svg>
-                            </div>
-                            <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                <div class="rating-second-section-third-content-search-item-Name">Ava</div>
-                                <div class="rating-second-section-third-content-item-Rating">TRU Rating:
-                                    <span style="color: #06E173;">9.92</span>
-                                </div>
-                                <div class="rating-second-section-third-content-item-member-rating">Members Rating:
-                                    <span
-                                        style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.90</span>
-                                </div>
-                                <div class="rating-second-section-third-content-item-organization-Rating">Organization
-                                    Rating:
-                                    <span
-                                        style="font-size:16.5px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">9.82</span>
-                                </div>
-                                <a href="/rating/${company.company_directory}/review"
-                                    class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                <a href="/rating/${company.company_directory}"
-                                    class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                            </div>
-                        </div>
-                        <div class="col-6 rating-second-section-third-content-search-item-description">
-                            <ul class="nav nav-pills mb-3 d-flex flex-nowrap" id="pills-tab-${company.id}" role="tablist">
-                                <li class="nav-item" role="presentation">
-                                    <button class="nav-link active" id="pills-overview-tab-${company.id}"
-                                        data-bs-toggle="pill" data-bs-target="#pills-overview-${company.id}" type="button"
-                                        role="tab" aria-controls="pills-overview-${company.id}"
-                                        aria-selected="true">Overview</button>
-                                </li>
-                                <li class="nav-item" role="presentation">
-                                    <!-- <button class="nav-link" id="pills-legal-compliance-tab-${company.id}" data-bs-toggle="pill" data-bs-target="#pills-legal-compliance-${company.id}" type="button" role="tab" aria-controls="pills-legal-compliance-${company.id}" aria-selected="false">Legal & Compliance</button> -->
-                                </li>
-                            </ul>
-                            <div class="tab-content" id="pills-tabContent-${company.id}">
-                                <div class="tab-pane fade show active" id="pills-overview-${company.id}" role="tabpanel"
-                                    aria-labelledby="pills-overview-tab-${company.id}" tabindex="0">
-                                    <div class="overview-content">
-                                        ${company.company_overview || 'No overview provided.'}
-                                    </div>
-                                </div>
-                                <div class="tab-pane fade" id="pills-legal-compliance-${company.id}" role="tabpanel"
-                                    aria-labelledby="pills-legal-compliance-tab-${company.id}" tabindex="0">
-                                    <div class="overview-content">
-                                        ...
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- <nav class="mx-auto mt-3 d-fex " aria-label="..." id="paginationWrapperContainer"
-                        style="flex-direction: column;">
-                        <div id="companyRange" class=" my-auto text-muted small"></div>
-                        <nav class="mx-auto d-flex" id="paginationWrapper"></nav>
-                    </nav> -->
-        </div>
-        </div>
-    </section>
-
-    <section class="rating-second-section d-none" id="companySection">
-        <div class="rating-second-section-container row mx-auto">
-            <div class="rating-second-section-first-div row">
-                <div class="rating-second-section-content-title" id="search-company-result-text">Search Result:
-                    <span>“Ava”</span>
-                </div>
-
-            </div>
-
-            <div class="rating-second-section-second-div">
-                <div class="rating-second-section-second-div-content row">
-                    <div class="rating-second-section-content-title" id="company">Similar Companies</div>
-                    <div class="rating-second-section-second-div-content-company-list col-8" id="companyList">
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div"
-                                style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75">
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div"
-                                style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75">
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="rating-second-section-second-div-content-company d-flex mb-3">
-                            <div class="rating-second-section-second-div-content-company-img-div"
-                                style="background: #EFEFF0;">
-                                <img class="placeholder" height="75" width="75">
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-details my-auto ms-3 w-100">
-                                <p class="card-text placeholder-glow w-100">
-                                    <span class="placeholder col-12"></span>
-                                    <span class="placeholder col-9"></span>
-                                    <span class="placeholder col-6"></span>
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="col-4">
-                        <div class="rating-second-section-second-div-content-company-filter-section">
-                            <div class="d-flex mb-2">
-                                <div class="ms-auto row g-3 align-items-center">
-                                    <div class="col-auto">
-                                        <label for="rating-search-sort" class="col-form-label">Sort By:</label>
-                                    </div>
-                                    <div class="col-auto">
-                                        <select id="rating-search-sort" class="form-select rating-search-sort"
-                                            aria-label="Default select example">
-                                            <option selected>Rating</option>
-                                            <option value="1">A-Z</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rating-second-section-second-div-content-company-filter-div d-flex">
-                                <div class="rating-second-section-second-div-content-company-filter-title">
-                                    Filter:
-                                </div>
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>TRU Rating</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>Country Registered</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-
-                                <div class="d-flex">
-                                    <select class="form-select rating-search-category" aria-label="Default select example">
-                                        <option selected>Regulatory Body</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-
-                                <div class="d-flex">
-                                    <select class="form-select  rating-search-category" aria-label="Default select example">
-                                        <option selected>Assest Classess Available</option>
-                                        <option value="1">One</option>
-                                        <option value="2">Two</option>
-                                        <option value="3">Three</option>
-                                    </select>
-                                </div>
-                                <div class="d-flex ms-auto">
-                                    <button class="rating-search-category-btn">Apply Filter</button>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
 
-                <nav class="mx-auto mt-3 d-flex" aria-label="..." id="paginationWrapperContainer">
-                    <div id="companyRange" class=" my-auto text-muted small"></div>
-                    <nav class="m-auto" id="paginationWrapper"></nav>
-                </nav>
+                <div class="rating-second-section-first-div row">
+                    <div class="rating-second-section-third-content-search col-12 my-2 row"></div>
+                </div>
             </div>
-        </div>
-
-    </section>
-
-    <section id="rating-third-section" class="rating-third-section">
+        </section>
 
 
-        <div class="rating-third-section-container row mx-auto">
-            <div class="rating-third-section-first-div row">
-                <div class="rating-third-section-first-content d-flex col-12">
-                    <div class="my-auto w-100 d-flex flex-column ">
-                        <div class="d-flex align-items-center flex-column">
+
+        <section class="d-flex mt-5" style="justify-content:center; align-items: center;">
+            <div class="rating-second-company-section-container d-flex" style="flex-direction:column;">
+                <div class=" mb-2"
+                    style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
+                    People also looked at
+                </div>
+                <div class="company-container d-flex flex-wrap "></div>
+            </div>
+        </section>
+        <section id="rating-third-section" class="rating-third-section">
+            <div class="rating-third-section-container row mx-auto">
+                <div class="rating-third-section-first-div row">
+                    <div class="rating-third-section-first-content d-flex col-12">
+                        <div class="my-auto w-100">
                             <h1 class="rating-third-section-first-content-title text-center">
                                 Can't find the company you're looking for?
                             </h1>
                             <div class="rating-third-section-first-content-description text-center">
                                 Add it to TRU Rating Board and write its first review!
                             </div>
-                        </div>
-                        <div class="d-flex">
-                            <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a
-                                Company</a>
+                            <div class="d-flex">
+                                <a class="mx-auto rating-third-section-first-content-btn" onclick="AddaCompany()">Add a
+                                    Company</a>
+                            </div>
                         </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
 
-    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+    </div>
+    <div class="modal fade" id="AddCompany_modal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="11"
         aria-labelledby="staticBackdropLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content">
@@ -372,15 +148,12 @@
                 <div class="modal-body">
                     <div class="mb-3">
                         <div class="input-form m-3">
-                            <!-- <label for="company_website" class="modal-Input-title mb-2">Can't find a company?
-                                        It might not be listed on Rating Board yet. Add it and be the first to write a review.</label> -->
+                            <div for="company_website" class="modal-Input-title mb-2">Can't find a company? It might not be
+                                listed on Rating Board yet. Add it and be the first to write a review.</div>
                             <input type="text" class="modal-Input" id="company_website" name="company_website"
                                 placeholder="Enter website URL">
-                            <div class="invalid-feedback" id="company_website_error">
-                                Enter a valid URL
-                            </div>
+                            <div class="invalid-feedback" id="company_website_error">Enter a valid URL</div>
                         </div>
-
                         <div class="input-form mt-3 d-flex">
                             <div class="mx-auto rating-third-section-first-content-btn-modal" onclick="submit_company()">
                                 Sumbit</div>
@@ -390,253 +163,57 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 id="filterModalLabel" class="modal-title">Filters</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="d-flex flex-column gap-4">
+                        <div>
+                            <label class="form-label fw-semibold small">Claimed</label>
+                            <select class="form-select" id="claimedFilter">
+                                <option selected value="">-- Claimed --</option>
+                                <option value="true">Claimed</option>
+                                <option value="false">Unclaimed</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="form-label fw-semibold small">Regulatory Body</label>
+                            <select class="form-select" id="regulatoryBodyFilter"></select>
+                            <div id="regulatoryChips" class="mt-2 d-flex flex-wrap gap-2"></div>
+                        </div>
+                        <div>
+                            <label class="form-label fw-semibold small">Country Registered</label>
+                            <select class="form-select" id="countryFilter"></select>
+                            <div id="countryChips" class="mt-2 d-flex flex-wrap gap-2"></div>
+                        </div>
 
-
-    <script>
-
-        document.addEventListener('DOMContentLoaded', function () {
-
-            const ITEMS_PER_PAGE = 10;
-            let currentPage = 1;
-            let companies = [];
-
-            const companyDiv = document.querySelector('.rating-second-section-first-div');
-            const pagination = document.getElementById('paginationWrapper');
-            const rangeDisplay = document.getElementById('companyRange');
-
-            function renderCompanies(data, page = 1) {
-                companyDiv.innerHTML = '';
-                const start = (page - 1) * ITEMS_PER_PAGE;
-                const end = start + ITEMS_PER_PAGE;
-                const paginated = data.slice(start, end);
-
-                paginated.forEach(company => {
-                    const companyHTML = `
-                            <div class="rating-companies-main-wrap">
-                                <div class=" shadow p-3 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
-                                    <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">
-                                        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" style="border-radius: 8px;border: 2px solid var(--subtle-light, #AFB1B6);padding:12px;">
-                                            ${company.company_img ? `<img src="${company.company_img}" class="my-auto" alt="${company.company_name} logo">` : `
-                                            <img src="https://consumersiteimages.trustpilot.net/business-units/60d34823b6c75b0001a37a44-198x149-1x.jpg">
-                                            
-                                            `}
-                                        </div>
-                                        <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                            <div class="rating-second-section-third-content-search-item-Name">${company.company_name}</div>
-                                            <div class="rating-second-section-third-content-item-Rating d-fex">TRU Rating: 
-                                                <span style="color: #06E173;">${company.company_tru_rating || '9.2'}</span>
-                                            </div>
-                                            <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
-                                                <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                                    <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_mcr_rating || '9.2'}</span>
-                                                </div>
-                                                <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
-                                                    <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${company.company_cor_rating || '9.2'}</span>
-                                                </div>
-                                            </div>
-                                    <div class="m-rating-companies-wrap-container-buttons-bottom">
-                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center " style="justify-content:center;" >
-                                            <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                            <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                         </div>
-                                    </div>
-                                        </div>
-
-                                    </div>
-                                    <div class="m-rating-companies-wrap-container-buttons">
-                                      <div class="m-rating-companies-wrap d-flex gap-1 align-items-center " style="justify-content:center;" >
-                                            <a href="/rating/${company.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>
-                                            <a href="/rating/${company.company_directory}" class="rating-second-section-third-content-item-read-review-btn">Read Review</a>
-                                         </div>
-                                    </div>
-
-                                </div>
-                                </div>`;
-                    companyDiv.insertAdjacentHTML('beforeend', companyHTML);
-                });
-            }
-
-            function renderPagination(data) {
-                const totalItems = data.length;
-                const totalPages = Math.ceil(totalItems / ITEMS_PER_PAGE);
-                pagination.innerHTML = '';
-
-                const start = (currentPage - 1) * ITEMS_PER_PAGE + 1;
-                const end = Math.min(currentPage * ITEMS_PER_PAGE, totalItems);
-                rangeDisplay.textContent = `Companies (${start} - ${end})`;
-
-                let ul = document.createElement('ul');
-                ul.className = 'pagination';
-
-                const prev = document.createElement('li');
-                prev.className = `page-item ${currentPage === 1 ? 'disabled' : ''}`;
-                prev.innerHTML = `<a class="page-link">Previous</a>`;
-                prev.onclick = () => {
-                    if (currentPage > 1) {
-                        currentPage--;
-                        renderCompanies(data, currentPage);
-                        renderPagination(data);
-                        scrollToCompanySection();
-                    }
-                };
-                ul.appendChild(prev);
-
-                for (let i = 1; i <= totalPages; i++) {
-                    const li = document.createElement('li');
-                    li.className = `page-item ${i === currentPage ? 'active' : ''}`;
-                    li.innerHTML = `<a class="page-link">${i}</a>`;
-                    li.onclick = () => {
-                        currentPage = i;
-                        renderCompanies(data, currentPage);
-                        renderPagination(data);
-                        scrollToCompanySection();
-                    };
-                    ul.appendChild(li);
-                }
-
-                const next = document.createElement('li');
-                next.className = `page-item ${currentPage === totalPages ? 'disabled' : ''}`;
-                next.innerHTML = `<a class="page-link">Next</a>`;
-                next.onclick = () => {
-                    if (currentPage < totalPages) {
-                        currentPage++;
-                        renderCompanies(data, currentPage);
-                        renderPagination(data);
-                        scrollToCompanySection();
-                    }
-                };
-                ul.appendChild(next);
-
-                pagination.appendChild(ul);
-            }
-
-            const searchInput = document.getElementById('search-company');
-            const searchButton = document.getElementById('search-button');
-
-            function performSearch() {
-                const query = searchInput.value.trim();
-                if (query !== '') {
-                    const encodedQuery = encodeURIComponent(query);
-                    window.location.href = `/rating/search/?query=${encodedQuery}`;
-                } else {
-                    window.location.href = `/rating`;
-                }
-            }
-
-            searchInput.addEventListener('keydown', function (event) {
-                if (event.key === 'Enter') {
-                    event.preventDefault(); // prevents form submission if inside a form
-                    performSearch();
-                }
-            });
-
-            searchButton.addEventListener('click', function () {
-                performSearch();
-            });
-
-            fetch('/get-all-company')
-                .then(res => res.json())
-                .then(data => {
-                    companies = data.data;
-
-                    // Sort by highest TRU rating (descending)
-                    companies.sort((a, b) => {
-                        const ratingA = parseFloat(a.company_tru_rating) || 0;
-                        const ratingB = parseFloat(b.company_tru_rating) || 0;
-                        return ratingB - ratingA;
-                    });
-
-                    renderCompanies(companies, currentPage);
-                    renderPagination(companies);
-                })
-                .catch(err => {
-                    console.error('Error fetching companies:', err);
-                });
-
-        });
+                    </div>
+                </div>
+                <div class="modal-footer d-flex flex-column align-items-start">
+                    <div id="filterSummary" class="mb-2 text-muted small">No filters selected</div>
+                    <div class="w-100 d-flex justify-content-between">
+                        <button class="btn btn-sm btn-outline-secondary" id="clearAllBtn" type="button">Clear All</button>
+                        <button class="btn btn-primary btn-sm" id="applyFilterBtn" type="button">Apply Filter</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
 
 
-        function getRatingColor(rating) {
-            rating = parseFloat(rating);
-            if (isNaN(rating)) return '#ccc'; // default grey if 9.2
+    <style scoped>
 
-            if (rating >= 7 && rating <= 9) return '#06E173';
-            if (rating >= 5 && rating <= 6) return '#97E909';
-            if (rating >= 3 && rating <= 4) return '#FFC400';
-            if (rating >= 1 && rating <= 2) return '#ff3722';
-
-            return '#ccc'; // default for any out-of-range value
-        }
-
-        function scrollToCompanySection() {
-            lenis.scrollTo('#listofcompany', {
-                offset: -100,
-                immediate: true // ✅ disables animation
-            });
-        }
-
-        function AddaCompany() {
-            const AddCompanyModal = new bootstrap.Modal(document.getElementById('AddCompany_modal'));
-            AddCompanyModal.show();
-        }
-
-
-        function submit_company() {
-            const input = document.getElementById('company_website');
-            const errorDiv = document.getElementById('company_website_error');
-            const url = input.value.trim();
-
-            const urlRegex = /^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/.*)?$/;
-
-            if (!urlRegex.test(url)) {
-                input.classList.add('is-invalid');
-                errorDiv.textContent = 'Please enter a valid URL (e.g. https://example.com)';
-                return;
-            }
-
-            input.classList.remove('is-invalid');
-            const normalizedUrl = url.startsWith('http') ? url : `https://${url}`;
-
-            const formData = new FormData();
-            formData.append('company_website', normalizedUrl);
-
-            fetch('/submit-company', {
-                method: 'POST',
-                body: formData,
-                headers: {
-                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
-                    'Accept': 'application/json'
-                }
-            })
-                .then(response => {
-                    if (!response.ok) return response.json().then(err => Promise.reject(err));
-                    return response.json();
-                })
-                .then(data => {
-                    const companyDirectory = data?.data?.company_directory;
-                    if (companyDirectory) {
-                        window.location.href = `/rating/${companyDirectory}`;
-                    } else {
-                        alert(data.message || 'Company added, but no redirect info.');
-                    }
-                })
-                .catch(error => {
-                    if (error?.errors) {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = error.errors.company_website?.[0] || 'Validation failed.';
-                    } else if (error?.message?.includes('already listed')) {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = 'This company is already listed.';
-                    } else {
-                        input.classList.add('is-invalid');
-                        errorDiv.textContent = 'An unexpected error occurred.';
-                    }
-                });
-        }
-
-        function toggleFAQ() { var hiddenElements = document.querySelectorAll('.faq-hidden'); var showMoreButton = document.querySelector('.fifth-section-show-more'); hiddenElements.forEach(function (element) { if (element.style.display === 'none' || element.style.display === '') { element.style.display = 'block'; showMoreButton.textContent = 'Show less' } else { element.style.display = 'none'; showMoreButton.textContent = 'Show more' } }) }
-    </script>
-
+    </style>
+    @include('components.rating-board.script.rating_color')
+    @include('components.rating-board.script.search')
+    @include('components.rating-board.script.fetch_companies_for_more_result')
+    @include('components.rating-board.script.fetch_companies_top_rank')
+    @include('components.rating-board.script.add_company')
+    @include('components.rating-board.script.filtler_companies')
 
 @endsection

@@ -1,5 +1,3 @@
-
-
 <script defer>
     document.addEventListener('DOMContentLoaded', async function () {
         const companyDiv = document.querySelector('.rating-second-section-first-div');
@@ -61,7 +59,7 @@
                                             .replace(/\/$/, '') || ''}
                                     </div>
                                     <div class="d-flex gap-2">
-                                        <a href="/rating/${details.company_directory || company.company_directory}"
+                                        <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
                                             style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Leave&nbsp;Review</a>
                                         <a href="/rating-board/companies/${details.company_directory || company.company_directory}"
                                             style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #E7AA2D;color: #FFF;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">Read&nbsp;Review</a>
@@ -104,19 +102,33 @@
 
                             <h3 style="font-size: 18px;font-weight: 600;">Overview</h3>
 
-                            <div class="overview-content" id="overviewText-${company.id}" 
-                                style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
-                                ${overviewText}
-                            </div>
-                            <button class="toggleOverviewBtn" data-target="overviewText-${company.id}"
-                                style="font-size:14px;border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
-                                Show more
-                            </button>
+                        <div class="overview-content" id="overviewText-${company.id}" 
+                            style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
+                            ${overviewText}
                         </div>
+
+                        <div class="wrap-review-btn2">
+                        <div class="d-flex gap-2 m-btn-wrap ">
+                                    <a href="/rating-board/companies/${details.company_directory || company.company_directory}/review"
+                                      class="leave-btn-review"
+                                        style="">Leave&nbsp;Review</a>
+                                    <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
+                                    class="read-btn-review"
+                                        style="">Read&nbsp;Review</a>
+                                </div>
+                                </div>
+                        <button class=" wrap-review-btn toggleOverviewBtn" data-target="overviewText-${company.id}"
+                            style="font-size:14px;border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
+                            Show more
+                        </button>
                     </div>
-                `;
+                </div>
+            `;
+
                 companyDiv.insertAdjacentHTML('beforeend', companyHTML);
             });
+
+            // Toggle behavior
             document.querySelectorAll('.toggleOverviewBtn').forEach(btn => {
                 btn.addEventListener('click', function () {
                     const target = document.getElementById(this.dataset.target);
@@ -132,6 +144,7 @@
                 });
             });
         }
+
         try {
             const response = await fetch('/get-all-company');
             const data = await response.json();
@@ -149,7 +162,7 @@
     <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
     <div class="d-flex gap-2 my-auto">
         <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
-            <img src="${details.image ? `http://192.168.202.70:4000${details.image}` : '/placeholder.png'}" 
+            <img src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}" 
                 class="w-100 my-auto" alt="${company.company_name} logo">
         </div>                          
         <div class="rating-second-section-third-content-search-item-header-details my-auto">
