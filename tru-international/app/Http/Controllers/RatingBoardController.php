@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 
 use App\Models\rating_board_user;
 use App\Models\rating_board_companies;
@@ -18,6 +19,7 @@ use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\rating_board_company_rankings;
+use App\Models\rating_board_companies_reviews;
 
 
 class RatingBoardController extends Controller
@@ -503,6 +505,49 @@ class RatingBoardController extends Controller
             'per_page' => $paginatedRankings->perPage(),
         ]);
     }
+     public function submitReview(Request $request)
+    {
+        if (!Auth::check()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'User needs to log in before submitting a review.',
+            ], 401);
+        }
 
+        $user = Auth::user();
+
+        $company_id = numhash($request->company_id);
+        $rating = $request->rating;
+        $reviewText = $request->reviewText;
+        $reviewTitle = $request->reviewTitle;
+        $isOngoing = $request->isOngoing;
+        $experience_start = $request->experience_start;
+        $experience_end = $request->experience_end;
+        $fileDispute = $request->fileDispute;
+        $isAnonymous = $request->isAnonymous;
+
+        $review = rating_board_companies_reviews::create([
+            'company_id'       => $company_id,
+            'user_id'          => $user->id,
+            'review_title'     => $reviewTitle,
+            'review_body'      => $reviewText,
+            'is_ongoing'       => $isOngoing,
+            'experience_start' => $experience_start,
+            'experience_end'   => $experience_end ?? null,
+            'file_dispute'     => $fileDispute,
+            'is_anonymous'     => $isAnonymous,
+            'rating'           => $rating,
+            'created_date'     => Carbon::now('UTC'),
+            'created_user'     => $user->id,
+            'updated_date'     => Carbon::now('UTC'),
+            'updated_user'     => $user->id,
+            'delete_flg'       => 0,
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => '✅ Review successfully submitted.'
+        ], 200);
+    }
 
 }
