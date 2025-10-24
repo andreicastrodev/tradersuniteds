@@ -46,7 +46,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
       const li = document.createElement('li');
       li.innerHTML = `
-        <a href="${company.company_website || '#'}" 
+        <a href="/rating-board/companies/${company.company_directory || '#'}" 
            class="dropdown-item d-flex gap-3"
            style="padding:6px 24px;font-size:16px;color:#414141;">
            

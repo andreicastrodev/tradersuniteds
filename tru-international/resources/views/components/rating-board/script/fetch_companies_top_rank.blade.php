@@ -93,7 +93,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             </div>
             <div class="cbx-company-footer">
               <div class="cbx-company-name">
-                <a href="${company.company_website || '#'}" target="_blank">
+                <a href="/rating-board/companies/${company.company_directory || '#'}" target="_blank">
                   ${details.name || company.company_name}
                 </a>
               </div>
@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
       const li = document.createElement('li');
       li.innerHTML = `
-        <a href="${company.company_website || '#'}" class="dropdown-item d-flex gap-3"
+        <a href="/rating-board/companies/${company.company_directory || '#'}" class="dropdown-item d-flex gap-3"
            style="padding:6px 24px;font-size:16px;color:#414141;">
           <img style="border-radius:8px" width="50" height="50"
                src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}"
