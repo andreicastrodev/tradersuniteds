@@ -17,6 +17,7 @@
         "laravel/ui": "^3.4",
         "league/flysystem-aws-s3-v3": "^1.0",
         "paquettg/php-html-parser": "^2.2",
+        "stripe/stripe-php": "^18.0",
         "twbs/bootstrap": "5.2.3"
     },
     "require-dev": {

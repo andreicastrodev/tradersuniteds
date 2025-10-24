@@ -158,7 +158,23 @@
     <a class="d-flex px-3 py-1" style="text-decoration: none; border-radius: 999px; background: {{ $color }}; border: {{ $border }};">
         <div class="my-auto gamification-button-text">{{ $text }}</div>
     </a>
+    @if(in_array($membershipType, [2, 3, 4]))
+        <button id="manageSubscriptionBtn" class="btn btn-outline-primary ms-3" style="font-family: 'Schibsted Grotesk', sans-serif; font-optical-sizing: auto;">
+            Manage Subscription
+        </button>
+    @endif
 </div>
+@if(in_array($membershipType, [2, 3, 4]) && $user->membership_end)
+<div class="user-info-title">Subscription Expires</div>
+<div class="d-flex mb-3">
+    <div class="user-info-description">
+        {{ \Carbon\Carbon::parse($user->membership_end)->format('F j, Y') }}
+        @if(!\Carbon\Carbon::parse($user->membership_end)->isFuture())
+            <span class="text-danger">(Expired)</span>
+        @endif
+    </div>
+</div>
+@endif
 <div class="user-info-title">Gamification</div>
 <div class="d-flex mb-2">
     <a href="https://communitrade.tradersunited.org/leaderboard/" class="d-flex gamification-button px-3 py-1" style="text-decoration: none;">
@@ -459,5 +475,48 @@
     document.getElementById('UpdateProfile').addEventListener('click', function() {
         var myModal_232 = new bootstrap.Modal(document.getElementById('staticBackdrop-232'));
         myModal_232.show();
+    });
+</script>
+<script>
+    // Manage Subscription Button
+    document.addEventListener('DOMContentLoaded', function() {
+        const manageSubscriptionBtn = document.getElementById('manageSubscriptionBtn');
+        
+        if (manageSubscriptionBtn) {
+            manageSubscriptionBtn.addEventListener('click', function() {
+                const button = this;
+                const originalText = button.textContent;
+                
+                // Show loading state
+                button.textContent = 'Opening...';
+                button.disabled = true;
+                
+                // Create customer portal session
+                fetch('/stripe/customer-portal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content')
+                    }
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        // Redirect to Stripe Customer Portal
+                        window.location.href = data.url;
+                    } else {
+                        alert('Failed to open subscription management: ' + (data.error || 'Unknown error'));
+                        button.textContent = originalText;
+                        button.disabled = false;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error opening customer portal:', error);
+                    alert('Failed to open subscription management. Please try again.');
+                    button.textContent = originalText;
+                    button.disabled = false;
+                });
+            });
+        }
     });
 </script>

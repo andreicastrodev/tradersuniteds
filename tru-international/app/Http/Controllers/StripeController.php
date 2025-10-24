@@ -1,0 +1,1169 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Stripe\Stripe;
+use Stripe\Checkout\Session;
+use Stripe\Exception\ApiErrorException;
+use Stripe\Invoice;
+use Stripe\InvoiceItem;
+use App\Models\User;
+use App\Models\Transaction;
+
+class StripeController extends Controller
+{
+    public function __construct()
+    {
+        // Set API key in methods instead of constructor to avoid autoload issues
+    }
+
+    /**
+     * Create Stripe checkout session
+     */
+    public function createCheckoutSession(Request $request)
+    {
+        try {
+            // Set API key
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $request->validate([
+                'plan' => 'required|string|in:standard,prime,pro',
+                'duration' => 'required|string|in:annual,two_year',
+                'price' => 'required|numeric|min:0'
+            ]);
+
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json(['error' => 'User not authenticated'], 401);
+            }
+
+            // Define plan details
+            $planDetails = $this->getPlanDetails($request->plan, $request->duration);
+            
+            // Get the correct price ID for this plan and duration
+            try {
+                $priceId = $this->getPriceId($request->plan, $request->duration);
+                Log::info('Price ID found', ['plan' => $request->plan, 'duration' => $request->duration, 'price_id' => $priceId]);
+            } catch (\Exception $e) {
+                Log::error('Price ID lookup failed', ['plan' => $request->plan, 'duration' => $request->duration, 'error' => $e->getMessage()]);
+                return response()->json(['error' => 'Invalid plan or duration selected'], 400);
+            }
+            
+            // Prepare session parameters
+            $sessionParams = [
+                'payment_method_types' => ['card'],
+                'line_items' => [[
+                    'price' => $priceId, // Use the actual Stripe price ID
+                    'quantity' => 1,
+                ]],
+                'mode' => 'subscription',
+                'success_url' => route('payment.success') . '?session_id={CHECKOUT_SESSION_ID}',
+                'cancel_url' => route('payment.cancel'),
+                'billing_address_collection' => 'required', // Collect billing address
+                'allow_promotion_codes' => true, // Allow discount codes
+                'metadata' => [
+                    'user_id' => $user->id,
+                    'plan' => $request->plan,
+                    'duration' => $request->duration,
+                ],
+            ];
+
+            // Use existing customer ID if available, otherwise use email
+            if ($user->stripe_customer_id) {
+                $sessionParams['customer'] = $user->stripe_customer_id;
+            } else {
+                $sessionParams['customer_email'] = $user->email;
+            }
+
+            Log::info('Creating Stripe checkout session', ['session_params' => $sessionParams]);
+            
+            try {
+                $checkout_session = Session::create($sessionParams);
+                Log::info('Stripe checkout session created successfully', ['session_id' => $checkout_session->id]);
+            } catch (\Stripe\Exception\InvalidRequestException $e) {
+                Log::error('Stripe checkout session creation failed', ['error' => $e->getMessage()]);
+                return response()->json(['error' => 'Failed to create checkout session: ' . $e->getMessage()], 400);
+            }
+
+            // Create transaction record
+            $transaction = Transaction::create([
+                'user_id' => $user->id,
+                'stripe_session_id' => $checkout_session->id,
+                'plan_name' => $request->plan,
+                'plan_duration' => $request->duration,
+                'amount' => $request->price,
+                'currency' => 'usd',
+                'status' => 'pending',
+                'payment_method' => 'card',
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'stripe_metadata' => [
+                    'plan_details' => $planDetails,
+                    'user_email' => $user->email,
+                ]
+            ]);
+
+            return response()->json([
+                'checkout_url' => $checkout_session->url,
+                'session_id' => $checkout_session->id,
+                'transaction_id' => $transaction->id
+            ]);
+
+        } catch (ApiErrorException $e) {
+            return response()->json(['error' => $e->getMessage()], 400);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'An error occurred'], 500);
+        }
+    }
+
+    /**
+     * Fetch community info for authenticated user
+     */
+    private function getCommunityInfo($user)
+    {
+        try {
+            $user_communitrade_id = $user->communitrade_id;
+            $public_uid = $user->public_uid;
+            
+            if (!$user_communitrade_id || !$public_uid) {
+                return null;
+            }
+
+            $cookies = "__cf_bm=I4DXu7jsj4ekJy_6lbLj1g8AYgL.XChg.nb8laaoDvE-1740660302-1.0.1.1-Q2TDzOPMUFFW6LuC8M7x0wfwWYMaDW44UQc7gULfLd76gtrJZMY09uTpeb7o30wkIWZnpWAi7POncwzWDrRKFg; _cfuvid=gby2ZIHK.FlOn_CdMrM0dKakUwMjGXEm4MdyQYqLQio-1740648215244-0.0.1.1-604800000";
+            
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            return $responseCommunity->successful() ? $responseCommunity->json() : null;
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
+
+    /**
+     * Handle successful payment
+     */
+    public function paymentSuccess(Request $request)
+    {
+        try {
+            // Set API key
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $sessionId = $request->get('session_id');
+            $session = Session::retrieve($sessionId);
+            
+            if ($session->payment_status === 'paid') {
+                $metadata = $session->metadata;
+                
+                // Find user by customer ID or user_id from metadata
+                $user = null;
+                if (isset($metadata['user_id'])) {
+                    $user = User::find($metadata['user_id']);
+                } elseif ($session->customer) {
+                    $user = User::where('stripe_customer_id', $session->customer)->first();
+                }
+                
+                // Find and update transaction
+                $transaction = Transaction::where('stripe_session_id', $sessionId)->first();
+                if ($transaction) {
+                    $transaction->update([
+                        'status' => 'completed',
+                        'payment_date' => now(),
+                        'stripe_customer_id' => $session->customer,
+                        'stripe_subscription_id' => $session->subscription,
+                        'subscription_start' => now(),
+                        'subscription_end' => $this->calculateSubscriptionEnd($metadata['duration']),
+                    ]);
+                }
+                
+                // Store Stripe customer ID for future reference and update user subscription
+                if ($user && $session->customer) {
+                    $user->update(['stripe_customer_id' => $session->customer]);
+                    
+                    // Get the actual subscription from Stripe to use real end date
+                    $stripeSubscription = null;
+                    if ($session->subscription) {
+                        try {
+                            $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
+                            Log::info('Retrieved Stripe subscription for payment success', [
+                                'subscription_id' => $session->subscription,
+                                'current_period_end' => $stripeSubscription->current_period_end ?? 'not_available'
+                            ]);
+                        } catch (\Exception $e) {
+                            Log::error('Failed to retrieve Stripe subscription in payment success', ['error' => $e->getMessage()]);
+                        }
+                    }
+                    
+                    // Update user subscription status with Stripe data
+                    $this->updateUserSubscription($user, $metadata, $stripeSubscription);
+                }
+                
+                // Fetch community info if user exists
+                $communityInfo = $user ? $this->getCommunityInfo($user) : null;
+                
+                return view('pages.payment.success', [
+                    'title' => 'Payment Successful - TradersUnited',
+                    'session' => $session,
+                    'plan' => $metadata['plan'],
+                    'duration' => $metadata['duration'],
+                    'communityInfo' => $communityInfo,
+                    'transaction' => $transaction
+                ]);
+            }
+            
+            return redirect()->route('payment.cancel');
+            
+        } catch (\Exception $e) {
+            return redirect()->route('payment.cancel');
+        }
+    }
+
+    /**
+     * Handle cancelled payment
+     */
+    public function paymentCancel()
+    {
+        return redirect('/membership-plans')->with('message', 'Payment was cancelled. You can try again anytime.');
+    }
+
+    /**
+     * Handle Stripe webhooks
+     */
+    public function handleWebhook(Request $request)
+    {
+        Log::info('Webhook received', ['headers' => $request->headers->all()]);
+        
+        $payload = $request->getContent();
+        $sigHeader = $request->header('Stripe-Signature');
+        $endpointSecret = config('services.stripe.webhook_secret');
+
+        // If no webhook secret is configured, skip signature verification for testing
+        if (!$endpointSecret || empty($endpointSecret)) {
+            Log::info('Skipping webhook signature verification for testing');
+            $event = json_decode($payload, true);
+            $event = (object) $event; // Convert to object for compatibility
+        } else {
+            try {
+                $event = \Stripe\Webhook::constructEvent($payload, $sigHeader, $endpointSecret);
+            } catch (\UnexpectedValueException $e) {
+                Log::error('Invalid webhook payload: ' . $e->getMessage());
+                return response('Invalid payload', 400);
+            } catch (\Stripe\Exception\SignatureVerificationException $e) {
+                Log::error('Invalid webhook signature: ' . $e->getMessage());
+                return response('Invalid signature', 400);
+            }
+        }
+
+        // Handle the event
+        switch ($event->type) {
+            case 'checkout.session.completed':
+                $session = $event->data->object;
+                $this->handleCheckoutCompleted($session);
+                break;
+            case 'invoice.payment_succeeded':
+                $invoice = $event->data->object;
+                $this->handlePaymentSucceeded($invoice);
+                break;
+            case 'invoice.payment_failed':
+                $invoice = $event->data->object;
+                $this->handlePaymentFailed($invoice);
+                break;
+            case 'customer.subscription.deleted':
+                $subscription = $event->data->object;
+                $this->handleSubscriptionCancelled($subscription);
+                break;
+            case 'customer.subscription.updated':
+                $subscription = $event->data->object;
+                $this->handleSubscriptionUpdated($subscription);
+                break;
+            case 'customer.subscription.paused':
+                $subscription = $event->data->object;
+                $this->handleSubscriptionPaused($subscription);
+                break;
+            default:
+                break;
+        }
+
+        return response('OK', 200);
+    }
+
+    /**
+     * Get plan details based on plan and duration
+     */
+    private function getPlanDetails($plan, $duration)
+    {
+        $plans = [
+            'standard' => [
+                'annual' => [
+                    'name' => 'Standard Plan - Annual',
+                    'description' => 'Get 30% share of company profit, high-priority dispute resolution with live agent assistance, premium TradeGeek courses, full welcome bonus from TRU broker-members, and 20% discount on educational events.',
+                    'price' => 12
+                ],
+                'two_year' => [
+                    'name' => 'Standard Plan - Two Year',
+                    'description' => 'Get 30% share of company profit, high-priority dispute resolution with live agent assistance, premium TradeGeek courses, full welcome bonus from TRU broker-members, and 20% discount on educational events.',
+                    'price' => 10
+                ]
+            ],
+            'prime' => [
+                'annual' => [
+                    'name' => 'Prime Plan - Annual',
+                    'description' => 'High-priority dispute resolution, exclusive premium TradeGeek content, first-in-line admission to exclusive seminars, 2x TRU Reward points, and 35% discount on educational events.',
+                    'price' => 42
+                ],
+                'two_year' => [
+                    'name' => 'Prime Plan - Two Year',
+                    'description' => 'Get personalized trading strategies, 1-on-1 expert consultations, advanced risk management tools, and exclusive market alerts. Designed for traders ready to take their game to the next level.',
+                    'price' => 39
+                ]
+            ],
+            'pro' => [
+                'annual' => [
+                    'name' => 'Pro Plan - Annual',
+                    'description' => 'Leader access in CommuniTrade, top priority dispute resolution, access to all exclusive TradeGeek content, 3x TRU Reward points, and 50% discount on educational events.',
+                    'price' => 62
+                ],
+                'two_year' => [
+                    'name' => 'Pro Plan - Two Year',
+                    'description' => 'Leader access in CommuniTrade, top priority dispute resolution, access to all exclusive TradeGeek content, 3x TRU Reward points, and 50% discount on educational events.',
+                    'price' => 55
+                ]
+            ]
+        ];
+
+        return $plans[$plan][$duration];
+    }
+
+    /**
+     * Update user subscription status
+     */
+    private function updateUserSubscription($user, $metadata, $stripeSubscription = null)
+    {
+        Log::info('Updating user subscription', ['user_id' => $user->id, 'metadata' => $metadata]);
+        
+        // Calculate subscription end date based on plan type
+        $subscriptionEnd = null;
+        
+        if ($metadata['duration'] === 'two_year') {
+            // For two-year plans, calculate total 2-year commitment end date
+            if ($stripeSubscription && isset($stripeSubscription->created)) {
+                // Use Stripe subscription start date + 2 years
+                $subscriptionStart = \Carbon\Carbon::createFromTimestamp($stripeSubscription->created);
+                $subscriptionEnd = $subscriptionStart->addYears(2);
+                Log::info('Two-year plan: Using Stripe start date + 2 years', [
+                    'stripe_start' => $subscriptionStart,
+                    'total_end_date' => $subscriptionEnd
+                ]);
+            } else {
+                // Fallback: calculate 2 years from now
+                $subscriptionEnd = now()->addYears(2);
+                Log::info('Two-year plan: Using calculated 2 years from now', ['calculated_end_date' => $subscriptionEnd]);
+            }
+        } else {
+            // For annual plans, use current billing period end
+            if ($stripeSubscription && isset($stripeSubscription->current_period_end)) {
+                $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($stripeSubscription->current_period_end);
+                Log::info('Annual plan: Using Stripe current period end', ['stripe_end_date' => $subscriptionEnd]);
+            } else {
+                $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
+                Log::info('Annual plan: Using calculated subscription end date', ['calculated_end_date' => $subscriptionEnd]);
+            }
+        }
+        
+        // Map plan names to numeric codes
+        $planMapping = [
+            'free' => 1,
+            'standard' => 2,
+            'prime' => 3,
+            'pro' => 4,
+        ];
+        
+        $membershipType = $planMapping[$metadata['plan']] ?? 1; // Default to free if unknown
+        
+        $user->update([
+            'membership_type' => $membershipType,
+            'membership_created' => now(),
+            'membership_end' => $subscriptionEnd,
+            'updated_date' => now(),
+            'updated_user' => $user->id,
+        ]);
+        
+        Log::info('User subscription updated', [
+            'user_id' => $user->id,
+            'membership_type' => $membershipType,
+            'membership_end' => $subscriptionEnd,
+            'plan' => $metadata['plan'],
+            'duration' => $metadata['duration']
+        ]);
+    }
+
+    /**
+     * Calculate subscription end date based on duration
+     */
+    private function calculateSubscriptionEnd($duration)
+    {
+        Log::info('Calculating subscription end date', ['duration' => $duration]);
+        
+        if ($duration === 'two_year') {
+            $endDate = now()->addYears(2);
+            Log::info('Two-year subscription calculated', ['end_date' => $endDate]);
+            return $endDate;
+        }
+        
+        $endDate = now()->addYear();
+        Log::info('Annual subscription calculated', ['end_date' => $endDate]);
+        return $endDate;
+    }
+
+    /**
+     * Get Stripe product ID for TradersUnited
+     */
+    private function getStripeProductId()
+    {
+        return config('stripe.product_id');
+    }
+
+    /**
+     * Get available price IDs for all plans
+     */
+    private function getAvailablePriceIds()
+    {
+        return array_values(config('stripe.price_ids'));
+    }
+
+    /**
+     * Get the correct Stripe price ID for a plan and duration
+     */
+    private function getPriceId($plan, $duration)
+    {
+        $priceIds = config('stripe.price_ids');
+        
+        $key = $plan . '_' . $duration;
+        
+        if (!isset($priceIds[$key])) {
+            throw new \Exception("Price ID not found for plan: {$plan}, duration: {$duration}");
+        }
+        
+        return $priceIds[$key];
+    }
+
+    /**
+     * Get plan and duration information from a Stripe price ID
+     */
+    private function getPlanFromPriceId($priceId)
+    {
+        $priceIds = config('stripe.price_ids');
+        
+        // Reverse lookup: find the key that matches this price ID
+        foreach ($priceIds as $key => $id) {
+            if ($id === $priceId) {
+                // Split the key to get plan and duration
+                $parts = explode('_', $key);
+                if (count($parts) >= 2) {
+                    $plan = $parts[0];
+                    $duration = $parts[1] . (isset($parts[2]) ? '_' . $parts[2] : '');
+                    return [
+                        'plan' => $plan,
+                        'duration' => $duration
+                    ];
+                }
+            }
+        }
+        
+        return null;
+    }
+
+    /**
+     * Handle checkout session completed via webhook
+     */
+    private function handleCheckoutCompleted($session)
+    {
+        try {
+            // Find the transaction by session ID
+            $transaction = Transaction::where('stripe_session_id', $session->id)->first();
+            
+            if (!$transaction) {
+                return;
+            }
+            
+            // Update transaction status
+            $transaction->update([
+                'status' => 'completed',
+                'payment_date' => now(),
+                'stripe_customer_id' => $session->customer,
+                'stripe_subscription_id' => $session->subscription,
+                'subscription_start' => now(),
+                'subscription_end' => $this->calculateSubscriptionEnd($session->metadata['duration']),
+            ]);
+            
+            // Find user by session metadata (user_id is more reliable)
+            $user = null;
+            if (isset($session->metadata['user_id'])) {
+                $user = User::find($session->metadata['user_id']);
+            }
+            
+            // Fallback: try to find by customer ID if user_id not available
+            if (!$user && $session->customer) {
+                $user = User::where('stripe_customer_id', $session->customer)->first();
+            }
+            
+            if ($user) {
+                // Store Stripe customer ID for future reference
+                if ($session->customer) {
+                    $user->update(['stripe_customer_id' => $session->customer]);
+                }
+                
+                // Get the actual subscription from Stripe to use real end date
+                $stripeSubscription = null;
+                if ($session->subscription) {
+                    try {
+                        Stripe::setApiKey(config('services.stripe.secret'));
+                        $stripeSubscription = \Stripe\Subscription::retrieve($session->subscription);
+                        Log::info('Retrieved Stripe subscription for checkout completion', [
+                            'subscription_id' => $session->subscription,
+                            'current_period_end' => $stripeSubscription->current_period_end ?? 'not_available'
+                        ]);
+                    } catch (\Exception $e) {
+                        Log::error('Failed to retrieve Stripe subscription', ['error' => $e->getMessage()]);
+                    }
+                }
+                
+                // Update user subscription status with Stripe data
+                $this->updateUserSubscription($user, $session->metadata, $stripeSubscription);
+            }
+            
+        } catch (\Exception $e) {
+            Log::error('Error handling checkout completed webhook: ' . $e->getMessage());
+        }
+    }
+
+    /**
+     * Handle successful recurring payment
+     */
+    private function handlePaymentSucceeded($invoice)
+    {
+        // Find the user by customer ID
+        $user = User::where('stripe_customer_id', $invoice->customer)->first();
+        
+        if ($user) {
+            // Update transaction status to completed
+            Transaction::where('user_id', $user->id)
+                ->where('stripe_customer_id', $invoice->customer)
+                ->where('status', 'pending')
+                ->update(['status' => 'completed']);
+        }
+    }
+
+    /**
+     * Handle failed payment
+     */
+    private function handlePaymentFailed($invoice)
+    {
+        // Find the user by customer ID
+        $user = User::where('stripe_customer_id', $invoice->customer)->first();
+        
+        if ($user) {
+            // Update transaction status to failed
+            Transaction::where('user_id', $user->id)
+                ->where('stripe_customer_id', $invoice->customer)
+                ->where('status', 'pending')
+                ->update(['status' => 'failed']);
+        }
+    }
+
+    /**
+     * Handle subscription cancellation
+     */
+    private function handleSubscriptionCancelled($subscription)
+    {
+        // Find the user by customer ID
+        $user = User::where('stripe_customer_id', $subscription->customer)->first();
+        
+        if ($user) {
+            // Update user's membership to free (1)
+            $user->update([
+                'membership_type' => 1, // Free
+                'membership_end' => now(),
+                'updated_date' => now(),
+                'updated_user' => 0
+            ]);
+            
+            // Update the transaction status to cancelled
+            $updated = Transaction::where('user_id', $user->id)
+                ->where('stripe_subscription_id', $subscription->id)
+                ->update(['status' => 'cancelled']);
+            
+            // If no transaction found by subscription ID, try to find the most recent completed transaction
+            if ($updated === 0) {
+                Transaction::where('user_id', $user->id)
+                    ->where('status', 'completed')
+                    ->orderBy('created_at', 'desc')
+                    ->limit(1)
+                    ->update(['status' => 'cancelled']);
+            }
+        }
+    }
+    
+    /**
+     * Handle subscription updates (plan changes, etc.)
+     */
+    private function handleSubscriptionUpdated($subscription)
+    {
+        Log::info('Handling subscription updated webhook', ['subscription_id' => $subscription->id, 'customer_id' => $subscription->customer]);
+        
+        // Find the user by customer ID
+        $user = User::where('stripe_customer_id', $subscription->customer)->first();
+        
+            if ($user && $subscription->status === 'active') {
+                // Get plan information from the subscription's price ID
+                $priceId = $subscription->items->data[0]->price->id;
+                $planInfo = $this->getPlanFromPriceId($priceId);
+                
+                if ($planInfo) {
+                    // Calculate subscription end date based on plan type
+                    $subscriptionEnd = null;
+                    
+                    if ($planInfo['duration'] === 'two_year') {
+                        // For two-year plans, calculate total 2-year commitment end date
+                        $subscriptionStart = \Carbon\Carbon::createFromTimestamp($subscription->created);
+                        $subscriptionEnd = $subscriptionStart->addYears(2);
+                        Log::info('Webhook: Two-year plan total end date calculated', [
+                            'stripe_start' => $subscriptionStart,
+                            'total_end_date' => $subscriptionEnd
+                        ]);
+                    } else {
+                        // For annual plans, use current billing period end
+                        if (isset($subscription->current_period_end)) {
+                            $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
+                            Log::info('Webhook: Annual plan using current period end', [
+                                'stripe_end_date' => $subscriptionEnd
+                            ]);
+                        } else {
+                            // Fallback: calculate 1 year from now
+                            $subscriptionEnd = now()->addYear();
+                            Log::warning('Webhook: current_period_end not available, using calculated fallback', [
+                                'subscription_id' => $subscription->id ?? 'unknown',
+                                'calculated_end_date' => $subscriptionEnd
+                            ]);
+                        }
+                    }
+                    
+                    $planMapping = [
+                        'standard' => 2,
+                        'prime' => 3,
+                        'pro' => 4
+                    ];
+                    
+                    $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
+                    
+                    $user->update([
+                        'membership_type' => $membershipType,
+                        'membership_end' => $subscriptionEnd,
+                        'updated_date' => now(),
+                        'updated_user' => 0
+                    ]);
+                    
+                    Log::info('User subscription updated via webhook', [
+                        'user_id' => $user->id,
+                        'plan' => $planInfo['plan'],
+                        'duration' => $planInfo['duration'],
+                        'membership_type' => $membershipType,
+                        'subscription_end' => $subscriptionEnd
+                    ]);
+                
+                // Create a new transaction record for the plan change
+                $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                
+                Log::info('User subscription updated via webhook', [
+                    'user_id' => $user->id,
+                    'plan' => $planInfo['plan'],
+                    'duration' => $planInfo['duration'],
+                    'membership_type' => $membershipType
+                ]);
+            }
+        }
+    }
+    
+    /**
+     * Create a new transaction record for plan changes
+     */
+    private function createPlanChangeTransaction($user, $subscription, $planInfo)
+    {
+        try {
+            // Set API key for Stripe operations
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            // Get the price details from Stripe
+            $price = \Stripe\Price::retrieve($subscription->items->data[0]->price->id);
+            
+            // Get the latest invoice for this subscription (the proration invoice)
+            $invoices = \Stripe\Invoice::all([
+                'subscription' => $subscription->id,
+                'limit' => 1
+            ]);
+            
+            $latestInvoice = null;
+            if (!empty($invoices->data)) {
+                $latestInvoice = $invoices->data[0];
+            }
+            
+            // Calculate the new subscription end date
+            $subscriptionEnd = $this->calculateSubscriptionEnd($planInfo['duration']);
+            
+            // Create new transaction record
+            Transaction::create([
+                'user_id' => $user->id,
+                'stripe_session_id' => 'plan_change_' . $subscription->id . '_' . time(), // Add timestamp for uniqueness
+                'stripe_customer_id' => $subscription->customer,
+                'stripe_subscription_id' => $subscription->id,
+                'plan_name' => $planInfo['plan'],
+                'plan_duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100, // Convert from cents
+                'currency' => $price->currency,
+                'status' => 'completed',
+                'payment_method' => 'card', // Use same as regular payments
+                'payment_date' => now(),
+                'subscription_start' => now(),
+                'subscription_end' => $subscriptionEnd,
+                'stripe_metadata' => [
+                    'change_type' => 'plan_upgrade',
+                    'previous_subscription_id' => $subscription->id,
+                    'invoice_id' => $latestInvoice ? $latestInvoice->id : null, // Store the invoice ID
+                    'plan_details' => [
+                        'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
+                        'price' => $price->unit_amount / 100,
+                        'description' => 'Plan change via Customer Portal'
+                    ]
+                ],
+                'notes' => 'Plan changed via Stripe Customer Portal',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+            ]);
+            
+            Log::info('Plan change transaction created', [
+                'user_id' => $user->id,
+                'plan' => $planInfo['plan'],
+                'duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100,
+                'invoice_id' => $latestInvoice ? $latestInvoice->id : 'none'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to create plan change transaction', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+
+    /**
+     * Handle subscription pauses
+     */
+    private function handleSubscriptionPaused($subscription)
+    {
+        // Find the user by customer ID
+        $user = User::where('stripe_customer_id', $subscription->customer)->first();
+        
+        if ($user) {
+            // Keep current membership but log the pause
+            Transaction::where('user_id', $user->id)
+                ->where('stripe_subscription_id', $subscription->id)
+                ->update(['status' => 'paused']);
+        }
+    }
+    
+    /**
+     * Create Stripe Customer Portal session for subscription management
+     */
+    public function createCustomerPortalSession(Request $request)
+    {
+        try {
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json(['error' => 'User not authenticated'], 401);
+            }
+            
+            // Get the customer ID from the most recent completed transaction
+            $latestTransaction = Transaction::where('user_id', $user->id)
+                ->where('status', 'completed')
+                ->whereNotNull('stripe_customer_id')
+                ->orderBy('created_at', 'desc')
+                ->first();
+            
+            if (!$latestTransaction || !$latestTransaction->stripe_customer_id) {
+                return response()->json([
+                    'error' => 'No active subscription found',
+                    'details' => 'Please complete a subscription first.'
+                ], 400);
+            }
+            
+            // Use the customer from the actual payment transaction
+            $customer = \Stripe\Customer::retrieve($latestTransaction->stripe_customer_id);
+            
+            // Create customer portal session (simplified version)
+            try {
+                $session = \Stripe\BillingPortal\Session::create([
+                    'customer' => $customer->id,
+                    'return_url' => route('dashboard'),
+                ]);
+            } catch (\Stripe\Exception\InvalidRequestException $e) {
+                // Log the full error for debugging
+                Log::error('Customer Portal Error', [
+                    'error' => $e->getMessage(),
+                    'customer_id' => $customer->id,
+                    'user_id' => $user->id,
+                ]);
+                
+                // If no default configuration exists, try to create a basic one
+                if (strpos($e->getMessage(), 'No configuration provided') !== false) {
+                    return response()->json([
+                        'error' => 'Customer Portal not configured',
+                        'details' => 'Please activate Customer Portal in Stripe Dashboard: Settings > Billing > Customer Portal'
+                    ], 400);
+                }
+                
+                // Return more specific error information
+                return response()->json([
+                    'error' => 'Failed to create customer portal session',
+                    'details' => $e->getMessage()
+                ], 400);
+            }
+            
+            return response()->json([
+                'success' => true,
+                'url' => $session->url,
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Customer portal session error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to create customer portal session'], 500);
+        }
+    }
+
+    /**
+     * Debug endpoint to see transaction and invoice data
+     */
+    public function debugInvoices(Request $request)
+    {
+        try {
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $user = Auth::user();
+            $planChangeTransactions = Transaction::where('user_id', $user->id)
+                ->where('stripe_session_id', 'like', 'plan_change_%')
+                ->orderBy('created_at', 'asc')
+                ->get();
+            
+            $debugData = [];
+            
+            foreach ($planChangeTransactions as $index => $transaction) {
+                $subscription = \Stripe\Subscription::retrieve($transaction->stripe_subscription_id);
+                $invoices = \Stripe\Invoice::all([
+                    'subscription' => $subscription->id,
+                    'limit' => 20
+                ]);
+                
+                $paidInvoices = array_filter($invoices->data, function($invoice) {
+                    return $invoice->status === 'paid';
+                });
+                
+                $paidInvoices = array_reverse(array_values($paidInvoices));
+                
+                $debugData[] = [
+                    'transaction_id' => $transaction->id,
+                    'transaction_created_at' => $transaction->created_at,
+                    'plan_name' => $transaction->plan_name,
+                    'amount' => $transaction->amount,
+                    'position' => $index,
+                    'total_invoices' => count($paidInvoices),
+                    'invoices' => array_map(function($invoice) {
+                        return [
+                            'id' => $invoice->id,
+                            'created' => date('Y-m-d H:i:s', $invoice->created),
+                            'amount_paid' => $invoice->amount_paid,
+                            'status' => $invoice->status
+                        ];
+                    }, $paidInvoices)
+                ];
+            }
+            
+            return response()->json($debugData);
+            
+        } catch (\Exception $e) {
+            return response()->json(['error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Generate invoice using Stripe API
+     */
+    public function generateInvoice(Request $request)
+    {
+        try {
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            $transactionId = $request->input('transaction_id');
+            $transaction = Transaction::where('id', $transactionId)
+                ->where('user_id', Auth::id())
+                ->first();
+            
+            if (!$transaction) {
+                return response()->json(['error' => 'Transaction not found'], 404);
+            }
+            
+            // Check if transaction is completed or cancelled (both can generate invoices)
+            if (!in_array($transaction->status, ['completed', 'cancelled'])) {
+                return response()->json(['error' => 'Invoice not available for this transaction status'], 400);
+            }
+            
+            // Debug logging
+            Log::info('Invoice generation debug', [
+                'transaction_id' => $transaction->id,
+                'stripe_session_id' => $transaction->stripe_session_id,
+                'is_plan_change' => strpos($transaction->stripe_session_id, 'plan_change_') === 0
+            ]);
+            
+            // For plan change transactions, handle differently
+            if (strpos($transaction->stripe_session_id, 'plan_change_') === 0) {
+                Log::info('Using plan change invoice method');
+                return $this->generatePlanChangeInvoice($transaction);
+            }
+            
+            // For regular transactions, get the subscription invoice
+            Log::info('Using subscription invoice method');
+            return $this->generateSubscriptionInvoice($transaction);
+            
+        } catch (\Exception $e) {
+            Log::error('Invoice generation error: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate invoice'], 500);
+        }
+    }
+    
+    /**
+     * Generate invoice for plan change transactions
+     */
+    private function generatePlanChangeInvoice($transaction)
+    {
+        try {
+            // Check if we have the invoice ID stored in metadata
+            $metadata = $transaction->stripe_metadata ?? [];
+            $invoiceId = $metadata['invoice_id'] ?? null;
+            
+            if ($invoiceId) {
+                // Use the stored invoice ID
+                $invoice = \Stripe\Invoice::retrieve($invoiceId);
+                
+                Log::info('Using stored invoice ID', [
+                    'transaction_id' => $transaction->id,
+                    'invoice_id' => $invoiceId
+                ]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $invoice->hosted_invoice_url,
+                    'invoice_pdf' => $invoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $invoice->id
+                ]);
+            }
+            
+            // For existing transactions without stored invoice ID, use transaction order approach
+            Log::info('No stored invoice ID, using transaction order approach', [
+                'transaction_id' => $transaction->id,
+                'transaction_created_at' => $transaction->created_at
+            ]);
+            
+            // Get all plan change transactions for this user, ordered by creation time
+            $planChangeTransactions = Transaction::where('user_id', $transaction->user_id)
+                ->where('stripe_session_id', 'like', 'plan_change_%')
+                ->orderBy('created_at', 'asc')
+                ->get();
+            
+            // Find the position of this transaction in the sequence
+            $transactionPosition = 0;
+            foreach ($planChangeTransactions as $index => $t) {
+                if ($t->id === $transaction->id) {
+                    $transactionPosition = $index;
+                    break;
+                }
+            }
+            
+            Log::info('Transaction position in sequence', [
+                'transaction_id' => $transaction->id,
+                'position' => $transactionPosition,
+                'total_plan_changes' => $planChangeTransactions->count()
+            ]);
+            
+            // Get the subscription to find proration invoices
+            $subscription = \Stripe\Subscription::retrieve($transaction->stripe_subscription_id);
+            
+            // Get all invoices for this subscription, ordered by date (newest first)
+            $invoices = \Stripe\Invoice::all([
+                'subscription' => $subscription->id,
+                'limit' => 20
+            ]);
+            
+            // Filter to only paid invoices
+            $paidInvoices = array_filter($invoices->data, function($invoice) {
+                return $invoice->status === 'paid';
+            });
+            
+            // Convert to array - Stripe returns newest first, so we need oldest first
+            $paidInvoices = array_values($paidInvoices);
+            // Reverse to get oldest first (original subscription invoice first, then proration invoices)
+            $paidInvoices = array_reverse($paidInvoices);
+            
+            Log::info('Found paid invoices', [
+                'total_paid_invoices' => count($paidInvoices),
+                'transaction_position' => $transactionPosition
+            ]);
+            
+            // For plan changes, we want the PRORATION invoice (the one with proration billing_reason)
+            $targetInvoice = null;
+            
+            Log::info('Looking for proration invoice', [
+                'transaction_id' => $transaction->id,
+                'plan_name' => $transaction->plan_name,
+                'total_invoices' => count($paidInvoices)
+            ]);
+            
+            foreach ($paidInvoices as $invoice) {
+                Log::info('Checking invoice details', [
+                    'invoice_id' => $invoice->id,
+                    'billing_reason' => $invoice->billing_reason ?? 'unknown',
+                    'amount_paid' => $invoice->amount_paid,
+                    'created' => date('Y-m-d H:i:s', $invoice->created)
+                ]);
+                
+                // Look for proration invoices (subscription_update billing_reason)
+                if (isset($invoice->billing_reason) && $invoice->billing_reason === 'subscription_update') {
+                    $targetInvoice = $invoice;
+                    Log::info('Found proration invoice', ['invoice_id' => $invoice->id]);
+                    break;
+                }
+            }
+            
+            // If no proration invoice found, get the most recent one (should be the proration)
+            if (!$targetInvoice && !empty($paidInvoices)) {
+                $targetInvoice = $paidInvoices[count($paidInvoices) - 1]; // Last one (most recent)
+                Log::info('Using most recent invoice as fallback', ['invoice_id' => $targetInvoice->id]);
+            }
+            
+            if ($targetInvoice) {
+                Log::info('Selected invoice for plan change', [
+                    'transaction_id' => $transaction->id,
+                    'invoice_id' => $targetInvoice->id,
+                    'billing_reason' => $targetInvoice->billing_reason ?? 'unknown',
+                    'amount_paid' => $targetInvoice->amount_paid
+                ]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $targetInvoice->hosted_invoice_url,
+                    'invoice_pdf' => $targetInvoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $targetInvoice->id
+                ]);
+            }
+            
+            // Fallback: return the most recent paid invoice
+            if (!empty($paidInvoices)) {
+                $targetInvoice = end($paidInvoices);
+                Log::info('Using fallback invoice', ['invoice_id' => $targetInvoice->id]);
+                
+                return response()->json([
+                    'success' => true,
+                    'invoice_url' => $targetInvoice->hosted_invoice_url,
+                    'invoice_pdf' => $targetInvoice->invoice_pdf,
+                    'invoice_type' => 'plan_change',
+                    'invoice_id' => $targetInvoice->id
+                ]);
+            }
+            
+            return response()->json(['error' => 'No invoice found for this plan change'], 400);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to generate plan change invoice: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate plan change invoice'], 500);
+        }
+    }
+    
+    /**
+     * Generate invoice for regular subscription transactions
+     */
+    private function generateSubscriptionInvoice($transaction)
+    {
+        try {
+            // Get the original Stripe checkout session
+            $session = Session::retrieve($transaction->stripe_session_id);
+            
+            if (!$session || $session->payment_status !== 'paid') {
+                return response()->json(['error' => 'Payment session not found or not paid'], 400);
+            }
+            
+            // Get the subscription from the session
+            $subscription = \Stripe\Subscription::retrieve($session->subscription);
+            
+            // Get the latest invoice from the subscription
+            $invoice = Invoice::retrieve($subscription->latest_invoice);
+            
+            // Return the invoice URL
+            return response()->json([
+                'success' => true,
+                'invoice_url' => $invoice->hosted_invoice_url,
+                'invoice_pdf' => $invoice->invoice_pdf,
+                'invoice_type' => 'subscription'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to generate subscription invoice: ' . $e->getMessage());
+            return response()->json(['error' => 'Failed to generate subscription invoice'], 500);
+        }
+    }
+    
+    /**
+     * Get or create Stripe customer
+     */
+    private function getOrCreateStripeCustomer($user)
+    {
+        try {
+            if ($user->stripe_customer_id) {
+                try {
+                    // Try to retrieve the existing customer
+                    return \Stripe\Customer::retrieve($user->stripe_customer_id);
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    // Customer doesn't exist, create a new one
+                    Log::warning('Stripe customer not found, creating new one: ' . $user->stripe_customer_id);
+                    $user->stripe_customer_id = null; // Clear the invalid ID
+                }
+            }
+            
+            // Create new customer
+            $customer = \Stripe\Customer::create([
+                'email' => $user->email,
+                'name' => $user->CommuniTrade_Name ?? $user->email,
+                'metadata' => [
+                    'user_id' => $user->id,
+                ],
+            ]);
+            
+            // Save customer ID to user
+            $user->stripe_customer_id = $customer->id;
+            $user->save();
+            
+            return $customer;
+            
+        } catch (\Exception $e) {
+            Log::error('Customer creation error: ' . $e->getMessage());
+            throw $e;
+        }
+    }
+}
+

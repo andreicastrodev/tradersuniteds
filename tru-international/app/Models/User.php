@@ -62,7 +62,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'zoho_contact_id',
         'identification_file_controller',  // Add this field
         'identification_file',              // Add this field
-        'no_attempt'
+        'no_attempt',
+        'stripe_customer_id'                // Add this field
     ];
 
     /**

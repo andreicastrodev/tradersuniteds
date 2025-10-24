@@ -20,6 +20,7 @@ use App\Http\Controllers\Documents\DocumentsContentController;
 use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RatingBoardController;
 use App\Http\Controllers\UserIPController;
+use App\Http\Controllers\StripeController;
 
 use Illuminate\Support\Facades\Http;
 
@@ -239,6 +240,25 @@ Route::get('/clear-cache', function() {
 // });
 
 Auth::routes(['verify' => true]);
+
+/* ----------------------------------------- Stripe Payment Routes --------------------------------------------------------- */
+
+Route::middleware(['auth'])->group(function () {
+    Route::post('/stripe/create-checkout-session', [StripeController::class, 'createCheckoutSession'])->name('stripe.checkout');
+    Route::post('/stripe/generate-invoice', [StripeController::class, 'generateInvoice'])->name('stripe.invoice');
+    Route::get('/stripe/debug-invoices', [StripeController::class, 'debugInvoices'])->name('stripe.debug');
+    Route::post('/stripe/customer-portal', [StripeController::class, 'createCustomerPortalSession'])->name('stripe.customer-portal');
+    Route::get('/payment/success', [StripeController::class, 'paymentSuccess'])->name('payment.success');
+    Route::get('/payment/cancel', [StripeController::class, 'paymentCancel'])->name('payment.cancel');
+    
+    // Transaction Management Routes
+    Route::get('/transactions', [App\Http\Controllers\TransactionController::class, 'index'])->name('transactions.index');
+    Route::get('/transactions/{id}', [App\Http\Controllers\TransactionController::class, 'show'])->name('transactions.show');
+    Route::get('/api/transactions', [App\Http\Controllers\TransactionController::class, 'getTransactions'])->name('api.transactions');
+    Route::get('/api/subscription', [App\Http\Controllers\TransactionController::class, 'getCurrentSubscription'])->name('api.subscription');
+});
+
+Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook'])->name('stripe.webhook');
 
 require __DIR__.'/auth.php';
 

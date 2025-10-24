@@ -1,6 +1,6 @@
 <meta name="csrf-token" content="{{ csrf_token() }}">
 @include('pages.components.modal.payment_modal_css')
-<div class="modal show" id="toggleMyModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel">
+<div class="modal show" id="toggleMyModal" data-bs-backdrop="true" data-bs-keyboard="true" tabindex="-1" aria-labelledby="staticBackdropLabel">
   <div class="modal-dialog modal-dialog-centered">
     <div class="modal-content">
         <div class="modal-body" style="display: flex;flex-direction: column;">
@@ -30,7 +30,7 @@
                             </label>
                         </div>
                         <div class="ms-auto d-flex">
-                            <div class="annual-price my-auto"></div>
+                            <div class="two-year-price my-auto"></div>
                         </div>
                     </div>
                     <hr>
@@ -42,105 +42,12 @@
                             </label>
                         </div>
                         <div class="ms-auto d-flex">
-                            <div class="two-year-price my-auto"></div>
+                            <div class="annual-price my-auto"></div>
                         </div>
                     </div> 
                 </div>
 
-                <div class="Payment-method col-8">
-                    <div class="Payment-method-title mb-2">Payment Method</div>
-                        <div class="d-flex mb-2">
-                            <div class="card-method mx-2 active-method">
-                                Card
-                            </div>
-
-                            <div class="local-payment mx-2">
-                                Local Payment
-                            </div>      
-                        </div>
-                    <div class="Payment-method-title my-2">Details</div>
-
-                    <div class="row"> 
-                        <div class="mb-2 col-7"> 
-                            <label for="card_number" class="form-label">Card Number*</label> 
-                            <input type="text" class="form-control" id="card_number" placeholder="0000-0000-0000-0000" maxlength="19" oninput="formatCardNumber(this)"> 
-                        </div> 
-                        <div class="mb-2 col-5"> 
-                            <label for="expiration_Date" class="form-label">Expiration Date*</label> 
-                            <input type="text" class="form-control" id="expiration_Date" placeholder="MM/YYYY" maxlength="7" oninput="formatExpirationDate(this)"> 
-                        </div>
-                        <div class="mb-2 col-7"> 
-                            <label for="card_holder_name" class="form-label">Cardholder Name*</label> 
-                            <input type="text" class="form-control" id="card_holder_name" placeholder="Cardholder's Name"> 
-                        </div> 
-                        <div class="mb-2 col-5"> 
-                            <label for="cvv" class="form-label">Security*</label> 
-                            <input type="text" class="form-control" id="cvv" placeholder="CVV" maxlength="4" oninput="formatCVV(this)"> 
-                        </div> 
-                    </div>
-
-                    <div class="Payment-method-title my-2">Billing Address</div>
-
-                    
-                    @guest
-                    <div class="row">
-                        <input hidden type="tel" class="form-control" id="phone" name="phone" disabled>
-                        <div class="mb-2 form-check col-12">
-                            <input type="checkbox" class="form-check-input" id="default_address">
-                            <label class="form-check-label form-label" for="default_address">Use Default Address</label>
-                        </div>
-                        <div class="mb-2 col-12">
-                            <label for="address_line_1" class="form-label">Address Line 1</label>
-                            <input type="text" class="form-control" id="address_line_1" placeholder="House name / Number">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="state" class="form-label">State/Region</label>
-                            <input type="text" class="form-control" id="state" placeholder="State">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="city" class="form-label">City</label>
-                            <input type="text" class="form-control" id="city"  placeholder="City">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="address-country" class="form-label">Country</label>
-                            <select class="form-select" id="address-country" name="address-country"></select>
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="zip_code" class="form-label">Zip/ Postal Code</label>
-                            <input type="text" class="form-control" id="zip_code" placeholder="Zip Code">
-                        </div>
-                    </div>
-
-                    @else
-                    <div class="row">
-                        <input hidden type="tel" class="form-control" id="phone" name="phone" disabled>
-                        <div class="mb-2 form-check col-12">
-                            <input type="checkbox" class="form-check-input" id="default_address">
-                            <label class="form-check-label form-label" for="default_address">Use Default Address</label>
-                        </div>
-                        <div class="mb-2 col-12">
-                            <label for="address_line_1" class="form-label">Address Line 1</label>
-                            <input type="text" class="form-control" id="address_line_1" value="{{ $userInfo-> address_line_1}}" placeholder="House name / Number">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="state" class="form-label">State/Region</label>
-                            <input type="text" class="form-control" id="state" value="{{ $userInfo-> state}}" placeholder="State">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="city" class="form-label">City</label>
-                            <input type="text" class="form-control" id="city" value="{{ $userInfo-> city}}" placeholder="City">
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="address-country" class="form-label">Country</label>
-                            <select class="form-select" id="address-country" name="address-country"></select>
-                        </div>
-                        <div class="mb-2 col-6">
-                            <label for="zip_code" class="form-label">Zip/ Postal Code</label>
-                            <input type="text" class="form-control" id="zip_code" value="{{ $userInfo-> zip_code}}" placeholder="Zip Code">
-                        </div>
-                    </div>
-                    @endguest
-                </div>
+                <!-- Payment method section removed - using Stripe checkout directly -->
                 <div class="Payment-summary col-4">
                     <div class="Payment-summary-title">Payment Summary</div>
                     <hr>
@@ -149,14 +56,7 @@
                         <div class="Payment-summary-txt ms-auto" id="payment-summary-total"></div>
                     </div>
                     <div class="Payment-summary-sub-txt">Billed every year.</div>
-                    <div class="Payment-summary-btn text-center" id="Payment-summary-btn">Proceed</div>
-                    <div class="my-2 form-check col-12 Payment-authorization-checkbox">
-                        <input type="checkbox" class="form-check-input Authorize_checkbox" id="Authorize_checkbox">
-                        <label class="verify-terms-check-label" for="Authorize_checkbox">I give permission for TradersUnited to charge my account automatically until I decide to cancel my subscription. I confirm that I have read and agree to the TradersUnited <a href="/terms-of-use">Terms of Use</a> and <a href="/privacy-policy">Privacy Policy.</a></label>
-                    </div>
-                    <div>
-                        <button class="Payment-submit-btn text-center w-100" onclick="validateForm()" id="Payment-submit-btn" disabled>Submit</button>
-                    </div>
+                    <div class="Payment-summary-btn text-center" id="Payment-summary-btn" onclick="proceedToStripeCheckout()">Proceed</div>
                 </div>
             </div>
         </div>
@@ -181,9 +81,13 @@
                 paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
             }
         };
+        // Clean up - remove references to deleted elements
         const countryData = window.intlTelInputGlobals.getCountryData();
         const phoneInput = document.querySelector("#phone");
         const addressDropdown = document.querySelector("#address-country");
+        
+        // Only run if elements exist (they were removed)
+        if (phoneInput && addressDropdown) {
         for (let i = 0; i < countryData.length; i++) {
             const country = countryData[i];
             const optionNode = document.createElement("option");
@@ -192,133 +96,61 @@
             optionNode.appendChild(textNode);
             addressDropdown.appendChild(optionNode);
         }
-        const defaultAddressCheckbox = document.getElementById('default_address');
-        const inputs = [
-            document.getElementById('address_line_1'),
-            document.getElementById('state'),
-            document.getElementById('city'),
-            document.getElementById('zip_code')
-        ];
-        function updateInputs() {
-            if (defaultAddressCheckbox.checked) {
-                inputs.forEach(input => {
-                    if (input.tagName === 'SELECT') {
-                    } else {
-                        input.value = input.getAttribute('data-default');
-                        input.disabled = true;
-                        addressDropdown.disabled = true;
-                        @guest
-                            addressDropdown.value = iti.getSelectedCountryData().iso2;
-                        @else 
-                            addressDropdown.value = `{{ $userInfo-> country_code}}`
-                        @endguest
-                    }
-                });
-            } else {
-                inputs.forEach(input => {
-                    input.value = '';
-                    input.disabled = false;
-                    addressDropdown.disabled = false;
-                    addressDropdown.value = iti.getSelectedCountryData().iso2;
-
-                });
-            }
         }
-        const iti = window.intlTelInput(phoneInput, {
-            initialCountry: "auto",
-            geoIpLookup: callback => {
-                fetch("https://ipapi.co/json")
-                .then(res => res.json())
-                .then(data => callback(data.country_code))
-                .catch(() => callback("us"));
-            },
-            utilsScript: "https://cdn.jsdelivr.net/npm/intl-tel-input@20.0.5/build/js/utils.js"
-        });
-        phoneInput.addEventListener('countrychange', () => {
-            addressDropdown.value = iti.getSelectedCountryData().iso2;
-        });
-        addressDropdown.addEventListener('change', () => {
-            iti.setCountry(addressDropdown.value);
-        });
-        inputs.forEach(input => {
-            input.setAttribute('data-default', input.value);
-        });
-        defaultAddressCheckbox.addEventListener('change', updateInputs);
-        updateInputs();
-        document.getElementById('Authorize_checkbox').addEventListener('change', function() {
-            const submitButton = document.getElementById('Payment-submit-btn');
-            submitButton.disabled = !this.checked;
+        
+        // Pure JavaScript modal close function - no Bootstrap dependency
+        function closeModal() {
+            console.log('closeModal function called - using pure JavaScript');
+            const modalElement = document.getElementById('toggleMyModal');
+            
+            // Hide the modal
+            modalElement.style.display = 'none';
+            modalElement.classList.remove('show');
+            modalElement.setAttribute('aria-hidden', 'true');
+            modalElement.removeAttribute('aria-modal');
+            modalElement.removeAttribute('role');
+            
+            // Clean up body
+            document.body.classList.remove('modal-open');
+            document.body.style.overflow = '';
+            document.body.style.paddingRight = '';
+            
+            // Remove any backdrop
+            const backdrop = document.querySelector('.modal-backdrop');
+            if (backdrop) {
+                backdrop.remove();
+            }
+            
+            console.log('Modal closed successfully with pure JavaScript');
+        }
+        
+        // Approach 1: Direct event listener on the button
+        setTimeout(() => {
+            const exitButton = document.getElementById('exit-modal');
+            if (exitButton) {
+                exitButton.onclick = function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeModal();
+                    console.log('X button clicked - closing modal');
+                };
+            }
+        }, 100);
+        
+        // Approach 2: Event delegation
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('#exit-modal')) {
+                e.preventDefault();
+                e.stopPropagation();
+                closeModal();
+                console.log('X button clicked via delegation - closing modal');
+            }
         });
     });
 </script>
 
 <script defer>
-    function formatCardNumber(input) {
-        const value = input.value.replace(/\D/g, '');
-        const formattedValue = value.match(/.{1,4}/g)?.join('-') || '';
-        input.value = formattedValue;
-    }
-    function formatExpirationDate(input) {
-        const value = input.value.replace(/\D/g, '');
-        const month = value.substring(0, 2);
-        const year = value.substring(2, 6);
-        input.value = (month ? month : '') + (year ? '/' + year : '');
-    }
-    function formatCVV(input) {
-        input.value = input.value.replace(/\D/g, '');
-    }
-    function validateForm() {
-        const cardNumber = document.getElementById('card_number').value;
-        const expirationDate = document.getElementById('expiration_Date').value;
-        const cardHolderName = document.getElementById('card_holder_name').value;
-        const cvv = document.getElementById('cvv').value;
-        const address_line_1 = document.getElementById('address_line_1').value;
-        const state = document.getElementById('state').value;
-        const city = document.getElementById('city').value;
-        const country = document.getElementById('address-country').value;
-        const zip_code = document.getElementById('zip_code').value;
-        const cardNumberPattern = /^\d{4}-\d{4}-\d{4}-\d{4}$/;
-        const expirationDatePattern = /^(0[1-9]|1[0-2])\/\d{4}$/;
-        const cvvPattern = /^\d{3,4}$/;
-        if (!cardNumberPattern.test(cardNumber)) {
-            alert('Please enter a valid card number in the format 0000-0000-0000-0000.');
-            return false;
-        }
-        if (!expirationDatePattern.test(expirationDate)) {
-            alert('Please enter a valid expiration date in the format MM/YYYY.');
-            return false;
-        }
-        if (cardHolderName.trim() === '') {
-            alert('Please enter the cardholder name.');
-            return false;
-        }
-        if (!cvvPattern.test(cvv)) {
-            alert('Please enter a valid CVV (3 or 4 digits).');
-            return false;
-        }
-        if (address_line_1.trim() === '') {
-            alert('Please enter the address line 1.');
-            return false;
-        }
-        if (state.trim() === '') {
-            alert('Please enter the state.');
-            return false;
-        }
-        if (city.trim() === '') {
-            alert('Please enter the city.');
-            return false;
-        }
-        if (country.trim() === '') {
-            alert('Please enter the country.');
-            return false;
-        }
-        if (zip_code.trim() === '') {
-            alert('Please enter a valid zip code.');
-            return false;
-        }
-        alert('Form submitted successfully!');
-        return true;
-    }
+    // Payment form JavaScript removed - using Stripe checkout directly
 </script>
 
 
