@@ -157,7 +157,7 @@
         font-style: normal;
         font-weight: 600;
         border-radius: 5px;
-        border: 2px solid #4171daff;
+        border: 2px solid #183c88ff;
         background: var(--white, #4171daff);
         padding: 10px 12px;
     }
