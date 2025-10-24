@@ -667,87 +667,87 @@
                 @guest
                     window.location.href = "/register";
                 @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#EDB137';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#9B721D';
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Standard Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Enjoy premium services of Trader United to unlock full trading potential.";
-                    // document.querySelector('.two-year-price').innerHTML = "$12.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$10.00/year";
-                    // document.getElementById('two-year-price-modal').value = 10;
-                    // document.getElementById('annual-price-modal').value = 12;
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
-                    // if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // } else if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
+                    myModal.show();
+                    document.querySelector('.Purchase-modal-text-title').style.color = '#EDB137';
+                    document.querySelector('.Payment-Selected-badge').style.background = '#9B721D';
+                    document.querySelector('.Purchase-modal-text-title').innerHTML = "Standard Plan";
+                    document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Enjoy premium services of Trader United to unlock full trading potential.";
+                    document.querySelector('.two-year-price').innerHTML = "$12.00/year";
+                    document.querySelector('.annual-price').innerHTML = "$10.00/year";
+                    document.getElementById('two-year-price-modal').value = 10;
+                    document.getElementById('annual-price-modal').value = 12;
+                    const twoYearValue = document.getElementById('two-year-price-modal').value;
+                    const annualValue = document.getElementById('annual-price-modal').value;
+                    const paymentSummaryTotal = document.getElementById('payment-summary-total');
+                    if (AnnualCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
+                    } else if (TwoYearCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
+                    }
+                    // Swal.fire({
+                    //     title: "Be one of the first to enjoy the premium TRU experience! ",
+                    //     html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
+                    //     imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
+                    //     imageWidth: 200,
+                    //     imageHeight: "auto", 
+                    //     confirmButtonText: "Okay",
+                    //     showCloseButton: true
+                    // }).then((result) => {
+                    //     if (result.isConfirmed) {
+                    //     } else if (result.isDenied) {
+                    //         console.error("The user denied the action.");
+                    //     } else {
+                    //         console.error("An unexpected error occurred.");
+                    //     }
+                    // }).catch((error) => {
+                    //     console.error("An error occurred while showing the Swal modal:", error);
+                    // });
                 @endguest
             });
             PrimeButton.addEventListener('click', function() {
                 @guest
                     window.location.href = "/register";
                 @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#2DA9ED';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#0A72AD';
+                    myModal.show();
+                    document.querySelector('.Purchase-modal-text-title').style.color = '#2DA9ED';
+                    document.querySelector('.Payment-Selected-badge').style.background = '#0A72AD';
 
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Prime Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Confidently enter the market with high-priority trading support.";
+                    document.querySelector('.Purchase-modal-text-title').innerHTML = "Prime Plan";
+                    document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Confidently enter the market with high-priority trading support.";
 
-                    // document.querySelector('.two-year-price').innerHTML = "$42.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$39.00/year";
+                    document.querySelector('.two-year-price').innerHTML = "$42.00/year";
+                    document.querySelector('.annual-price').innerHTML = "$39.00/year";
 
-                    // document.getElementById('two-year-price-modal').value = 39;
-                    // document.getElementById('annual-price-modal').value = 42;
+                    document.getElementById('two-year-price-modal').value = 39;
+                    document.getElementById('annual-price-modal').value = 42;
 
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
+                    const twoYearValue = document.getElementById('two-year-price-modal').value;
+                    const annualValue = document.getElementById('annual-price-modal').value;
+                    const paymentSummaryTotal = document.getElementById('payment-summary-total');
 
-                    // if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // } else if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
+                    if (TwoYearCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
+                    } else if (AnnualCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
+                    }
+                    // Swal.fire({
+                    //     title: "Be one of the first to enjoy the premium TRU experience! ",
+                    //     html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
+                    //     imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
+                    //     imageWidth: 200,
+                    //     imageHeight: "auto", 
+                    //     confirmButtonText: "Okay",
+                    //     showCloseButton: true
+                    // }).then((result) => {
+                    //     if (result.isConfirmed) {
+                    //     } else if (result.isDenied) {
+                    //         console.error("The user denied the action.");
+                    //     } else {
+                    //         console.error("An unexpected error occurred.");
+                    //     }
+                    // }).catch((error) => {
+                    //     console.error("An error occurred while showing the Swal modal:", error);
+                    // });
                 @endguest
             });
 
@@ -755,41 +755,41 @@
                 @guest
                     window.location.href = "/register";
                 @else
-                    // myModal.show();
-                    // document.querySelector('.Purchase-modal-text-title').style.color = '#3AD024';
-                    // document.querySelector('.Payment-Selected-badge').style.background = '#2A981A';
-                    // document.querySelector('.Purchase-modal-text-title').innerHTML = "Professional Plan";
-                    // document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Maximize premium services of Trader United to unlock full trading potential.";
-                    // document.querySelector('.two-year-price').innerHTML = "$62.00/year";
-                    // document.querySelector('.annual-price').innerHTML = "$55.00/year";
-                    // document.getElementById('two-year-price-modal').value = 55;
-                    // document.getElementById('annual-price-modal').value = 62;
-                    // const twoYearValue = document.getElementById('two-year-price-modal').value;
-                    // const annualValue = document.getElementById('annual-price-modal').value;
-                    // const paymentSummaryTotal = document.getElementById('payment-summary-total');
-                    // if (TwoYearCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
-                    // } else if (AnnualCheck.checked) {
-                    //     paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
-                    // }
-                    Swal.fire({
-                        title: "Be one of the first to enjoy the premium TRU experience! ",
-                        html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
-                        imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
-                        imageWidth: 200,
-                        imageHeight: "auto", 
-                        confirmButtonText: "Okay",
-                        showCloseButton: true
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                        } else if (result.isDenied) {
-                            console.error("The user denied the action.");
-                        } else {
-                            console.error("An unexpected error occurred.");
-                        }
-                    }).catch((error) => {
-                        console.error("An error occurred while showing the Swal modal:", error);
-                    });
+                    myModal.show();
+                    document.querySelector('.Purchase-modal-text-title').style.color = '#3AD024';
+                    document.querySelector('.Payment-Selected-badge').style.background = '#2A981A';
+                    document.querySelector('.Purchase-modal-text-title').innerHTML = "Professional Plan";
+                    document.querySelector('.Purchase-modal-text-paragraph').innerHTML = "Maximize premium services of Trader United to unlock full trading potential.";
+                    document.querySelector('.two-year-price').innerHTML = "$62.00/year";
+                    document.querySelector('.annual-price').innerHTML = "$55.00/year";
+                    document.getElementById('two-year-price-modal').value = 55;
+                    document.getElementById('annual-price-modal').value = 62;
+                    const twoYearValue = document.getElementById('two-year-price-modal').value;
+                    const annualValue = document.getElementById('annual-price-modal').value;
+                    const paymentSummaryTotal = document.getElementById('payment-summary-total');
+                    if (TwoYearCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${twoYearValue}/year`;
+                    } else if (AnnualCheck.checked) {
+                        paymentSummaryTotal.innerHTML = `US $${annualValue}/year`;
+                    }
+                    // Swal.fire({
+                    //     title: "Be one of the first to enjoy the premium TRU experience! ",
+                    //     html: "Amazing features, support, and benefits await once you upgrade your TRU membership—but we’re adding even more to make your TRU experience unparalleled! <br><br> TradersUnited will notify you once the page is available for your upgrade. ",
+                    //     imageUrl: `{{ asset ('assets/images/about-images/third-section/card-1-img.webp') }}`,
+                    //     imageWidth: 200,
+                    //     imageHeight: "auto", 
+                    //     confirmButtonText: "Okay",
+                    //     showCloseButton: true
+                    // }).then((result) => {
+                    //     if (result.isConfirmed) {
+                    //     } else if (result.isDenied) {
+                    //         console.error("The user denied the action.");
+                    //     } else {
+                    //         console.error("An unexpected error occurred.");
+                    //     }
+                    // }).catch((error) => {
+                    //     console.error("An error occurred while showing the Swal modal:", error);
+                    // });
                 @endguest
             });
             const myModal = new bootstrap.Modal(document.getElementById('toggleMyModal'));

@@ -28,14 +28,66 @@
     .rating-view-landing-section {
         background-color: #fff;
         position: relative;
-        /* border-radius: 0 0 48px 48px; */
-        /* padding-bottom: 24px; */
+        padding-bottom: 24px;
+        
     }
     .rating-view-landing-section-container {
         max-width: 1200px;
         height: 100%;
+
     }
-    .rating-view-landing-section-first-div {
+
+    .rating-view-landing-section-header {
+        border: 1px solid #E6E7E7;
+        /* min-height: 211.2px; */
+        border-radius: 12px;
+        --tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;
+        --tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);
+        box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+    }
+
+    .rating-view-landing-section-header-details {
+        padding: 24px;
+        
+    }
+
+    .rating-view-landing-section-header-details-img {
+        border-radius: 12px;
+        border: 2px solid var(--subtle-light, #AFB1B6);
+        width: 150px;
+        height: 150px;
+        overflow: hidden;
+    }
+
+    .rating-view-landing-section-header-details-img-fixed {
+        border-radius: 6px;
+        border: 2px solid var(--subtle-light, #AFB1B6);
+        width:45px;
+        height: 45px;
+        overflow: hidden;
+    }
+
+    .rating-view-landing-section-header-details-information {
+        padding: 0px 16px;
+    }
+
+    .rating-view-landing-section-header-details-information-Name {
+        color: var(--black, #131313);
+        font-size: 36px;
+        font-style: normal;
+        font-weight: 700;
+    }
+
+    .rating-view-landing-section-header-rating-content {
+        color: var(--black, #131313);
+        font-size: 12px;
+        font-style: normal;
+        font-weight: 300;
+    }
+
+    
+
+    /* .rating-view-landing-section-first-div {
         margin: auto;
         padding-top: 120px;
     }
@@ -96,9 +148,8 @@
         color: #0881C1;
     }
     .rating-view-landing-section-nav .nav-link:hover {
-        background: #f0faff; /* light blue hover background */
-        border-bottom: 1px solid #0881C1; /* same as active border */
-        /* color: #0881C1; */
+        background: #f0faff;
+        border-bottom: 1px solid #0881C1;
     }
     .rating-view-landing-section-second-content {
         position: relative;
@@ -113,9 +164,7 @@
         position: sticky;
         top: 100px;
         padding: 24px;
-
-        
-    }
+    } */
 
     /* SECOND SECTION */
 
@@ -242,9 +291,9 @@
     }
 
     .rating-view-landing-section-second-content-div-content-category {
-        padding-bottom: 6px;
+        padding-bottom: 12px;
         border-bottom: 1px solid #DFDCDC;
-        margin-top: 6px;
+        margin-top: 12px;
     }
 
     .rating-view-landing-section-second-content-div-content-title {
@@ -252,12 +301,12 @@
         font-size: 14px;
         font-style: normal;
         font-weight: 500;
-        width: 75%;
+        width: 65%;
     }
 
     .rating-view-landing-section-second-content-div-content-rate {
         color: #08C165;
-        font-size: 32px;
+        font-size: 24px;
         font-style: normal;
         font-weight: 700;
     }

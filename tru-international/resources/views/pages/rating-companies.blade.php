@@ -412,10 +412,6 @@
 
                 paginated.forEach(company => {
                     const companyHTML = `
-
-
-
-
                             <div class="rating-companies-main-wrap">
                                 <div class=" shadow p-3 bg-body  row col-12 my-3" style=" padding:15px; flex: 1 1 auto; border-radius:7px;" >
                                     <div class="col-6  d-flex m1" style="flex: 1 1 auto; width:100%">

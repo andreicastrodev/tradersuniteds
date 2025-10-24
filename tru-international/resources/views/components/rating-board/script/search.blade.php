@@ -85,14 +85,14 @@
         // 🧹 Hide the button by default
         // showAllBtn.style.display = 'none';
 
-        // if (companies.length === 0) {
-        //     searchDropdown.innerHTML = `
-        //         <div class="p-3 text-muted text-center" style="font-size:16px;">
-        //             No matching companies found
-        //         </div>
-        //     `;
-        //     return;
-        // }
+        if (companies.length === 0) {
+            searchDropdown.innerHTML = `
+                <div class="p-3 text-muted text-center" style="font-size:16px;">
+                    No matching companies found
+                </div>
+            `;
+            return;
+        }
 
         // Show only the first 3 companies in the dropdown
         const maxDisplay = 3;

@@ -46,18 +46,22 @@ Route::get('/contact-us', [publicPageController::class, 'contact']);
 Route::get('/rating-board', [publicPageController::class, 'rating']);
 
 
-Route::get('/rating-board/companies', [publicPageController::class, 'ratingCompanies']);
-// Route::get('/rating/search', [publicPageController::class, 'ratingSearch']);
-Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
+Route::get('/rating-board/companies', [PublicPageController::class, 'ratingCompanies']);
+
+// ✅ Specific first: `/rating-board/{companyId}/review`
+Route::get('/rating-board/companies/review/{companyId}', [PublicPageController::class, 'ratingCompanyReview'])
     ->where('companyId', '.*');
 
+// ✅ Generic fallback: `/rating-board/{companyId}`
+Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
+    ->where('companyId', '.*');
 
 
 Route::get('/blog/{slug}', [publicPageController::class, 'blogCompanies']);
 Route::get('/blog', [publicPageController::class, 'blog']);
 // Route::get('/blog-category', [publicPageController::class, 'blogCategoryPage']);
 Route::get('/blog-category/{slug?}', [publicPageController::class, 'blogCategoryPage']);
-Route::get('/review/companies', [publicPageController::class, 'reviewCompanies']);
+
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
 Route::get('/documents', [publicPageController::class, 'documents']);
 Route::get('/cookie-policy', [publicPageController::class, 'cookiePolicy']);
@@ -192,6 +196,10 @@ Route::get('/communitrade-user-details', function () {
 Route::post('/submit-company', [RatingBoardController::class, 'addCompany']);
 Route::get('/get-all-company', [RatingBoardController::class, 'getCompany']);
 Route::get('/get-search-company', [RatingBoardController::class, 'searchCompany']);
+
+
+# Review
+Route::post('/submit-review', [RatingBoardController::class, 'submitReview']);
 
 /* ----------------------------------------- Document API --------------------------------------------------------- */
 

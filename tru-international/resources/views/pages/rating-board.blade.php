@@ -37,7 +37,7 @@
                                         <li>
                                             <a href="#" class="dropdown-item d-flex gap-3" style="padding:6px 24px;font-size: 16px;color: #414141;">
                                                 <div style="border-radius:8px">
-                                                    <img style="border-radius:8px" width="50" hieght="50" src="http://http://192.168.202.70:4000/company_images/1760435995_68ee1f1b49173.png" alt="">
+                                                    <img style="border-radius:8px" width="50" hieght="50" src="http://192.168.202.70:4000/company_images/1760435995_68ee1f1b49173.png" alt="">
                                                 </div>
                                                 <div class="my-auto">
                                                     <h4 style="color:#1681c2;font-size: 20px;font-weight: 600;">AJAIB Co</h4>
