@@ -14,7 +14,6 @@ return new class extends Migration
             $table->string('stripe_session_id')->unique();
             $table->string('stripe_customer_id')->nullable();
             $table->string('stripe_subscription_id')->nullable();
-            $table->string('stripe_payment_intent_id')->nullable();
             
             // Plan Information
             $table->string('plan_name'); // 'standard', 'prime', 'pro'
