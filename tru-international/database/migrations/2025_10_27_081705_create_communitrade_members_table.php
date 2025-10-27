@@ -9,7 +9,7 @@ class CreateCommunitradeMembersTable extends Migration
     public function up(): void
     {
         Schema::create('communitrade_members', function (Blueprint $table) {
-            $table->id(); // id
+            $table->id(); 
             $table->integer('communitrade_id');
             $table->string('name')->nullable();
             $table->boolean('is_admin')->default(false);
@@ -35,14 +35,13 @@ class CreateCommunitradeMembersTable extends Migration
             $table->integer('gamification_points_to_next_level')->default(0);
             $table->integer('gamification_total_points')->default(0);
 
-            // Extra fields from your SQL dump
             $table->integer('activity_score')->default(0);
             $table->integer('presence')->default(0);
             $table->integer('contribution')->default(0);
             $table->integer('participation')->default(0);
             $table->integer('communitrade_synced')->default(0);
 
-            $table->timestamps(); // optional: created_at & updated_at
+            $table->timestamps(); 
         });
     }
 
