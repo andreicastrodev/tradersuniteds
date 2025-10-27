@@ -12,11 +12,9 @@ return new class extends Migration
         if (!Schema::hasTable('rating_board_company_rankings')) {
             Schema::create('rating_board_company_rankings', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedInteger('company_id'); // compatible with rating_board_companies.id (int(11))
+                $table->unsignedInteger('company_id'); 
                 $table->integer('rank_position')->nullable();
                 $table->timestamps();
-
-                // Foreign key to rating_board_companies.id
                 $table->foreign('company_id')
                     ->references('id')
                     ->on('rating_board_companies')
