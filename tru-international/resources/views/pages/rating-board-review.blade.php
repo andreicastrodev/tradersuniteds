@@ -16,7 +16,7 @@
                         <div class="d-flex gap-2 m-auto">
                             <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" 
                                 style="border-radius: 12px;border: 2px solid #AFB1B6;width: 100px;height: 100px;overflow: hidden;">
-                                <img src="http://192.168.202.70:4000{{ $company['details']['image'] }}" class="w-100 my-auto" alt="Company logo">
+                                <img src="https://cor.tradersunited.org{{ $company['details']['image'] }}" class="w-100 my-auto" alt="Company logo">
                             </div>
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                 <div style="color:#131313;font-size:36px;font-weight:700;">{{ $company['details']['name'] }}</div>

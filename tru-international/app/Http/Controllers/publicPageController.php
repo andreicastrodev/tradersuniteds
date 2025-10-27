@@ -393,15 +393,47 @@ class publicPageController extends Controller
             return $this->getView('pages/blog3', 'TradersUnited - Blog', $metaDescription);
         }
 
+        // public function blogCompanies($slug = null)
+        // {
+        //     return $this->getView(
+        //         'pages/blogCompanyArticles',
+        //         'TradersUnited - Blog Companies',
+        //         '',
+        //         compact('slug')
+        //     );
+        // }
+
         public function blogCompanies($slug = null)
-        {
-            return $this->getView(
-                'pages/blogCompanyArticles',
-                'TradersUnited - Blog Companies',
-                '',
-                compact('slug')
-            );
-        }
+{
+    $post = $this->fetchPostBySlug($slug);
+
+    if (!$post) {
+        return redirect('/blog'); // fallback if no post found
+    }
+
+    // Prepare data for Blade
+$title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+$content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+
+    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+
+    return view('pages/blogCompanyArticles', compact(
+        'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post'
+    ));
+}
+
+// Example helper method to fetch from WP API
+private function fetchPostBySlug($slug)
+{
+    $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
+    $response = Http::get($apiUrl);
+    $posts = $response->json();
+
+    return $posts[0] ?? null;
+}
+
 
 
     public function helpCenter()

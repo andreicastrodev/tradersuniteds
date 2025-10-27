@@ -30,7 +30,14 @@
                             </ol>
                         </nav>
                     </div>
-                    <div id="content-div" class="content-div"></div>
+                    <div id="content-div" class="content-div">
+                        @if($featuredImage)
+                            <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
+                        @endif
+                        <h2 class="fw-bold mb-2">{{ $title }}</h2>
+                        <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
+                        <div id="post-content" class="article-content">{!! $content !!}</div>
+                    </div>
                 </div>
 
                 <!-- Right Sidebar: Latest Articles -->

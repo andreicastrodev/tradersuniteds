@@ -85,7 +85,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                     <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
-                                <img src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}" 
+                                <img src="${details.image ? `https://cor.tradersunited.org${details.image}` : '/placeholder.png'}" 
                                     class="w-100 my-auto" alt="${company.company_name} logo">
                             </div>                          
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
