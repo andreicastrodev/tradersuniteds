@@ -114,7 +114,14 @@ function renderCompanies(companies) {
             class="dropdown-item d-flex align-items-center gap-3 dropdown-related-search-item"
             style="padding:6px 24px;font-size:16px;color:#414141;">
                 <div class="d-flex" style="width:50px;height:50px;border-radius:8px;border:1px solid #adb5bd;overflow:hidden;">
-                    <img class="m-auto" style="width:100%;" src="https://cor.tradersunited.org/${imageUrl}" alt="${name}">
+                    <img 
+                        class="m-auto" 
+                        style="width:100%;" 
+                        src="https://cor.tradersunited.org/${imageUrl}" 
+                        alt="${name}" 
+                        onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                    />
+
                 </div>
 
                 <div class="d-flex flex-column justify-content-center">

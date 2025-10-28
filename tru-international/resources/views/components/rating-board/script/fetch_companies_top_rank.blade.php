@@ -58,8 +58,9 @@ document.addEventListener('DOMContentLoaded', async function () {
                 <img
                   class="cbx-company-img"
                   alt="${details.name || company.company_name}"
-                  src="${details.image ? `https://cor.tradersunited.org${details.image}` : '/placeholder.png'}"
-                >
+                  src="${details.image ? `https://cor.tradersunited.org${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
+                  onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                />
               </div>
 
               <div class="cbx-info-section cbx-info-vertical">
@@ -122,9 +123,16 @@ document.addEventListener('DOMContentLoaded', async function () {
       li.innerHTML = `
         <a href="/rating-board/companies/${company.company_directory || '#'}" class="dropdown-item d-flex gap-3"
            style="padding:6px 24px;font-size:16px;color:#414141;">
-          <img style="border-radius:8px" width="50" height="50"
-               src="${details.image ? `https://cor.tradersunited.org${details.image}` : '/placeholder.png'}"
-               alt="${details.name || company.company_name}">
+          <img 
+              style="border-radius:8px" 
+              width="50" 
+              height="50"
+              src="${details.image ? `https://cor.tradersunited.org${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
+              alt="${details.name || company.company_name}"
+              onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+          />
+
+
           <div class="my-auto">
             <h4 style="color:#1681c2;font-size:20px;font-weight:600;">
               ${details.name || company.company_name}
