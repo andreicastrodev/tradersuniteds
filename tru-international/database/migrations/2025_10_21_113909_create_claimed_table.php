@@ -10,7 +10,7 @@ return new class extends Migration
     {
         Schema::table('rating_board_companies_details', function (Blueprint $table) {
             if (!Schema::hasColumn('rating_board_companies_details', 'claimed')) {
-                $table->tinyInteger('claimed')->default(0)->after('registered_address');
+                $table->tinyInteger('claimed')->default(0);
             }
         });
     }

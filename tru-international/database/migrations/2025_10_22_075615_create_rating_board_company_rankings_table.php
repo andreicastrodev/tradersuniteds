@@ -11,9 +11,7 @@ return new class extends Migration
         if (!Schema::hasTable('rating_board_company_rankings')) {
             Schema::create('rating_board_company_rankings', function (Blueprint $table) {
                 $table->id();
-                $table->foreignId('company_id')
-                      ->constrained('rating_board_companies')
-                      ->onDelete('cascade');
+                $table->unsignedBigInteger('company_id'); // removed foreign key
                 $table->integer('rank_position')->nullable();
                 $table->timestamps();
             });
