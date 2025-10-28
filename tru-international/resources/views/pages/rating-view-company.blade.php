@@ -228,7 +228,7 @@
                 box-shadow: 0 4px 12px rgba(0,0,0,0.05);
                 margin-right: -15px;">
             <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
-                <img src="http://192.168.202.70:4000{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
             </div> 
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank" class="d-flex gap-2" style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:400;padding:8px;display:block;text-align:center;text-decoration:none;">
@@ -276,7 +276,7 @@
                     <div class="rating-view-landing-section-header-details">
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-view-landing-section-header-details-img my-auto d-flex">
-                                <img src="http://192.168.202.70:4000{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                             </div>                         
                             <div class="rating-view-landing-section-header-details-information my-auto">
                                 <div style="display:flex;margin-bottom: 6px;">
@@ -985,7 +985,7 @@
             <div style="padding:12px 16px;   border-radius:8px;">
                 <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                     <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                        <img src="http://192.168.202.70:4000{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                        <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                     </div>
                     <div class="review-user-details my-auto">
                         <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
@@ -1069,7 +1069,7 @@
             <div style="padding:12px 16px;   border-radius:8px;">
                 <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                     <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                        <img src="http://192.168.202.70:4000{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                        <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                     </div>
                     <div class="review-user-details my-auto">
                         <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">

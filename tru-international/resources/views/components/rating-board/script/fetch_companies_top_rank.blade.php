@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 <img
                   class="cbx-company-img"
                   alt="${details.name || company.company_name}"
-                  src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}"
+                  src="${details.image ? `https://cor.tradersunited.org${details.image}` : '/placeholder.png'}"
                 >
               </div>
 
@@ -123,7 +123,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         <a href="/rating-board/companies/${company.company_directory || '#'}" class="dropdown-item d-flex gap-3"
            style="padding:6px 24px;font-size:16px;color:#414141;">
           <img style="border-radius:8px" width="50" height="50"
-               src="${details.image ? `http://192.168.202.86:8001${details.image}` : '/placeholder.png'}"
+               src="${details.image ? `https://cor.tradersunited.org${details.image}` : '/placeholder.png'}"
                alt="${details.name || company.company_name}">
           <div class="my-auto">
             <h4 style="color:#1681c2;font-size:20px;font-weight:600;">
