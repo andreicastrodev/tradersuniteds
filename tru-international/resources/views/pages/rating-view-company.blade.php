@@ -228,7 +228,12 @@
                 box-shadow: 0 4px 12px rgba(0,0,0,0.05);
                 margin-right: -15px;">
             <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
-                <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                <img 
+                    src="https://cor.tradersunited.org{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                    class="w-100 my-auto" 
+                    alt="{{ $company->company_name }} logo"
+                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                />
             </div> 
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank" class="d-flex gap-2" style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:400;padding:8px;display:block;text-align:center;text-decoration:none;">
@@ -276,7 +281,12 @@
                     <div class="rating-view-landing-section-header-details">
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-view-landing-section-header-details-img my-auto d-flex">
-                                <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                               <img 
+                                    src="https://cor.tradersunited.org{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                                    class="w-100 my-auto" 
+                                    alt="{{ $company->company_name }} logo"
+                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                                />
                             </div>                         
                             <div class="rating-view-landing-section-header-details-information my-auto">
                                 <div style="display:flex;margin-bottom: 6px;">
@@ -723,7 +733,12 @@
                                         {{-- 🔵 Regular user with avatar --}}
                                         <div class="review-user-images d-flex" 
                                             style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:#131313; border: 2px solid var(--subtle-light, #AFB1B6);">
-                                            <img class="w-100 m-auto" src="{{ $userImage }}" alt="{{ $reviewerName }}">
+                                            <img 
+                                                class="w-100 m-auto" 
+                                                src="{{ $userImage ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                                                alt="{{ $reviewerName }}"
+                                                onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                                            />
                                         </div>
                                     @endif
 
