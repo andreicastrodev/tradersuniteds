@@ -282,9 +282,10 @@
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-view-landing-section-header-details-img my-auto d-flex">
                                <img 
-                                    src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1760103466_68e90c2abc1e0.png" 
+                                    src="{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
                                     class="w-100 my-auto" 
                                     alt="{{ $company->company_name }} logo"
+                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                                 />
                             </div>                         
                             <div class="rating-view-landing-section-header-details-information my-auto">
@@ -433,7 +434,6 @@
                             <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Country Availability</h4>
                             <div class="overview-content d-flex gap-2 flex-wrap" style="font-size:14px;margin-top: 12px;">
                                 @foreach ($company->details['countries'] as $country)
-                                <a  style="text-decoration: none;"  href="/rating-board/companies?country={{$country['country_code'] }}">
                                     <button class="d-flex align-items-center gap-2" 
                                             style="padding: 6px 12px; background:none; border-radius:8px;border:1px solid #E6E7E7; font-size: 14px; font-weight:500;">
                                         <img src="{{ $country['flag'] }}" 
@@ -441,7 +441,6 @@
                                             style="width:20px; height:14px; object-fit:cover;">
                                         <span>{{ $country['name'] }}</span>
                                     </button>
-                                </a>
                                 @endforeach
                             </div>
                         </div>
@@ -453,13 +452,11 @@
                             <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Regulatory Reputation</h4>
                             <div class="overview-content d-flex gap-2 flex-wrap" style="font-size:14px;margin-top: 12px;">
                                 @foreach ($company->details['regulatory_reputation'] as $regulator)
-                                <a style="text-decoration: none;" href="/rating-board/companies?regulatory_body={{ $regulator['acronym']}}">
                                     <button class="d-flex align-items-center gap-2" style="padding: 6px 12px; background:none; border-radius:8px;border:1px solid #E6E7E7; font-size: 14px; font-weight:500;">
                                         <span>{{ $regulator['name'] }}</span>
                                             @if (!empty($regulator['acronym']))
                                         @endif
                                     </button>
-                                </a>
                                 @endforeach
                             </div>
                         </div>
