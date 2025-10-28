@@ -117,7 +117,7 @@ function renderCompanies(companies) {
                     <img 
                         class="m-auto" 
                         style="width:100%;" 
-                        src="https://cor.tradersunited.org/${imageUrl}" 
+                        src="/${imageUrl}" 
                         alt="${name}" 
                         onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                     />

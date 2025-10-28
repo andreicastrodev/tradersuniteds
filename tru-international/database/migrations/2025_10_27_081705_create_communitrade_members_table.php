@@ -47,6 +47,6 @@ class CreateCommunitradeMembersTable extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('communitrade_members');
+        
     }
 }

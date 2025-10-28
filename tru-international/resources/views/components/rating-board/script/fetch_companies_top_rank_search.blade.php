@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async function () {
               style="border-radius:8px" 
               width="50" 
               height="50"
-              src="${details.image ? `https://cor.tradersunited.org${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
+              src="${details.image ? `${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
               alt="${details.name || company.company_name}"
               onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
           />

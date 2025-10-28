@@ -229,7 +229,7 @@
                 margin-right: -15px;">
             <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
                 <img 
-                    src="https://cor.tradersunited.org{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                    src="{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
                     class="w-100 my-auto" 
                     alt="{{ $company->company_name }} logo"
                     onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
@@ -282,10 +282,9 @@
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-view-landing-section-header-details-img my-auto d-flex">
                                <img 
-                                    src="https://cor.tradersunited.org{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                                    src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1760103466_68e90c2abc1e0.png" 
                                     class="w-100 my-auto" 
                                     alt="{{ $company->company_name }} logo"
-                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                                 />
                             </div>                         
                             <div class="rating-view-landing-section-header-details-information my-auto">
@@ -601,7 +600,7 @@
         </div>
     </section>
 
-    @if(!empty($cor) && $cor > 0)
+    @if(!empty($cor) && $cor > 0 && !empty($company->details['rich_text']))
     <section id="cor_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
         <div class="rating-view-landing-section-container row mx-auto">
             <div class="rating-view-landing-section-header w-100 row col-12" style="padding:0;">
@@ -1000,7 +999,7 @@
             <div style="padding:12px 16px;   border-radius:8px;">
                 <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                     <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                        <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                        <img src="{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                     </div>
                     <div class="review-user-details my-auto">
                         <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
@@ -1084,7 +1083,7 @@
             <div style="padding:12px 16px;   border-radius:8px;">
                 <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                     <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                        <img src="https://cor.tradersunited.org{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                        <img src="{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                     </div>
                     <div class="review-user-details my-auto">
                         <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
