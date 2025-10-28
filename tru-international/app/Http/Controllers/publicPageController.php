@@ -189,11 +189,13 @@ class publicPageController extends Controller
                 'rich_text' => $details->rich_text ?? null,
                 'regulatory_reputation' => $reputation->map(function ($rep) {
                     $acronym = trim($rep->acronym ?? '');
+
                     $name = trim($rep->name ?? '');
-                    if (!empty($acronym) && stripos($name, $acronym) !== false) $acronym = null;
+                    // if (!empty($acronym) && stripos($name, $acronym) !== false) $acronym = null;
                     return [
                         'name'    => $name,
                         'acronym' => $acronym,
+               
                     ];
                 })->values(),
                 'countries' => $countries->map(function ($country) {
@@ -206,6 +208,7 @@ class publicPageController extends Controller
                 })->values(),
                 'support' => $support->map(fn($s) => ['email' => $s->email])->values(),
             ];
+          
         }
 
         // ✅ Fetch all scores with relationships
@@ -392,16 +395,6 @@ class publicPageController extends Controller
 
             return $this->getView('pages/blog3', 'TradersUnited - Blog', $metaDescription);
         }
-
-        // public function blogCompanies($slug = null)
-        // {
-        //     return $this->getView(
-        //         'pages/blogCompanyArticles',
-        //         'TradersUnited - Blog Companies',
-        //         '',
-        //         compact('slug')
-        //     );
-        // }
 
         public function blogCompanies($slug = null)
 {
