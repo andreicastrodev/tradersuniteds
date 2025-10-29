@@ -556,6 +556,39 @@ class StripeController extends Controller
                 ->where('stripe_customer_id', $invoice->customer)
                 ->where('status', 'pending')
                 ->update(['status' => 'completed']);
+            
+            // For recurring subscription payments, extend membership end date
+            // Only process if this is a subscription invoice (not a one-time payment)
+            // billing_reason helps identify subscription-related invoices
+            $isSubscriptionInvoice = isset($invoice->subscription) && $invoice->subscription;
+            // billing_reason: 'subscription_cycle' = recurring payment, 'subscription_create' = initial, etc.
+            // If billing_reason is 'manual' or empty, it's likely a one-time payment
+            $isRecurringPayment = !isset($invoice->billing_reason) || 
+                                  $invoice->billing_reason !== 'manual';
+            
+            if ($isSubscriptionInvoice && $isRecurringPayment) {
+                try {
+                    Stripe::setApiKey(config('services.stripe.secret'));
+                    $subscription = \Stripe\Subscription::retrieve($invoice->subscription);
+                    
+                    // Update membership end date based on subscription's current period end
+                    if (isset($subscription->current_period_end)) {
+                        $membershipEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
+                        
+                        $user->update([
+                            'membership_end' => $membershipEnd,
+                            'updated_date' => now(),
+                            'updated_user' => $user->id
+                        ]);
+                    }
+                } catch (\Exception $e) {
+                    // If we can't retrieve subscription, customer.subscription.updated webhook will handle it
+                    Log::error('Failed to extend membership on recurring payment: ' . $e->getMessage());
+                }
+            }
+            
+            // Note: customer.subscription.updated also updates membership_end as backup/primary source
+            // Both handlers updating is safe since they set the same value (current_period_end)
         }
     }
 
@@ -676,8 +709,17 @@ class StripeController extends Controller
                         'subscription_end' => $subscriptionEnd
                     ]);
                 
-                // Create a new transaction record for the plan change
-                $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                // Check if this is actually a plan change or just a billing cycle renewal
+                $currentMembershipType = $user->membership_type;
+                $isPlanChange = $currentMembershipType !== $membershipType;
+                
+                if ($isPlanChange) {
+                    // Create a new transaction record for the plan change
+                    $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                } else {
+                    // For recurring payments (billing cycle renewals), create a transaction with proper notes
+                    $this->createRecurringPaymentTransaction($user, $subscription, $planInfo);
+                }
                 
                 Log::info('User subscription updated via webhook', [
                     'user_id' => $user->id,
@@ -755,6 +797,88 @@ class StripeController extends Controller
             
         } catch (\Exception $e) {
             Log::error('Failed to create plan change transaction', [
+                'user_id' => $user->id,
+                'error' => $e->getMessage()
+            ]);
+        }
+    }
+    
+    /**
+     * Create a transaction record for recurring payments (billing cycle renewals)
+     */
+    private function createRecurringPaymentTransaction($user, $subscription, $planInfo)
+    {
+        try {
+            // Set API key for Stripe operations
+            Stripe::setApiKey(config('services.stripe.secret'));
+            
+            // Get the price details from Stripe
+            $price = \Stripe\Price::retrieve($subscription->items->data[0]->price->id);
+            
+            // Get the latest invoice for this subscription (the recurring payment invoice)
+            $invoices = \Stripe\Invoice::all([
+                'subscription' => $subscription->id,
+                'limit' => 1
+            ]);
+            
+            $latestInvoice = null;
+            if (!empty($invoices->data)) {
+                $latestInvoice = $invoices->data[0];
+            }
+            
+            // Calculate subscription end date
+            $subscriptionEnd = null;
+            if ($planInfo['duration'] === 'two_year') {
+                $subscriptionStart = \Carbon\Carbon::createFromTimestamp($subscription->created);
+                $subscriptionEnd = $subscriptionStart->addYears(2);
+            } else {
+                if (isset($subscription->current_period_end)) {
+                    $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($subscription->current_period_end);
+                } else {
+                    $subscriptionEnd = $this->calculateSubscriptionEnd($planInfo['duration']);
+                }
+            }
+            
+            // Create transaction record for recurring payment
+            Transaction::create([
+                'user_id' => $user->id,
+                'stripe_session_id' => 'recurring_' . $subscription->id . '_' . time(),
+                'stripe_customer_id' => $subscription->customer,
+                'stripe_subscription_id' => $subscription->id,
+                'plan_name' => $planInfo['plan'],
+                'plan_duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100,
+                'currency' => $price->currency,
+                'status' => 'completed',
+                'payment_method' => 'card',
+                'payment_date' => now(),
+                'subscription_start' => now(),
+                'subscription_end' => $subscriptionEnd,
+                'stripe_metadata' => [
+                    'payment_type' => 'recurring',
+                    'invoice_id' => $latestInvoice ? $latestInvoice->id : null,
+                    'billing_reason' => ($latestInvoice && isset($latestInvoice->billing_reason)) ? $latestInvoice->billing_reason : 'subscription_cycle',
+                    'plan_details' => [
+                        'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
+                        'price' => $price->unit_amount / 100,
+                        'description' => 'Recurring subscription payment'
+                    ]
+                ],
+                'notes' => 'Recurring payment - Subscription renewal',
+                'ip_address' => request()->ip(),
+                'user_agent' => request()->userAgent(),
+            ]);
+            
+            Log::info('Recurring payment transaction created', [
+                'user_id' => $user->id,
+                'plan' => $planInfo['plan'],
+                'duration' => $planInfo['duration'],
+                'amount' => $price->unit_amount / 100,
+                'invoice_id' => $latestInvoice ? $latestInvoice->id : 'none'
+            ]);
+            
+        } catch (\Exception $e) {
+            Log::error('Failed to create recurring payment transaction', [
                 'user_id' => $user->id,
                 'error' => $e->getMessage()
             ]);
