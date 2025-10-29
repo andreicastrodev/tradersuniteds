@@ -22,11 +22,26 @@
                                     alt="Company logo"
                                     onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                                 /> -->
-                                <img src="https://cor.tradersunited.org{{ $company['details']['image'] }}" class="w-100 my-auto" alt="Company logo">
+                                <img 
+                                    src="{{ $company['details']['image'] ? env('IMG_PATH_RATING_URL') . $company['details']['image'] : env('DEFAULT_RATING_IMG_URL') }}" 
+                                    class="w-100 my-auto" 
+                                    alt="Company logo"
+                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                                />
+
                             </div>
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                 <div style="color:#131313;font-size:36px;font-weight:700;">{{ $company['details']['name'] }}</div>
-                                <div style="font-size:18px;">www.xm.com</div>
+                                <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                                 @php $cleanLink = rtrim(preg_replace('/^https?:\/\//', '', $company['company_website'] ?? ''), '/'); @endphp
+                                <div style="font-size:18px;">
+                                    <a 
+                                        href="{{ str_starts_with($cleanLink, 'http') ? $cleanLink : 'https://' . $cleanLink }}"  target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#007bff;"
+                                    >
+                                        {{ $cleanLink }}
+                                    </a>
+                                </div>
+                                </div>
                             </div>
                         </div>
                     </div>

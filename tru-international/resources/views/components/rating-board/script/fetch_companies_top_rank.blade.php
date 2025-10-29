@@ -56,13 +56,12 @@ document.addEventListener('DOMContentLoaded', async function () {
             <div class="cbx-card-header">
               <div class="cbx-logo-section">
                 <img
-                  class="cbx-company-img"
-                  alt="${details.name || company.company_name}"
-                  src="${details.image ? `${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
-                  onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                    class="cbx-company-img"
+                    alt="${details.name || company.company_name}"
+                    src="${details.image ? `{{ env('IMG_PATH_RATING_URL') }}${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
+                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                 />
               </div>
-
               <div class="cbx-info-section cbx-info-vertical">
                 <div class="cbx-info-content">
                   <div class="cbx-rating-row">
@@ -127,11 +126,10 @@ document.addEventListener('DOMContentLoaded', async function () {
               style="border-radius:8px" 
               width="50" 
               height="50"
-              src="${details.image ? `${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
+              src="${details.image ? `{{ env('IMG_PATH_RATING_URL') }}${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}"
               alt="${details.name || company.company_name}"
               onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
           />
-
 
           <div class="my-auto">
             <h4 style="color:#1681c2;font-size:20px;font-weight:600;">

@@ -85,12 +85,12 @@ document.addEventListener('DOMContentLoaded', async function () {
                     <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
                         <div class="d-flex gap-2 my-auto">
                          <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
-                            <img 
-                            src="${details.image ? `${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}" 
-                            class="w-100 my-auto" 
-                            alt="${company.company_name} logo"
-                            onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
-                        >
+                           <img 
+                                src="${details.image ? `{{ env('IMG_PATH_RATING_URL') }}${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}" 
+                                class="w-100 my-auto" 
+                                alt="${company.company_name} logo"
+                                onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                            />
                         </div>                    
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                    

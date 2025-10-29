@@ -229,7 +229,7 @@
                 margin-right: -15px;">
             <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
                 <img 
-                    src="{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                    src="{{ !empty($company->details['image']) ? env('IMG_PATH_RATING_URL') . $company->details['image'] : env('DEFAULT_RATING_IMG_URL') }}" 
                     class="w-100 my-auto" 
                     alt="{{ $company->company_name }} logo"
                     onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
@@ -282,11 +282,12 @@
                         <div class="d-flex gap-2 my-auto">
                             <div class="rating-view-landing-section-header-details-img my-auto d-flex">
                                <img 
-                                    src="{{ $company->details['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                                    src="{{ !empty($company->details['image']) ? env('IMG_PATH_RATING_URL') . $company->details['image'] : env('DEFAULT_RATING_IMG_URL') }}" 
                                     class="w-100 my-auto" 
                                     alt="{{ $company->company_name }} logo"
                                     onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                                 />
+
                             </div>                         
                             <div class="rating-view-landing-section-header-details-information my-auto">
                                 <div style="display:flex;margin-bottom: 6px;">
@@ -735,7 +736,7 @@
                                             style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:#131313; border: 2px solid var(--subtle-light, #AFB1B6);">
                                             <img 
                                                 class="w-100 m-auto" 
-                                                src="{{ $userImage ?? env('DEFAULT_RATING_IMG_URL') }}" 
+                                                src="{{ !empty($userImage) ? env('IMG_PATH_RATING_URL') . $userImage : env('DEFAULT_RATING_IMG_URL') }}" 
                                                 alt="{{ $reviewerName }}"
                                                 onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                                             />
