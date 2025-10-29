@@ -19,11 +19,11 @@ return new class extends  Migration
         
         Schema::create('user_course_progress', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
-            $table->integer('education_course_id');
-            $table->integer('education_module_id')->nullable();
-            $table->integer('education_lesson_id')->nullable();
-            $table->integer('education_topic_id')->nullable();
+            $table->unsignedInteger('user_id');
+            $table->unsignedBigInteger('education_course_id');
+            $table->unsignedBigInteger('education_module_id')->nullable();
+            $table->unsignedBigInteger('education_lesson_id')->nullable();
+            $table->unsignedBigInteger('education_topic_id')->nullable();
             $table->timestamp('first_accessed_date')->nullable()->comment('When user first opened this lesson');
             $table->timestamp('last_accessed_date')->nullable()->comment('Last time user viewed this lesson');
             $table->tinyInteger('is_completed')->default(0)->comment('0 = not completed, 1 = completed');
