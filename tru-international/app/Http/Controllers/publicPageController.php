@@ -18,7 +18,23 @@ use App\Models\documents;
 use App\Models\User;
 use App\Models\PageContent;
 use App\Models\EducationCourse;
+
+use App\Models\rating_board_user;
+use App\Models\communitrade_members;
 use App\Models\rating_board_companies;
+use App\Models\rating_board_companies_details;
+use App\Models\rating_board_companies_support;
+use App\Models\rating_board_companies_contact;
+use App\Models\rating_board_companies_countries;
+use App\Models\rating_board_companies_reviews;
+use App\Models\rating_board_companies_regulatory_reputation;
+use App\Models\rating_board_factor;
+use App\Models\rating_board_sub_factor_comment;
+use App\Models\rating_board_sub_factor_comment_file;
+use App\Models\rating_board_score;
+use App\Models\rating_board_score_notification;
+
+
 
 class publicPageController extends Controller
 {
@@ -30,22 +46,18 @@ class publicPageController extends Controller
             "TradersUnited connects traders worldwide to a verified, collaborative online community. Join today to enhance your trading with community tools and resources.",
         );
     }
-
     public function disputeResolution()
     {
         return $this->getView('pages/dispute_resolution', 'Dispute Resolution Service - TradersUnited', "TRU's Dispute Resolution Service (DRS) helps members resolve any dispute they may have with brokers. Become a member today and be protected by DRS!");
     }
-
     public function unityGains()
     {
         return $this->getView('pages/unity_gains', 'Profit Sharing Program - TradersUnited', "UnityGains is an enhanced, member-focused profit-sharing program. Sign up to TradersUnited, stay active, and earn your share of TRU's profits.");
     }
-
     public function communitrade()
     {
         return $this->getView('pages/communitrade', 'CommuniTrade - Connect With Expert Traders', "CommuniTrade is a safe space to gain and share trading knowledge. Engage, discuss, and grow with the world's first independent online trading community.");
     }
-
     public function offers()
     {
         // Check if user is authenticated and has active paid membership
@@ -65,32 +77,26 @@ class publicPageController extends Controller
         
         return $this->getView('pages/offers', 'Membership Plan - TradersUnited', 'Explore TRU individual and corporate membership plans. Upgrade your membership to experience reliable, credible, and competitive resources and support!');
     }
-
     public function about()
     {
         return $this->getView('pages/about', 'About Us - TradersUnited', "The world's first verified community provider for traders worldwide. TRU takes a proactive approach to building a safer and more empowered trading world.");
     }
-
     public function documents()
     {
         return $this->getView('pages/legalDocument', 'Legal Documents - TradersUnited', "Review TradersUnited's legal documents to understand the rules governing your access to the TRU website and all TRU services.");
     }
-
     public function cookiePolicy()
     {
         return $this->getDocument('pages/document_content', 'Cookie Policy - TradersUnited', 'TRU uses cookies to help personalize and improve content and services and provide a safer experience. Discover what cookies we use and how we use them.', 'cookie-policy');
     }
-
     public function privacyPolicy()
     {
         return $this->getDocument('pages/document_content', 'Privacy Policy - TradersUnited', "Upholding your privacy is among TRU's top priorities. Read on to learn about our data collection process, including what data we collect and what we do with it.", 'privacy-policy');
     }
-
     public function termsOfUse()
     {
         return $this->getDocument('pages/document_content', 'Terms of Use - TradersUnited', 'To keep the website and services safe and relevant, TRU rules out terms of use to establish our duty as a service provider and your responsibility as a user.' ,'terms-of-use');
     }
-
     public function disclaimer()
     {
         return $this->getDocument('pages/document_content', 'Disclaimer - TradersUnited', "TRU provides information that is in good faith. The user's use of information and the consequences brought about by it are beyond our responsibility.", 'disclaimer');
@@ -99,14 +105,10 @@ class publicPageController extends Controller
     {
         return $this->getDocument('pages/document_content', 'TradersUnited - Why Should You Verify Your Identity?', "Verify your TRU account in three easy steps! Processing time takes 24-48 business hours. Together, we protect one another from trading misinformation.", 'why-verify-my-identity');
     }
-
-    
     public function giveawayMechanics()
     {
         return $this->getDocument('pages/document_content', 'TradersUnited - Full iPad Giveaway Mechanics ', "TradersUnited is giving away iPads to selected lucky members. Read the full rules here to learn how to participate and earn additional entry tickets.", 'giveaway-mechanics');
     }
-
-
     public function partnershipProgram()
     {
         return $this->getView('pages/partnership_program', 'Partnership Program - TradersUnited', "");
@@ -143,19 +145,240 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
     }
-public function blogCategoryPage($slug = null)
-{
-    // Pass the slug to your view if available
-    return $this->getView('pages/blogCategory', 'Review - Blog', $slug);
-}
-
-    // Show the rating view for a specific company
+    public function blogCategoryPage($slug = null)
+    {
+        return $this->getView('pages/blogCategory', 'Review - Blog', $slug);
+    }
     public function ratingViewCompany($companyId)
     {
-        // You can later replace this with actual data fetching
-        return $this->getView('pages/rating-view-company', "Company Rating - $companyId", "");
+        $company = rating_board_companies::where('company_directory', $companyId)->first();
+
+        if (!$company) {
+            abort(404, 'Company not found');
+        }
+
+        // ✅ Get all factors
+        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+
+        // ✅ Creator Info
+        $creator = rating_board_user::find($company->created_user);
+        $company->created_user_name = $creator
+            ? trim($creator->first_name . ' ' . $creator->last_name)
+            : null;
+
+        // ✅ Mask assigned users
+        if (!empty($company->assigned_users)) {
+            $assignedUserIds = explode(',', $company->assigned_users);
+            $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
+        }
+
+        // ✅ Details and related data
+        $details = rating_board_companies_details::where('company_id', $company->id)->first();
+        $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)->where('delete_flg', 0)->get();
+        $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
+        $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
+
+        if ($details) {
+            $company->details = [
+                'name'      => $details->name ?? null,
+                'address'   => $details->registered_address ?? null,
+                'overview'  => $details->overview ?? null,
+                'registered_address' => $details->registered_address ?? null,
+                'image'     => $details->image_url ?? null,
+                'rich_text' => $details->rich_text ?? null,
+                'regulatory_reputation' => $reputation->map(function ($rep) {
+                    $acronym = trim($rep->acronym ?? '');
+
+                    $name = trim($rep->name ?? '');
+                    // if (!empty($acronym) && stripos($name, $acronym) !== false) $acronym = null;
+                    return [
+                        'name'    => $name,
+                        'acronym' => $acronym,
+               
+                    ];
+                })->values(),
+                'countries' => $countries->map(function ($country) {
+                    $code = strtolower($country->country_code);
+                    return [
+                        'name' => $country->name,
+                        'country_code' => $country->country_code,
+                        'flag' => "https://flagcdn.com/w40/{$code}.png",
+                    ];
+                })->values(),
+                'support' => $support->map(fn($s) => ['email' => $s->email])->values(),
+            ];
+          
+        }
+
+        // ✅ Fetch all scores with relationships
+        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+            ->with(['criteria.sub_factor.factor'])
+            ->get();
+
+        // ✅ Initialize data structure
+        $factorResults = [];
+        $company->factors = collect();
+
+        foreach ($scores as $score) {
+            $criteria = $score->criteria;
+            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+
+            $subFactor = $criteria->sub_factor;
+            $factor = $subFactor->factor;
+
+            $criteriaScore = $criteria->rating_board_criteria_score ?? 0; // 0–5
+            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+            $factorWeight = $factor->rating_factor_weight ?? 1;
+
+            // ✅ Weighted score based on subfactor weight (still on 0–5 scale)
+            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+            // Store total weighted per factor
+            if (!isset($factorResults[$factor->id])) {
+                $factorResults[$factor->id] = [
+                    'total_weighted_score' => 0,
+                    'factor_weight' => $factorWeight,
+                ];
+            }
+
+            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+
+            // ✅ Organize into company->factors structure
+            if (!$company->factors->has($factor->id)) {
+                $company->factors->put($factor->id, [
+                    'name' => $factor->rating_factor_name,
+                    'weight' => $factor->rating_factor_weight,
+                    'sub_factors' => collect(),
+                ]);
+            }
+
+            $factorData = $company->factors->get($factor->id);
+            if (!$factorData['sub_factors']->has($subFactor->id)) {
+                $factorData['sub_factors']->put($subFactor->id, [
+                    'name' => $subFactor->rating_sub_factor_name,
+                    'weight' => $subFactor->rating_sub_factor_weight,
+                    'criteria_scores' => collect(),
+                ]);
+            }
+
+            $subFactorData = $factorData['sub_factors']->get($subFactor->id);
+            $subFactorData['criteria_scores']->push([
+                'criteria_name' => $criteria->rating_board_criteria_name,
+                'score' => $criteriaScore,
+            ]);
+
+            $factorData['sub_factors']->put($subFactor->id, $subFactorData);
+            $company->factors->put($factor->id, $factorData);
+        }
+
+        // ✅ Compute per-factor and overall score (on 10 scale)
+        $overallScoreNumerator = 0;
+
+        foreach ($allFactors as $factor) {
+            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+            $factorWeight = $factor->rating_factor_weight;
+
+            // ⚙️ Convert this factor’s weighted score to a 10-scale
+            $factorScoreOutOf10 = ($factorWeight > 0)
+                ? ($totalWeightedScore / $factorWeight) * 10
+                : 0;
+
+            // Store per-factor score
+            if ($company->factors->has($factor->id)) {
+                $factorData = $company->factors->get($factor->id);
+                $factorData['score'] = round($factorScoreOutOf10, 2);
+                $company->factors->put($factor->id, $factorData);
+            }
+
+            // Add to total for COR
+            $overallScoreNumerator += $factorScoreOutOf10 * $factorWeight;
+        }
+
+        $overallValueOutOf10 = ($totalPossibleWeight > 0)
+            ? ($overallScoreNumerator / $totalPossibleWeight)
+            : 0;
+
+
+        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+            ->where('delete_flg', 0)
+            ->get()
+            ->map(function ($review) {
+                // 🔹 Get the base user (from users table)
+                $user = User::find($review->created_user);
+
+                // 🔹 Get extra info from userInformation (if exists)
+                $userInfo =  userInformation::where('user_id', $user->id)->first();
+
+                if ($user) {
+                    // 🔹 Match user with communitrade member record
+                    $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+
+                    $review->user = [
+                        'id' => numhash($user->id),
+                        'user_id' => $user->CommuniTrade_ID,
+                        'first_name' => $userInfo->first_name ?? '',
+                        'last_name' => $userInfo->last_name ?? '',
+                        'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                        'country' => $userInfo->country ?? null,
+                        'verification_status' => $userInfo->verification_status ?? null,
+                        'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+                    ];
+                } else {
+                    $review->user = null;
+                }
+
+                return $review;
+            });
+
+        $company->cor_score = round($overallValueOutOf10, 2);
+        $company->id = numhash($company->id);
+        $company->reviews =  $reviews;
+
+        if ($reviews->count() > 0) {
+            $averageRating = $reviews->avg('rating'); // 1–5 scale
+            // Convert to 10-scale: (average / 5) * 10
+            $company->mcr_score = round(($averageRating / 5) * 10, 2);
+        } else {
+            $company->mcr_score = 0;
+        }
+
+        // ✅ Pass to view
+        return $this->getCompanyDetails(
+            'pages/rating-view-company',
+            "Company Rating - {$company->company_name}",
+            $company->details['overview'] ?? ''
+        )->with('company', $company);
     }
 
+   public function ratingCompanyReview($companyId)
+    {
+        $company = rating_board_companies::where('company_directory', $companyId)->first();
+
+        if (!$company) {
+            abort(404, 'Company not found');
+        }
+
+        $details = rating_board_companies_details::where('company_id', $company->id)->first();
+
+        // ✅ Prepare minimal structure
+        $companyData = [
+            'id' => numhash($company->id),
+            'company_website' => $company->company_website,
+            'details' => $details ? [
+                'name'     => $details->name ?? null,
+                'overview' => $details->overview ?? null,
+                'image'    => $details->image_url ?? null,
+            ] : null,
+        ];
+
+        // ✅ Return to view
+        return $this->getCompanyDetails(
+            'pages/rating-board-review',
+            'Company Rating - ' . ($details->name ?? 'Company'),
+            $details->overview ?? ''
+        )->with('company', $companyData);
+    }
     // public function termsOfServices()
     // {
     //     return $this->getView('pages/maintenance', 'TradersUnited - Terms of Services', '');
@@ -174,14 +397,36 @@ public function blogCategoryPage($slug = null)
         }
 
         public function blogCompanies($slug = null)
-        {
-            return $this->getView(
-                'pages/blogCompanyArticles',
-                'TradersUnited - Blog Companies',
-                '',
-                compact('slug')
-            );
-        }
+{
+    $post = $this->fetchPostBySlug($slug);
+
+    if (!$post) {
+        return redirect('/blog'); // fallback if no post found
+    }
+
+    // Prepare data for Blade
+$title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+$content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+
+    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+
+    return view('pages/blogCompanyArticles', compact(
+        'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post'
+    ));
+}
+
+// Example helper method to fetch from WP API
+private function fetchPostBySlug($slug)
+{
+    $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
+    $response = Http::get($apiUrl);
+    $posts = $response->json();
+
+    return $posts[0] ?? null;
+}
+
 
 
     public function helpCenter()
@@ -285,6 +530,50 @@ public function blogCategoryPage($slug = null)
     private function getView($view, $title, $meta_description)
     {
 
+
+        if(Auth::check()) {
+            $user = Auth::user();
+
+            $user_auth = User::with('userInformation')->find($user->id);
+
+            $numhashed_id = numhash($user->id);
+            $userInfo = $user_auth->userInformation;
+            $user_communitrade_profile_url = $user_auth->CommuniTrade_Profile;
+            $parsedUrl = parse_url($user_communitrade_profile_url, PHP_URL_PATH);
+            $public_uid = basename($parsedUrl);
+            $user_communitrade_id = $user_auth->CommuniTrade_ID;
+
+            // ✅ Add your session cookies here
+            $cookies = env('COMMUNITRADE_COOKIES');
+
+            // 🔧 Fetch community info with required cookies (authenticated request)
+            $responseCommunity = Http::withHeaders([
+                'Cookie' => $cookies
+            ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
+            $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
+
+            // Fetch gamification info directly without caching
+            $responseGamification = Http::get("https://communitrade.tradersunited.org/internal_api/gamification/members?member_ids[]=$user_communitrade_id");
+            $comunitradeGamification = $responseGamification->successful() ? $responseGamification->json() : null;
+
+            return view($view, [
+                'title' => $title,
+                'meta_description' => $meta_description,
+                'user_id' => $numhashed_id,
+                'user' => $user_auth,
+                'userInfo' => $userInfo,
+                'last_loggin' => $user->Loggin_start,
+                'communityInfo' => $communityInfo,
+                'comunitradeGamification' => $comunitradeGamification
+            ]);
+        } else {
+            return view($view, ['title' => $title, 'meta_description' => $meta_description]);
+        }
+    }
+
+    private function getCompanyDetails($view, $title, $meta_description)
+    {
 
         if(Auth::check()) {
             $user = Auth::user();
@@ -1026,3 +1315,7 @@ public function blogCategoryPage($slug = null)
     
 
 }
+
+
+
+

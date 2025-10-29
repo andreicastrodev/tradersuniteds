@@ -8,9 +8,10 @@ return new class extends Migration
 {
     public function up()
     {
+    if (!Schema::hasTable('transactions')) {
         Schema::create('transactions', function (Blueprint $table) {
             $table->id();
-            $table->integer('user_id');
+            $table->unsignedInteger('user_id');
             $table->string('stripe_session_id')->unique();
             $table->string('stripe_customer_id')->nullable();
             $table->string('stripe_subscription_id')->nullable();
@@ -38,18 +39,19 @@ return new class extends Migration
             
             $table->timestamps();
             
-            // Foreign Keys
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+                // Foreign Keys
+                $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
             
             // Indexes
             $table->index(['user_id', 'status']);
             $table->index(['stripe_session_id']);
             $table->index(['plan_name', 'plan_duration']);
-        });
+            });
+        }
     }
 
     public function down()
     {
-        Schema::dropIfExists('transactions');
+        // Schema::dropIfExists('transactions');
     }
 };

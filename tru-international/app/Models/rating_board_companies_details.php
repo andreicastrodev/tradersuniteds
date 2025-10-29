@@ -13,6 +13,7 @@ class rating_board_companies_details extends Model
         'name',
         'email',
         'overview',
+        'claimed',
         'image_url',
         'rich_text',
         'created_user',
