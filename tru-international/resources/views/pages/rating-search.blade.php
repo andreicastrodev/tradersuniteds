@@ -377,7 +377,7 @@
                                 </div>
                                 <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
                                     <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.company_mcr_rating || 'N/A'}</span>
+                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.mcr_score || 'N/A'}</span>
                                     </div>
                                     <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
                                         <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.company_cor_rating || 'N/A'}</span>

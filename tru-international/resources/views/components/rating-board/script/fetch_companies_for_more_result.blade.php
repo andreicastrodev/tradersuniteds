@@ -70,7 +70,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         data.items.forEach(company => {
             const details = company.details || {};
             const cor = parseFloat(company.overall_score) || 0;
-            const mcr = parseFloat(details.company_mcr_rating) || 0;
+            const mcr = parseFloat(company.mcr_score) || 0;
             const truRating = ((cor + mcr) / 2).toFixed(2);
 
             const truColor = getRatingColor(truRating);
