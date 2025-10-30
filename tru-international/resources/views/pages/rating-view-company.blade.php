@@ -167,12 +167,23 @@
         $mcr = $company->mcr_score ?? 0;
 
         // ✅ TRU Rating Logic
-        if ($cor && $mcr) {
+        // Normalize nulls and handle cases where only one metric is present.
+        // Treat missing (null) metrics differently from explicit zero values.
+        $hasCor = isset($company->cor_score) && $company->cor_score !== null && $company->cor_score !== '';
+        $hasMcr = isset($company->mcr_score) && $company->mcr_score !== null && $company->mcr_score !== '';
+
+        if ($hasCor && $hasMcr) {
+            // Both available -> simple average
             $tru = ($cor + $mcr) / 2;
-        } elseif ($cor && !$mcr) {
-            $tru = $cor * 0.5;
+        } elseif ($hasCor) {
+            // Only COR available -> use COR as TRU
+            $tru = $cor;
+        } elseif ($hasMcr) {
+            // Only MCR available -> use MCR as TRU
+            $tru = $mcr;
         } else {
-            $tru = 0;
+            // Neither available -> leave TRU null so the view can show N/A
+            $tru = null;
         }
 
 
@@ -430,7 +441,7 @@
                                             fill="{{ $truColor }}"></path>
                                     </svg>
                                     <h3 class="text-center" style="font-size: 36px; font-weight:700;">
-                                        {{ number_format($tru, 2) }}
+                                        {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
                                     </h3>
                                 </div>
                                 <h2 class="text-center" style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">

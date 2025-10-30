@@ -2,8 +2,12 @@
     (function () {
         const EXPIRATION_HOURS = 1;
         const AUTO_SAVE_INTERVAL_MS = 10000;
-        const urlParts = window.location.pathname.split('/');
-        const companySlug = urlParts[urlParts.length - 1] || 'unknown';
+    const urlParts = window.location.pathname.split('/');
+    const companySlug = urlParts[urlParts.length - 1] || 'unknown';
+    // Company name from server-side data (falls back to slug when not present)
+    const companyName = @json($company['details']['name'] ?? $company['company_name'] ?? null) || companySlug;
+    // Company directory used for navigating back to the company page
+    const companyDirectory = @json($company['company_directory'] ?? $company['companyDirectory'] ?? null) || companySlug;
         const LS_KEY = `reviewFormData_${companySlug}`;
         const qs = id => document.getElementById(id);
         const now = () => Date.now();
@@ -179,11 +183,48 @@
                         alert('⚠️ You must log in before submitting a review.');
                     }
                     return;
+                } 
+                if (data.alreadyReviewed) {
+                    // Update the submit button to show the already-reviewed state
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        // Make it look and act like a link back to the company page
+                        submitBtn.disabled = false; // enable click
+                        submitBtn.style.cursor = 'pointer';
+                        const textSpan = submitBtn.querySelector('span');
+                        if (textSpan) textSpan.textContent = `You already reviewed ${companyName}`;
+
+                        // Replace the default submit behavior: navigate back to the company directory when clicked
+                        submitBtn.addEventListener('click', function onAlreadyReviewedClick(e) {
+                            e.preventDefault();
+                            window.location.href = `/rating-board/companies/${companyDirectory}`;
+                        }, { once: true });
+                    }
+                    // Optionally focus the button so user sees the change
+                    if (submitBtn) submitBtn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    return;
                 }
                 if (res.ok && data.success) {
                     safeRemove(LS_KEY);
                     showSuccess(`✅ Review successfully submitted for "${companySlug}"`);
                     console.log('Server Response:', data);
+
+                    // Make the submit button act as a link back to the company directory
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn) {
+                        // Re-enable the button so it can be clicked
+                        submitBtn.disabled = false;
+                        submitBtn.style.cursor = 'pointer';
+                        // Optional: change appearance to primary
+                        submitBtn.style.background = '#1681C2';
+                        const textSpan = submitBtn.querySelector('span');
+                        if (textSpan) textSpan.textContent = 'View Company';
+
+                        submitBtn.addEventListener('click', function onSuccessClick(e) {
+                            e.preventDefault();
+                            window.location.href = `/rating-board/companies/${companyDirectory}`;
+                        }, { once: true });
+                    }
                 } else {
                     alert(`❌ Failed to submit review: ${data.message || res.statusText}`);
                 }

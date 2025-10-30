@@ -1,7 +1,6 @@
 @extends('header.subpage')
 @section('additional-head-content')
     @include('pages.components.pages.review_companies_css')
-
 @endsection
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -125,51 +124,52 @@
                 </form>
             </div>
         </section>
-        @guest
-            <section id="login-section" class="login-section" style="display: none;">
-                <div class="review-landing-section-container mx-auto">
-                    <form id="loginForm" class="rating-second-section-third-content-search-item w-100 row col-12 my-3" 
-                        style="padding: 0;border-radius: 12px;border: 1px solid #E6E7E7;box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;overflow:hidden;max-width: 768px;margin: auto;">
-                        
-                        <div class="col-12" style="padding:24px;max-width: 500px; margin:auto;">
-                            <h5 class="text-center" style="font-size:24px;font-weight:700;margin:6px;">Login to Continue</h5>
-                            <p class="text-center" style="font-size:14px;color:#878686;margin-top:12px;">Please login to submit your review</p>
-                            <div class="px-4 mt-4">
-                                <div class="mb-3">
-                                    <label for="email" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Email address</label>
-                                    <input type="email" id="email" name="email" class="form-control" required style="font-size:14px;">
-                                </div>
 
-                                <div class="mb-4">
-                                    <label for="password" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Password</label>
-                                    <input type="password" id="password" name="password" class="form-control" required style="font-size:14px;">
-                                </div>
+        <section id="login-section" class="login-section" style="display: none;">
+            <div class="review-landing-section-container mx-auto">
+                <form id="loginForm" class="rating-second-section-third-content-search-item w-100 row col-12 my-3" 
+                    onsubmit="return false;" 
+                    style="padding: 0;border-radius: 12px;border: 1px solid #E6E7E7;box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;overflow:hidden;max-width: 768px;margin: auto;">
+                    
+                    <div class="col-12" style="padding:24px;max-width: 500px; margin:auto;">
+                        <h5 class="text-center" style="font-size:24px;font-weight:700;margin:6px;">Login to Continue</h5>
+                        <p class="text-center" style="font-size:14px;color:#878686;margin-top:12px;">Please login to submit your review</p>
+                        <div class="px-4 mt-4">
+                            <div class="mb-3">
+                                <label for="email" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Email address</label>
+                                <input type="email" id="email" name="email" class="form-control" required style="font-size:14px;">
+                            </div>
 
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <div class="form-check">
-                                        <input type="checkbox" id="remember" name="remember" class="form-check-input">
-                                        <label class="form-check-label" for="remember" style="font-size:14px;">Remember me</label>
-                                    </div>
-                                    <a href="#" style="font-size:14px;color:#1681C2;text-decoration:none;">Forgot password?</a>
-                                </div>
+                            <div class="mb-4">
+                                <label for="password" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Password</label>
+                                <input type="password" id="password" name="password" class="form-control" required style="font-size:14px;">
+                            </div>
 
-                                <div class="d-flex">
-                                    <button type="submit" class="d-flex gap-2 m-auto" style="border-radius:6px;border:none;background:#1681C2;color:#FFF;font-size:18px;padding:12px 48px;width:100%;">
-                                        <span class="m-auto">Login</span>
-                                    </button>
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <div class="form-check">
+                                    <input type="checkbox" id="remember" name="remember" class="form-check-input">
+                                    <label class="form-check-label" for="remember" style="font-size:14px;">Remember me</label>
                                 </div>
+                                <a href="#" style="font-size:14px;color:#1681C2;text-decoration:none;">Forgot password?</a>
+                            </div>
 
-                                <div class="text-center mt-3">
-                                    <p style="font-size:14px;color:#878686;">Don't have an account? <a href="#" style="color:#1681C2;text-decoration:none;">Sign up</a></p>
-                                </div>
+                            <div class="d-flex">
+                                <button type="button" onclick="handleLogin()" class="login-btn d-flex gap-2 m-auto" style="border-radius:6px;border:none;background:#1681C2;color:#FFF;font-size:18px;padding:12px 48px;width:100%;">
+                                    <span class="m-auto">Login</span>
+                                </button>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <p style="font-size:14px;color:#878686;">Don't have an account? <a href="#" style="color:#1681C2;text-decoration:none;">Sign up</a></p>
                             </div>
                         </div>
-                    </form>
-                </div>
-            </section>
-        @endguest
+                    </div>
+                </form>
+            </div>
+        </section>  
     </div>
     
     @include('components.rating-board-review.script.submit_review')
+    @include('components.rating-board-review.script.auth')
 
 @endsection
