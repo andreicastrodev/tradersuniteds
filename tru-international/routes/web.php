@@ -260,6 +260,7 @@ Route::middleware(['auth'])->group(function () {
 
 Route::post('/stripe/webhook', [StripeController::class, 'handleWebhook'])->name('stripe.webhook');
 
+
 require __DIR__.'/auth.php';
 
 require __DIR__.'/user.php';

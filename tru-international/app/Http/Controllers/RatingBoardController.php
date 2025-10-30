@@ -275,8 +275,8 @@ class RatingBoardController extends Controller
         'items' => $top10,
         'total' => $sortedCompanies->count()
     ]);
-}
 
+    }   
 
     public function searchCompany(Request $request)
     {
@@ -684,4 +684,5 @@ class RatingBoardController extends Controller
             'message' => '✅ Review successfully submitted.'
         ], 200);
     }
+
 }

@@ -59,13 +59,23 @@
 
                         <div class="px-2">
                             <label for="reviewText" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">Tell us more about your experience</label>
-                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">Provide additional details or context to help others understand your perspective.</p>
-                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required style="font-size:14px;"></textarea>
+                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">
+                            Provide additional details or context to help others understand your perspective.
+                            </p>
+                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required 
+                            style="font-size:14px;overflow:hidden;resize:none;" 
+                            oninput="autoResizeAndCount(this); autoFillTitle(this)">
+                            </textarea>
 
-                            <label for="reviewTitle" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">Add a title for your review</label>
-                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">Summarize your experience in a few words or a short sentence.</p>
+                            <p id="reviewTextCountdown" style="display:none;margin-top:6px;font-size:12px;font-weight:500;color:#878686;"></p>
+
+                            <label for="reviewTitle" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">
+                            Add a title for your review
+                            </label>
+                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">
+                            Summarize your experience in a few words or a short sentence.
+                            </p>
                             <input type="text" id="reviewTitle" name="reviewTitle" class="form-control" required style="font-size:14px;">
-
                             <div class="form-check d-flex gap-2" style="margin-top:12px;">
                                 <input type="checkbox" id="isOngoing" name="isOngoing" class="form-check-input my-auto">
                                 <label class="form-check-label my-auto" for="isOngoing" style="font-size:14px;">Is this experience ongoing?</label>

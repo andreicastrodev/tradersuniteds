@@ -67,8 +67,21 @@
                 safeRemove(LS_KEY);
                 return;
             }
-            if (ratingInput) { ratingInput.value = data.rating || ''; selectedRating = parseInt(data.rating || 0, 10) || 0; }
-            if (reviewText) reviewText.value = data.reviewText || '';
+            if (reviewText) {
+                reviewText.value = data.reviewText || '';
+
+                // Wait until the next paint + layout is complete
+                requestAnimationFrame(() => {
+                    requestAnimationFrame(() => {
+                        if (typeof autoResizeAndCount === 'function') {
+                            autoResizeAndCount(reviewText);
+                        } else {
+                            reviewText.style.height = 'auto';
+                            reviewText.style.height = reviewText.scrollHeight + 'px';
+                        }
+                    });
+                });
+            }
             if (reviewTitle) reviewTitle.value = data.reviewTitle || '';
             if (isOngoing) isOngoing.checked = !!data.isOngoing;
             if (startDate) startDate.value = data.startDate || '';
@@ -130,6 +143,10 @@
         form.addEventListener('submit', async (e) => {
             e.preventDefault();
             if (!ratingInput?.value) return alert('Please select a star rating.');
+            if (reviewText && reviewText.value.trim().length < 10) {
+                reviewText.focus();
+                return alert('Please enter at least 10 characters in your review.');
+            }
             if (agreeTerms && !agreeTerms.checked) return alert('Please accept the Privacy Policy and Terms of Use.');
             if (!startDate?.value) return alert('Please provide a start date.');
             if (!isOngoing?.checked) {
@@ -248,4 +265,71 @@
             }
         }
     })();
+</script>
+
+<script>
+    function autoResizeAndCount(textarea) {
+        textarea.style.height = 'auto';
+        textarea.style.height = (textarea.scrollHeight) + 'px';
+        const minLen = 10;
+        const val = textarea.value || '';
+        const trimmedLen = val.trim().length;
+        const remaining = minLen - trimmedLen;
+        const msg = document.getElementById('reviewTextCountdown');
+        if (trimmedLen > 0 && remaining > 0) {
+            msg.style.display = 'block';
+            msg.textContent = `Type ${remaining} more character${remaining === 1 ? '' : 's'}.`;
+        } else {
+            msg.style.display = 'none';
+        }
+    }
+    // Initialize on page load if textarea exists
+    document.addEventListener('DOMContentLoaded', function() {
+        var ta = document.getElementById('reviewText');
+        if (ta) autoResizeAndCount(ta);
+    });
+</script>
+
+<script>
+let userEditedTitle = false; // Track if user manually edited the title
+
+function autoFillTitle(textarea) {
+  const titleInput = document.getElementById('reviewTitle');
+  const text = textarea.value.trim();
+
+  // If the user has manually edited the title and it’s not blank, skip auto-fill
+  if (userEditedTitle && titleInput.value.trim() !== '') {
+    return;
+  }
+
+  // If textarea is empty, clear the title
+  if (!text) {
+    titleInput.value = '';
+    return;
+  }
+
+  // Generate title from first 3 words or 10 characters
+  const words = text.split(/\s+/);
+  let title = words.slice(0, 3).join(' ');
+  if (title.length < 10) {
+    title = text.substring(0, 10);
+  }
+
+  titleInput.value = title;
+}
+
+// Detect manual user edits to the title
+document.addEventListener('DOMContentLoaded', function() {
+  const titleInput = document.getElementById('reviewTitle');
+  if (!titleInput) return;
+
+  titleInput.addEventListener('input', () => {
+    // If user clears the title, reset so auto-fill can work again
+    if (titleInput.value.trim() === '') {
+      userEditedTitle = false;
+    } else {
+      userEditedTitle = true;
+    }
+  });
+});
 </script>
