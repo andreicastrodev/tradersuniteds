@@ -581,7 +581,7 @@
         font-style: normal;
         font-weight: 600;
         cursor: pointer;
-    }
+    } 
 
     @media (max-width: 490px) {
         .d-flx-m {

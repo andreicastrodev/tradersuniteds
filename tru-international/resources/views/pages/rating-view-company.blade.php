@@ -108,7 +108,7 @@
         }
 
         .cor-section.collapsed {
-            max-height: 575px;
+            max-height: 625px;
             padding-bottom: 75px;
         }
 
@@ -130,7 +130,7 @@
             position: absolute;
             bottom: 0;
             left: 0;
-            z-index: 111;
+            z-index: 1;
         }
 
         .show-button.rotate svg {
@@ -713,7 +713,7 @@
                         </div>
                     </div>
                     <div class="col-3 m-col-r rating-view-landing-section-header-rating d-flex" style="position: relative">
-                        <div class="mx-auto" style="padding:24px; position:sticky; top:145px; max-height:575px;">
+                        <div class="mx-auto" style="padding:24px; position:sticky; top:145px; max-height:675px;">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
                                     <h3 class="text-center" style="font-size:36px; font-weight:700; color: {{ $corColor }};">
@@ -765,7 +765,7 @@
     @endif
 
     <section id="mcr_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
-        <div class="rating-view-landing-section-container row mx-auto" style="padding: 0px;">
+        <div class="rating-view-landing-section-container row mx-auto" style="padding: 0px; padding-left:12px; padding-right: 12px;">
             <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
                 <div class=" m-col-r col-9" style="padding:0;border-right: 1px solid #E6E7E7;">
                     <div class="rating-view-landing-section-header-details d-flex flex-column" style="min-height:350px;">
@@ -933,7 +933,7 @@
                     </div>
                 </div>
                 <div class="m-col-r col-3 rating-view-landing-section-header-rating d-flex"
-                    style="position: relative;padding: 0px;">
+                    style="position: relative;padding: 0px; ">
                     <div class="mx-auto" style="padding:24px; position:sticky; top:145px;height:350px;width: 100%;">
                         <div class="d-flex mx-auto flex-column" style="margin-bottom:12px;">
                             <div class="d-flex gap-2 mx-auto">
