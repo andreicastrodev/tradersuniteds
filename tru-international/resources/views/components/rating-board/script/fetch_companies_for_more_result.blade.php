@@ -80,7 +80,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             const showButton = overviewText.length > 180;
 
              const companyHTML = `
-                <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
+                
+                    <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
                 <div class="rating-second-section-third-content-search-item-header-wrap-2">
                     <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
                         <div class="d-flex gap-2 my-auto">
@@ -125,7 +126,11 @@ document.addEventListener('DOMContentLoaded', async function () {
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-
+<div style="font-size: 18px;">
+                                        ${company.company_website
+                                            ?.replace(/^https?:\/\//, 'www.')
+                                            .replace(/\/$/, '') || ''}
+                                    </div>
                                 
                                 <div class="d-flex gap-2 wrap-review-btn">
                                     <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
@@ -182,10 +187,10 @@ document.addEventListener('DOMContentLoaded', async function () {
 
                         <div class="wrap-review-btn2">
                         <div class="d-flex gap-2 m-btn-wrap ">
-                                    <a href="/rating/${details.company_directory || company.company_directory}/review"
+                                    <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
                                       class="leave-btn-review"
                                         style="">Leave&nbsp;Review</a>
-                                    <a href="/rating/${details.company_directory || company.company_directory}"
+                                    <a href="/rating-board/companies/${details.company_directory || company.company_directory}"
                                     class="read-btn-review"
                                         style="">Read&nbsp;Review</a>
                                 </div>
