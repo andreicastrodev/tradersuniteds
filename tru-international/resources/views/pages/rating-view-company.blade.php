@@ -521,12 +521,14 @@
                                 </h4>
                                 <div class="overview-content d-flex gap-2 flex-wrap" style="font-size:14px;margin-top: 12px;">
                                     @foreach ($company->details['countries'] as $country)
+                                    <a  style="text-decoration: none;"  href="/rating-board/companies?country={{$country['country_code'] }}">
                                         <button class="d-flex align-items-center gap-2"
                                             style="padding: 6px 12px; background:none; border-radius:8px;border:1px solid #E6E7E7; font-size: 14px; font-weight:500;">
                                             <img src="{{ $country['flag'] }}" alt="{{ $country['name'] }} flag"
                                                 style="width:20px; height:14px; object-fit:cover;">
                                             <span>{{ $country['name'] }}</span>
                                         </button>
+                                    </a>    
                                     @endforeach
                                 </div>
                             </div>
@@ -539,12 +541,14 @@
                                 </h4>
                                 <div class="overview-content d-flex gap-2 flex-wrap" style="font-size:14px;margin-top: 12px;">
                                     @foreach ($company->details['regulatory_reputation'] as $regulator)
+                                     <a style="text-decoration: none;" href="/rating-board/companies?regulatory_body={{ $regulator['acronym']}}">
                                         <button class="d-flex align-items-center gap-2"
                                             style="padding: 6px 12px; background:none; border-radius:8px;border:1px solid #E6E7E7; font-size: 14px; font-weight:500;">
                                             <span>{{ $regulator['name'] }}</span>
                                             @if (!empty($regulator['acronym']))
                                             @endif
                                         </button>
+                                    </a>
                                     @endforeach
                                 </div>
                             </div>
