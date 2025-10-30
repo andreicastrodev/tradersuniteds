@@ -622,8 +622,21 @@ class RatingBoardController extends Controller
         }
 
         $user = Auth::user();
-
         $company_id = numhash($request->company_id);
+
+        // Check if user already has a review for this company
+        $existingReview = rating_board_companies_reviews::where('company_id', $company_id)
+            ->where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->first();
+        if ($existingReview) {
+            return response()->json([
+                'alreadyReviewed' => true,
+                'success' => false,
+                'message' => 'You have already submitted a review for this company.'
+            ], 200);
+        }
+
         $rating = $request->rating;
         $reviewText = $request->reviewText;
         $reviewTitle = $request->reviewTitle;
