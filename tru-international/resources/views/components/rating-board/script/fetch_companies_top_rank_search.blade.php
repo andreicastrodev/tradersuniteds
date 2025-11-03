@@ -100,79 +100,56 @@ document.addEventListener('DOMContentLoaded', async function () {
   }
 
   function renderFeaturedList(data) {
-    featuredBox.innerHTML = '';
-    if (!data || !data.items || !data.items.length) {
-      featuredBox.innerHTML =
-        '<div style="padding:20px;text-align:center;">No featured companies found.</div>';
-      return;
-    }
-
-    const items = data.items;
-    const topCount = 5;
-
-    const container = document.createElement('div');
-    container.className = 'featured-container';
-
-    const title = document.createElement('div');
-    title.className = 'featured-title';
-    title.textContent = 'Featured Brokers';
-    container.appendChild(title);
-
-    const listWrapper = document.createElement('div');
-    listWrapper.className = 'featured-list';
-
-    items.forEach((c) => {
-      const div = document.createElement('div');
-      div.className = 'featured-item';
-      div.innerHTML = createItemHtml(c);
-      listWrapper.appendChild(div);
-    });
-    container.appendChild(listWrapper);
-
-    const controls = document.createElement('div');
-    controls.className = 'featured-controls';
-
-    const note = document.createElement('div');
-    note.className = 'featured-note';
-    note.textContent = `${items.length} broker${items.length > 1 ? 's' : ''} listed`;
-    controls.appendChild(note);
-
-    const toggleBtn = document.createElement('button');
-    toggleBtn.className = 'featured-btn';
-    toggleBtn.textContent = 'Show more';
-    controls.appendChild(toggleBtn);
-
-    container.appendChild(controls);
-    featuredBox.appendChild(container);
-
-    requestAnimationFrame(() => {
-      const allItems = Array.from(listWrapper.children);
-      const collapsedMaxHeight = allItems
-        .slice(0, topCount)
-        .reduce((h, el) => h + el.getBoundingClientRect().height + 8, 0);
-      const fullHeight = allItems.reduce(
-        (h, el) => h + el.getBoundingClientRect().height + 8,
-        0
-      );
-      listWrapper.style.maxHeight = `${collapsedMaxHeight}px`;
-      listWrapper.style.overflow = 'hidden';
-      listWrapper.style.transition = 'max-height 0.2s ease';
-
-      let expanded = false;
-      toggleBtn.addEventListener('click', () => {
-        expanded = !expanded;
-        if (expanded) {
-          listWrapper.style.maxHeight = `${fullHeight}px`;
-          toggleBtn.textContent = 'Show less';
-        } else {
-          listWrapper.style.maxHeight = `${collapsedMaxHeight}px`;
-          toggleBtn.textContent = 'Show more';
-        }
-      });
-
-      if (items.length <= topCount) toggleBtn.style.display = 'none';
-    });
+  featuredBox.innerHTML = '';
+  if (!data || !data.items || !data.items.length) {
+    featuredBox.innerHTML =
+      '<div style="padding:20px;text-align:center;">No featured companies found.</div>';
+    return;
   }
+
+  const items = data.items.slice(0, 7); // ✅ Show only 7 items
+
+  const container = document.createElement('div');
+  container.className = 'featured-container';
+
+  const title = document.createElement('div');
+  title.className = 'featured-title';
+  title.textContent = 'Featured Brokers';
+  container.appendChild(title);
+
+  const listWrapper = document.createElement('div');
+  listWrapper.className = 'featured-list';
+
+  items.forEach((c) => {
+    const div = document.createElement('div');
+    div.className = 'featured-item';
+    div.innerHTML = createItemHtml(c);
+    listWrapper.appendChild(div);
+  });
+  container.appendChild(listWrapper);
+
+  // ✅ Control section (only show button that redirects)
+  const controls = document.createElement('div');
+  controls.className = 'featured-controls';
+
+  const note = document.createElement('div');
+  note.className = 'featured-note';
+  controls.appendChild(note);
+
+  const redirectBtn = document.createElement('button');
+  redirectBtn.className = 'featured-btn';
+  redirectBtn.textContent = 'Show more';
+  redirectBtn.addEventListener('click', () => {
+    // ✅ Redirect to another page with id parameter
+    window.location.href = '/rating-board/companies#featured-broker-ranking';
+
+  });
+  controls.appendChild(redirectBtn);
+
+  container.appendChild(controls);
+  featuredBox.appendChild(container);
+}
+
 
   // ✅ Helper: Create Featured Item HTML
   function createItemHtml(company) {

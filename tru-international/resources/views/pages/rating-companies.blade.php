@@ -108,7 +108,7 @@
 
 
         <section class="d-flex mt-5" style="justify-content:center; align-items: center;">
-            <div class="rating-second-company-section-container d-flex" style="flex-direction:column;">
+            <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
                 <div class=" mb-2"
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
                     People also looked at
@@ -124,7 +124,7 @@
                             <h1 class="rating-third-section-first-content-title text-center">
                                 Can't find the company you're looking for?
                             </h1>
-                            <div class="rating-third-section-first-content-description text-center">
+                            <div   id="featured-broker-ranking" class="rating-third-section-first-content-description text-center">
                                 Add it to TRU Rating Board and write its first review!
                             </div>
                             <div class="d-flex">

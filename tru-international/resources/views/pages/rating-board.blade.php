@@ -76,7 +76,7 @@
                                 Phasellus congue, tortor in bibendum
                             </div>
                             <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
-                                <a href="" class="rating-third-section-first-content-btn">See All Brokers</a>
+                                <div  onclick="AddaCompany()" class="rating-third-section-first-content-btn">Add a Broker</div>
                             </div>
                         </div>
                     </div>
