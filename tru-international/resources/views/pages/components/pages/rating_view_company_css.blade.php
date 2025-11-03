@@ -328,7 +328,6 @@
         font-weight: 500;
         width: 65%;
         letter-spacing: 0.5px;
-        line-height: 1.8;
     }
 
     .rating-view-landing-section-second-content-div-content-rate {

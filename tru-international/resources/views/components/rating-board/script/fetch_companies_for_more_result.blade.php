@@ -10,7 +10,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     const regulatoryBody = params.get('regulatory_body');
     const country = params.get('country');
     const query = params.get('query');
-
+    const sort = params.get('sort_by');
     // ✅ Set input value from query if available
     if (searchInput && query) {
         searchInput.value = query;
@@ -38,7 +38,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         try {
             let url = '/get-all-company';
             const queryParams = [];
-
+            if (sort) queryParams.push(`sort_by=${encodeURIComponent(sort)}`);
             if (claimed) queryParams.push(`claimed=${encodeURIComponent(claimed)}`);
             if (regulatoryBody) queryParams.push(`regulatory_body=${encodeURIComponent(regulatoryBody)}`);
             if (country) queryParams.push(`country=${encodeURIComponent(country)}`);
