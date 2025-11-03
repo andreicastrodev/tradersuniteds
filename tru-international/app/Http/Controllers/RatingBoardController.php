@@ -431,7 +431,7 @@ public function getCompany(Request $request)
 
     public function getCompanyWithRanking(Request $request)
     {
-        $perPage = $request->query('per_page', 10);
+        $perPage = $request->query('per_page', 30);
         $page = $request->query('page', 1);
         $paginatedRankings = rating_board_company_rankings::orderBy('rank_position', 'asc')
             ->paginate($perPage, ['*'], 'page', $page);

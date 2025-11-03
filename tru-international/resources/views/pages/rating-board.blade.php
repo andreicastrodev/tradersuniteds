@@ -63,6 +63,35 @@
                 </div>
             </div>
         </section>
+        <section id="rating-fourth-section" class="rating-fourth-section">
+            <div class="rating-fourth-section-container row mx-auto" style="    max-width: 1300px !important;">
+                <div class="rating-fourth-section-first-div row" style="justify-content: space-between;">
+                    <div class="rating-fourth-section-first-content d-flex"  style=" width: 45% !important;">
+                        <div class="my-auto">
+                            <h1 class="rating-fourth-section-first-content-title">Our Top Recommended Brokers</h1>
+                            <div class="rating-fourth-section-content-description">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus
+                                vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a
+                                faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus.
+                                Phasellus congue, tortor in bibendum
+                            </div>
+                            <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
+                                <a href="" class="rating-third-section-first-content-btn">See All Brokers</a>
+                            </div>
+                        </div>
+                    </div>
+   
+             <div class="shadow mr-lg boxwrapshad" style=" background-color:white;  width: 600px; border-radius: 12px;" >
+                <div id="featuredBox"></div>
+             </div>
+      
+                     
+                    <div class="d-flex align-items-center wrap-learn-more">
+                        <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section class="rating-second-section" id="listofcompany">
             <div class="rating-second-section-container row mx-auto">
