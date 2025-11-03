@@ -2912,9 +2912,16 @@
   cursor: pointer;
   font-weight: 600;
   font-size: 14px;
+  transition: 0.2s;
+}
+.featured-btn:hover{
+    background-color: #e9f4ffff;
+    color: #1681c2;
+    transform: scale(1.1);
+
 }
  .featured-toggle:hover {
-    background-color: #0f6fa9;
+    background-color: #b1b1b1ff;
   }
 @keyframes fadeUpBounce {
     0% {
