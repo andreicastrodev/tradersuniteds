@@ -245,34 +245,17 @@
 
 <script>
     window.onload = function() {
-        // Check for tab parameter in URL (e.g., ?tab=Membership)
-        const urlParams = new URLSearchParams(window.location.search);
-        const tabParam = urlParams.get('tab');
-        
-        let pageToShow = 'Membership'; // Default to Membership
-        
-        if (tabParam && isValidPage(tabParam)) {
-            pageToShow = tabParam;
+        const currentPage = localStorage.getItem('currentPage');
+        if (currentPage && isValidPage(currentPage)) {
+            togglePage(currentPage);
         } else {
-            const currentPage = localStorage.getItem('currentPage');
-            if (currentPage && isValidPage(currentPage)) {
-                pageToShow = currentPage;
-            }
+            togglePage('Membership');
         }
-        
-        togglePage(pageToShow);
-        
-        // Show success message if present
-        @if(session('success'))
-            showSuccessMessage('{{ session('success') }}');
-        @endif
     };
-    
     function isValidPage(pageName) {
         const validPages = ['Membership', 'Activity'];
         return validPages.includes(pageName);
     }
-    
     function togglePage(pageName) {
         const pageLinks = document.querySelectorAll('.Page-link');
         pageLinks.forEach(link => {
@@ -286,55 +269,6 @@
         document.querySelector('.Page-' + pageName + '-body').style.display = 'block';
         localStorage.setItem('currentPage', pageName);
     }
-    
-    function showSuccessMessage(message) {
-        const alertPopUp = document.querySelector('.alert-pop-up');
-        const alertPopUpBtn = document.querySelector('.alert-pop-up-btn');
-        const alertPopUpTxt = document.querySelector('.alert-pop-up-txt');
-        
-        if (alertPopUp && alertPopUpBtn && alertPopUpTxt) {
-            // Show check mark, hide loading circle
-            const loadingCircle = document.getElementById('loading-circle');
-            const checkMark = document.getElementById('check-mark-circle');
-            
-            if (loadingCircle) loadingCircle.style.display = 'none';
-            if (checkMark) {
-                checkMark.style.display = 'block';
-                // Update check mark colors for white checkmark on green background
-                const circle = checkMark.querySelector('#primary');
-                const path = checkMark.querySelector('#secondary');
-                if (circle) circle.style.fill = '#10B981'; // Green circle
-                if (path) path.style.fill = '#ffffff'; // White checkmark
-            }
-            
-            alertPopUpTxt.textContent = message;
-            alertPopUp.style.display = 'flex';
-            alertPopUp.style.background = '#10B981';
-            alertPopUp.style.color = '#ffffff';
-            
-            // Hide after 5 seconds
-            setTimeout(() => {
-                alertPopUp.style.display = 'none';
-                if (loadingCircle) loadingCircle.style.display = 'block';
-                if (checkMark) {
-                    checkMark.style.display = 'none';
-                    // Reset check mark colors to original
-                    const circle = checkMark.querySelector('#primary');
-                    const path = checkMark.querySelector('#secondary');
-                    if (circle) circle.style.fill = '#ffffff';
-                    if (path) path.style.fill = '#2B2E33';
-                }
-            }, 5000);
-        }
-    }
-    
-    // Initialize: hide check mark on page load
-    document.addEventListener('DOMContentLoaded', function() {
-        const checkMark = document.getElementById('check-mark-circle');
-        if (checkMark) {
-            checkMark.style.display = 'none';
-        }
-    });
 </script>
 
 
