@@ -67,10 +67,10 @@
                 safeRemove(LS_KEY);
                 return;
             }
+
+            // Restore values
             if (reviewText) {
                 reviewText.value = data.reviewText || '';
-
-                // Wait until the next paint + layout is complete
                 requestAnimationFrame(() => {
                     requestAnimationFrame(() => {
                         if (typeof autoResizeAndCount === 'function') {
@@ -89,7 +89,15 @@
             if (fileDispute) fileDispute.checked = !!data.fileDispute;
             if (anonymous) anonymous.checked = !!data.anonymous;
             if (agreeTerms) agreeTerms.checked = !!data.agreeTerms;
-            updateStars(selectedRating);
+
+            // ✅ Restore star rating properly
+            if (data.rating && ratingInput) {
+                ratingInput.value = data.rating;
+                selectedRating = parseInt(data.rating, 10);
+                updateStars(selectedRating);
+            }
+
+            // Disable endDate if ongoing
             if (isOngoing?.checked && endDate) {
                 endDate.value = ''; 
                 endDate.disabled = true;
