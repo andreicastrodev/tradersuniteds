@@ -322,10 +322,11 @@
 
         <div class="rating-view-landing-section-container row mx-auto pt-120-d">
             <div class="rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                <div class="col-9" style="padding:0;border-right: 1px solid #E6E7E7;overf">
-                    <div class="rating-view-landing-section-header-details">
-                        <div class="d-flex gap-2 my-auto">
-                            <div class="rating-view-landing-section-header-details-img my-auto d-flex">
+                <div class="dis" style="display: flex;">
+                    <div class="col-9 m-col-r" style="padding:0;border-right: 1px solid #E6E7E7;overf">
+                        <div class="rating-view-landing-section-header-details">
+                            <div class="d-flex gap-2 my-auto">
+                                <div class="rating-view-landing-section-header-details-img my-auto d-flex">
                                @php
                                     $companyImage = !empty($company->details['image'])
                                         ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
@@ -337,72 +338,105 @@
                                     class="w-100 my-auto" 
                                     alt="{{ $company->company_name }} logo"
                                 />
-                            </div>                         
-                            <div class="rating-view-landing-section-header-details-information my-auto">
-                                <div style="display:flex;margin-bottom: 6px;">
-                                    <div class="d-flex gap-1 align-content-center" style="border: 1px solid #E6E7E7;padding: 3px 6px;border-radius: 6px;">
-                                        <!-- <svg class="rating-view-landing-section-first-content-item-tag" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="mask0_6122_3768" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
-                                            </mask>
-                                            <g mask="url(#mask0_6122_3768)">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#E7AA2D"/>
-                                            </g>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
-                                        </svg> -->
-                                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <mask id="mask0_6157_4206" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.00037H20.9671V22.356H4.00024V2.00037Z" fill="white"/>
-                                            </mask>
-                                            <g mask="url(#mask0_6157_4206)">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#878686"/>
-                                            </g>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#878686"/>
-                                        </svg>
-                                        <div class="my-auto rating-view-landing-section-first-content-item-tag-name" style="font-weight: 600;font-size: 14px;">
-                                            Unclaimed
+                                </div>
+                                <div class="rating-view-landing-section-header-details-information my-auto">
+                                    <div class="claimed-wrap">
+                                        <div class="d-flex gap-1 align-content-center"
+                                            style="border: 1px solid #E6E7E7;padding: 3px 6px;border-radius: 6px;">
+                                            <!-- <svg class="rating-view-landing-section-first-content-item-tag" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                    <mask id="mask0_6122_3768" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
+                                                    </mask>
+                                                    <g mask="url(#mask0_6122_3768)">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#E7AA2D"/>
+                                                    </g>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
+                                                </svg> -->
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <mask id="mask0_6157_4206" style="mask-type:luminance"
+                                                    maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M4.00024 2.00037H20.9671V22.356H4.00024V2.00037Z" fill="white" />
+                                                </mask>
+                                                <g mask="url(#mask0_6157_4206)">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z"
+                                                        fill="#878686" />
+                                                </g>
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z"
+                                                    fill="#878686" />
+                                            </svg>
+                                            <div class="my-auto rating-view-landing-section-first-content-item-tag-name"
+                                                style="font-weight: 600;font-size: 14px;">
+                                                Unclaimed
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                                <h1 class="rating-view-landing-section-header-details-information-Name">{{ $company->company_name }}</h1>
-              
-                                <div class="d-flex gap-2">
-                                    <a href="/rating-board/companies/review/{{$company->company_directory}}" target="__blank" class="d-flex gap-2" style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;background: #1681C2;color: #FFF;font-size: 16px;font-weight:400;padding:8px;display:block;text-align:center;text-decoration:none;">
-                                        <svg class="my-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z" fill="white"/>
-                                            <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z" fill="white"/>
-                                            </mask>
-                                            <g mask="url(#mask0_6122_3846)">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z" fill="white"/>
-                                            </g>
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z" fill="white"/>
-                                        </svg>
-                                        <span class="my-auto">Write&nbsp;Review</span>
-                                    </a>
-                                    <a href="{{ $company->company_website }}" target="__blank" class="d-flex gap-2" style="width:100%;margin: 6px 0px;border-radius: 6px;border: none;color: #777575;border:1px solid #777575;font-size: 16px;font-weight:600;padding:8px;display:block;text-align:center;text-decoration:none;">
-                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="#878686"/>
-                                            <mask id="mask0_6122_3857" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"/>
-                                            </mask>
-                                            <g mask="url(#mask0_6122_3857)">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="#878686"/>
-                                            </g>
-                                            <mask id="mask1_6122_3857" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33525H22.537V15.666H18.1096V8.33525Z" fill="white"/>
-                                            </mask>
-                                            <g mask="url(#mask1_6122_3857)">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.666C18.6674 15.666 18.4744 15.593 18.3284 15.445C18.0364 15.151 18.0374 14.677 18.3304 14.385L20.7244 12L18.3304 9.616C18.0374 9.324 18.0354 8.85 18.3284 8.556C18.6204 8.262 19.0944 8.262 19.3884 8.554L22.3164 11.469C22.4584 11.609 22.5374 11.801 22.5374 12C22.5374 12.199 22.4584 12.391 22.3164 12.531L19.3884 15.447C19.2424 15.593 19.0504 15.666 18.8594 15.666Z" fill="#878686"/>
-                                            </g>
-                                        </svg>
-                                        <span class="my-auto">Visit&nbsp;Website</span>
-                                    </a>
+                                    <h1 class="rating-view-landing-section-header-details-information-Name">
+                                        {{ $company->company_name }}</h1>
+
+                                    <div class="d-flex gap-2 d-flx-m">
+                                        <a href="/rating-board/companies/review/{{$company->company_directory}}"
+                                            target="__blank" class="d-flex gap-2 write-review-btn-2" style="">
+                                            <svg class="my-auto" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z"
+                                                    fill="white" />
+                                                <mask id="mask0_6122_3846" style="mask-type:luminance"
+                                                    maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z"
+                                                        fill="white" />
+                                                </mask>
+                                                <g mask="url(#mask0_6122_3846)">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z"
+                                                        fill="white" />
+                                                </g>
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z"
+                                                    fill="white" />
+                                            </svg>
+                                            <span>Write&nbsp;Review</span>
+                                        </a>
+                                        <a href="{{ $company->company_website }}" target="__blank"
+                                            class="d-flex gap-2 visit-website-btn">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                                xmlns="http://www.w3.org/2000/svg">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                    d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z"
+                                                    fill="#878686" />
+                                                <mask id="mask0_6122_3857" style="mask-type:luminance"
+                                                    maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white" />
+                                                </mask>
+                                                <g mask="url(#mask0_6122_3857)">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z"
+                                                        fill="#878686" />
+                                                </g>
+                                                <mask id="mask1_6122_3857" style="mask-type:luminance"
+                                                    maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M18.1096 8.33525H22.537V15.666H18.1096V8.33525Z" fill="white" />
+                                                </mask>
+                                                <g mask="url(#mask1_6122_3857)">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd"
+                                                        d="M18.8594 15.666C18.6674 15.666 18.4744 15.593 18.3284 15.445C18.0364 15.151 18.0374 14.677 18.3304 14.385L20.7244 12L18.3304 9.616C18.0374 9.324 18.0354 8.85 18.3284 8.556C18.6204 8.262 19.0944 8.262 19.3884 8.554L22.3164 11.469C22.4584 11.609 22.5374 11.801 22.5374 12C22.5374 12.199 22.4584 12.391 22.3164 12.531L19.3884 15.447C19.2424 15.593 19.0504 15.666 18.8594 15.666Z"
+                                                        fill="#878686" />
+                                                </g>
+                                            </svg>
+                                            <span>Visit&nbsp;Website</span>
+                                        </a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                </div>
 
                     <div class="m-col-r col-3 rating-view-landing-section-header-rating d-flex" style="position: relative">
                         <div class="mx-auto" style="padding: 24px;position: sticky;top:75px;max-height: 200px;" style="">
