@@ -171,14 +171,52 @@ class StripeController extends Controller
                 // Find and update transaction
                 $transaction = Transaction::where('stripe_session_id', $sessionId)->first();
                 if ($transaction) {
-                    $transaction->update([
+                    // Get the actual invoice amount from Stripe (if available)
+                    $actualAmount = $transaction->amount; // Default to stored amount
+                    $invoice = null;
+                    
+                    if ($session->invoice) {
+                        try {
+                            $invoice = \Stripe\Invoice::retrieve($session->invoice);
+                            
+                            // Use the actual amount paid from the invoice
+                            if (isset($invoice->amount_paid) && $invoice->amount_paid > 0) {
+                                $actualAmount = $invoice->amount_paid / 100;
+                            } elseif (isset($invoice->total) && $invoice->total > 0) {
+                                $actualAmount = $invoice->total / 100;
+                            }
+                        } catch (\Exception $e) {
+                            Log::warning('Could not retrieve invoice in payment success, using original amount', [
+                                'invoice_id' => $session->invoice,
+                                'error' => $e->getMessage()
+                            ]);
+                        }
+                    }
+                    
+                    $updateData = [
                         'status' => 'completed',
                         'payment_date' => now(),
                         'stripe_customer_id' => $session->customer,
                         'stripe_subscription_id' => $session->subscription,
                         'subscription_start' => now(),
                         'subscription_end' => $this->calculateSubscriptionEnd($metadata['duration']),
-                    ]);
+                    ];
+                    
+                    // Only update amount if it differs from the original
+                    if ($actualAmount != $transaction->amount) {
+                        $updateData['amount'] = $actualAmount;
+                        
+                        // Update metadata to include actual amount charged
+                        $transactionMetadata = $transaction->stripe_metadata ?? [];
+                        $transactionMetadata['actual_amount_charged'] = $actualAmount;
+                        $transactionMetadata['original_requested_amount'] = $transaction->amount;
+                        if ($invoice && $invoice->id) {
+                            $transactionMetadata['invoice_id'] = $invoice->id;
+                        }
+                        $updateData['stripe_metadata'] = $transactionMetadata;
+                    }
+                    
+                    $transaction->update($updateData);
                 }
                 
                 // Store Stripe customer ID for future reference and update user subscription
@@ -370,7 +408,7 @@ class StripeController extends Controller
                 $subscriptionEnd = \Carbon\Carbon::createFromTimestamp($stripeSubscription->current_period_end);
                 Log::info('Annual plan: Using Stripe current period end', ['stripe_end_date' => $subscriptionEnd]);
             } else {
-                $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
+        $subscriptionEnd = $this->calculateSubscriptionEnd($metadata['duration']);
                 Log::info('Annual plan: Using calculated subscription end date', ['calculated_end_date' => $subscriptionEnd]);
             }
         }
@@ -491,15 +529,68 @@ class StripeController extends Controller
                 return;
             }
             
-            // Update transaction status
-            $transaction->update([
+            // Get the actual invoice amount from Stripe (if available)
+            $actualAmount = $transaction->amount; // Default to stored amount
+            $invoice = null;
+            
+            if ($session->invoice) {
+                try {
+                    Stripe::setApiKey(config('services.stripe.secret'));
+                    $invoice = \Stripe\Invoice::retrieve($session->invoice);
+                    
+                    // Use the actual amount paid from the invoice
+                    if (isset($invoice->amount_paid) && $invoice->amount_paid > 0) {
+                        $actualAmount = $invoice->amount_paid / 100;
+                        Log::info('Using invoice amount_paid for initial transaction', [
+                            'invoice_amount' => $actualAmount,
+                            'original_amount' => $transaction->amount
+                        ]);
+                    } elseif (isset($invoice->total) && $invoice->total > 0) {
+                        $actualAmount = $invoice->total / 100;
+                        Log::info('Using invoice total for initial transaction', [
+                            'invoice_total' => $actualAmount,
+                            'original_amount' => $transaction->amount
+                        ]);
+                    }
+                } catch (\Exception $e) {
+                    Log::warning('Could not retrieve invoice for checkout, using original amount', [
+                        'invoice_id' => $session->invoice,
+                        'error' => $e->getMessage()
+                    ]);
+                }
+            }
+            
+            // Update transaction status and actual amount paid
+            $updateData = [
                 'status' => 'completed',
                 'payment_date' => now(),
                 'stripe_customer_id' => $session->customer,
                 'stripe_subscription_id' => $session->subscription,
                 'subscription_start' => now(),
                 'subscription_end' => $this->calculateSubscriptionEnd($session->metadata['duration']),
-            ]);
+            ];
+            
+            // Only update amount if it differs from the original (to avoid unnecessary updates)
+            if ($actualAmount != $transaction->amount) {
+                $updateData['amount'] = $actualAmount;
+                
+                // Update metadata to include actual amount charged
+                $metadata = $transaction->stripe_metadata ?? [];
+                $metadata['actual_amount_charged'] = $actualAmount;
+                $metadata['original_requested_amount'] = $transaction->amount;
+                if ($invoice && $invoice->id) {
+                    $metadata['invoice_id'] = $invoice->id;
+                }
+                $updateData['stripe_metadata'] = $metadata;
+                
+                Log::info('Updated transaction amount with actual invoice amount', [
+                    'transaction_id' => $transaction->id,
+                    'original_amount' => $transaction->amount,
+                    'actual_amount' => $actualAmount
+                ]);
+            }
+            
+            $transaction->update($updateData);
             
             // Find user by session metadata (user_id is more reliable)
             $user = null;
@@ -652,12 +743,15 @@ class StripeController extends Controller
         // Find the user by customer ID
         $user = User::where('stripe_customer_id', $subscription->customer)->first();
         
-            if ($user && $subscription->status === 'active') {
-                // Get plan information from the subscription's price ID
-                $priceId = $subscription->items->data[0]->price->id;
-                $planInfo = $this->getPlanFromPriceId($priceId);
-                
-                if ($planInfo) {
+        if ($user && $subscription->status === 'active') {
+            // Get plan information from the subscription's price ID
+            $priceId = $subscription->items->data[0]->price->id;
+            $planInfo = $this->getPlanFromPriceId($priceId);
+            
+            if ($planInfo) {
+                    // Store the original membership type BEFORE updating (for plan change detection)
+                    $originalMembershipType = $user->membership_type;
+                    
                     // Calculate subscription end date based on plan type
                     $subscriptionEnd = null;
                     
@@ -686,21 +780,21 @@ class StripeController extends Controller
                         }
                     }
                     
-                    $planMapping = [
-                        'standard' => 2,
-                        'prime' => 3,
-                        'pro' => 4
-                    ];
-                    
-                    $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
-                    
-                    $user->update([
-                        'membership_type' => $membershipType,
+                $planMapping = [
+                    'standard' => 2,
+                    'prime' => 3,
+                    'pro' => 4
+                ];
+                
+                $membershipType = $planMapping[$planInfo['plan']] ?? 2; // Default to standard
+                
+                $user->update([
+                    'membership_type' => $membershipType,
                         'membership_end' => $subscriptionEnd,
-                        'updated_date' => now(),
-                        'updated_user' => 0
-                    ]);
-                    
+                    'updated_date' => now(),
+                    'updated_user' => 0
+                ]);
+                
                     Log::info('User subscription updated via webhook', [
                         'user_id' => $user->id,
                         'plan' => $planInfo['plan'],
@@ -709,16 +803,82 @@ class StripeController extends Controller
                         'subscription_end' => $subscriptionEnd
                     ]);
                 
-                // Check if this is actually a plan change or just a billing cycle renewal
-                $currentMembershipType = $user->membership_type;
-                $isPlanChange = $currentMembershipType !== $membershipType;
-                
-                if ($isPlanChange) {
-                    // Create a new transaction record for the plan change
-                    $this->createPlanChangeTransaction($user, $subscription, $planInfo);
-                } else {
-                    // For recurring payments (billing cycle renewals), create a transaction with proper notes
-                    $this->createRecurringPaymentTransaction($user, $subscription, $planInfo);
+                // Check if this is a plan change or recurring payment by examining the latest invoice
+                // Get the most recent invoice to determine billing_reason
+                try {
+                    Stripe::setApiKey(config('services.stripe.secret'));
+                    $invoices = \Stripe\Invoice::all([
+                        'subscription' => $subscription->id,
+                        'limit' => 1
+                    ]);
+                    
+                    $latestInvoice = null;
+                    if (!empty($invoices->data)) {
+                        $latestInvoice = $invoices->data[0];
+                    }
+                    
+                    // Determine if this is a plan change based on invoice billing_reason
+                    // billing_reason: 'subscription_update' = plan change, 'subscription_cycle' = renewal
+                    $isPlanChange = false;
+                    if ($latestInvoice && isset($latestInvoice->billing_reason)) {
+                        $isPlanChange = $latestInvoice->billing_reason === 'subscription_update';
+                        Log::info('Determined transaction type from invoice billing_reason', [
+                            'billing_reason' => $latestInvoice->billing_reason,
+                            'is_plan_change' => $isPlanChange
+                        ]);
+                    } else {
+                        // Fallback: Check if membership type changed (plan change detection)
+                        // Get membership type before update by checking if there's a previous transaction with different plan
+                        $previousTransaction = Transaction::where('user_id', $user->id)
+                            ->where('status', 'completed')
+                            ->orderBy('created_at', 'desc')
+                            ->first();
+                        
+                        if ($previousTransaction && $previousTransaction->plan_name !== $planInfo['plan']) {
+                            $isPlanChange = true;
+                            Log::info('Detected plan change by comparing with previous transaction', [
+                                'previous_plan' => $previousTransaction->plan_name,
+                                'new_plan' => $planInfo['plan']
+                            ]);
+                        } else {
+                            // Use the original membership type stored before update
+                            $isPlanChange = isset($originalMembershipType) && $originalMembershipType !== $membershipType;
+                            Log::info('Detected plan change by membership type comparison', [
+                                'original_type' => $originalMembershipType ?? 'unknown',
+                                'new_type' => $membershipType,
+                                'is_plan_change' => $isPlanChange
+                            ]);
+                        }
+                    }
+                    
+                    if ($isPlanChange) {
+                // Create a new transaction record for the plan change
+                        $this->createPlanChangeTransaction($user, $subscription, $planInfo, $latestInvoice);
+                    } else {
+                        // For recurring payments (billing cycle renewals), create a transaction with proper notes
+                        // Only create if this is actually a renewal (not a duplicate initial payment)
+                        $recentTransaction = Transaction::where('user_id', $user->id)
+                            ->where('stripe_subscription_id', $subscription->id)
+                            ->where('plan_name', $planInfo['plan'])
+                            ->where('plan_duration', $planInfo['duration'])
+                            ->where('status', 'completed')
+                            ->where('created_at', '>', now()->subHours(1))
+                            ->first();
+                        
+                        if (!$recentTransaction) {
+                            $this->createRecurringPaymentTransaction($user, $subscription, $planInfo);
+                        } else {
+                            Log::info('Skipping recurring payment transaction - recent transaction already exists', [
+                                'transaction_id' => $recentTransaction->id
+                            ]);
+                        }
+                    }
+                } catch (\Exception $e) {
+                    Log::error('Error determining transaction type: ' . $e->getMessage());
+                    // Fallback: treat as plan change if membership type changed
+                    if (isset($originalMembershipType) && $originalMembershipType !== $membershipType) {
+                        $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                    }
                 }
                 
                 Log::info('User subscription updated via webhook', [
@@ -734,7 +894,7 @@ class StripeController extends Controller
     /**
      * Create a new transaction record for plan changes
      */
-    private function createPlanChangeTransaction($user, $subscription, $planInfo)
+    private function createPlanChangeTransaction($user, $subscription, $planInfo, $latestInvoice = null)
     {
         try {
             // Set API key for Stripe operations
@@ -743,19 +903,64 @@ class StripeController extends Controller
             // Get the price details from Stripe
             $price = \Stripe\Price::retrieve($subscription->items->data[0]->price->id);
             
-            // Get the latest invoice for this subscription (the proration invoice)
+            // Get the latest invoice for this subscription (the proration invoice) if not provided
+            if (!$latestInvoice) {
             $invoices = \Stripe\Invoice::all([
                 'subscription' => $subscription->id,
                 'limit' => 1
             ]);
             
-            $latestInvoice = null;
             if (!empty($invoices->data)) {
                 $latestInvoice = $invoices->data[0];
+                }
             }
             
             // Calculate the new subscription end date
             $subscriptionEnd = $this->calculateSubscriptionEnd($planInfo['duration']);
+            
+            // Always use the invoice amount (proration amount) - this is the actual amount charged
+            // If no invoice available, fallback to price, but log a warning
+            $basePlanPrice = $price->unit_amount / 100;
+            $transactionAmount = $basePlanPrice; // Default fallback
+            $hasProration = false;
+            
+            if ($latestInvoice) {
+                // Prefer amount_paid (actual amount charged), then total, then subtotal
+                if (isset($latestInvoice->amount_paid) && $latestInvoice->amount_paid > 0) {
+                    $transactionAmount = $latestInvoice->amount_paid / 100;
+                    $hasProration = $transactionAmount !== $basePlanPrice;
+                    Log::info('Using invoice amount_paid for transaction', [
+                        'amount_paid' => $transactionAmount,
+                        'base_price' => $basePlanPrice,
+                        'is_prorated' => $hasProration
+                    ]);
+                } elseif (isset($latestInvoice->total) && $latestInvoice->total > 0) {
+                    $transactionAmount = $latestInvoice->total / 100;
+                    $hasProration = $transactionAmount !== $basePlanPrice;
+                    Log::info('Using invoice total for transaction', [
+                        'total' => $transactionAmount,
+                        'base_price' => $basePlanPrice,
+                        'is_prorated' => $hasProration
+                    ]);
+                } elseif (isset($latestInvoice->subtotal) && $latestInvoice->subtotal > 0) {
+                    $transactionAmount = $latestInvoice->subtotal / 100;
+                    $hasProration = $transactionAmount !== $basePlanPrice;
+                    Log::info('Using invoice subtotal for transaction', [
+                        'subtotal' => $transactionAmount,
+                        'base_price' => $basePlanPrice,
+                        'is_prorated' => $hasProration
+                    ]);
+                } else {
+                    Log::warning('Invoice exists but no amount found, using base plan price', [
+                        'invoice_id' => $latestInvoice->id
+                    ]);
+                }
+            } else {
+                Log::warning('No invoice available for plan change, using base plan price', [
+                    'subscription_id' => $subscription->id,
+                    'plan' => $planInfo['plan']
+                ]);
+            }
             
             // Create new transaction record
             Transaction::create([
@@ -765,24 +970,29 @@ class StripeController extends Controller
                 'stripe_subscription_id' => $subscription->id,
                 'plan_name' => $planInfo['plan'],
                 'plan_duration' => $planInfo['duration'],
-                'amount' => $price->unit_amount / 100, // Convert from cents
+                'amount' => $transactionAmount, // Use actual invoice/proration amount charged
                 'currency' => $price->currency,
                 'status' => 'completed',
                 'payment_method' => 'card', // Use same as regular payments
-                'payment_date' => now(),
+                'payment_date' => $latestInvoice ? \Carbon\Carbon::createFromTimestamp($latestInvoice->created) : now(),
                 'subscription_start' => now(),
                 'subscription_end' => $subscriptionEnd,
                 'stripe_metadata' => [
-                    'change_type' => 'plan_upgrade',
-                    'previous_subscription_id' => $subscription->id,
-                    'invoice_id' => $latestInvoice ? $latestInvoice->id : null, // Store the invoice ID
+                    'change_type' => 'plan_change',
+                    'payment_type' => 'subscription_update',
+                    'invoice_id' => $latestInvoice ? $latestInvoice->id : null,
+                    'billing_reason' => ($latestInvoice && isset($latestInvoice->billing_reason)) ? $latestInvoice->billing_reason : 'subscription_update',
+                    'is_prorated' => $hasProration,
+                    'base_plan_price' => $basePlanPrice, // Store base plan price for reference
+                    'actual_amount_charged' => $transactionAmount, // Store actual amount charged
                     'plan_details' => [
                         'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
-                        'price' => $price->unit_amount / 100,
-                        'description' => 'Plan change via Customer Portal'
+                        'base_price' => $basePlanPrice, // Base plan price
+                        'price' => $transactionAmount, // Actual prorated amount charged
+                        'description' => $hasProration ? 'Plan change - Subscription update (Prorated)' : 'Plan change - Subscription update'
                     ]
                 ],
-                'notes' => 'Plan changed via Stripe Customer Portal',
+                'notes' => $hasProration ? 'Plan changed - Subscription update (Prorated amount: $' . number_format($transactionAmount, 2) . ')' : 'Plan changed - Subscription update',
                 'ip_address' => request()->ip(),
                 'user_agent' => request()->userAgent(),
             ]);
@@ -791,7 +1001,9 @@ class StripeController extends Controller
                 'user_id' => $user->id,
                 'plan' => $planInfo['plan'],
                 'duration' => $planInfo['duration'],
-                'amount' => $price->unit_amount / 100,
+                'base_plan_price' => $basePlanPrice,
+                'actual_amount_charged' => $transactionAmount,
+                'is_prorated' => $hasProration,
                 'invoice_id' => $latestInvoice ? $latestInvoice->id : 'none'
             ]);
             
@@ -1226,29 +1438,268 @@ class StripeController extends Controller
     {
         try {
             // Get the original Stripe checkout session
-            $session = Session::retrieve($transaction->stripe_session_id);
-            
-            if (!$session || $session->payment_status !== 'paid') {
-                return response()->json(['error' => 'Payment session not found or not paid'], 400);
+            if (empty($transaction->stripe_session_id)) {
+                Log::error('No stripe_session_id for transaction', ['transaction_id' => $transaction->id]);
+                return response()->json(['error' => 'No payment session found for this transaction'], 400);
             }
             
-            // Get the subscription from the session
+            $sessionId = $transaction->stripe_session_id;
+            $session = null;
+            $invoice = null;
+            $subscription = null;
+            
+            // Check if this is actually a checkout session ID or something else (subscription/invoice ID)
+            // Checkout sessions start with "cs_" or "cs_test_" or "cs_live_"
+            if (strpos($sessionId, 'cs_') === 0) {
+                // It's a checkout session ID
+                try {
+                    $session = Session::retrieve($sessionId);
+            
+            if (!$session || $session->payment_status !== 'paid') {
+                        Log::warning('Session not paid or not found', [
+                            'session_id' => $sessionId,
+                            'payment_status' => $session ? ($session->payment_status ?? 'unknown') : 'session_not_found'
+                        ]);
+                return response()->json(['error' => 'Payment session not found or not paid'], 400);
+            }
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    if (strpos($e->getMessage(), 'No such checkout.session') !== false) {
+                        Log::warning('Checkout session not found, may be subscription or invoice ID', [
+                            'session_id' => $sessionId,
+                            'error' => $e->getMessage()
+                        ]);
+                        $session = null; // Will fall through to subscription/invoice handling
+                    } else {
+                        throw $e;
+                    }
+                }
+            } else {
+                // Not a checkout session ID - might be a subscription ID or invoice ID
+                Log::info('stripe_session_id is not a checkout session, checking if subscription or invoice', [
+                    'id' => $sessionId
+                ]);
+                
+                // Try as subscription ID first (subscriptions start with "sub_")
+                if (strpos($sessionId, 'sub_') === 0 || strpos($sessionId, 'recurring_sub_') === 0) {
+                    $actualSubscriptionId = str_replace('recurring_sub_', '', $sessionId);
+                    // Remove timestamp suffix if present (e.g., "_1761826984")
+                    if (preg_match('/^(.+?)_\d+$/', $actualSubscriptionId, $matches)) {
+                        $actualSubscriptionId = $matches[1];
+                    }
+                    
+                    try {
+                        $subscription = \Stripe\Subscription::retrieve($actualSubscriptionId);
+                        Log::info('Found subscription from stripe_session_id', ['subscription_id' => $actualSubscriptionId]);
+                    } catch (\Stripe\Exception\InvalidRequestException $e) {
+                        Log::warning('Not a valid subscription ID', ['id' => $actualSubscriptionId]);
+                    }
+                }
+                
+                // Try as invoice ID (invoices start with "in_")
+                if (!$subscription && strpos($sessionId, 'in_') === 0) {
+                    try {
+                        $invoice = \Stripe\Invoice::retrieve($sessionId);
+                        Log::info('Found invoice directly from stripe_session_id', ['invoice_id' => $sessionId]);
+                    } catch (\Stripe\Exception\InvalidRequestException $e) {
+                        Log::warning('Not a valid invoice ID', ['id' => $sessionId]);
+                    }
+                }
+            }
+            
+            // Handle different scenarios:
+            // 1. If we already have an invoice (from direct invoice ID lookup), use it
+            // 2. If we have a session with an invoice, use that
+            // 3. If we have a session with a subscription, find the matching invoice
+            // 4. If we have a subscription directly (from subscription ID lookup), find the matching invoice
+            
+            if ($invoice) {
+                // We already have the invoice from direct lookup
+                Log::info('Using invoice from direct lookup', ['invoice_id' => $invoice->id]);
+            } elseif ($session && !empty($session->invoice)) {
+                // Prefer the invoice that belongs to THIS checkout session (initial invoice)
+                // This ensures we get the correct $12 invoice for the initial transaction,
+                // not the $43 proration invoice from later upgrades
+                Log::info('Using session invoice', ['invoice_id' => $session->invoice]);
+                try {
+                    $invoice = \Stripe\Invoice::retrieve($session->invoice);
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    Log::error('Failed to retrieve session invoice: ' . $e->getMessage(), ['invoice_id' => $session->invoice]);
+                    throw $e;
+                }
+            } elseif ($subscription) {
+                // We have a subscription directly, find the oldest invoice for this transaction
+                Log::info('Using subscription to find invoice', ['subscription_id' => $subscription->id]);
+                
+                try {
+                    // List invoices for this subscription
+                    $invoices = \Stripe\Invoice::all([
+                        'subscription' => $subscription->id,
+                        'limit' => 100,
+                        'status' => 'paid'
+                    ]);
+                    
+                    // Try to find the invoice that matches the transaction's payment date
+                    $targetInvoice = null;
+                    if ($transaction->payment_date) {
+                        $transactionDate = $transaction->payment_date->timestamp;
+                        $smallestDiff = PHP_INT_MAX;
+                        
+                        foreach ($invoices->data as $inv) {
+                            if ($inv->status === 'paid') {
+                                $timeDiff = abs($inv->created - $transactionDate);
+                                if ($timeDiff < $smallestDiff) {
+                                    $smallestDiff = $timeDiff;
+                                    $targetInvoice = $inv;
+                                }
+                            }
+                        }
+                        
+                        if ($targetInvoice && $smallestDiff < 86400) { // Within 24 hours
+                            Log::info('Found matching invoice from transaction date', [
+                                'invoice_id' => $targetInvoice->id,
+                                'time_diff' => $smallestDiff
+                            ]);
+                            $invoice = $targetInvoice;
+                        }
+                    }
+                    
+                    // If no match found, use the oldest invoice from the subscription
+                    if (!$invoice) {
+                        // Stripe returns invoices in reverse chronological order (newest first)
+                        // So we want the last one in the array (oldest)
+                        if (!empty($invoices->data)) {
+                            // Filter only paid invoices
+                            $paidInvoices = array_filter($invoices->data, function($inv) {
+                                return $inv->status === 'paid';
+                            });
+                            
+                            if (!empty($paidInvoices)) {
+                                // Get the oldest (last) paid invoice
+                                $invoice = end($paidInvoices);
+                                Log::info('Using oldest paid invoice from subscription', ['invoice_id' => $invoice->id]);
+                            } else {
+                                Log::error('No paid invoices found for subscription', ['subscription_id' => $subscription->id]);
+                                return response()->json(['error' => 'No paid invoice found for this transaction'], 404);
+                            }
+                        } else {
+                            Log::error('No invoices found for subscription', ['subscription_id' => $subscription->id]);
+                            return response()->json(['error' => 'No invoice found for this transaction'], 404);
+                        }
+                    }
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    Log::error('Stripe API error: ' . $e->getMessage(), [
+                        'subscription_id' => $subscription->id ?? 'none',
+                        'stripe_error' => $e->getStripeCode()
+                    ]);
+                    return response()->json(['error' => 'Unable to retrieve invoice: ' . $e->getMessage()], 404);
+                }
+            } elseif ($session && !empty($session->subscription)) {
+                // Fallback: get the subscription from the session and find the initial invoice
+                Log::info('Session has subscription, checking for invoice', ['subscription_id' => $session->subscription]);
+                
+                try {
             $subscription = \Stripe\Subscription::retrieve($session->subscription);
             
-            // Get the latest invoice from the subscription
-            $invoice = Invoice::retrieve($subscription->latest_invoice);
+                    // List invoices for this subscription
+                    $invoices = \Stripe\Invoice::all([
+                        'subscription' => $subscription->id,
+                        'limit' => 100,
+                        'status' => 'paid'
+                    ]);
+                    
+                    // Find the invoice created around the same time as the checkout session
+                    $sessionCreated = $session->created;
+                    $targetInvoice = null;
+                    $smallestDiff = PHP_INT_MAX;
+                    
+                    foreach ($invoices->data as $inv) {
+                        if ($inv->status === 'paid') {
+                            $timeDiff = abs($inv->created - $sessionCreated);
+                            if ($timeDiff < $smallestDiff) {
+                                $smallestDiff = $timeDiff;
+                                $targetInvoice = $inv;
+                            }
+                        }
+                    }
+                    
+                    if ($targetInvoice && $smallestDiff < 3600) { // Within 1 hour
+                        Log::info('Found matching invoice from subscription history', [
+                            'invoice_id' => $targetInvoice->id,
+                            'time_diff' => $smallestDiff
+                        ]);
+                        $invoice = $targetInvoice;
+                    } else {
+                        // Last resort: use the oldest invoice from the subscription
+                        if (!empty($invoices->data)) {
+                            $paidInvoices = array_filter($invoices->data, function($inv) {
+                                return $inv->status === 'paid';
+                            });
+                            
+                            if (!empty($paidInvoices)) {
+                                $invoice = end($paidInvoices);
+                                Log::info('Using oldest paid invoice from subscription', ['invoice_id' => $invoice->id]);
+                            } else {
+                                Log::error('No paid invoices found for subscription', ['subscription_id' => $subscription->id]);
+                                return response()->json(['error' => 'No paid invoice found for this transaction'], 404);
+                            }
+                        } else {
+                            Log::error('No invoices found for subscription', ['subscription_id' => $subscription->id]);
+                            return response()->json(['error' => 'No invoice found for this transaction'], 404);
+                        }
+                    }
+                } catch (\Stripe\Exception\InvalidRequestException $e) {
+                    Log::error('Stripe API error: ' . $e->getMessage(), [
+                        'subscription_id' => $session->subscription ?? 'none',
+                        'stripe_error' => $e->getStripeCode()
+                    ]);
+                    return response()->json(['error' => 'Unable to retrieve invoice: ' . $e->getMessage()], 404);
+                }
+            } else {
+                Log::error('Cannot determine invoice - no session, subscription, or invoice found', [
+                    'stripe_session_id' => $sessionId
+                ]);
+                return response()->json(['error' => 'No invoice, subscription, or session found for this transaction'], 404);
+            }
             
-            // Return the invoice URL
+            if (empty($invoice)) {
+                Log::error('Invoice is empty after retrieval');
+                return response()->json(['error' => 'Invoice not available'], 404);
+            }
+            
+            // Validate invoice has hosted URL
+            if (empty($invoice->hosted_invoice_url)) {
+                Log::warning('Invoice has no hosted URL', ['invoice_id' => $invoice->id]);
+                return response()->json(['error' => 'Invoice URL not available'], 404);
+            }
+            
+            // Return hosted invoice links
             return response()->json([
                 'success' => true,
                 'invoice_url' => $invoice->hosted_invoice_url,
-                'invoice_pdf' => $invoice->invoice_pdf,
-                'invoice_type' => 'subscription'
+                'invoice_pdf' => $invoice->invoice_pdf ?? null,
+                'invoice_type' => 'subscription',
+                'invoice_id' => $invoice->id
             ]);
             
+        } catch (\Stripe\Exception\InvalidRequestException $e) {
+            Log::error('Stripe API error in generateSubscriptionInvoice: ' . $e->getMessage(), [
+                'transaction_id' => $transaction->id,
+                'stripe_error' => $e->getStripeCode(),
+                'stripe_message' => $e->getMessage()
+            ]);
+            return response()->json([
+                'error' => 'Stripe API error: ' . $e->getMessage(),
+                'success' => false
+            ], 400);
         } catch (\Exception $e) {
-            Log::error('Failed to generate subscription invoice: ' . $e->getMessage());
-            return response()->json(['error' => 'Failed to generate subscription invoice'], 500);
+            Log::error('Failed to generate subscription invoice: ' . $e->getMessage(), [
+                'transaction_id' => $transaction->id,
+                'trace' => $e->getTraceAsString()
+            ]);
+            return response()->json([
+                'error' => 'Failed to generate invoice: ' . $e->getMessage(),
+                'success' => false
+            ], 500);
         }
     }
     

@@ -20,8 +20,7 @@
         padding-right: 5px;
     }
     .Page-Membership,
-    .Page-Activity,
-    .Page-Affiliate {
+    .Page-Activity {
         padding: 10px 0px;
         text-align: center;
         color: #414141;
@@ -50,8 +49,7 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
     }
     .Page-Membership-body,
-    .Page-Activity-body,
-    .Page-Affiliate-body {
+    .Page-Activity-body {
         padding: 16px 12px ;
         height: calc(100vh - 268.4px);
         overflow-y: auto;
@@ -128,7 +126,7 @@
         font-optical-sizing: auto;
     }
     @media (max-width: 992px) {
-        .Page-Membership-body, .Page-Activity-body, .Page-Affiliate-body {
+        .Page-Membership-body, .Page-Activity-body {
             height: calc(100vh - 325px);
             max-height: 100vh;
             
@@ -139,7 +137,7 @@
         }
     }
     @media (max-width: 500px) {
-        .Page-Membership, .Page-Activity, .Page-Affiliate {
+        .Page-Membership, .Page-Activity {
             font-size: 10px;
         }
     }
@@ -222,14 +220,11 @@
 </div>
 
     <div class="Page-Nav row mt-auto">
-        <div class="col-4">
+        <div class="col-6">
             <div class="Page-link Page-Membership" onclick="togglePage('Membership')">Membership</div>
         </div>
-        <div class="col-4">
+        <div class="col-6">
             <div class="Page-link Page-Activity" onclick="togglePage('Activity')">Verification</div>
-        </div>
-        <div class="col-4">
-            <div class="Page-link Page-Affiliate" onclick="togglePage('Affiliate')">Transaction</div>
         </div>
     </div>
 </div>
@@ -245,26 +240,39 @@
     <div class="Page-Activity-body">
         @include('pages.user.components.dashboard.verification')
     </div>
-
-    <div class="Page-Affiliate-body">
-        @include('pages.user.components.dashboard.transaction')
-    </div>
 </div>
 
 
 <script>
     window.onload = function() {
-        const currentPage = localStorage.getItem('currentPage');
-        if (currentPage && isValidPage(currentPage)) {
-            togglePage(currentPage);
+        // Check for tab parameter in URL (e.g., ?tab=Membership)
+        const urlParams = new URLSearchParams(window.location.search);
+        const tabParam = urlParams.get('tab');
+        
+        let pageToShow = 'Membership'; // Default to Membership
+        
+        if (tabParam && isValidPage(tabParam)) {
+            pageToShow = tabParam;
         } else {
-            togglePage('Membership');
+            const currentPage = localStorage.getItem('currentPage');
+            if (currentPage && isValidPage(currentPage)) {
+                pageToShow = currentPage;
+            }
         }
+        
+        togglePage(pageToShow);
+        
+        // Show success message if present
+        @if(session('success'))
+            showSuccessMessage('{{ session('success') }}');
+        @endif
     };
+    
     function isValidPage(pageName) {
-        const validPages = ['Membership', 'Activity', 'Affiliate'];
+        const validPages = ['Membership', 'Activity'];
         return validPages.includes(pageName);
     }
+    
     function togglePage(pageName) {
         const pageLinks = document.querySelectorAll('.Page-link');
         pageLinks.forEach(link => {
@@ -278,6 +286,55 @@
         document.querySelector('.Page-' + pageName + '-body').style.display = 'block';
         localStorage.setItem('currentPage', pageName);
     }
+    
+    function showSuccessMessage(message) {
+        const alertPopUp = document.querySelector('.alert-pop-up');
+        const alertPopUpBtn = document.querySelector('.alert-pop-up-btn');
+        const alertPopUpTxt = document.querySelector('.alert-pop-up-txt');
+        
+        if (alertPopUp && alertPopUpBtn && alertPopUpTxt) {
+            // Show check mark, hide loading circle
+            const loadingCircle = document.getElementById('loading-circle');
+            const checkMark = document.getElementById('check-mark-circle');
+            
+            if (loadingCircle) loadingCircle.style.display = 'none';
+            if (checkMark) {
+                checkMark.style.display = 'block';
+                // Update check mark colors for white checkmark on green background
+                const circle = checkMark.querySelector('#primary');
+                const path = checkMark.querySelector('#secondary');
+                if (circle) circle.style.fill = '#10B981'; // Green circle
+                if (path) path.style.fill = '#ffffff'; // White checkmark
+            }
+            
+            alertPopUpTxt.textContent = message;
+            alertPopUp.style.display = 'flex';
+            alertPopUp.style.background = '#10B981';
+            alertPopUp.style.color = '#ffffff';
+            
+            // Hide after 5 seconds
+            setTimeout(() => {
+                alertPopUp.style.display = 'none';
+                if (loadingCircle) loadingCircle.style.display = 'block';
+                if (checkMark) {
+                    checkMark.style.display = 'none';
+                    // Reset check mark colors to original
+                    const circle = checkMark.querySelector('#primary');
+                    const path = checkMark.querySelector('#secondary');
+                    if (circle) circle.style.fill = '#ffffff';
+                    if (path) path.style.fill = '#2B2E33';
+                }
+            }, 5000);
+        }
+    }
+    
+    // Initialize: hide check mark on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkMark = document.getElementById('check-mark-circle');
+        if (checkMark) {
+            checkMark.style.display = 'none';
+        }
+    });
 </script>
 
 

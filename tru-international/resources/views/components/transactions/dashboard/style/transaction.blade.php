@@ -1,21 +1,23 @@
 <style>
 .Page-transaction-container {
-    padding: 0;
+    padding: 24px;
+    background: #ffffff;
+    min-height: 100vh;
 }
 
 .transaction-history-card {
     background: #ffffff;
-    border-radius: 0;
-    border: none;
-    box-shadow: none;
+    border-radius: 12px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
     margin-bottom: 0;
     overflow: hidden;
 }
 
 .transaction-header {
-    background: transparent;
-    padding: 24px 24px 0 24px;
-    border-bottom: none;
+    background: #f8fafc;
+    padding: 24px;
+    border-bottom: 1px solid #e5e7eb;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -56,7 +58,7 @@
 
 .transaction-table-container {
     overflow-x: auto;
-    padding: 0 24px 0 24px;
+    padding: 24px;
 }
 
 .transaction-table {
@@ -246,10 +248,240 @@
 }
 
 .transaction-footer {
-    padding: 16px 20px;
+    padding: 24px;
     border-top: 1px solid #e5e7eb;
     text-align: center;
     background: #f8fafc;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+}
+
+.pagination-info {
+    color: #6b7280;
+    font-size: 14px;
+    font-weight: 400;
+    margin-top: 8px;
+    font-family: "Schibsted Grotesk", sans-serif;
+}
+
+.pagination-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    margin: 0;
+}
+
+/* Target the nav element inside pagination wrapper */
+.pagination-wrapper nav {
+    width: 100%;
+}
+
+/* Hide all SVG icons in pagination */
+.pagination-wrapper svg {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+}
+
+/* Remove all pseudo-elements */
+.pagination-wrapper *::before,
+.pagination-wrapper *::after {
+    display: none !important;
+    content: '' !important;
+    visibility: hidden !important;
+}
+
+/* Style pagination buttons and links - Mobile and Desktop */
+.pagination-wrapper a,
+.pagination-wrapper span[aria-disabled],
+.pagination-wrapper span[aria-current] {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 10px 16px !important;
+    text-decoration: none !important;
+    color: #374151 !important;
+    background: #ffffff !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    min-width: 44px !important;
+    height: 44px !important;
+    text-align: center !important;
+    transition: all 0.2s ease !important;
+    font-family: "Schibsted Grotesk", sans-serif !important;
+    line-height: 1.5 !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    box-shadow: none !important;
+    position: relative !important;
+    z-index: auto !important;
+    cursor: pointer !important;
+    gap: 0 !important;
+}
+
+/* Remove rounded-l-md and rounded-r-md classes effects */
+.pagination-wrapper [class*="rounded-l-md"],
+.pagination-wrapper [class*="rounded-r-md"] {
+    border-radius: 8px !important;
+}
+
+/* Override negative margin classes */
+.pagination-wrapper [class*="-ml-px"],
+.pagination-wrapper [class*="-mr-px"] {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Ensure proper spacing between buttons using gap */
+.pagination-wrapper nav > div:last-child > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+}
+
+.pagination-wrapper nav > div:last-child > div:last-child > * {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+/* Inner spans - remove nested styling */
+.pagination-wrapper span[aria-disabled] > span,
+.pagination-wrapper span[aria-current] > span,
+.pagination-wrapper a > span {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    color: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    width: 100% !important;
+    height: 100% !important;
+    gap: 0 !important;
+}
+
+/* Active page */
+.pagination-wrapper span[aria-current="page"] {
+    background: #0a6ca0 !important;
+    color: #ffffff !important;
+    border-color: #0a6ca0 !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 4px rgba(10, 108, 160, 0.2) !important;
+}
+
+.pagination-wrapper span[aria-current="page"] > span {
+    background: transparent !important;
+    color: #ffffff !important;
+}
+
+/* Clickable links */
+.pagination-wrapper a {
+    cursor: pointer !important;
+}
+
+.pagination-wrapper a:hover {
+    background: #0a6ca0 !important;
+    color: #ffffff !important;
+    border-color: #0a6ca0 !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 2px 4px rgba(10, 108, 160, 0.2) !important;
+    text-decoration: none !important;
+}
+
+.pagination-wrapper a:hover > span {
+    color: #ffffff !important;
+}
+
+/* Disabled state */
+.pagination-wrapper span[aria-disabled="true"] {
+    color: #9ca3af !important;
+    background: #f3f4f6 !important;
+    cursor: not-allowed !important;
+    border-color: #e5e7eb !important;
+    opacity: 0.6 !important;
+    pointer-events: none !important;
+}
+
+.pagination-wrapper span[aria-disabled="true"] > span {
+    color: #9ca3af !important;
+    cursor: not-allowed !important;
+}
+
+/* Desktop pagination controls wrapper */
+.pagination-wrapper nav > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.pagination-wrapper nav > div:last-child > div:last-child {
+    display: flex !important;
+    gap: 8px !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* Remove shadow and rounded-md from outer span */
+.pagination-wrapper [class*="shadow-sm"],
+.pagination-wrapper [class*="rounded-md"]:not(a):not(span[aria-disabled]):not(span[aria-current]) {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+}
+
+/* Ensure text is visible and properly styled */
+.pagination-wrapper a,
+.pagination-wrapper span {
+    text-indent: 0 !important;
+    white-space: nowrap !important;
+}
+
+/* Mobile pagination - hide on desktop, show on mobile */
+.pagination-wrapper nav > div:first-child {
+    display: flex !important;
+    gap: 8px !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
+
+/* Desktop pagination - hide on mobile, show on desktop */
+.pagination-wrapper nav > div:last-child {
+    display: none !important;
+}
+
+/* Hide duplicate "Showing X to Y of Z results" text from Laravel pagination */
+.pagination-wrapper nav > div:last-child > div:first-child {
+    display: none !important;
+}
+
+@media (min-width: 640px) {
+    /* Hide mobile pagination on desktop */
+    .pagination-wrapper nav > div:first-child {
+        display: none !important;
+    }
+    
+    /* Show desktop pagination on desktop */
+    .pagination-wrapper nav > div:last-child {
+        display: flex !important;
+        width: 100% !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    
+    /* Center the pagination controls */
+    .pagination-wrapper nav > div:last-child > div:last-child {
+        margin: 0 auto !important;
+    }
 }
 
 .view-all-transactions {
@@ -310,9 +542,21 @@
 
 /* Responsive Design */
 @media (max-width: 768px) {
+    .Page-transaction-container {
+        padding: 16px;
+    }
+    
+    .transaction-header {
+        padding: 16px;
+        flex-direction: column;
+        gap: 16px;
+        align-items: flex-start;
+    }
+    
     .transaction-table-container {
         overflow-x: auto;
         -webkit-overflow-scrolling: touch;
+        padding: 16px;
     }
     
     .transaction-table {
@@ -339,5 +583,42 @@
         width: 100%;
         margin-bottom: 8px;
     }
+    
+    .transaction-footer {
+        padding: 16px;
+        gap: 12px;
+    }
+    
+    .pagination-wrapper {
+        width: 100%;
+    }
+    
+    .pagination-wrapper .pagination {
+        gap: 6px !important;
+        flex-wrap: wrap !important;
+    }
+    
+    .pagination-wrapper .pagination li a,
+    .pagination-wrapper .pagination li span {
+        padding: 8px 12px !important;
+        font-size: 13px !important;
+        min-width: 38px !important;
+        height: 38px !important;
+    }
+    
+    .pagination-info {
+        font-size: 12px;
+    }
+}
+
+/* Prevent layout shift during AJAX pagination */
+#pagination-container {
+    transition: opacity 0.2s ease;
+    min-height: 60px; /* Prevent layout shift */
+}
+
+#pagination-info-container {
+    transition: opacity 0.2s ease;
+    min-height: 24px; /* Prevent layout shift */
 }
 </style>

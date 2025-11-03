@@ -20,6 +20,22 @@ class TransactionController extends Controller
             ->orderBy('created_at', 'desc')
             ->paginate(10);
 
+        // If AJAX request, return only the table and pagination
+        if ($request->ajax()) {
+            return response()->json([
+                'success' => true,
+                'html' => view('pages.transactions.partials.table', [
+                    'transactions' => $transactions
+                ])->render(),
+                'pagination' => view('pages.transactions.partials.pagination', [
+                    'transactions' => $transactions
+                ])->render(),
+                'pagination_info' => view('pages.transactions.partials.pagination_info', [
+                    'transactions' => $transactions
+                ])->render()
+            ]);
+        }
+
         return view('pages.transactions.index', [
             'title' => 'Transaction History - TradersUnited',
             'transactions' => $transactions,
