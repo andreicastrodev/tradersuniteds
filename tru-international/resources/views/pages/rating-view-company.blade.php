@@ -265,9 +265,17 @@
                     box-shadow: 0 4px 12px rgba(0,0,0,0.05);
                     margin-right: -15px;">
             <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
-                <img src="{{ !empty($company->details['image']) ? env('IMG_PATH_RATING_URL') . $company->details['image'] : env('DEFAULT_RATING_IMG_URL') }}"
-                    class="w-100 my-auto" alt="{{ $company->company_name }} logo"
-                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';" />
+                @php
+                    $companyImage = !empty($company->details['image'])
+                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                        : env('DEFAULT_RATING_IMG_URL');
+                @endphp
+
+                <img 
+                    src="{{ $companyImage }}" 
+                    class="w-100 my-auto" 
+                    alt="{{ $company->company_name }} logo"
+                />
             </div>
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank"
