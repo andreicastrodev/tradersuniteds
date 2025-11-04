@@ -2,7 +2,7 @@
 
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
-
+  <meta name="description" content="{{ $metaDescription }}">
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"

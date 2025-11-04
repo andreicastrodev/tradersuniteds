@@ -389,12 +389,26 @@ class publicPageController extends Controller
     //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
     // }
 
-        public function blog()
-        {
-            $metaDescription = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+ public function blog()
+{
+    // Get all posts in one call (e.g., 20 posts)
+    $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
+     
+    $response = Http::get($url);
+    $allPosts = $response->successful() ? $response->json() : [];
 
-            return $this->getView('pages/blog3', 'TradersUnited - Blog', $metaDescription);
-        }
+    // Divide them into sections in backend
+    $heroPosts = array_slice($allPosts, 0, 3);    // top 3
+    $recentPosts = array_slice($allPosts, 3, 7);  // next 7
+    $morePosts = array_slice($allPosts, 9);      // rest
+
+    // SEO
+    $title = "TradersUnited - Blog";
+    $metaDescription = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+
+    return view('pages/blog3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'metaDescription'));
+}
+
 
         public function blogCompanies($slug = null)
 {
@@ -403,29 +417,44 @@ class publicPageController extends Controller
     if (!$post) {
         return redirect('/blog'); // fallback if no post found
     }
+        $url = "https://blog.tradersunited.org/{$slug}/";
+            // Prepare data for Blade
+            $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+            $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
 
-    // Prepare data for Blade
-$title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
-$content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+            $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+            $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+            $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+            $metaDescription = $this->fetchMetaDescriptionFromUrl($url) 
+                            ?? "Default fallback meta description here";
+            return view('pages/blogCompanyArticles', compact(
+                'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post' , 'metaDescription'
+            ));
+        }
 
-    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
-    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
-    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+        private function fetchPostBySlug($slug)
+        {
+            $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
 
-    return view('pages/blogCompanyArticles', compact(
-        'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post'
-    ));
-}
+            $response = Http::get($apiUrl);
+            $posts = $response->json();
 
-// Example helper method to fetch from WP API
-private function fetchPostBySlug($slug)
-{
-    $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
-    $response = Http::get($apiUrl);
-    $posts = $response->json();
+            return $posts[0] ?? null;
+        }
+        private function fetchMetaDescriptionFromUrl($url)
+        {
+            $response = Http::get($url);
+            if (!$response->ok()) return null;
 
-    return $posts[0] ?? null;
-}
+            $html = $response->body();
+
+            // Use regex to extract <meta name="description" content="...">
+            if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
+                return $matches[1] ?? null;
+            }
+
+            return null;
+        }
 
 
 
