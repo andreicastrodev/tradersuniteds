@@ -106,7 +106,13 @@
                </a>
                <ul class="dropdown-menu user-dropdown-menu">
                   <img src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" alt="" class="user-dropdown-img d-flex">
-                  <h3 class="User-dropdown-name">{{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}</h3>
+                  @if(!empty($communityInfo))
+                     <h3 class="User-dropdown-name">
+                        {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}
+                     </h3>
+                  @else
+                     <h3 class="User-dropdown-name">Guest</h3>
+                  @endif
                   <div class="dropdown-item-divider"></div>
                   <li class="dropdown-item user-link">
                      <a class="d-flex user-dropdown-items" href="/user/dashboard">
@@ -230,10 +236,16 @@
                </div>
                @else
                <div class="d-flex mb-3"  style="max-width: 150px;margin: auto;flex-direction: column">
-                  <img src='https://communitrade.tradersunited.org/{{ $communityInfo["avatar_url"] }}' alt="" class="preview-4 w-100">
+                  <img 
+                     src="https://communitrade.tradersunited.org/{{ $communityInfo['avatar_url'] ?? 'default-avatar.png' }}" 
+                     alt="User Avatar" 
+                     class="preview-4 w-100"
+                  />
                </div>
                <div>
-                  <h3 class="nav-h11 mt-3 fw-bold text-center" style="font-size:24px">{{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}</h3>
+                  <h3 class="nav-h11 mt-3 fw-bold text-center" style="font-size:24px">
+                     {{ $communityInfo['first_name'] ?? 'Guest' }} {{ $communityInfo['last_name'] ?? '' }}
+                  </h3>
                </div>
                @endguest
                <ul class="navbar-nav d-flex navbar-link ms-auto" style="padding: 12px">

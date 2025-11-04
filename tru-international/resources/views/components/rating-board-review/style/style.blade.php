@@ -1,7 +1,7 @@
 <style>
     .main {
         background: #fff;
-
+        border-radius: 24px;
     }
 
     body {
@@ -51,28 +51,6 @@
         text-align:start;
     }
 
-    /* 📱 When screen width is less than 768px */
-    @media (max-width: 768px) {
-
-        .review-landing-section-first-content-header {
-            padding: 27px 12px !important;
-        }
-
-        .review-landing-section-first-content-header-div {
-            display: block;
-        }
-
-        .company_name {
-            padding-top:12px;
-            font-size: 24px;
-        }
-
-        .company_website {
-            padding-top:6px;
-            text-align:center;
-        }
-    }
-
     .review-landing-section-first-content-header-img {
         border-radius: 12px;
         border: 2px solid #AFB1B6;
@@ -94,7 +72,48 @@
     }
 
 
+    @media (max-width: 1200px) {
 
+        .main {
+            border-radius: 24px;
+        }
 
+        .review-landing-section-container {
+            max-width: 768px;
+            height: 100%;
+            padding-top: 76px;
+            padding-bottom: 24px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .review-landing-section-first-content-header {
+            padding: 27px 12px !important;
+        }
+        .review-landing-section-first-content-header-div {
+            display: block;
+        }
+        .company_name {
+            padding-top:12px;
+            font-size: 24px;
+            text-align:center;
+        }
+        .company_website {
+            padding-top:6px;
+            text-align:center;
+        }
+    }
+
+    @media (max-width: 426px) {
+        .main {
+            border-radius: 12px;
+        }
+
+        .review-landing-section-container {
+            padding-left: 12px;
+            padding-right: 12px;
+            padding-bottom: 12px
+        }
+    }
 
 </style>

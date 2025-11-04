@@ -20,7 +20,7 @@
 
                                 <img 
                                     src="{{ $companyImage }}" 
-                                    class="h-100 w-100 my-auto" 
+                                    class="w-100 my-auto" 
                                     alt="{{ $company['details']['name'] }} logo"
                                 />
 
