@@ -92,91 +92,33 @@
       <div class="carousel-container" style="display:flex;flex-direction: column;">
 
         <div class="carousel-track">
-
-
-          <div class="carousel-item" style="">
-            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <div class="card-img-top skeleton-image"></div>
-                <!-- Card Body -->
+    @foreach($recentPosts as $post)
+    <div class="carousel-item">
+        <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
+            <div class="card shadow">
+                <img src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/700x400?text=No+Image' }}"
+                     class="card-img-top"
+                     alt="{{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}">
                 <div class="card-body">
-                  <h6 class="text-primary mb-2">
-                    <div class="skeleton-line short"></div>
-                  </h6>
-                  <h5 class="card-title fw-bold">
-                    <div class="skeleton-line long">
-                  </h5>
-                  <p class="text-muted small mb-0">
-                  <div class="skeleton-line short"></div>
-                  </p>
+                    <h6 class="mb-2">
+                        @foreach($post['class_list'] as $cls)
+                            @if(str_starts_with($cls, 'category-'))
+                                <a href="/blog-category/{{ str_replace('category-', '', $cls) }}" class="text-decoration-none">
+                                    <small style="font-size:12px;">{{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}</small>
+                                </a>
+                            @endif
+                        @endforeach
+                    </h6>
+                    <h5 class="card-title fw-bold">
+                        <a href="/blog/{{ $post['slug'] }}">{{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}</a>
+                    </h5>
+                    <p class="text-muted small mb-0"><b>{{ $post['_embedded']['author'][0]['name'] ?? 'Unknown' }}</b> &nbsp; | &nbsp; {{ date('M d, Y', strtotime($post['date'])) }}</p>
                 </div>
-              </div>
             </div>
-          </div>
-          <div class="carousel-item" style="">
-            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <div class="card-img-top skeleton-image"></div>
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">
-                    <div class="skeleton-line short"></div>
-                  </h6>
-                  <h5 class="card-title fw-bold">
-                    <div class="skeleton-line long">
-                  </h5>
-                  <p class="text-muted small mb-0">
-                  <div class="skeleton-line short"></div>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item" style="">
-            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <!-- <img src="https://blog.tradersunited.org/wp-content/uploads/2025/09/Telkom-shares-today.webp"
-                        class="card-img-top" alt="Header Image"> -->
-                <div class="card-img-top skeleton-image"></div>
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">
-                    <div class="skeleton-line short"></div>
-                  </h6>
-                  <h5 class="card-title fw-bold">
-                    <div class="skeleton-line long">
-                  </h5>
-                  <p class="text-muted small mb-0">
-                  <div class="skeleton-line short"></div>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="carousel-item" style="">
-            <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-              <div class="card shadow">
-                <!-- Image Header -->
-                <div class="card-img-top skeleton-image"></div>
-                <!-- Card Body -->
-                <div class="card-body">
-                  <h6 class="text-primary mb-2">
-                    <div class="skeleton-line short"></div>
-                  </h6>
-                  <h5 class="card-title fw-bold">
-                    <div class="skeleton-line long">
-                  </h5>
-                  <p class="text-muted small mb-0">
-                  <div class="skeleton-line short"></div>
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
         </div>
+    </div>
+    @endforeach
+</div>  
 
         <div class="btn-next-prev-wrap">
           <button class="carousel-btn prev">&#10094;</button>
@@ -185,434 +127,159 @@
       </div>
     </div>
   </section>
-  <section class="blog-container  " style="background-color:#fff; ">
-    <div class="home-page ">
-      <!-- <div class="" style="max-width:1020px; margin-left: 100px;"> -->
+  <section class="blog-container" style="background-color:#fff;">
+    <div class="home-page">
+        <div class="section-3-trending-wrap">
+            <!-- Section Title -->
+            <div class="section-3-trending-wrap-articles">
+                <h2 class="fw-bold section-2-trending-topic">Trending Topics</h2>
 
-      <div class="section-3-trending-wrap">
-        <!-- Section Title -->
+                <div class="more-articles" id="moreArticlesContainer">
+                    @if(isset($morePosts) && count($morePosts))
+                        @foreach($morePosts as $index => $post)
+                            @if($index === 4)
+                                <!-- Insert Ad on 5th post -->
+                                <div class="col-md-6 card-article">
+                                    <div class="card-dan border-0 text-center p-3 position-relative"
+                                        style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
+                                        <button class="btn-close position-absolute"
+                                                style="top:8px; right:10px; opacity:0.6;"
+                                                aria-label="Close"></button>
+                                        <h6 class="mt-2">Sponsored Ad</h6>
+                                        <div>
+                                            <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
+                                                 alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
+                                        </div>
+                                        <div class="text-center mt-2">
+                                            <a href="#" class="text-muted small report-link"
+                                               style="font-size:12px; text-decoration:none;">Report this ad</a>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endif
 
+                            @php
+                                $title = $post['title']['rendered'] ?? 'No Title';
+                                $excerpt = $post['excerpt']['rendered'] ?? '';
+                                $image = $post['_embedded']['wp:featuredmedia'][0]['source_url'] 
+                                          ?? 'https://via.placeholder.com/500x300?text=No+Image';
+                                $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+                                $date = isset($post['date']) ? \Carbon\Carbon::parse($post['date'])->format('M d, Y') : '';
+                                $categories = array_slice($post['class_list'] ?? [], 7);
+                            @endphp
 
-        <!-- Grid Row -->
-
-        <div class=" g-5 section-3-trending-wrap-articles">
-          <h2 class="fw-bold section-2-trending-topic">Trending Topics</h2>
-
-          <div class="more-articles">
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
+                            <div class="col-md-6 card-article">
+                                <div class="card-dan border-0">
+                                    <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                                        <div style="width:40%">
+                                            <img src="{{ $image }}" class="card-img-top section-4-card-img-articles" alt="{{ $title }}">
+                                        </div>
+                                        <div style="width:60%">
+                                            @if($categories)
+                                                @foreach($categories as $cat)
+                                                    @php
+                                                        $catText = ucfirst(str_replace('-', ' ', $cat));
+                                                    @endphp
+                                                    <a href="/blog-category/{{ $cat }}" class="text-decoration-none">
+                                                        <small class="category-button-wrap">{{ $catText }}</small>
+                                                    </a>
+                                                @endforeach
+                                            @endif
+                                            <h5 class="section-3-h1-title">
+                                                <a href="/blog/{{ $post['slug'] }}">{{ $title }}</a>
+                                            </h5>
+                                            <div style="margin-bottom:10px; margin-top:10px;">
+                                                <small class="text-muted">By {{ $author }} on {{ $date }}</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-secondary pb-2 exerpt-paragraph">
+                                        <p class="mt-2 text-secondary">{!! $excerpt !!}</p>
+                                    </div>
+                                    <div class="line"></div>
+                                </div>
+                            </div>
+                        @endforeach
+                    @else
+                        <!-- Skeleton placeholders for initial load -->
+                        @for($i=0; $i<10; $i++)
+                            <div class="col-md-6 card-article">
+                                <div class="card-dan border-0">
+                                    <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                                        <div style="width:40%">
+                                            <div class="skeleton-image" style="height:100%;"></div>
+                                        </div>
+                                        <div style="width:60%">
+                                            <small class="text-muted"><div class="skeleton-line short"></div></small>
+                                            <h5 class="section-3-h1-title">
+                                                <div class="skeleton-line long"></div>
+                                                <div class="skeleton-line long"></div>
+                                            </h5>
+                                            <div><small class="text-secondary"><div class="skeleton-line short"></div></small></div>
+                                        </div>
+                                    </div>
+                                    <div class="text-muted pb-2">
+                                        <p class="mt-2 text-muted">
+                                            <div class="skeleton-line long"></div>
+                                            <div class="skeleton-line long"></div>
+                                            <div class="skeleton-line short"></div>
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        @endfor
+                    @endif
                 </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
 
+                <nav aria-label="..." class="m-pagination-wrap trending-pagination2" id="paginationDiv1"></nav>
+                <div class="m-pagination-wrap justify-center w-100 align-items-center" style="justify-content: center">
+                    <a href="/blog-category"><button class="view-all-btn">View all</button></a>
                 </div>
-
-              </div>
-
             </div>
 
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
+            <!-- Sidebar / Ads / Newsletter -->
+            <div class="section-3-trending-wrap-ads">
+                <div class="follow-section">
+                    <h6 class="h677">Follow TED</h6>
+                    <div class="follow-icons">
+                        <!-- Your social SVGs here -->
                     </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
+                    <div class="followad-sline"></div>
                 </div>
 
-              </div>
-
-            </div>
-
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
+                <div style="display:flex; width:90%; justify-content:center; align-items:center; color:#a4a4a4ff;">
+                    Advertisment
+                </div>
+                <div class="fake-ad">
+                    <div class="fake-ad-header">2025 Insight Matrix™</div>
+                    <div class="fake-ad-body">
+                        <div class="ad-badge">Ad</div>
+                        <img src="https://www.hostinger.com/blog/wp-content/uploads/sites/4/2025/06/Blog-cover-1024x576.png" alt="Fake Ad">
+                        <h5>WE PROTECT FUTURE DATA</h5>
+                        <p>Prevent breaches. Safeguard innovation.</p>
+                        <button class="btn btn-light btn-sm">Learn More</button>
                     </div>
-                  </div>
                 </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
 
+                <div class="follow-section">
+                    <div class="followad-sline"></div>
+                    <div class="h677">Subscribe to the TED Talks Daily newsletter.</div>
+                    <button style="margin-top:30px; margin-left:15px;">Sign Up</button>
                 </div>
-              </div>
-
             </div>
-
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-            <div class="col-md-6 card-article">
-              <div class="card-dan border-0">
-                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                  <div style="width:40%">
-                    <div class=" skeleton-image " style="height: 100%;"></div>
-                  </div>
-                  <div style="width:60%">
-                    <small class="text-muted">
-                      <div class="skeleton-line short"></div>
-                    </small>
-                    <h5 class="section-3-h1-title">
-                      <div class="skeleton-line long"></div>
-                      <div class="skeleton-line long"></div>
-                    </h5>
-                    <div>
-                      <small class="text-secondary">
-                        <div class="skeleton-line short"></div>
-                      </small>
-                    </div>
-                  </div>
-                </div>
-                <div class="text-muted pb-2">
-                  <p class="mt-2 text-muted">
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line long"></div>
-                  <div class="skeleton-line short"></div>
-                  </p>
-
-                </div>
-
-              </div>
-
-            </div>
-
-
-          </div>
-
-          <nav aria-label="..." class=" m-pagination-wrap trending-pagination2"></nav>
-          <div class=" m-pagination-wrap  justify-center w-100 align-items-center" style="justify-content: center">
-            <a href="/blog-category"> <button class="view-all-btn">View all</button> </a>
-          </div>
-
 
         </div>
 
-        <div class="section-3-trending-wrap-ads">
-          <div class="follow-section">
-            <h6 class="h677">Follow TED</h6>
-            <div class="follow-icons">
-              <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                  class="bi bi-twitter" viewBox="0 0 16 16">
-                  <path
-                    d="M5.026 15c6.038 0 9.341-5.003 9.341-9.334q.002-.211-.006-.422A6.7 6.7 0 0 0 16 3.542a6.7 6.7 0 0 1-1.889.518 3.3 3.3 0 0 0 1.447-1.817 6.5 6.5 0 0 1-2.087.793A3.286 3.286 0 0 0 7.875 6.03a9.32 9.32 0 0 1-6.767-3.429 3.29 3.29 0 0 0 1.018 4.382A3.3 3.3 0 0 1 .64 6.575v.045a3.29 3.29 0 0 0 2.632 3.218 3.2 3.2 0 0 1-.865.115 3 3 0 0 1-.614-.057 3.28 3.28 0 0 0 3.067 2.277A6.6 6.6 0 0 1 .78 13.58a6 6 0 0 1-.78-.045A9.34 9.34 0 0 0 5.026 15" />
-                </svg></a>
-              <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                  class="bi bi-facebook" viewBox="0 0 16 16">
-                  <path
-                    d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951" />
-                </svg></a>
-              <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                  class="bi bi-youtube" viewBox="0 0 16 16">
-                  <path
-                    d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z" />
-                </svg></a>
-              <a href="#"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                  class="bi bi-envelope" viewBox="0 0 16 16">
-                  <path
-                    d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z" />
-                </svg></a>
+        <!-- Bottom Pagination -->
+        <div class="d-flex flex-column w-100 align-items-center justify-content-center mt-5 pb-5">
+            <nav aria-label="..." class="d-pagination-wrap trending-pagination1" id="paginationDiv2"></nav>
+            <div class="d-flex d-pagination-wrap justify-center w-100 align-items-center" style="justify-content: center">
+                <a href="/blog-category"><button class="view-all-btn">View all</button></a>
             </div>
-            <div class="followad-sline"></div>
-          </div>
-
-          <!-- Fake Ad -->
-          <div style="display:flex; width: 90%; justify-content: center; align-items:center; color:#a4a4a4ff;">
-            Advertisment</div>
-          <div class="fake-ad">
-            <div class="fake-ad-header">2025 Insight Matrix™</div>
-            <div class="fake-ad-body">
-              <div class="ad-badge">Ad</div>
-              <img src="https://www.hostinger.com/blog/wp-content/uploads/sites/4/2025/06/Blog-cover-1024x576.png"
-                alt="Fake Ad">
-              <h5>WE PROTECT FUTURE DATA</h5>
-              <p>Prevent breaches. Safeguard innovation.</p>
-              <button class="btn btn-light btn-sm">Learn More</button>
-            </div>
-          </div>
-
-          <!-- Newsletter -->
-          <div class="follow-section">
-            <div class="followad-sline"></div>
-            <div class="h677">Subscribe to the TED Talks Daily newsletter.</div>
-            <button style="margin-top:30px; margin-left:15px;">Sign Up</button>
-          </div>
         </div>
-      </div>
-      <div class="d-flex flex-column w-100 align-items-center justify-content-center mt-5 pb-5">
-
-
-
-
-        <nav aria-label="..." class=" d-pagination-wrap trending-pagination1"></nav>
-        <div class="d-flex d-pagination-wrap justify-center w-100 align-items-center" style="justify-content: center">
-          <a href="/blog-category"> <button class="view-all-btn">View all</button> </a>
-        </div>
-
-        <!-- <div class="w-20">
-                        <button class="view-all-btn">View all</button>
-                      </div> -->
-      </div>
     </div>
-  </section>
+</section>
+
 
 
 

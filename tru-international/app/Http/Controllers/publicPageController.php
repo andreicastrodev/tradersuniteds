@@ -400,7 +400,7 @@ class publicPageController extends Controller
     // Divide them into sections in backend
     $heroPosts = array_slice($allPosts, 0, 3);    // top 3
     $recentPosts = array_slice($allPosts, 3, 7);  // next 7
-    $morePosts = array_slice($allPosts, 10);      // rest
+    $morePosts = array_slice($allPosts, 9);      // rest
 
     // SEO
     $title = "TradersUnited - Blog";
