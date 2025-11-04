@@ -85,14 +85,16 @@
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                             </div>
                             <div class="col-auto">
-                                <select id="rating-search-sort" class="form-select rating-search-sort"
-                                    aria-label="Default select example">
-                                    <option selected>TRU Rating</option>
-                                    <option>Organization Rating</option>
-                                    <option>Members Rating</option>
-                                </select>
+                                <div id="customSortSelect" class="form-select position-relative" style="cursor:pointer;">
+                                    <span id="selectedSort">TRU Rating</span>
+                                </div>
+                                <div id="customSortOptions" class="position-absolute bg-white border rounded shadow  mt-1"
+                                    style="display:none; z-index:1000; width:100%; max-width:200px;">
+                                    <div class="dropdown-item py-2 px-3" data-value="tru_rating">TRU Rating</div>
+                                    <div class="dropdown-item py-2 px-3" data-value="overall_sort">Organization Rating</div>
+                                    <div class="dropdown-item py-2 px-3" data-value="mcr_sort">Members Rating</div>
+                                </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
@@ -106,7 +108,7 @@
 
 
         <section class="d-flex mt-5" style="justify-content:center; align-items: center;">
-            <div class="rating-second-company-section-container d-flex" style="flex-direction:column;">
+            <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
                 <div class=" mb-2"
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
                     People also looked at
@@ -122,7 +124,7 @@
                             <h1 class="rating-third-section-first-content-title text-center">
                                 Can't find the company you're looking for?
                             </h1>
-                            <div class="rating-third-section-first-content-description text-center">
+                            <div   id="featured-broker-ranking" class="rating-third-section-first-content-description text-center">
                                 Add it to TRU Rating Board and write its first review!
                             </div>
                             <div class="d-flex">
@@ -209,6 +211,7 @@
     <style scoped>
 
     </style>
+    @include('components.rating-board.script.sort_by_url_companies')
     @include('components.rating-board.script.rating_color')
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies_for_more_result')

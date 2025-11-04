@@ -1,42 +1,37 @@
 @extends('header.subpage')
 @section('additional-head-content')
-    @include('pages.components.pages.review_companies_css')
-
+    @include('components.rating-board-review.style.style')
 @endsection
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <div class="main">
         <section id="review-landing-section" class="review-landing-section">
-            <div class="review-landing-section-container mx-auto" style="padding-top: 100px;">
-                <form id="reviewForm" class="rating-second-section-third-content-search-item w-100 row col-12 my-3" 
-                    style="padding: 0;border-radius: 12px;border: 1px solid #E6E7E7;box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;overflow:hidden;">
-       
-                    <div class="col-12 rating-second-section-third-content-search-item-header d-flex" style="padding: 24px;">
-                        <div class="d-flex gap-2 m-auto">
-                            <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex" 
-                                style="border-radius: 12px;border: 2px solid #AFB1B6;width: 100px;height: 100px;overflow: hidden;">
-                                <!-- <img 
-                                    src="{{ $company['details']['image'] ?? env('DEFAULT_RATING_IMG_URL') }}" 
-                                    class="w-100 my-auto" 
-                                    alt="Company logo"
-                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
-                                /> -->
+            <div class="review-landing-section-container mx-auto">
+                <form id="reviewForm" class="review-landing-section-first-content w-100 row col-12">
+                    <div class="col-12 review-landing-section-first-content-header d-flex gap-3">
+                        <div class="review-landing-section-first-content-header-div">
+                            <div class="review-landing-section-first-content-header-img my-auto d-flex">
+                                @php
+                                    $companyImage = !empty($company['details']['image'])
+                                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company['details']['image']}"
+                                        : env('DEFAULT_RATING_IMG_URL');
+                                @endphp
+
                                 <img 
-                                    src="{{ $company['details']['image'] ? env('IMG_PATH_RATING_URL') . $company['details']['image'] : env('DEFAULT_RATING_IMG_URL') }}" 
+                                    src="{{ $companyImage }}" 
                                     class="w-100 my-auto" 
-                                    alt="Company logo"
-                                    onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                                    alt="{{ $company['details']['name'] }} logo"
                                 />
 
                             </div>
-                            <div class="rating-second-section-third-content-search-item-header-details my-auto">
-                                <div style="color:#131313;font-size:36px;font-weight:700;">{{ $company['details']['name'] }}</div>
-                                <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                            <div class="review-landing-section-third-content-search-item-header-details my-auto">
+                                <div class="company_name" style="">{{ $company['details']['name'] }}</div>
+                                <div class="my-auto">
                                  @php $cleanLink = rtrim(preg_replace('/^https?:\/\//', '', $company['company_website'] ?? ''), '/'); @endphp
-                                <div style="font-size:18px;">
+                                <div class="company_website ">
                                     <a 
-                                        href="{{ str_starts_with($cleanLink, 'http') ? $cleanLink : 'https://' . $cleanLink }}"  target="_blank" rel="noopener noreferrer" style="text-decoration:none;color:#007bff;"
+                                        href="{{ str_starts_with($cleanLink, 'http') ? $cleanLink : 'https://' . $cleanLink }}"  target="_blank" rel="noopener noreferrer"
                                     >
                                         {{ $cleanLink }}
                                     </a>
@@ -46,7 +41,7 @@
                         </div>
                     </div>
 
-                    <div class="col-12" style="padding:24px;border-top:1px solid #E6E7E7;">
+                    <div class="review-landing-section-first-content-body col-12" style="">
                         <h5 class="text-center" style="font-size:24px;font-weight:700;margin:6px;">How was your experience with this company?</h5>
                         <div class="d-flex gap-2 mx-auto star-rating" style="width:100%;margin:24px;justify-content:center;cursor:pointer;">
                             @for ($i = 1; $i <= 5; $i++)
@@ -60,25 +55,31 @@
 
                         <div class="px-2">
                             <label for="reviewText" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">Tell us more about your experience</label>
-                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">Provide additional details or context to help others understand your perspective.</p>
-                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required style="font-size:14px;"></textarea>
+                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">
+                            Provide additional details or context to help others understand your perspective.
+                            </p>
+                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required style="font-size:14px;overflow:hidden;resize:none;" oninput="autoResizeAndCount(this); autoFillTitle(this)"></textarea>
+                            <p id="reviewTextCountdown" style="display:none;margin-top:6px;font-size:12px;font-weight:500;color:#878686;"></p>
 
-                            <label for="reviewTitle" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">Add a title for your review</label>
-                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">Summarize your experience in a few words or a short sentence.</p>
+                            <label for="reviewTitle" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">
+                            Add a title for your review
+                            </label>
+                            <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">
+                            Summarize your experience in a few words or a short sentence.
+                            </p>
                             <input type="text" id="reviewTitle" name="reviewTitle" class="form-control" required style="font-size:14px;">
-
                             <div class="form-check d-flex gap-2" style="margin-top:12px;">
                                 <input type="checkbox" id="isOngoing" name="isOngoing" class="form-check-input my-auto">
                                 <label class="form-check-label my-auto" for="isOngoing" style="font-size:14px;">Is this experience ongoing?</label>
                             </div>
                             <p style="font-size:12px;font-weight:500;color:#878686;">If not, please specify your experience period below:</p>
 
-                            <div class="row gap-2" id="dateFields" style="margin-top:12px;">
-                                <div class="col" style="padding:0px;margin-top:6px;">
+                            <div class="row g-2" id="dateFields" style="margin-top:12px;">
+                                <div class="col-12 col-md-6" style="padding:6px;margin-top:6px;">
                                     <label for="startDate" class="form-label" style="font-size:18px;font-weight:600;color:#1681C2;">Experience Start Date</label>
                                     <input type="date" id="startDate" name="startDate" class="form-control" required style="font-size:14px;">
                                 </div>
-                                <div class="col" style="padding:0px;margin-top:6px;">
+                                <div class="col-12 col-md-6" style="padding:6px;jmargin-top:6px;">
                                     <label for="endDate" class="form-label" style="font-size:18px;font-weight:600;color:#1681C2;">Experience End Date</label>
                                     <input type="date" id="endDate" name="endDate" class="form-control" required style="font-size:14px;">
                                 </div>
@@ -101,7 +102,7 @@
                         </div>
                     </div>
 
-                    <div class="col-12 rating-second-section-third-content-search-item-description" style="padding:24px;border-top: 1px solid #E6E7E7;">
+                    <div class="col-12 rating-second-section-third-content-search-item-description rating-board-submit-review-div" style="padding:24px;border-top: 1px solid #E6E7E7;">
                         <div class="review-submit-result" style="display:none;">
                             <div class="d-flex gap-2">
                                 <svg width="35" height="35" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -125,8 +126,54 @@
                 </form>
             </div>
         </section>
+
+        <section id="login-section" class="login-section" style="display: none;">
+            <div class="login-section-container mx-auto">
+                <form id="loginForm" class="rating-second-section-third-content-search-item w-100 row col-12" 
+                    onsubmit="return false;" 
+                    style="padding: 0;border-radius: 12px;border: 1px solid #E6E7E7;box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;overflow:hidden;max-width: 768px;margin: auto;">
+                    
+                    <div class="col-12" style="padding:24px;max-width: 500px; margin:auto;">
+                        <h5 class="text-center" style="font-size:24px;font-weight:700;margin:6px;">Login to Continue</h5>
+                        <p class="text-center" style="font-size:14px;color:#878686;margin-top:12px;">Please login to submit your review</p>
+                        <div class="mt-4">
+                            <div class="mb-3">
+                                <label for="email" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Email address</label>
+                                <input type="email" id="email" name="email" class="form-control" required style="font-size:14px;">
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="password" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Password</label>
+                                <input type="password" id="password" name="password" class="form-control" required style="font-size:14px;">
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <a class="ms-auto" 
+                                    href="/forgot-password" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer" 
+                                    style="font-size:14px;color:#1681C2;text-decoration:none;">
+                                    Forgot password?
+                                </a>
+                            </div>
+
+                            <div class="d-flex">
+                                <button type="button" onclick="handleLogin()" class="login-btn d-flex gap-2 m-auto" style="border-radius:6px;border:none;background:#1681C2;color:#FFF;font-size:18px;padding:12px 48px;width:100%;">
+                                    <span class="m-auto">Login</span>
+                                </button>
+                            </div>
+
+                            <div class="text-center mt-3">
+                                <p style="font-size:14px;color:#878686;">Don't have an account? <a href="/login" target="_blank" rel="noopener noreferrer" style="color:#1681C2;text-decoration:none;">Sign up</a></p>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>  
     </div>
     
     @include('components.rating-board-review.script.submit_review')
+    @include('components.rating-board-review.script.auth')
 
 @endsection

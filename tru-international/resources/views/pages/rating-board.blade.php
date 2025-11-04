@@ -63,26 +63,59 @@
                 </div>
             </div>
         </section>
+        <section id="rating-fourth-section" class="rating-fourth-section">
+            <div class="rating-fourth-section-container row mx-auto" style="    max-width: 1300px !important;">
+                <div class="rating-fourth-section-first-div row" style="justify-content: space-between;">
+                    <div class="rating-fourth-section-first-content d-flex"  style=" width: 45% !important;">
+                        <div class="my-auto">
+                            <h1 class="rating-fourth-section-first-content-title">Our Top Recommended Brokers</h1>
+                            <div class="rating-fourth-section-content-description">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus
+                                vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a
+                                faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus.
+                                Phasellus congue, tortor in bibendum
+                            </div>
+                            <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
+                                <div  onclick="AddaCompany()" class="rating-third-section-first-content-btn">Add a Broker</div>
+                            </div>
+                        </div>
+                    </div>
+   
+             <div class="shadow mr-lg boxwrapshad" style=" background-color:white;  width: 600px; border-radius: 12px;" >
+                <div id="featuredBox"></div>
+             </div>
+      
+                     
+                    <div class="d-flex align-items-center wrap-learn-more">
+                        <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <section class="rating-second-section" id="listofcompany">
             <div class="rating-second-section-container row mx-auto">
-                <!-- <div class="d-flex gap-3">
+                <div class="d-flex gap-3">
                     <div class="d-flex mb-2 ms-auto">
                         <div class="ms-auto row g-3 align-items-center">
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                             </div>
                             <div class="col-auto">
-                                <select id="rating-search-sort" class="form-select rating-search-sort"
-                                    aria-label="Default select example">
-                                    <option selected>TRU Rating</option>
-                                    <option>Organization Rating</option>
-                                    <option>Members Rating</option>
-                                </select>
+                                <div id="customSortSelect" class="form-select position-relative" style="cursor:pointer;">
+                                    <span id="selectedSort">TRU Rating</span>
+                                </div>
+
+                                <div id="customSortOptions" class="position-absolute bg-white border rounded shadow  mt-1"
+                                    style="display:none; z-index:1000; width:100%; max-width:200px;">
+                                    <div class="dropdown-item py-2 px-3" data-value="tru_rating">TRU Rating</div>
+                                    <div class="dropdown-item py-2 px-3" data-value="overall_sort">Organization Rating</div>
+                                    <div class="dropdown-item py-2 px-3" data-value="mcr_sort">Members Rating</div>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div> -->
+                </div>
                 <div class="rating-second-section-first-div row">
                     <div class="rating-second-section-third-content-search col-12 my-2 row"></div>
                 </div>
@@ -384,7 +417,7 @@
             </div>
         </div>
     </div>
-
+    @include('components.rating-board.script.sort_by_url_companies')
     @include('components.rating-board.script.rating_color')
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies')

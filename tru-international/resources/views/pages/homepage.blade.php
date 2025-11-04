@@ -104,7 +104,16 @@
                     @else
                     <div class="mx-auto px-2 my-2">
                         <a class="btn-content" href="/register">
-                            <span class="btn-title text-center my-auto">Hi {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}, Explore your TRU Dashboard</span>
+                            @if(!empty($communityInfo))
+                                <span class="btn-title text-center my-auto">
+                                    Hi {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}, Explore your TRU Dashboard
+                                </span>
+                            @else
+                                <span class="btn-title text-center my-auto">
+                                    Hi Guest, Explore your TRU Dashboard
+                                </span>
+                            @endif
+
                         </a>
                     </div>
                     @endguest
