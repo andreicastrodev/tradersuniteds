@@ -6,6 +6,7 @@
 @endsection
 
 @section('content')
+  <meta name="description" content="{{ $metaDescription }}">
   <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
   <section class="blog-container" style="background-color:#fff;">
     <div class="home-page" style="background-color:#000000e8; overflow:hidden;">

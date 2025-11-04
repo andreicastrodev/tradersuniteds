@@ -417,29 +417,44 @@ class publicPageController extends Controller
     if (!$post) {
         return redirect('/blog'); // fallback if no post found
     }
+        $url = "https://blog.tradersunited.org/{$slug}/";
+            // Prepare data for Blade
+            $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+            $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
 
-    // Prepare data for Blade
-$title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
-$content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+            $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+            $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+            $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+            $metaDescription = $this->fetchMetaDescriptionFromUrl($url) 
+                            ?? "Default fallback meta description here";
+            return view('pages/blogCompanyArticles', compact(
+                'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post' , 'metaDescription'
+            ));
+        }
 
-    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
-    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
-    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+        private function fetchPostBySlug($slug)
+        {
+            $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
 
-    return view('pages/blogCompanyArticles', compact(
-        'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post'
-    ));
-}
+            $response = Http::get($apiUrl);
+            $posts = $response->json();
 
-// Example helper method to fetch from WP API
-private function fetchPostBySlug($slug)
-{
-    $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
-    $response = Http::get($apiUrl);
-    $posts = $response->json();
+            return $posts[0] ?? null;
+        }
+        private function fetchMetaDescriptionFromUrl($url)
+        {
+            $response = Http::get($url);
+            if (!$response->ok()) return null;
 
-    return $posts[0] ?? null;
-}
+            $html = $response->body();
+
+            // Use regex to extract <meta name="description" content="...">
+            if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
+                return $matches[1] ?? null;
+            }
+
+            return null;
+        }
 
 
 
