@@ -3,21 +3,22 @@
 @section('content')
 <div class="main">
     <div class="Page-transaction-container">
+        <!-- Page Header -->
+        <div class="transaction-page-header">
+            <h1>Transaction History</h1>
+            <div class="transaction-filters">
+                <select id="statusFilter" class="filter-select">
+                    <option value="">All Status</option>
+                    <option value="completed">Completed</option>
+                    <option value="pending">Pending</option>
+                    <option value="failed">Failed</option>
+                    <option value="cancelled">Cancelled</option>
+                </select>
+            </div>
+        </div>
+        
         <!-- Transaction History -->
         <div class="transaction-history-card">
-            <div class="transaction-header">
-                <h4>Transaction History</h4>
-                <div class="transaction-filters">
-                    <select id="statusFilter" class="filter-select">
-                        <option value="">All Status</option>
-                        <option value="completed">Completed</option>
-                        <option value="pending">Pending</option>
-                        <option value="failed">Failed</option>
-                        <option value="cancelled">Cancelled</option>
-                    </select>
-                </div>
-            </div>
-            
             <div class="transaction-table-container">
                 <table class="transaction-table">
                     <thead>

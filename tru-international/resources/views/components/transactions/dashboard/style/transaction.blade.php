@@ -5,32 +5,31 @@
     min-height: 100vh;
 }
 
-.transaction-history-card {
-    background: #ffffff;
-    border-radius: 12px;
-    border: 1px solid #e5e7eb;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    margin-bottom: 0;
-    overflow: hidden;
-}
-
-.transaction-header {
-    background: #f8fafc;
-    padding: 24px;
-    border-bottom: 1px solid #e5e7eb;
+.transaction-page-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
 }
 
-.transaction-header h4 {
-    font-size: 18px;
-    font-weight: 600;
+.transaction-page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
     color: #111827;
     margin: 0;
     letter-spacing: -0.025em;
     font-family: "Schibsted Grotesk", sans-serif;
     font-optical-sizing: auto;
+}
+
+.transaction-history-card {
+    background: #ffffff;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 0;
+    overflow: hidden;
 }
 
 .transaction-filters {
@@ -546,11 +545,26 @@
         padding: 16px;
     }
     
-    .transaction-header {
-        padding: 16px;
+    .transaction-page-header {
         flex-direction: column;
         gap: 16px;
         align-items: flex-start;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+    }
+    
+    .transaction-page-header h1 {
+        font-size: 24px;
+    }
+    
+    .transaction-filters {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .filter-select {
+        width: 100%;
+        margin-bottom: 8px;
     }
     
     .transaction-table-container {
@@ -572,16 +586,6 @@
     .transaction-table thead th {
         font-size: 11px;
         padding: 10px 8px;
-    }
-    
-    .transaction-filters {
-        flex-direction: column;
-        width: 100%;
-    }
-    
-    .filter-select {
-        width: 100%;
-        margin-bottom: 8px;
     }
     
     .transaction-footer {
