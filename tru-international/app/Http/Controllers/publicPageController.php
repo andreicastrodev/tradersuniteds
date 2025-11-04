@@ -185,6 +185,7 @@ class publicPageController extends Controller
                 'address'   => $details->registered_address ?? null,
                 'overview'  => $details->overview ?? null,
                 'registered_address' => $details->registered_address ?? null,
+                'claimed' => $details->claimed ?? 0,
                 'image'     => $details->image_url ?? null,
                 'rich_text' => $details->rich_text ?? null,
                 'regulatory_reputation' => $reputation->map(function ($rep) {

@@ -1,100 +1,7 @@
 @extends('header.subpage')
 @section('additional-head-content')
-    @include('pages.components.pages.rating_view_company_css')
-    <style>
-        .rating-view-second-section-first-div-slider {
-            position: relative;
-            height: 100%;
-        }
-
-        .swiper-wrapper {
-            align-items: stretch;
-        }
-
-        .swiper {
-            width: 100%;
-            height: 100%;
-            min-height: 100%;
-        }
-
-        .swiper-wrapper {
-            align-items: stretch;
-        }
-
-        .swiper-slide {
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            font-size: 16px;
-            border-radius: 8px;
-            border: 1px solid #D9D9D9;
-            background: #fff;
-            height: 231px;
-        }
-
-        .comment-user-img {
-            border-radius: 12px;
-        }
-
-        .comment-user-name {
-            font-weight: 600;
-            font-size: 16px;
-        }
-
-        .comment-user-date {
-            font-size: 14px;
-            line-height: 24px;
-        }
-
-        .swiper-button-next,
-        .swiper-button-prev {
-            color: #1681C2;
-        }
-
-        .swiper-button-prev {
-            left: -2px;
-        }
-
-        .swiper-button-next {
-            right: -2px;
-        }
-
-        .swiper-button-next:after,
-        .swiper-button-prev:after {
-            font-size: 24px;
-        }
-
-        .comment-container {
-            position: relative;
-        }
-
-        .comment-text {
-            overflow: hidden;
-            text-overflow: ellipsis;
-            display: -webkit-box;
-            -webkit-line-clamp: 5;
-            -webkit-box-orient: vertical;
-            transition: max-height 0.3s ease;
-            font-size: 14px;
-        }
-
-        .comment-text.expanded {
-            -webkit-line-clamp: unset;
-            display: block;
-        }
-
-        .see-more-btn {
-            background: none;
-            border: none;
-            color: #007bff;
-            padding: 0;
-            cursor: pointer;
-            font-weight: bold;
-            margin-top: 8px;
-            font-size: 14px;
-        }
-    </style>
-
+    {{-- @include('pages.components.pages.rating_view_company_css') --}}
+    @include('components.rating-board-view-company.style.style')
     <style>
         .rating-view-landing-section-header-details {
             overflow: hidden;
@@ -256,27 +163,44 @@
     @endphp
 
     <div class="fixed-banner"
-        style="position: fixed; top:70px;z-index:10;padding:12px 0px;display:none;left:50%; transform:translateX(-50%);max-width:1200px;width:100%;">
-        <div class="d-flex gap-3 my-auto ms-auto" style="background: rgba(255,255,255,0.05); /* very light */
-                    padding:12px 16px; 
-                    border-radius:12px; 
-                    border:1px solid #E6E7E7;
-                    backdrop-filter: blur(6px); /* subtle blur */ 
-                    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-                    margin-right: -15px;">
-            <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
-                @php
-                    $companyImage = !empty($company->details['image'])
-                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
-                        : env('DEFAULT_RATING_IMG_URL');
-                @endphp
+        style="">
+        <div class="fixed-banner-div gap-3 my-auto ms-auto">
+            <div class="fixed-banner-content d-flex gap-3">
+                <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
+                    @php
+                        $companyImage = !empty($company->details['image'])
+                            ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                            : env('DEFAULT_RATING_IMG_URL');
+                    @endphp
 
-                <img 
-                    src="{{ $companyImage }}" 
-                    class="w-100 my-auto" 
-                    alt="{{ $company->company_name }} logo"
-                />
+                    <img 
+                        src="{{ $companyImage }}" 
+                        class="w-100 my-auto" 
+                        alt="{{ $company->company_name }} logo"
+                    />
+                </div>
+
+                <div class="my-auto">
+                    <div class="d-flex gap-2">
+                        <svg width="18" viewBox="0 0 24 24" fill="none">
+                            <path
+                                d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
+                                fill="{{ $truColor }}"></path>
+                        </svg>
+                        <h3 class="text-center" style="font-size: 24px; font-weight:700;">
+                            {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
+                        </h3>
+                    </div>
+
+                    <div>
+                        <h4 class="text-center" style="font-size: 12px; font-weight:600;">
+                            TRU Rating
+                        </h4>
+                    </div>
+
+                </div>
             </div>
+
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank"
                     class="d-flex gap-2 write-review-btn" style="">
@@ -303,38 +227,17 @@
                 </a>
             </div>
 
-            <div class="my-auto">
-                <div class="d-flex gap-2">
-                    <svg width="18" viewBox="0 0 24 24" fill="none">
-                        <path
-                            d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
-                            fill="{{ $truColor }}"></path>
-                    </svg>
-                    <h3 class="text-center" style="font-size: 24px; font-weight:700;">
-                        {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
-                    </h3>
-                </div>
-
-                <div>
-                    <h4 class="text-center" style="font-size: 12px; font-weight:500;">
-                        TRU Rating
-                    </h4>
-                </div>
-
-            </div>
-
         </div>
     </div>
 
     <section id="overview" class="rating-view-landing-section">
 
-        <div class="rating-view-landing-section-container row mx-auto pt-120-d">
-            <div class="rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                <div class="dis" style="display: flex;">
-                    <div class="col-9 m-col-r" style="padding:0;border-right: 1px solid #E6E7E7;overf">
-                        <div class="rating-view-landing-section-header-details">
-                            <div class="d-flex gap-2 my-auto">
-                                <div class="rating-view-landing-section-header-details-img my-auto d-flex">
+        <div class="rating-view-landing-section-container row mx-auto">
+            <div class="rating-view-landing-section-header w-100" style="padding:0;">
+                <div class="row">
+                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-8 col-xl-9" style="padding:24px;">
+                            <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
+                                <div class="rating-view-landing-section-header-details-img m-auto d-flex">
                                @php
                                     $companyImage = !empty($company->details['image'])
                                         ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
@@ -348,47 +251,58 @@
                                 />
                                 </div>
                                 <div class="rating-view-landing-section-header-details-information my-auto">
-                                    <div class="claimed-wrap">
+                                    <div class="claimed-wrap d-flex">
                                         <div class="d-flex gap-1 align-content-center"
-                                            style="border: 1px solid #E6E7E7;padding: 3px 6px;border-radius: 6px;">
-                                            <!-- <svg class="rating-view-landing-section-first-content-item-tag" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                    <mask id="mask0_6122_3768" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
+                                            style="border: 1px solid #E6E7E7; padding: 3px 6px; border-radius: 6px;">
+                                            @if(!empty($company->details['claimed']) && $company->details['claimed'] == 1)
+                                                {{-- ✅ Claimed --}}
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <mask id="mask0_claimed" style="mask-type:luminance"
+                                                        maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                            d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
                                                     </mask>
-                                                    <g mask="url(#mask0_6122_3768)">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#E7AA2D"/>
+                                                    <g mask="url(#mask0_claimed)">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                            d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z"
+                                                            fill="#E7AA2D"/>
                                                     </g>
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
-                                                </svg> -->
-                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <mask id="mask0_6157_4206" style="mask-type:luminance"
-                                                    maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
                                                     <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M4.00024 2.00037H20.9671V22.356H4.00024V2.00037Z" fill="white" />
-                                                </mask>
-                                                <g mask="url(#mask0_6157_4206)">
+                                                        d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z"
+                                                        fill="#E7AA2D"/>
+                                                </svg>
+                                                <div class="my-auto" style="font-weight: 600; font-size: 14px;">Claimed</div>
+
+                                            @else
+                                                {{-- ❌ Unclaimed --}}
+                                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                                                    xmlns="http://www.w3.org/2000/svg">
+                                                    <mask id="mask0_unclaimed" style="mask-type:luminance"
+                                                        maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                            d="M4.00024 2.00037H20.9671V22.356H4.00024V2.00037Z" fill="white" />
+                                                    </mask>
+                                                    <g mask="url(#mask0_unclaimed)">
+                                                        <path fill-rule="evenodd" clip-rule="evenodd"
+                                                            d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z"
+                                                            fill="#878686" />
+                                                    </g>
                                                     <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z"
-                                                        fill="#878686" />
-                                                </g>
-                                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                                    d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z"
-                                                    fill="#878686" />
-                                            </svg>
-                                            <div class="my-auto rating-view-landing-section-first-content-item-tag-name"
-                                                style="font-weight: 600;font-size: 14px;">
-                                                Unclaimed
-                                            </div>
+                                                        d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z"
+                                                            fill="#878686" />
+                                                </svg>
+                                                <div class="my-auto" style="font-weight: 600; font-size: 14px;">Unclaimed</div>
+                                            @endif
                                         </div>
                                     </div>
                                     <h1 class="rating-view-landing-section-header-details-information-Name">
                                         {{ $company->company_name }}</h1>
 
-                                    <div class="d-flex gap-2 d-flx-m">
+                                    <div class="d-flex gap-3 d-flx-m">
                                         <a href="/rating-board/companies/review/{{$company->company_directory}}"
                                             target="__blank" class="d-flex gap-2 write-review-btn-2" style="">
-                                            <svg class="my-auto" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                                     d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z"
@@ -412,7 +326,7 @@
                                         </a>
                                         <a href="{{ $company->company_website }}" target="__blank"
                                             class="d-flex gap-2 visit-website-btn">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                                     d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z"
@@ -443,14 +357,14 @@
                                     </div>
                                 </div>
                             </div>
-                        </div>
+
                     </div>
 
-                    <div class="m-col-r col-3 rating-view-landing-section-header-rating d-flex" style="position: relative">
+                    <div class="col-12 col-lg-4 col-xl-3 rating-view-landing-section-header-rating d-flex" style="position: relative">
                         <div class="mx-auto" style="padding: 24px;position: sticky;top:75px;max-height: 200px;" style="">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
-                                    <svg width="24" viewBox="0 0 24 24" fill="none">
+                                    <svg width="20" viewBox="0 0 24 24" fill="none">
                                         <path
                                             d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
                                             fill="{{ $truColor }}"></path>
@@ -486,7 +400,6 @@
                                             Members Collective Rating
                                         </div>
                                     </div>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -786,7 +699,7 @@
     <section id="mcr_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
         <div class="rating-view-landing-section-container row mx-auto" style="padding: 0px; padding-left:12px; padding-right: 12px;">
             <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                <div class=" m-col-r col-9" style="padding:0;border-right: 1px solid #E6E7E7;">
+                <div class=" m-col-r col-9" style="padding:0;">
                     <div class="rating-view-landing-section-header-details d-flex flex-column" style="min-height:350px;">
                         <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
 

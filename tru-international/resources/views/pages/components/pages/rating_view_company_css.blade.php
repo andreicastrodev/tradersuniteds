@@ -28,18 +28,14 @@
 
     /* FIRST SECTION */
 
-    .rating-view-landing-section {
-        background-color: #fff;
-        position: relative;
-        padding-bottom: 24px;
-
-    }
+    
 
     .rating-view-landing-section-container {
         max-width: 1200px;
         height: 100%;
-        padding-left: 10px;
-        padding-right: 10px;
+        padding: 0px;
+        padding-left:12px; 
+        padding-right: 12px;
     }
 
     .pt-120-d {
@@ -582,7 +578,7 @@
         cursor: pointer;
     } 
 
-    @media (max-width: 490px) {
+    /* @media (max-width: 490px) {
         .d-flx-m {
             flex-direction: column;
             gap: 0px !important;
@@ -591,10 +587,6 @@
         .rating-view-landing-section-header-details-information {
             padding: 0px 8px;
         }
-
-        /* .rating-view-landing-section-header-details-information-Name{
-            font-size: 24px !important;
-        } */
         .rating-view-landing-section-first-content-item-tag-name {
             font-size: 12px !important;
         }
@@ -609,9 +601,9 @@
             margin-bottom: 3px !important;
         }
 
-    }
+    } */
 
-
+/* 
     @media (max-width: 700px) {
         .bg33 {
             display: flex;
@@ -676,7 +668,7 @@
             display: flex;
             flex-direction: column-reverse;
         }
-    }
+    } */
 
     .write-review-btn {
         width: fit-content;
