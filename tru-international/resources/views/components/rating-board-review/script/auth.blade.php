@@ -19,7 +19,6 @@
     async function handleLogin() {
         const email = document.getElementById("email").value;
         const password = document.getElementById("password").value;
-        const remember = document.getElementById("remember").checked;
 
         // Disable form elements while submitting
         const submitButton = document.querySelector('.login-btn');
@@ -33,8 +32,7 @@
         try {
             const data = await postData('/login', {
                 email: email,
-                password: password,
-                remember: remember
+                password: password
             });
 
             if (data.access_token) {

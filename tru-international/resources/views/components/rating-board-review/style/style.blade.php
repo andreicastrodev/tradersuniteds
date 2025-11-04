@@ -20,6 +20,14 @@
         padding-right: 24px;
     }
 
+    .login-section-container {
+        max-width: 768px;
+        height: 100%;
+        padding-bottom: 48px;
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
     .review-landing-section-first-content {
         padding: 0;
         border: 1px solid #E6E7E7;
@@ -79,9 +87,11 @@
         }
 
         .review-landing-section-container {
-            max-width: 768px;
-            height: 100%;
             padding-top: 76px;
+            padding-bottom: 24px;
+        }
+
+        .login-section-container {
             padding-bottom: 24px;
         }
     }
@@ -110,6 +120,12 @@
         }
 
         .review-landing-section-container {
+            padding-left: 12px;
+            padding-right: 12px;
+            padding-bottom: 12px
+        }
+
+        .login-section-container {
             padding-left: 12px;
             padding-right: 12px;
             padding-bottom: 12px

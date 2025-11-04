@@ -58,11 +58,7 @@
                             <p style="margin-bottom:6px;font-size:12px;font-weight:500;color:#878686;">
                             Provide additional details or context to help others understand your perspective.
                             </p>
-                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required 
-                            style="font-size:14px;overflow:hidden;resize:none;" 
-                            oninput="autoResizeAndCount(this); autoFillTitle(this)">
-                            </textarea>
-
+                            <textarea id="reviewText" name="reviewText" class="form-control" rows="3" required style="font-size:14px;overflow:hidden;resize:none;" oninput="autoResizeAndCount(this); autoFillTitle(this)"></textarea>
                             <p id="reviewTextCountdown" style="display:none;margin-top:6px;font-size:12px;font-weight:500;color:#878686;"></p>
 
                             <label for="reviewTitle" class="form-label" style="margin-top:12px;font-size:18px;font-weight:600;color:#1681C2;">
@@ -132,15 +128,15 @@
         </section>
 
         <section id="login-section" class="login-section" style="display: none;">
-            <div class="review-landing-section-container mx-auto">
-                <form id="loginForm" class="rating-second-section-third-content-search-item w-100 row col-12 my-3" 
+            <div class="login-section-container mx-auto">
+                <form id="loginForm" class="rating-second-section-third-content-search-item w-100 row col-12" 
                     onsubmit="return false;" 
                     style="padding: 0;border-radius: 12px;border: 1px solid #E6E7E7;box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;overflow:hidden;max-width: 768px;margin: auto;">
                     
                     <div class="col-12" style="padding:24px;max-width: 500px; margin:auto;">
                         <h5 class="text-center" style="font-size:24px;font-weight:700;margin:6px;">Login to Continue</h5>
                         <p class="text-center" style="font-size:14px;color:#878686;margin-top:12px;">Please login to submit your review</p>
-                        <div class="px-4 mt-4">
+                        <div class="mt-4">
                             <div class="mb-3">
                                 <label for="email" class="form-label" style="font-size:16px;font-weight:600;color:#1681C2;">Email address</label>
                                 <input type="email" id="email" name="email" class="form-control" required style="font-size:14px;">
@@ -152,11 +148,13 @@
                             </div>
 
                             <div class="d-flex justify-content-between align-items-center mb-4">
-                                <div class="form-check">
-                                    <input type="checkbox" id="remember" name="remember" class="form-check-input">
-                                    <label class="form-check-label" for="remember" style="font-size:14px;">Remember me</label>
-                                </div>
-                                <a href="#" style="font-size:14px;color:#1681C2;text-decoration:none;">Forgot password?</a>
+                                <a class="ms-auto" 
+                                    href="/forgot-password" 
+                                    target="_blank" 
+                                    rel="noopener noreferrer" 
+                                    style="font-size:14px;color:#1681C2;text-decoration:none;">
+                                    Forgot password?
+                                </a>
                             </div>
 
                             <div class="d-flex">
@@ -166,7 +164,7 @@
                             </div>
 
                             <div class="text-center mt-3">
-                                <p style="font-size:14px;color:#878686;">Don't have an account? <a href="#" style="color:#1681C2;text-decoration:none;">Sign up</a></p>
+                                <p style="font-size:14px;color:#878686;">Don't have an account? <a href="/login" target="_blank" rel="noopener noreferrer" style="color:#1681C2;text-decoration:none;">Sign up</a></p>
                             </div>
                         </div>
                     </div>
