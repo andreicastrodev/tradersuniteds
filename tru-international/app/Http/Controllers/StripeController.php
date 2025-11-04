@@ -180,9 +180,10 @@ class StripeController extends Controller
                             $invoice = \Stripe\Invoice::retrieve($session->invoice);
                             
                             // Use the actual amount paid from the invoice
-                            if (isset($invoice->amount_paid) && $invoice->amount_paid > 0) {
+                            // Handle $0 invoices (when credits offset the charge)
+                            if (isset($invoice->amount_paid) && $invoice->amount_paid !== null && is_numeric($invoice->amount_paid)) {
                                 $actualAmount = $invoice->amount_paid / 100;
-                            } elseif (isset($invoice->total) && $invoice->total > 0) {
+                            } elseif (isset($invoice->total) && $invoice->total !== null && is_numeric($invoice->total)) {
                                 $actualAmount = $invoice->total / 100;
                             }
                         } catch (\Exception $e) {
@@ -539,17 +540,20 @@ class StripeController extends Controller
                     $invoice = \Stripe\Invoice::retrieve($session->invoice);
                     
                     // Use the actual amount paid from the invoice
-                    if (isset($invoice->amount_paid) && $invoice->amount_paid > 0) {
+                    // Handle $0 invoices (when credits offset the charge)
+                    if (isset($invoice->amount_paid) && $invoice->amount_paid !== null && is_numeric($invoice->amount_paid)) {
                         $actualAmount = $invoice->amount_paid / 100;
                         Log::info('Using invoice amount_paid for initial transaction', [
                             'invoice_amount' => $actualAmount,
-                            'original_amount' => $transaction->amount
+                            'original_amount' => $transaction->amount,
+                            'invoice_id' => $invoice->id
                         ]);
-                    } elseif (isset($invoice->total) && $invoice->total > 0) {
+                    } elseif (isset($invoice->total) && $invoice->total !== null && is_numeric($invoice->total)) {
                         $actualAmount = $invoice->total / 100;
                         Log::info('Using invoice total for initial transaction', [
                             'invoice_total' => $actualAmount,
-                            'original_amount' => $transaction->amount
+                            'original_amount' => $transaction->amount,
+                            'invoice_id' => $invoice->id
                         ]);
                     }
                 } catch (\Exception $e) {
@@ -877,7 +881,7 @@ class StripeController extends Controller
                     Log::error('Error determining transaction type: ' . $e->getMessage());
                     // Fallback: treat as plan change if membership type changed
                     if (isset($originalMembershipType) && $originalMembershipType !== $membershipType) {
-                        $this->createPlanChangeTransaction($user, $subscription, $planInfo);
+                $this->createPlanChangeTransaction($user, $subscription, $planInfo);
                     }
                 }
                 
@@ -926,33 +930,46 @@ class StripeController extends Controller
             
             if ($latestInvoice) {
                 // Prefer amount_paid (actual amount charged), then total, then subtotal
-                if (isset($latestInvoice->amount_paid) && $latestInvoice->amount_paid > 0) {
+                // Handle $0 invoices (when proration credits fully offset the charge)
+                if (isset($latestInvoice->amount_paid) && $latestInvoice->amount_paid !== null && is_numeric($latestInvoice->amount_paid)) {
                     $transactionAmount = $latestInvoice->amount_paid / 100;
                     $hasProration = $transactionAmount !== $basePlanPrice;
                     Log::info('Using invoice amount_paid for transaction', [
                         'amount_paid' => $transactionAmount,
                         'base_price' => $basePlanPrice,
-                        'is_prorated' => $hasProration
+                        'is_prorated' => $hasProration,
+                        'is_zero_amount' => $transactionAmount == 0,
+                        'invoice_id' => $latestInvoice->id,
+                        'note' => $transactionAmount == 0 ? 'Proration credits fully offset the charge' : null
                     ]);
-                } elseif (isset($latestInvoice->total) && $latestInvoice->total > 0) {
+                } elseif (isset($latestInvoice->total) && $latestInvoice->total !== null && is_numeric($latestInvoice->total)) {
                     $transactionAmount = $latestInvoice->total / 100;
                     $hasProration = $transactionAmount !== $basePlanPrice;
                     Log::info('Using invoice total for transaction', [
                         'total' => $transactionAmount,
                         'base_price' => $basePlanPrice,
-                        'is_prorated' => $hasProration
+                        'is_prorated' => $hasProration,
+                        'is_zero_amount' => $transactionAmount == 0,
+                        'invoice_id' => $latestInvoice->id,
+                        'note' => $transactionAmount == 0 ? 'Proration credits fully offset the charge' : null
                     ]);
-                } elseif (isset($latestInvoice->subtotal) && $latestInvoice->subtotal > 0) {
+                } elseif (isset($latestInvoice->subtotal) && $latestInvoice->subtotal !== null && is_numeric($latestInvoice->subtotal)) {
                     $transactionAmount = $latestInvoice->subtotal / 100;
                     $hasProration = $transactionAmount !== $basePlanPrice;
                     Log::info('Using invoice subtotal for transaction', [
                         'subtotal' => $transactionAmount,
                         'base_price' => $basePlanPrice,
-                        'is_prorated' => $hasProration
+                        'is_prorated' => $hasProration,
+                        'is_zero_amount' => $transactionAmount == 0,
+                        'invoice_id' => $latestInvoice->id,
+                        'note' => $transactionAmount == 0 ? 'Proration credits fully offset the charge' : null
                     ]);
                 } else {
-                    Log::warning('Invoice exists but no amount found, using base plan price', [
-                        'invoice_id' => $latestInvoice->id
+                    Log::warning('Invoice exists but no valid amount found, using base plan price', [
+                        'invoice_id' => $latestInvoice->id,
+                        'amount_paid' => $latestInvoice->amount_paid ?? 'not_set',
+                        'total' => $latestInvoice->total ?? 'not_set',
+                        'subtotal' => $latestInvoice->subtotal ?? 'not_set'
                     ]);
                 }
             } else {
@@ -989,10 +1006,14 @@ class StripeController extends Controller
                         'name' => ucfirst($planInfo['plan']) . ' Plan - ' . ucfirst(str_replace('_', ' ', $planInfo['duration'])),
                         'base_price' => $basePlanPrice, // Base plan price
                         'price' => $transactionAmount, // Actual prorated amount charged
-                        'description' => $hasProration ? 'Plan change - Subscription update (Prorated)' : 'Plan change - Subscription update'
+                        'description' => $transactionAmount == 0 
+                            ? 'Plan change - Subscription update (Proration credits fully offset charge)' 
+                            : ($hasProration ? 'Plan change - Subscription update (Prorated)' : 'Plan change - Subscription update')
                     ]
                 ],
-                'notes' => $hasProration ? 'Plan changed - Subscription update (Prorated amount: $' . number_format($transactionAmount, 2) . ')' : 'Plan changed - Subscription update',
+                'notes' => $transactionAmount == 0 
+                    ? 'Plan changed - Subscription update (Proration credits fully offset charge: $0.00)'
+                    : ($hasProration ? 'Plan changed - Subscription update (Prorated amount: $' . number_format($transactionAmount, 2) . ')' : 'Plan changed - Subscription update'),
                 'ip_address' => request()->ip(),
                 'user_agent' => request()->userAgent(),
             ]);
