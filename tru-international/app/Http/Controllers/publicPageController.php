@@ -389,12 +389,26 @@ class publicPageController extends Controller
     //     return $this->getView('pages/maintenance', 'TradersUnited - Feedback', '');
     // }
 
-        public function blog()
-        {
-            $metaDescription = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+ public function blog()
+{
+    // Get all posts in one call (e.g., 20 posts)
+    $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
+     
+    $response = Http::get($url);
+    $allPosts = $response->successful() ? $response->json() : [];
 
-            return $this->getView('pages/blog3', 'TradersUnited - Blog', $metaDescription);
-        }
+    // Divide them into sections in backend
+    $heroPosts = array_slice($allPosts, 0, 3);    // top 3
+    $recentPosts = array_slice($allPosts, 3, 7);  // next 7
+    $morePosts = array_slice($allPosts, 10);      // rest
+
+    // SEO
+    $title = "TradersUnited - Blog";
+    $metaDescription = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+
+    return view('pages/blog3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'metaDescription'));
+}
+
 
         public function blogCompanies($slug = null)
 {

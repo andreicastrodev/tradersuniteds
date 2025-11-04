@@ -7,33 +7,78 @@
 
 @section('content')
   <!-- <link rel="stylesheet" href="{{ asset ('assets/css/blog/pagination.css') }}"> -->
-  <section class="blog-container  " style="background-color:#fff; ">
-    <div class="home-page " style="background-color:#000000e8;    overflow:hidden;    ">
-      <!-- <div class="" style=" height:80px;"></div> -->
-      <div style="display:flex; width:100%;  min-height: 540px;" class="fadeon">
-        <!-- add class to fadeof to start fade and make it on kapag may bago ng data and off ulet to  pag timeout -->
-        <!-- Left Side: Image -->
-        <div class="section-first-img">
-          <!-- <div style="background-color:transparent;"> </div>
-                    <img src="" alt="TED Talk" class=""> -->
+  <section class="blog-container" style="background-color:#fff;">
+    <div class="home-page" style="background-color:#000000e8; overflow:hidden;">
+        <div style="display:flex; width:100%; min-height:540px;" class="fadeon">
+            <div class="section-first-img">
+                   <div style="background-color:transparent;"></div>
+                <img src="{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}" 
+                     alt="{{ $heroPosts[0]['title']['rendered'] }}">
+            </div>
+
+            <div class="text-whites section-first-details p-4">
+                <p class="text-uppercase small mb-1">
+                    @foreach($heroPosts[0]['class_list'] as $cls)
+                        @if(str_starts_with($cls, 'category-'))
+                            <a href="/blog-category/{{ str_replace('category-', '', $cls) }}" 
+                               class="text-white text-decoration-none hero-category-button">
+                                {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
+                            </a>
+                        @endif
+                    @endforeach
+                </p>
+               <h1 class="fw-bold">
+                  {{ str_replace('[TRU_current_year]', date('Y'), $heroPosts[0]['title']['rendered']) }}
+              </h1><br>
+                <p class="fst-italic small">
+                    By {{ $heroPosts[0]['_embedded']['author'][0]['name'] ?? 'Unknown' }} 
+                    on {{ date('M d, Y', strtotime($heroPosts[0]['date'])) }}
+                </p><br>
+                <p>{!! $heroPosts[0]['excerpt']['rendered'] !!}</p>
+                <div class="mt-5">
+                    <a href="/blog/{{ $heroPosts[0]['slug'] }}" class="read-more-btn">Read more</a>
+                </div>
+            </div>
         </div>
-
-        <!-- Right Side: Text -->
-        <div class=" text-whites section-first-details  p-4">
-          <p class="text-uppercase small mb-1"></p>
-          <h1 class="fw-bold"></h1><br>
-          <p class="fst-italic small"></p><br>
-          <p>
-
-          </p>
-          <div class="mt-5">
-
-          </div>
-        </div>
-
-      </div>
     </div>
-  </section>
+
+    <!-- Hidden container for JS slider -->
+    <div id="hero-posts-container" style="display:none !important;">
+        @foreach($heroPosts as $post)
+        <div class="hero-post">
+            <div class="section-first-img">
+               <div style="background-color:transparent;"></div>
+                <img src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}" 
+                     alt="{{ $post['title']['rendered'] }}">
+            </div>
+            <div class="text-whites section-first-details p-4">
+                <p class="text-uppercase small mb-1">
+                    @foreach($post['class_list'] as $cls)
+                        @if(str_starts_with($cls, 'category-'))
+                            <a href="/blog-category/{{ str_replace('category-', '', $cls) }}" 
+                               class="text-white text-decoration-none hero-category-button">
+                                {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
+                            </a>
+                        @endif
+                    @endforeach
+                </p>
+                <h1 class="fw-bold">
+    {{ str_replace('[TRU_current_year]', date('Y'), $heroPosts[0]['title']['rendered']) }}
+</h1><br>
+                <p class="fst-italic small">
+                    By {{ $post['_embedded']['author'][0]['name'] ?? 'Unknown' }} 
+                    on {{ date('M d, Y', strtotime($post['date'])) }}
+                </p><br>
+                <p>{!! $post['excerpt']['rendered'] !!}</p>
+                <div class="mt-5">
+                    <a href="/blog/{{ $post['slug'] }}" class="read-more-btn">Read more</a>
+                </div>
+            </div>
+        </div>
+        @endforeach
+    </div>
+</section>
+
   <section id="section2" style="background-color:#fff;">
     <div class="">
       <div style="height:50px;">
@@ -667,11 +712,12 @@
       const moreArticlesContainer = document.querySelector(".more-articles");
       const paginationDiv2 = document.querySelector(".trending-pagination2");
       const paginationDiv1 = document.querySelector(".trending-pagination1");
-
+const heroPostsElements = document.querySelectorAll('#hero-posts-container .hero-post');
       const heroUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=3&page=1&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
       const heroResponse = await fetch(heroUrl);
       const heroPosts = await heroResponse.json();
       const featuredPostIds = heroPosts.map(post => post.id);
+        const morePostsLocal = @json($morePosts);
 
       const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
@@ -726,8 +772,13 @@
 
       async function loadHeroPosts() {
         try {
-          const response = await fetch(heroUrl);
-          posts = await response.json();
+          // const response = await fetch(heroUrl);
+          // posts2 = await response.json();
+          // console.log(posts2);
+             posts = @json($heroPosts);
+            // const recentPosts2 = @json($recentPosts);
+            // const morePosts2 = @json($morePosts);
+          console.log(posts)
           if (posts.length) {
             showPost(currentIndex);
             setInterval(() => {
@@ -739,22 +790,39 @@
           console.error("Error loading Hero posts:", err);
         }
       }
-
-      function showPost(index) {
+      let isFirstPost = true;
+function showPost(index) {
+    if (isFirstPost) {
+        // Direktang ipakita ang unang post, walang animation/delay
+        blogContainer.innerHTML = heroPostsElements[index].innerHTML;
+        isFirstPost = false; // Susunod na posts, may animation na
+    } else {
+        // Animation out
         blogContainer.classList.remove("fadeon");
         blogContainer.classList.add("fadeof");
+
         setTimeout(() => {
-          blogContainer.innerHTML = renderPost(posts[index]);
-          blogContainer.classList.remove("fadeof");
-          blogContainer.classList.add("fadeon");
+            // Replace content with next post
+            blogContainer.innerHTML = heroPostsElements[index].innerHTML;
+
+            // Animation in
+            blogContainer.classList.remove("fadeof");
+            blogContainer.classList.add("fadeon");
         }, 500);
-      }
+    }
+}
+setInterval(() => {
+        currentIndex = (currentIndex + 1) % heroPostsElements.length;
+        showPost(currentIndex);
+    }, 7000);
 
       // RECENT POSTS CAROUSEL
       async function loadRecentPosts() {
         try {
-          const response = await fetch(recentUrl);
-          recentPosts = await response.json();
+          // const response = await fetch(recentUrl);
+          // recentPosts = await response.json();
+           recentPosts =   @json($recentPosts);
+        
           renderCarouselItems(recentPosts);
         } catch (err) {
           console.error("Error loading recent posts:", err);
@@ -1106,11 +1174,27 @@
           });
         });
       }
-      await loadHeroPosts?.();
+      function renderInitialMoreArticles() {
+        console.log("Rendering SEO preloaded articles...");
+        renderMoreArticles(morePostsLocal);
+        renderPagination(1);
+      }
+      async function fetchTotalPages() {
+        const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
+        page = 1;
+        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+        
+        const res = await fetch(url);
+        const total = res.headers.get("X-WP-TotalPages");
+        totalPages = total ? parseInt(total) : 1;
+      }
+          await loadHeroPosts?.();
       await loadRecentPosts?.();
-      await loadMoreArticles(1);
-    });
-  </script>
+      await fetchTotalPages();  
+      // Render SEO-first content muna
+      renderInitialMoreArticles();
+          });
+        </script>
 
 
 
