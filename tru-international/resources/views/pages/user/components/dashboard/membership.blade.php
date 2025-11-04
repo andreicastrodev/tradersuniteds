@@ -484,13 +484,6 @@
         
         if (manageSubscriptionBtn) {
             manageSubscriptionBtn.addEventListener('click', function() {
-                const button = this;
-                const originalText = button.textContent;
-                
-                // Show loading state
-                button.textContent = 'Opening...';
-                button.disabled = true;
-                
                 // Create customer portal session
                 fetch('/stripe/customer-portal', {
                     method: 'POST',
@@ -502,19 +495,15 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        // Redirect to Stripe Customer Portal
-                        window.location.href = data.url;
+                        // Open Stripe Customer Portal in a new tab
+                        window.open(data.url, '_blank');
                     } else {
                         alert('Failed to open subscription management: ' + (data.error || 'Unknown error'));
-                        button.textContent = originalText;
-                        button.disabled = false;
                     }
                 })
                 .catch(error => {
                     console.error('Error opening customer portal:', error);
                     alert('Failed to open subscription management. Please try again.');
-                    button.textContent = originalText;
-                    button.disabled = false;
                 });
             });
         }

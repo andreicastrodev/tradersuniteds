@@ -134,13 +134,7 @@
             show: false
         });
 
-        // Debug button elements
-        console.log('StandardButton:', StandardButton);
-        console.log('PrimeButton:', PrimeButton);
-        console.log('ProButton:', ProButton);
-
         StandardButton.addEventListener('click', function(e) {
-            console.log('Standard button clicked');
             e.preventDefault();
             @guest
                 window.location.href = "/register";
@@ -150,7 +144,6 @@
             @endguest
         });
         PrimeButton.addEventListener('click', function(e) {
-            console.log('Prime button clicked');
             e.preventDefault();
             @guest
                 window.location.href = "/register";
@@ -161,7 +154,6 @@
         });
 
         ProButton.addEventListener('click', function(e) {
-            console.log('Pro button clicked');
             e.preventDefault();
             @guest
                 window.location.href = "/register";
@@ -172,11 +164,9 @@
         });
 
         function showPlanConfirmationModal() {
-            console.log('showPlanConfirmationModal called with plan:', currentPlan);
             const plan = planData[currentPlan];
             
             if (!plan) {
-                console.error('Plan not found:', currentPlan);
                 return;
             }
             
@@ -219,9 +209,7 @@
             }
             
             // Show modal using pure JavaScript with plan-specific styling
-            console.log('Attempting to show payment modal');
             openModal(currentPlan);
-            console.log('Payment modal opened with pure JavaScript');
         }
 
         // Stripe checkout function for the payment modal
@@ -281,7 +269,6 @@
                 }
             })
             .catch(error => {
-                console.error('Error:', error);
                 hideStripeLoadingSpinner();
                 alert('Payment processing failed. Please try again.');
             });
@@ -347,7 +334,6 @@
 
         // Pure JavaScript modal functions - no Bootstrap dependency
         function openModal(planType = null) {
-            console.log('Opening modal with pure JavaScript for plan:', planType);
             const modalElement = document.getElementById('toggleMyModal');
             
             // Remove any existing plan classes
@@ -356,7 +342,6 @@
             // Add plan-specific class if provided
             if (planType) {
                 modalElement.classList.add(`modal-${planType}`);
-                console.log(`Added modal-${planType} class to modal`);
             }
             
             // Show the modal
@@ -375,8 +360,6 @@
             backdrop.className = 'modal-backdrop fade show';
             backdrop.style.cssText = 'position: fixed; top: 0; left: 0; z-index: 1040; width: 100vw; height: 100vh; background-color: rgba(0,0,0,0.5);';
             document.body.appendChild(backdrop);
-            
-            console.log('Modal opened successfully with pure JavaScript');
         }
     });
     function toggleFAQ() {

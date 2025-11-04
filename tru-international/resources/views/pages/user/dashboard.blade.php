@@ -20,8 +20,7 @@
         padding-right: 5px;
     }
     .Page-Membership,
-    .Page-Activity,
-    .Page-Affiliate {
+    .Page-Activity {
         padding: 10px 0px;
         text-align: center;
         color: #414141;
@@ -50,8 +49,7 @@
         box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;
     }
     .Page-Membership-body,
-    .Page-Activity-body,
-    .Page-Affiliate-body {
+    .Page-Activity-body {
         padding: 16px 12px ;
         height: calc(100vh - 268.4px);
         overflow-y: auto;
@@ -128,7 +126,7 @@
         font-optical-sizing: auto;
     }
     @media (max-width: 992px) {
-        .Page-Membership-body, .Page-Activity-body, .Page-Affiliate-body {
+        .Page-Membership-body, .Page-Activity-body {
             height: calc(100vh - 325px);
             max-height: 100vh;
             
@@ -139,7 +137,7 @@
         }
     }
     @media (max-width: 500px) {
-        .Page-Membership, .Page-Activity, .Page-Affiliate {
+        .Page-Membership, .Page-Activity {
             font-size: 10px;
         }
     }
@@ -222,14 +220,11 @@
 </div>
 
     <div class="Page-Nav row mt-auto">
-        <div class="col-4">
+        <div class="col-6">
             <div class="Page-link Page-Membership" onclick="togglePage('Membership')">Membership</div>
         </div>
-        <div class="col-4">
+        <div class="col-6">
             <div class="Page-link Page-Activity" onclick="togglePage('Activity')">Verification</div>
-        </div>
-        <div class="col-4">
-            <div class="Page-link Page-Affiliate" onclick="togglePage('Affiliate')">Transaction</div>
         </div>
     </div>
 </div>
@@ -245,10 +240,6 @@
     <div class="Page-Activity-body">
         @include('pages.user.components.dashboard.verification')
     </div>
-
-    <div class="Page-Affiliate-body">
-        @include('pages.user.components.dashboard.transaction')
-    </div>
 </div>
 
 
@@ -262,7 +253,7 @@
         }
     };
     function isValidPage(pageName) {
-        const validPages = ['Membership', 'Activity', 'Affiliate'];
+        const validPages = ['Membership', 'Activity'];
         return validPages.includes(pageName);
     }
     function togglePage(pageName) {
