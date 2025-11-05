@@ -515,7 +515,53 @@
                 @endif
             </div>
 
+            
+
             <!-- <div style="margin-top: 24px;padding: 0px 24px;">
+                    <h2 style="font-size: 24px;font-weight: 700;margin-bottom: 12px;">Recent Review</h2>
+                    <div class="d-flex" style="gap:24px;">
+                        <div style="border-radius:12px;padding:10px;border: 1px solid #E6E7E7;max-width:376px;">
+                            <div class="d-flex gap-3" style="border-bottom: 1px solid #E6E7E7;padding-bottom: 12px;width:100%;">
+                                <div class="my-auto">
+                                    <img class="comment-user-img" alt="Decoration Images" loading="lazy" decoding="async" width="75" height="75" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sariwati.webp?v=5.0.0">
+                                </div>
+                                <div class="my-auto">
+                                    <div class="comment-user-name">
+                                        Sariwati Yuliana Damanyanti
+                                    </div>
+                                    <div class="comment-user-date">
+                                        Sep 4, 2023
+                                    </div>
+                                    <div class="comment-user-rating d-flex gap-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
+                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="#FFC400" stroke="#AFB1B6"/>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
+                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
+                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
+                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
+                                        </svg>
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
+                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
+                                        </svg>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="omment-user-text" style="padding: 6px;font-size:14px;">
+                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a faucibus ipsum porta eu. 
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+        </div>
+    </section>
+
+
+    {{-- <div style="padding: 0px 24px;max-width:1000px;margin:auto;background:#FFFFFF;">
                     <h2 style="font-size: 24px;font-weight: 700;margin-bottom: 12px;">You might also be interested in</h2>
                     <div class="d-flex" style="gap:24px;">
                         <div style="border-radius:12px;padding:10px;border: 1px solid #E6E7E7;max-width:330px;">
@@ -571,50 +617,7 @@
                             </div>
                         </div>
                     </div>
-                </div> -->
-
-            <!-- <div style="margin-top: 24px;padding: 0px 24px;">
-                    <h2 style="font-size: 24px;font-weight: 700;margin-bottom: 12px;">Recent Review</h2>
-                    <div class="d-flex" style="gap:24px;">
-                        <div style="border-radius:12px;padding:10px;border: 1px solid #E6E7E7;max-width:376px;">
-                            <div class="d-flex gap-3" style="border-bottom: 1px solid #E6E7E7;padding-bottom: 12px;width:100%;">
-                                <div class="my-auto">
-                                    <img class="comment-user-img" alt="Decoration Images" loading="lazy" decoding="async" width="75" height="75" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sariwati.webp?v=5.0.0">
-                                </div>
-                                <div class="my-auto">
-                                    <div class="comment-user-name">
-                                        Sariwati Yuliana Damanyanti
-                                    </div>
-                                    <div class="comment-user-date">
-                                        Sep 4, 2023
-                                    </div>
-                                    <div class="comment-user-rating d-flex gap-1">
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
-                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="#FFC400" stroke="#AFB1B6"/>
-                                        </svg>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
-                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
-                                        </svg>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
-                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
-                                        </svg>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
-                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
-                                        </svg>
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 28 28" fill="none">
-                                            <path d="M12.5732 2.00879C13.0223 0.626827 14.9777 0.62682 15.4268 2.00879L17.3408 7.90137C17.6755 8.93138 18.6357 9.62886 19.7188 9.62891H25.915C27.3679 9.62918 27.9714 11.4878 26.7959 12.3418L21.7842 15.9844C20.908 16.621 20.5413 17.7492 20.876 18.7793L22.79 24.6719C23.239 26.0537 21.658 27.2025 20.4824 26.3486L15.4697 22.707C14.5935 22.0704 13.4065 22.0704 12.5303 22.707L7.51758 26.3486C6.34205 27.2025 4.76102 26.0537 5.20996 24.6719L7.12402 18.7793C7.45871 17.7492 7.09204 16.621 6.21582 15.9844L1.20312 12.3418C0.0283308 11.4876 0.632322 9.62919 2.08496 9.62891H8.28125C9.36427 9.62886 10.3245 8.93138 10.6592 7.90137L12.5732 2.00879Z" fill="white" stroke="#D9D9D9"/>
-                                        </svg>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="omment-user-text" style="padding: 6px;font-size:14px;">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a faucibus ipsum porta eu. 
-                            </div>
-                        </div>
-                    </div>
-                </div> -->
-        </div>
-    </section>
+            </div> --}}
 
     @if(!empty($cor) && $cor > 0 && !empty($company->details['rich_text']))
         <section id="cor_section" class="rating-view-cor-section" style="scroll-margin-top:120px;">
@@ -647,7 +650,7 @@
                                         {{ number_format($cor, 2) }}</h3>
                                 </div>
                                 <h2 class="text-center mx-auto"
-                                    style="max-width:200px; font-size:16px; font-weight:600; margin-bottom:12px;">Comprehensive
+                                    style="max-width:200px; font-size:16px; font-weight:600;">Comprehensive
                                     Organization Rating</h2>
                             </div>
 
@@ -691,10 +694,10 @@
         </section>
     @endif
 
-    <section id="mcr_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
-        <div class="rating-view-landing-section-container row mx-auto" style="padding: 0px; padding-left:12px; padding-right: 12px;">
-            <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                <div class="col-9" style="padding:0;">
+    <section id="mcr_section" class="rating-view-mcr-section">
+        <div class="rating-view-mcr-section-container m-auto">
+            <div class="rating-view-mcr-section-header row" style="padding:0;">
+                <div class="col-8" style="padding:0;">
                     <div class="rating-view-landing-section-header-details d-flex flex-column" style="min-height:350px;">
                         <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
 
@@ -730,9 +733,9 @@
                             @endphp
 
                             <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"
-                                style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:24px; display:block; text-decoration:none;">
+                                style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:12px; display:block; text-decoration:none;">
                                 {{-- Header --}}
-                                <div class="d-flex" style="gap:12px; padding: 24px; border-bottom: 1px solid #E6E7E7;">
+                                <div class="d-flex" style="gap:12px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
                                     @php
                                         // Random soft background colors (contrasts white)
                                         $bgColors = ['#1681C2', '#EF8A00', '#008F4C', '#7FCF3F', '#D34343', '#5C5CE7'];
@@ -744,8 +747,8 @@
                                     @if ($review->is_anonymous)
                                         {{-- 🟢 Anonymous user avatar --}}
                                         <div class="review-user-images d-flex"
-                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:{{ $randomBg }};">
-                                            <svg class="m-auto" width="50" height="50" viewBox="0 0 24 24" fill="none"
+                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:{{ $randomBg }};">
+                                            <svg class="m-auto" width="24" height="24" viewBox="0 0 24 24" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path fill-rule="evenodd" clip-rule="evenodd"
                                                     d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z"
@@ -755,13 +758,13 @@
                                     @elseif(empty($review->user['communiTrade_avatar']))
                                         {{-- 🟡 No avatar but not anonymous → show first letter --}}
                                         <div class="review-user-images d-flex"
-                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:{{ $randomBg }}; justify-content:center; align-items:center;">
-                                            <span style="font-size:42px; font-weight:700; color:#fff;">{{ $firstLetter }}</span>
+                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:{{ $randomBg }}; justify-content:center; align-items:center;">
+                                            <span style="font-size:24px; font-weight:700; color:#fff;">{{ $firstLetter }}</span>
                                         </div>
                                     @else
                                         {{-- 🔵 Regular user with avatar --}}
                                         <div class="review-user-images d-flex"
-                                            style="width:75px; height:75px; border-radius:12px; overflow:hidden; background:#131313; border: 2px solid var(--subtle-light, #AFB1B6);">
+                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:#131313; border: 1px solid var(--subtle-light, #AFB1B6);">
                                             <img class="w-100 m-auto"
                                                 src="{{ !empty($userImage) ? env('IMG_PATH_RATING_URL') . $userImage : env('DEFAULT_RATING_IMG_URL') }}"
                                                 alt="{{ $reviewerName }}"
@@ -772,31 +775,34 @@
 
                                     <div class="review-user-details my-auto">
                                         <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313">
-                                            {{ $reviewerName }}</h3>
-                                        <h4 style="font-size:14px; color:#878686; margin-bottom:3px;">{{ $country }}</h4>
-
-                                        {{-- ⭐ Stars --}}
-                                        <div class="review-rating d-flex gap-1">
-                                            @for ($i = 1; $i <= 5; $i++)
-                                                <svg width="16" viewBox="0 0 24 24"
-                                                    fill="{{ $i <= $rating ? $ratingColor : 'none' }}" stroke="{{ $ratingColor }}"
+                                            {{ $reviewerName }}
+                                        </h3>
+                                        {{-- Country + Rating --}}
+                                        <div style="font-size:14px; color:#878686; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
+                                            <span>{{ $country }}</span>
+                                            <span>·</span>
+                                            <span style="display:flex; align-items:center; gap:3px;">
+                                                {{ number_format($rating, 1) }}
+                                                <svg width="14" viewBox="0 0 24 24" fill="{{ $ratingColor }}" stroke="{{ $ratingColor }}"
                                                     stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
                                                     <path
                                                         d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
                                                 </svg>
-                                            @endfor
+                                            </span>
                                         </div>
+                                    </div>
+
+                                    <div class="review-time-ago ms-auto" style="font-size:14px; color:#878686;">
+                                        {{ $timeAgo }}  
                                     </div>
                                 </div>
 
                                 {{-- Body --}}
-                                <div class="d-flex" style="padding: 24px; gap: 24px;">
+                                <div class="d-flex" style="padding: 12px; gap: 24px;">
                                     <div>
                                         <h2 style="font-size:16px; font-weight:500; color:#1681C2; margin-bottom:6px;">
                                             {{ $review->review_title }}
                                         </h2>
-                                        <h3 style="margin-bottom:12px; font-size:12px; font-weight:500; color:#878686;">
-                                            {{ $timeAgo }}</h3>
                                         <p style="font-size:14px;">{{ $review->review_body }}</p>
                                     </div>
                                 </div>
@@ -859,7 +865,7 @@
                         @endforeach
                     </div>
                 </div>
-                <div class="m-col-r col-3 rating-view-landing-section-header-rating d-flex"
+                <div class="col-4 rating-view-mcr-section-header-rating d-flex"
                     style="position: relative;padding: 0px; ">
                     <div class="mx-auto" style="padding:24px; position:sticky; top:145px;height:350px;width: 100%;">
                         <div class="d-flex mx-auto flex-column" style="margin-bottom:12px;">

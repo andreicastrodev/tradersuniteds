@@ -251,9 +251,23 @@
 
         .cor-ratio-div {
             display: flex;
-            gap:12px;
+            gap: 12px;
             overflow: scroll;
-            padding:12px;
+            padding: 12px;
+            scrollbar-width: thin; /* For Firefox */
+            scrollbar-color: #ccc #f1f1f1; /* For Firefox */
+        }
+
+        /* For WebKit browsers (Chrome, Safari, iOS, Android) */
+        .cor-ratio-div::-webkit-scrollbar {
+            height: 8px; /* horizontal scrollbar height */
+            background-color: #f1f1f1;
+            display: block; /* Force visibility */
+        }
+
+        .cor-ratio-div::-webkit-scrollbar-thumb {
+            background: #ccc;
+            border-radius: 4px;
         }
 
         .cor-ratio {
@@ -267,6 +281,20 @@
         }
         
     }
+
+    /* MCR Section Styles */
+    .rating-view-mcr-section {
+        scroll-margin-top:120px;
+        background-color: #fff;
+        position: relative;
+    }
+
+    .rating-view-mcr-section-container {
+        max-width: 1000px;
+        padding: 24px;
+
+    }
+
 
     @media (max-width: 575.98px) { /* below sm breakpoint */
         .rating-view-landing-section-container {
