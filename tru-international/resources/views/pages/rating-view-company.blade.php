@@ -15,12 +15,7 @@
         }
 
         .cor-section.collapsed {
-            max-height: 625px;
-            padding-bottom: 75px;
-        }
-
-        .rating-view-landing-section-header-details.expanded {
-            max-height: 100%;
+            max-height: 650px;
             padding-bottom: 75px;
         }
 
@@ -187,7 +182,7 @@
                                 d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
                                 fill="{{ $truColor }}"></path>
                         </svg>
-                        <h3 class="text-center" style="font-size: 24px; font-weight:700;">
+                        <h3 class="text-center" style="font-size: 27px; font-weight:700;">
                             {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
                         </h3>
                     </div>
@@ -204,7 +199,7 @@
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank"
                     class="d-flex gap-2 write-review-btn" style="">
-                    <svg class="my-auto" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
                             d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z"
@@ -235,7 +230,7 @@
         <div class="rating-view-landing-section-container row mx-auto">
             <div class="rating-view-landing-section-header w-100" style="padding:0;">
                 <div class="row">
-                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-8 col-xl-9" style="padding:24px;">
+                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-8" style="padding:24px;">
                             <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
                                 <div class="rating-view-landing-section-header-details-img m-auto d-flex">
                                @php
@@ -360,7 +355,7 @@
 
                     </div>
 
-                    <div class="col-12 col-lg-4 col-xl-3 rating-view-landing-section-header-rating d-flex" style="position: relative">
+                    <div class="col-12 col-lg-4 rating-view-landing-section-header-rating d-flex" style="position: relative">
                         <div class="mx-auto" style="padding: 24px;position: sticky;top:75px;max-height: 200px;" style="">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
@@ -625,7 +620,7 @@
         <section id="cor_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
             <div class="rating-view-landing-section-container row mx-auto">
                 <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                    <div class="col-9 m-col-r" style="padding:0;border-right: 1px solid #E6E7E7;">
+                    <div class="col-12 col-lg-8 order-2 order-lg-1" style="padding:0;">
                         <div class="rating-view-landing-section-header-details cor-section">
                             <div class="gap-2 show-more-overlay">
                                 <button class="mt-auto d-flex gap-2 show-button"
@@ -644,8 +639,8 @@
                             <div class="cor-content">{!! $company->details['rich_text'] !!}</div>
                         </div>
                     </div>
-                    <div class="col-3 m-col-r rating-view-landing-section-header-rating d-flex" style="position: relative">
-                        <div class="mx-auto" style="padding:24px; position:sticky; top:145px; max-height:675px;">
+                    <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-landing-section-header-rating d-flex" style="position: relative;background:#fafafa;border-top-right-radius: 12px;border-bottom-right-radius: 12px;">
+                        <div class="mx-auto" style="padding-top:24px;position:sticky; top:150px; max-height:675px;">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
                                     <h3 class="text-center" style="font-size:36px; font-weight:700; color: {{ $corColor }};">
@@ -658,37 +653,47 @@
 
                             {{-- ✅ Static factor names + loop only scores --}}
 
+                            <div class="">
+                                @foreach ($factorNames as $index => $name)
+                                    @php
+                                        $score = $factorScores[$index] ?? 0;
 
-                            @foreach ($factorNames as $index => $name)
-                                @php
-                                    $score = $factorScores[$index] ?? 0;
+                                        if ($score <= 0)
+                                            $color = '#eee';
+                                        elseif ($score >= 9)
+                                            $color = '#08C165';
+                                        elseif ($score >= 7)
+                                            $color = '#7FE100';
+                                        elseif ($score >= 5)
+                                            $color = '#D9E600';
+                                        elseif ($score >= 3)
+                                            $color = '#F3A600';
+                                        elseif ($score >= 1)
+                                            $color = '#D12020';
+                                        else
+                                            $color = '#eeeeeeff';
+                                    @endphp
 
-                                    if ($score <= 0)
-                                        $color = '#eee';
-                                    elseif ($score >= 9)
-                                        $color = '#08C165';
-                                    elseif ($score >= 7)
-                                        $color = '#7FE100';
-                                    elseif ($score >= 5)
-                                        $color = '#D9E600';
-                                    elseif ($score >= 3)
-                                        $color = '#F3A600';
-                                    elseif ($score >= 1)
-                                        $color = '#D12020';
-                                    else
-                                        $color = '#eeeeeeff';
-                                @endphp
+                                    {{-- <div class="d-flex rating-view-landing-section-second-content-div-content-category">
+                                        <div class="rating-view-landing-section-second-content-div-content-title my-auto">
+                                            
+                                        </div>
+                                        <div class="rating-view-landing-section-second-content-div-content-rate ms-auto my-auto"
+                                            style="color: ; font-weight:600;">
+                                            
+                                        </div>
+                                    </div> --}}
 
-                                <div class="d-flex rating-view-landing-section-second-content-div-content-category">
-                                    <div class="rating-view-landing-section-second-content-div-content-title my-auto">
-                                        {{ $name }}
-                                    </div>
-                                    <div class="rating-view-landing-section-second-content-div-content-rate ms-auto my-auto"
-                                        style="color: {{ $color }}; font-weight:600;">
-                                        {{ number_format($score, 2) }}
-                                    </div>
-                                </div>
-                            @endforeach
+                                        <div style="background:#fff; width:100%;padding: 12px;border-radius:12px;margin-bottom:6px;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);">
+                                            <div class="d-flex">
+                                                <div class="ms-auto" style="width:8px;height:8px;border-radius:50%;background:{{ $color }};">
+                                                </div>
+                                            </div>
+                                            <h4 style="font-size:16px;font-weight:600;margin-bottom:3px;">{{ number_format($score, 2) }}</h4>
+                                            <p style="font-size:10px;">{{ $name }}</p>
+                                        </div>
+                                @endforeach
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -699,7 +704,7 @@
     <section id="mcr_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
         <div class="rating-view-landing-section-container row mx-auto" style="padding: 0px; padding-left:12px; padding-right: 12px;">
             <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                <div class=" m-col-r col-9" style="padding:0;">
+                <div class="col-9" style="padding:0;">
                     <div class="rating-view-landing-section-header-details d-flex flex-column" style="min-height:350px;">
                         <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
 
@@ -1358,8 +1363,14 @@
         document.addEventListener('DOMContentLoaded', function () {
             const fixedBanner = document.querySelector('.fixed-banner');
 
+            function getScrollThreshold() {
+                // If screen width ≤ 991.98px, use 400; otherwise, use 200
+                return window.matchMedia("(max-width: 575.98px)").matches ? 500 : 200;
+            }
+
             window.addEventListener('scroll', function () {
-                if (window.scrollY > 200) {
+                const threshold = getScrollThreshold();
+                if (window.scrollY > threshold) {
                     fixedBanner.style.display = 'flex';
                 } else {
                     fixedBanner.style.display = 'none';
