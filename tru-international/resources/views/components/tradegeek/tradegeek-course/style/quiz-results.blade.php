@@ -40,7 +40,7 @@
 }
 
 .el-landing-section .lesson-title-page {
-    font-size: 2.5rem !important;
+    font-size: 1.5rem !important;
     font-weight: 700 !important;
     color: #0C81C1 !important;
     line-height: 1.2 !important;
@@ -57,7 +57,7 @@
 }
 
 .quiz-container {
-    max-width: 650px;
+    max-width: 550px;
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -65,18 +65,18 @@
 /* Results Summary Card */
 .quiz-results-summary {
     background: #ffffff;
-    border-radius: 20px;
-    padding: 2.5rem;
-    margin-bottom: 2rem;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
     text-align: center;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
     border: 1px solid #e6e8eb;
-    margin-top: 2rem;
+    margin-top: 1.5rem;
 }
 
 
 .results-icon {
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
 }
 
 
@@ -90,9 +90,9 @@
 }
 
 .results-title {
-    font-size: 1.5rem;
+    font-size: 1.125rem;
     font-weight: 700;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     color: #000000;
 }
 
@@ -100,8 +100,8 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
-    margin-top: 2rem;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
 }
 
 .score-circle {
@@ -109,42 +109,42 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: 120px;
-    height: 120px;
+    width: 100px;
+    height: 100px;
 }
 
 .score-percentage {
-    font-size: 2rem;
+    font-size: 1.5rem;
     font-weight: 700;
     line-height: 1;
 }
 
 .score-label {
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 500;
     opacity: 0.9;
 }
 
 .score-details {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
     width: 100%;
-    max-width: 650px;
+    max-width: 550px;
 }
 
 .score-detail-item {
-    padding: 1rem;
+    padding: 0.75rem 0.5rem;
     background: #ffffff;
-    border-radius: 12px;
+    border-radius: 10px;
     text-align: center;
     border: 1px solid #e6e8eb;
 }
 
 .score-detail-item strong {
     display: block;
-    font-size: 0.875rem;
-    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    margin-bottom: 0.375rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -153,33 +153,33 @@
 .score-detail-item span,
 .score-detail-item {
     color: #000000;
-    font-size: 1.1rem;
+    font-size: 0.9375rem;
     font-weight: 600;
 }
 
 /* Questions Review */
 .quiz-questions-review {
     background: #ffffff;
-    border-radius: 20px;
-    padding: 2.5rem;
-    margin-bottom: 2rem;
+    border-radius: 16px;
+    padding: 1.5rem 1.25rem;
+    margin-bottom: 1.5rem;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
     border: 1px solid #e6e8eb;
 }
 
 .review-title {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 700;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
     color: #000000;
 }
 
 .question-review-item {
     background: #ffffff;
     border: 1.5px solid #e6e8eb;
-    border-radius: 16px;
-    padding: 1.5rem;
-    margin-bottom: 1.5rem;
+    border-radius: 12px;
+    padding: 1rem;
+    margin-bottom: 1rem;
     transition: all 0.2s ease;
 }
 
@@ -202,23 +202,22 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
 }
 
 .question-review-number {
-    
     font-weight: 500;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
 }
 
 .status-badge {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.5rem 1rem;
-    border-radius: 12px;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 10px;
     font-weight: 600;
-    font-size: 0.875rem;
+    font-size: 0.75rem;
 }
 
 .correct-badge {
@@ -232,32 +231,31 @@
 }
 
 .question-review-text {
-    font-size: 1.25rem;
+    font-size: 1rem;
     font-weight: 700;
     color: #000000;
-    margin-bottom: 1.5rem;
-    line-height: 1.5;
+    margin-bottom: 1rem;
+    line-height: 1.4;
 }
 
 .question-review-answers {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-bottom: 1rem;
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
 }
 
 .answer-section {
-    padding: 1.25rem;
+    padding: 0.875rem;
     background: #ffffff;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 1.5px solid #e6e8eb;
 }
 
 .answer-section strong {
     display: block;
-    margin-bottom: 0.75rem;
-    
-    font-size: 0.875rem;
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
     font-weight: 500;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -270,14 +268,14 @@
 }
 
 .answer-section li {
-    padding: 0.75rem 1rem;
+    padding: 0.625rem 0.875rem;
     color: #000000;
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 0.875rem;
+    line-height: 1.4;
     background: #ffffff;
     border: 1.5px solid #e6e8eb;
-    border-radius: 12px;
-    margin-bottom: 0.5rem;
+    border-radius: 10px;
+    margin-bottom: 0.375rem;
     position: relative;
 }
 
@@ -304,18 +302,17 @@
 
 .question-review-points {
     text-align: right;
-    
-    font-size: 0.875rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    margin-top: 0.5rem;
+    margin-top: 0.375rem;
 }
 
 /* Quiz Actions Navigation Buttons */
 .quiz-actions {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
-    margin-top: 2rem;
+    gap: 0.875rem;
+    margin-top: 1.5rem;
 }
 
 .quiz-actions .nav-btn {
@@ -323,11 +320,11 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 1rem 1.5rem;
-    font-size: 1rem;
+    padding: 0.875rem 1.25rem;
+    font-size: 0.9375rem;
     font-weight: 600;
     text-decoration: none;
-    border-radius: 16px;
+    border-radius: 12px;
     border: none;
     cursor: pointer;
     transition: all 0.2s ease;
