@@ -308,7 +308,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
                 return `
                   <div class="article-item d-flex mb-3">
-                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:50px;object-fit:cover;">
+                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
                     <a href="/blog/${slug}" class="article-title text-decoration-none article-link" data-slug="${slug}">
                       ${title}
                     </a>
@@ -384,9 +384,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .latest-articles .article-title {
-            font-size: 14px;
-            line-height: 1.4;
-            color: #333;
+        font-size: 14px;
+        color: #333;
+        letter-spacing: 0.5px;
+        line-height: 1.4;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical; 
+        overflow: hidden; 
+        text-overflow: ellipsis;
         }
 
         .latest-articles .article-title:hover {
@@ -406,6 +412,8 @@ document.addEventListener("DOMContentLoaded", function () {
             /* spacing between letters */
             line-height: 1.8;
             /* spacing between lines */
+              color: #333;
+              font-size: 14px;
         }
 
         .main-article-content-container .article-content h2 {

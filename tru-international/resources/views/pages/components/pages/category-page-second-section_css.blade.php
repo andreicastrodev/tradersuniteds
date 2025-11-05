@@ -196,7 +196,7 @@
     .blog-category-first-section-details-description {
  /* margin-bottom: 14px; */
         margin-top: 14px;
-        color: #000;
+        color: #333;
         /* font-family: "Articulat CF"; */
         font-size: 14px;
         font-style: normal;

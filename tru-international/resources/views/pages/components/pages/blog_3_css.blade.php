@@ -1075,6 +1075,7 @@
     font-size: 14px;
     letter-spacing: 0.5px;
     line-height: 1.2;
+    color:#333;
   }
 
   .section-3-h1-title {
