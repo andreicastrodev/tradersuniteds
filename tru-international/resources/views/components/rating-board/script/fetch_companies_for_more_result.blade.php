@@ -33,7 +33,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
     }
 
-    // ✅ Fetch companies based on all filters from URL
     async function fetchCompanies() {
         try {
             let url = '/get-all-company';
@@ -58,7 +57,6 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
-    // ✅ Render fetched company data
     function renderCompanies(data) {
         companyDiv.innerHTML = '';
 

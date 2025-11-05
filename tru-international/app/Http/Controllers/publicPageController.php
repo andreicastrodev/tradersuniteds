@@ -412,17 +412,15 @@ class publicPageController extends Controller
 
 
         public function blogCompanies($slug = null)
-{
+    {
     $post = $this->fetchPostBySlug($slug);
 
     if (!$post) {
-        return redirect('/blog'); // fallback if no post found
+        return redirect('/blog'); 
     }
         $url = "https://blog.tradersunited.org/{$slug}/";
-            // Prepare data for Blade
             $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
             $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
-
             $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
             $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
             $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
@@ -436,24 +434,18 @@ class publicPageController extends Controller
         private function fetchPostBySlug($slug)
         {
             $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
-
             $response = Http::get($apiUrl);
             $posts = $response->json();
-
             return $posts[0] ?? null;
         }
         private function fetchMetaDescriptionFromUrl($url)
         {
             $response = Http::get($url);
             if (!$response->ok()) return null;
-
             $html = $response->body();
-
-            // Use regex to extract <meta name="description" content="...">
             if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
                 return $matches[1] ?? null;
             }
-
             return null;
         }
 

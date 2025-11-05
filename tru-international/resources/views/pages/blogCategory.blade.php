@@ -1,12 +1,9 @@
 @extends('header.subpage')
-
 @section('content')
-    @include('pages.components.pages.category-page-second-section_css')
-    @include('pages.components.pages.index-blog_css')
-    @include('pages.components.pages.pagination_css')
-
+@include('pages.components.pages.category-page-second-section_css')
+@include('pages.components.pages.index-blog_css')
+@include('pages.components.pages.pagination_css')
     <div class="main">
-
         <section id="blog-category-first-section" class="blog-category-first-section">
             <div class="text-center mb-5 pt-4">
             </div>
@@ -25,7 +22,6 @@
                     More Filter
                 </button>
             </div>
-            <!-- Modal -->
             <div class="modal fade" id="filterModal" tabindex="-1" aria-labelledby="filterModalLabel" aria-hidden="true">
                 <div class="modal-dialog modal-dialog-centered modal-sm">
                     <div class="modal-content p-3">
@@ -34,8 +30,6 @@
                             <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                         </div>
                         <div class="modal-body">
-
-                            <!-- your filter form -->
                             <div class="">
                                 <div class="filter-card-category-dialog">
                                     <div class="mb-3">
@@ -44,21 +38,17 @@
                                             <option selected disabled>Loading...</option>
                                         </select>
                                     </div>
-
                                     <div class="mb-2">
                                         <label class="form-label">Publish Date:</label>
                                     </div>
-
                                     <div class="mb-3">
                                         <label for="fromDate" class="form-label">From:</label>
                                         <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
                                     </div>
-
                                     <div class="mb-4">
                                         <label for="toDate" class="form-label">To:</label>
                                         <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
                                     </div>
-
                                     <div class="d-flex" style="gap:10px">
 
                                         <button class="btn btn-clear">Clear</button>
@@ -68,15 +58,12 @@
                                     </div>
                                 </div>
                             </div>
-
                         </div>
                     </div>
                 </div>
             </div>
             <div class="category-article-container mx-auto mt-4">
-
                 <div class="blog-category-first-section-container row ">
-
                     <div class="spinner-container text-center " style="">
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
@@ -151,7 +138,6 @@
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -169,11 +155,9 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-    
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -223,7 +207,6 @@
                                     </svg>
                                 </a>
                             </li>
-
                             <li class="page-item">
                                 <a class="page-link nextBtn">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 22 38"
@@ -240,29 +223,24 @@
                 <div class=" mt-3 filter-topics-categories-wrap">
                     <div class="filter-card ">
                         <h5 class="filter-title">Filter Topics</h5>
-
                         <div class="mb-3">
                             <label for="categorySelect" class="form-label" style="font-size:14px !important;">Categories:</label>
                             <select class="form-select" id="categorySelect1">
                                 <option selected disabled>Loading...</option>
                             </select>
                         </div>
-
                         <div class="mb-2">
                             <label class="form-label" style="font-size:14px !important;">Publish Date:</label>
                         </div>
-
                         <div class="mb-3">
                             <label for="fromDate" class="form-label" style="font-size:14px !important;">From:</label>
                             <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
                         </div>
-
                         <div class="mb-4">
                             <label for="toDate" class="form-label" style="font-size:14px !important;">To:</label>
                             <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
                         </div>
                         <div class="d-flex gap-3">
-
                             <button class="btn btn-clear">Clear Filter</button>
                             <button class="btn btn-search">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="19" height="19" fill="currentColor"
@@ -273,12 +251,8 @@
                                 Search</button>
                         </div>
                     </div>
-                    
                 </div>
-                
-
             </div>
-            
         </section>
     </div>
     <script>
@@ -312,8 +286,6 @@
                     const res = await fetch(url);
                     if (!res.ok) throw new Error("Failed to load categories");
                     const cats = await res.json();
-
-
                     categorySelects.forEach(select => {
                         select.innerHTML = `<option value="">All Categories</option>`;
                         cats.forEach(cat => {
@@ -321,8 +293,6 @@
                                 `<option value="${cat.id}" data-slug="${cat.slug}">${cat.name}</option>`);
                         });
                     });
-
-        
                     if (initialSlug) {
                         const matchedCat = cats.find(cat => cat.slug === initialSlug);
                         if (matchedCat) {
@@ -338,7 +308,6 @@
                     } else {
                         fetchPosts();
                     }
-
                     categorySelects.forEach(select => {
                         select.addEventListener('change', function () {
                             currentCategory = this.value;
@@ -350,11 +319,9 @@
                                 const modal = bootstrap.Modal.getInstance(modalEl);
                                 if (modal) modal.hide();
                             }
-
                             categorySelects.forEach(sel => sel.value = currentCategory);
                         });
                     });
-
                 } catch (err) {
                     console.error(err);
                     categorySelects.forEach(select => {
@@ -363,7 +330,6 @@
                     fetchPosts(); 
                 }
             }
-
             async function fetchPosts(page = 1, search = '', category = '', from = '', to = '') {
                 let url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&search=${encodeURIComponent(search)}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
                 if (category) url += `&categories=${category}`;
@@ -391,7 +357,6 @@
                         paginationDiv.innerHTML = "";
                         return;
                     }
-
                    posts.forEach(post => {
                     const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
                     const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
@@ -413,7 +378,6 @@
                             </a>
                         `;
                     }).join(' ');
-
                     const html = `
                         <div class="blog-category-first-section-first-content mb-4">
                             <div class="d-flex">
@@ -542,14 +506,11 @@
 
                 paginationDiv.appendChild(ul);
             }
-
-
             categorySelect?.addEventListener('change', () => {
                 currentCategory = categorySelect.value;
                 currentPage = 1;
                 fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
             });
-
             clearBtn?.addEventListener('click', () => {
                 categorySelect.value = '';
                 fromDateInput.value = '';
@@ -568,14 +529,7 @@
                 currentPage = 1;
                 fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
             });
-
-
             fetchCategories();
-
         });
     </script>
-
-
-
-
 @endsection

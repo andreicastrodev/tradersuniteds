@@ -84,32 +84,24 @@ public function getCompany(Request $request)
 {
     $companyIdsWithScores = rating_board_score::distinct()
         ->pluck('rating_board_company_id');
-
     $companiesQuery = rating_board_companies::whereIn('id', $companyIdsWithScores)
         ->orderBy('created_date', 'desc');
-
     $searchTerm = $request->query('query');
     $claimed = $request->query('claimed');
     $regulatoryBody = $request->query('regulatory_body');
     $country = $request->query('country');
-    $sortBy = $request->query('sort_by', 'tru_rating'); // default sort
-
-    // ✅ Search Filter
+    $sortBy = $request->query('sort_by', 'tru_rating'); 
     if (!empty($searchTerm)) {
         $companyIdsMatchingSearch = rating_board_companies_details::where('name', 'like', "%{$searchTerm}%")
             ->pluck('company_id');
         $companiesQuery->whereIn('id', $companyIdsMatchingSearch);
     }
-
-    // ✅ Claimed Filter
     if (!is_null($claimed)) {
         $claimedValue = filter_var($claimed, FILTER_VALIDATE_BOOLEAN);
         $claimedCompanyIds = rating_board_companies_details::where('claimed', $claimedValue ? 1 : 0)
             ->pluck('company_id');
         $companiesQuery->whereIn('id', $claimedCompanyIds);
     }
-
-    // ✅ Regulatory Body Filter
     if (!empty($regulatoryBody)) {
         $regulatoryValues = array_map('trim', explode(',', $regulatoryBody));
         $regulatoryCompanyIds = rating_board_companies_regulatory_reputation::where(function ($query) use ($regulatoryValues) {
@@ -125,8 +117,6 @@ public function getCompany(Request $request)
 
         $companiesQuery->whereIn('id', $regulatoryCompanyIds);
     }
-
-    // ✅ Country Filter
     if (!empty($country)) {
         $countryValues = array_map('trim', explode(',', $country));
         $countryCompanyIds = rating_board_companies_countries::where(function ($query) use ($countryValues) {
@@ -144,13 +134,10 @@ public function getCompany(Request $request)
     }
 
     $companies = $companiesQuery->get();
-
     $allFactors = rating_board_factor::where('delete_flg', 0)->get();
     $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
-
     $creatorIds = $companies->pluck('created_user')->filter()->unique();
     $creators = rating_board_user::whereIn('id', $creatorIds)->get()->keyBy('id');
-
     $companyDetails = rating_board_companies_details::whereIn('company_id', $companies->pluck('id'))
         ->get()
         ->keyBy('company_id');
@@ -176,8 +163,6 @@ public function getCompany(Request $request)
             $assignedUserIds = explode(',', $company->assigned_users);
             $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
         }
-
-        // ✅ Attach Company Details
         $details = $companyDetails->get($company->id);
         $reputation = $companyReputations->get($company->id) ?? collect();
         $countries = $companyCountries->get($company->id) ?? collect();
@@ -206,7 +191,6 @@ public function getCompany(Request $request)
             ]);
         }
 
-        // ✅ Compute Weighted Scores
         $scores = rating_board_score::where('rating_board_company_id', $company->id)
             ->with(['criteria.sub_factor.factor'])
             ->get();
@@ -250,8 +234,6 @@ public function getCompany(Request $request)
 
         $overallValueOutOf10 = round($overallPercentage / 10, 2);
         $company->setAttribute('overall_score', $overallValueOutOf10);
-
-        // ✅ Compute MCR
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
             ->where('delete_flg', 0)
             ->get();
@@ -261,20 +243,15 @@ public function getCompany(Request $request)
             : null;
 
         $company->setAttribute('mcr_score', $mcrScore);
-
-        // ✅ Compute TRU (average of MCR & Overall)
         $truRating = null;
         if ($mcrScore !== null && $overallValueOutOf10 !== null) {
             $truRating = round(($mcrScore + $overallValueOutOf10) / 2, 2);
         }
         $company->setAttribute('tru_rating', $truRating);
-
-        // ✅ Always include company, even if some scores missing
         $company->id = numhash($company->id);
         $finalCompanies->push($company);
     }
 
-    // ✅ Sorting
     switch ($sortBy) {
         case 'mcr_sort':
             $sortedCompanies = $finalCompanies->sortByDesc('mcr_score')->values();
@@ -286,9 +263,7 @@ public function getCompany(Request $request)
             $sortedCompanies = $finalCompanies->sortByDesc('tru_rating')->values();
             break;
     }
-
     $top10 = $sortedCompanies->take(10);
-
     return response()->json([
         'items' => $top10,
         'total' => $sortedCompanies->count()
