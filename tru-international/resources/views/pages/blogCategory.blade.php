@@ -1,8 +1,8 @@
 @extends('header.subpage')
 @section('content')
-@include('pages.components.pages.category-page-second-section_css')
-@include('pages.components.pages.index-blog_css')
-@include('pages.components.pages.pagination_css')
+    @include('pages.components.pages.category-page-second-section_css')
+    @include('pages.components.pages.index-blog_css')
+    @include('pages.components.pages.pagination_css')
     <div class="main">
         <section id="blog-category-first-section" class="blog-category-first-section">
             <div class="text-center mb-5 pt-4">
@@ -43,11 +43,13 @@
                                     </div>
                                     <div class="mb-3">
                                         <label for="fromDate" class="form-label">From:</label>
-                                        <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
+                                        <input type="date" class="form-control" style="font-size:14px !important;"
+                                            id="fromDate">
                                     </div>
                                     <div class="mb-4">
                                         <label for="toDate" class="form-label">To:</label>
-                                        <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
+                                        <input type="date" class="form-control" style="font-size:14px !important;"
+                                            id="toDate">
                                     </div>
                                     <div class="d-flex" style="gap:10px">
 
@@ -224,7 +226,8 @@
                     <div class="filter-card ">
                         <h5 class="filter-title">Filter Topics</h5>
                         <div class="mb-3">
-                            <label for="categorySelect" class="form-label" style="font-size:14px !important;">Categories:</label>
+                            <label for="categorySelect" class="form-label"
+                                style="font-size:14px !important;">Categories:</label>
                             <select class="form-select" id="categorySelect1">
                                 <option selected disabled>Loading...</option>
                             </select>
@@ -234,11 +237,11 @@
                         </div>
                         <div class="mb-3">
                             <label for="fromDate" class="form-label" style="font-size:14px !important;">From:</label>
-                            <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
+                            <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate2">
                         </div>
                         <div class="mb-4">
                             <label for="toDate" class="form-label" style="font-size:14px !important;">To:</label>
-                            <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
+                            <input type="date" class="form-control" style="font-size:14px !important;" id="toDate2">
                         </div>
                         <div class="d-flex gap-3">
                             <button class="btn btn-clear">Clear Filter</button>
@@ -269,7 +272,8 @@
             const searchBtn = document.querySelector('.btn-search');
             const fromDateInput = document.getElementById('fromDate');
             const toDateInput = document.getElementById('toDate');
-
+            const fromDateInput2 = document.getElementById('fromDate2');
+            const toDateInput2 = document.getElementById('toDate2');
             const perPage = 8;
             let currentPage = 1;
             let totalPages = 1;
@@ -277,6 +281,8 @@
             let currentCategory = '';
             let fromDate = '';
             let toDate = '';
+            let fromDate2 = '';
+            let toDate2 = '';
             const slug3 = window.location.pathname.replace('/blog-category/', '');
 
             const initialSlug = slug3;
@@ -297,13 +303,13 @@
                         const matchedCat = cats.find(cat => cat.slug === initialSlug);
                         if (matchedCat) {
                             currentCategory = matchedCat.id;
-      
+
                             categorySelects.forEach(select => select.value = matchedCat.id);
                             console.log(`Matched category: ${matchedCat.name} (${matchedCat.id})`);
                             fetchPosts(1, '', matchedCat.id);
                         } else {
                             console.warn(`Category slug "${initialSlug}" not found in categories.`);
-                            fetchPosts(); 
+                            fetchPosts();
                         }
                     } else {
                         fetchPosts();
@@ -327,7 +333,7 @@
                     categorySelects.forEach(select => {
                         select.innerHTML = `<option disabled>Error loading categories</option>`;
                     });
-                    fetchPosts(); 
+                    fetchPosts();
                 }
             }
             async function fetchPosts(page = 1, search = '', category = '', from = '', to = '') {
@@ -357,47 +363,47 @@
                         paginationDiv.innerHTML = "";
                         return;
                     }
-                   posts.forEach(post => {
-                    const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
-                    const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
-                    const author = post._embedded?.author?.[0]?.name || 'Unknown';
-                    const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
-                    const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                    const link = post.link;
-                    const slug = post.slug;
-                    const trendingCategories = post.class_list
-                        .slice(7)
-                        .map(cls => cls.replace(/^category-/, ''));
-                    const categoryHTML = trendingCategories.map(cat => {
-                        const displayText = cat
-                            .replace(/-/g, ' ')
-                            .replace(/\b\w/g, c => c.toUpperCase());
-                        return `
-                            <a href="/blog-category/${cat}" class="text-decoration-none">
-                                <small class="category-button-wrap">${displayText}</small>
-                            </a>
-                        `;
-                    }).join(' ');
-                    const html = `
-                        <div class="blog-category-first-section-first-content mb-4">
-                            <div class="d-flex">
-                                <div class="blog-category-first-section-first-content-details">
-                                    ${categoryHTML}
-                                    <a href="/blog/${slug}" class="blog-title-link">
-                                        <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
-                                    </a>
-                                    <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
-                                    <div class="blog-category-first-section-details-description">${excerpt}</div>
+                    posts.forEach(post => {
+                        const img = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "/assets/images/blog/default.png";
+                        const dateStr = new Date(post.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" });
+                        const author = post._embedded?.author?.[0]?.name || 'Unknown';
+                        const excerpt = post.excerpt.rendered.replace(/<\/?[^>]+(>|$)/g, "").slice(0, 180) + '...';
+                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                        const link = post.link;
+                        const slug = post.slug;
+                        const trendingCategories = post.class_list
+                            .slice(7)
+                            .map(cls => cls.replace(/^category-/, ''));
+                        const categoryHTML = trendingCategories.map(cat => {
+                            const displayText = cat
+                                .replace(/-/g, ' ')
+                                .replace(/\b\w/g, c => c.toUpperCase());
+                            return `
+                                <a href="/blog-category/${cat}" class="text-decoration-none">
+                                    <small class="category-button-wrap">${displayText}</small>
+                                </a>
+                            `;
+                        }).join(' ');
+                        const html = `
+                            <div class="blog-category-first-section-first-content mb-4">
+                                <div class="d-flex">
+                                    <div class="blog-category-first-section-first-content-details">
+                                        ${categoryHTML}
+                                        <a href="/blog/${slug}" class="blog-title-link">
+                                            <h5 class="blog-category-first-section-content-title mt-1">${title}</h5>
+                                        </a>
+                                        <div class="blog-category-first-section-details-date">By ${author} on ${dateStr}</div>
+                                        <div class="blog-category-first-section-details-description">${excerpt}</div>
+                                    </div>
+                                    <div class="blog-category-first-section-first-content-img">
+                                        <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
+                                    </div>
                                 </div>
-                                <div class="blog-category-first-section-first-content-img">
-                                    <img src="${img}" alt="${title}" class="blog-category-first-img-companies">
-                                </div>
+                                <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
                             </div>
-                            <div class="mt-4" style="border-bottom:1px solid #ccc;"></div>
-                        </div>
-                    `;
-                    container.insertAdjacentHTML("beforeend", html);
-                });     
+                        `;
+                        container.insertAdjacentHTML("beforeend", html);
+                    });
 
                     renderPagination();
                 } catch (err) {
@@ -430,7 +436,7 @@
                 ul.appendChild(prev);
 
 
-                const maxVisible = 5; 
+                const maxVisible = 5;
                 let startPage = Math.max(1, currentPage - 2);
                 let endPage = Math.min(totalPages, currentPage + 2);
 
@@ -511,24 +517,65 @@
                 currentPage = 1;
                 fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
             });
-            clearBtn?.addEventListener('click', () => {
-                categorySelect.value = '';
-                fromDateInput.value = '';
-                toDateInput.value = '';
-                currentCategory = '';
-                currentSearch = '';
-                fromDate = '';
-                toDate = '';
-                currentPage = 1;
-                fetchPosts();
+
+
+            document.addEventListener('click', (e) => {
+
+                if (e.target.classList.contains('btn-search')) {
+                    const buttons = Array.from(document.querySelectorAll('.btn-search'));
+                    const index = buttons.indexOf(e.target);
+                    console.log('Search button index:', index + 1);
+
+                    if (index + 1 === 1) {
+                        fromDate = fromDateInput.value;
+                        toDate = toDateInput.value;
+                        currentPage = 1;
+                        fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
+                    }
+
+                    if (index + 1 === 2) {
+                        fromDate2 = fromDateInput2.value;
+                        toDate2 = toDateInput2.value;
+                        currentPage = 1;
+                        fetchPosts(currentPage, currentSearch, currentCategory, fromDate2, toDate2);
+                    }
+
+                    if (e.target.dataset.type) {
+                        console.log("Button type:", e.target.dataset.type);
+                    }
+                }
+
+                if (e.target.classList.contains('btn-clear')) {
+                    const clearButtons = Array.from(document.querySelectorAll('.btn-clear'));
+                    const index = clearButtons.indexOf(e.target);
+                    console.log('Clear button index:', index + 1);
+
+                    if (index + 1 === 1) {
+                        categorySelect.value = '';
+                        fromDateInput.value = '';
+                        toDateInput.value = '';
+                        currentCategory = '';
+                        currentSearch = '';
+                        fromDate = '';
+                        toDate = '';
+                        currentPage = 1;
+                        fetchPosts();
+                    }
+
+                    if (index + 1 === 2) {
+                        categorySelect2.value = '';
+                        fromDateInput2.value = '';
+                        toDateInput2.value = '';
+                        currentCategory = '';
+                        currentSearch = '';
+                        fromDate2 = '';
+                        toDate2 = '';
+                        currentPage = 1;
+                        fetchPosts();
+                    }
+                }
             });
 
-            searchBtn?.addEventListener('click', () => {
-                fromDate = fromDateInput.value;
-                toDate = toDateInput.value;
-                currentPage = 1;
-                fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
-            });
             fetchCategories();
         });
     </script>
