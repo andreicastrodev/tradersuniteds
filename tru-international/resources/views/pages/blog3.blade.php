@@ -459,26 +459,21 @@ const heroPostsElements = document.querySelectorAll('#hero-posts-container .hero
         }
       }
       let isFirstPost = true;
-function showPost(index) {
-    if (isFirstPost) {
-        // Direktang ipakita ang unang post, walang animation/delay
-        blogContainer.innerHTML = heroPostsElements[index].innerHTML;
-        isFirstPost = false; // Susunod na posts, may animation na
-    } else {
-        // Animation out
-        blogContainer.classList.remove("fadeon");
-        blogContainer.classList.add("fadeof");
+        function showPost(index) {
+            if (isFirstPost) {
+                blogContainer.innerHTML = heroPostsElements[index].innerHTML;
+                // isFirstPost = false; 
+            } else {
+                blogContainer.classList.remove("fadeon");
+                blogContainer.classList.add("fadeof");
 
-        setTimeout(() => {
-            // Replace content with next post
-            blogContainer.innerHTML = heroPostsElements[index].innerHTML;
-
-            // Animation in
-            blogContainer.classList.remove("fadeof");
-            blogContainer.classList.add("fadeon");
-        }, 500);
-    }
-}
+                setTimeout(() => {
+                    blogContainer.innerHTML = heroPostsElements[index].innerHTML;
+                    blogContainer.classList.remove("fadeof");
+                    blogContainer.classList.add("fadeon");
+                }, 500);
+            }
+        }
 setInterval(() => {
         currentIndex = (currentIndex + 1) % heroPostsElements.length;
         showPost(currentIndex);
@@ -859,7 +854,7 @@ setInterval(() => {
           await loadHeroPosts?.();
       await loadRecentPosts?.();
       await fetchTotalPages();  
-      // Render SEO-first content muna
+   
       renderInitialMoreArticles();
           });
         </script>

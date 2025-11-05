@@ -51,12 +51,12 @@
 
                                     <div class="mb-3">
                                         <label for="fromDate" class="form-label">From:</label>
-                                        <input type="date" class="form-control" id="fromDate">
+                                        <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
                                     </div>
 
                                     <div class="mb-4">
                                         <label for="toDate" class="form-label">To:</label>
-                                        <input type="date" class="form-control" id="toDate">
+                                        <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
                                     </div>
 
                                     <div class="d-flex" style="gap:10px">
@@ -81,11 +81,11 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
+
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -103,11 +103,11 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
+
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -125,11 +125,11 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
+
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -147,11 +147,11 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
+
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -169,11 +169,11 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
+    
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
+
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -191,11 +191,9 @@
                         <div class="blog-category-first-section-first-content  mb-4">
                             <div class="d-flex">
                                 <div class="blog-category-first-section-first-content-details ">
-                                    <!-- <a href="/blog/${slug}"  class="blog-title-link"> -->
                                     <div class="blog-category-first-section-content-title">
                                         <div class="skeleton-line long"></div>
                                     </div>
-                                    <!-- </a> -->
                                     <div class="blog-category-first-section-details-date"><i>
                                             <div class="skeleton-line short"></div>
                                         </i></div>
@@ -244,27 +242,24 @@
                         <h5 class="filter-title">Filter Topics</h5>
 
                         <div class="mb-3">
-                            <label for="categorySelect" class="form-label">Categories:</label>
+                            <label for="categorySelect" class="form-label" style="font-size:14px !important;">Categories:</label>
                             <select class="form-select" id="categorySelect1">
                                 <option selected disabled>Loading...</option>
-                                <!-- <option>Category 1</option>
-                                            <option>Category 2</option>
-                                            <option>Category 3</option> -->
                             </select>
                         </div>
 
                         <div class="mb-2">
-                            <label class="form-label">Publish Date:</label>
+                            <label class="form-label" style="font-size:14px !important;">Publish Date:</label>
                         </div>
 
                         <div class="mb-3">
-                            <label for="fromDate" class="form-label">From:</label>
-                            <input type="date" class="form-control" id="fromDate">
+                            <label for="fromDate" class="form-label" style="font-size:14px !important;">From:</label>
+                            <input type="date" class="form-control" style="font-size:14px !important;" id="fromDate">
                         </div>
 
                         <div class="mb-4">
-                            <label for="toDate" class="form-label">To:</label>
-                            <input type="date" class="form-control" id="toDate">
+                            <label for="toDate" class="form-label" style="font-size:14px !important;">To:</label>
+                            <input type="date" class="form-control" style="font-size:14px !important;" id="toDate">
                         </div>
                         <div class="d-flex gap-3">
 
@@ -318,7 +313,7 @@
                     if (!res.ok) throw new Error("Failed to load categories");
                     const cats = await res.json();
 
-                    // Loop sa lahat ng selects at i-populate pare-pareho
+
                     categorySelects.forEach(select => {
                         select.innerHTML = `<option value="">All Categories</option>`;
                         cats.forEach(cat => {
@@ -327,38 +322,35 @@
                         });
                     });
 
-                    // Kung may slug sa URL (auto select)
+        
                     if (initialSlug) {
                         const matchedCat = cats.find(cat => cat.slug === initialSlug);
                         if (matchedCat) {
                             currentCategory = matchedCat.id;
-                            // I-update lahat ng selects sa parehong value
+      
                             categorySelects.forEach(select => select.value = matchedCat.id);
                             console.log(`Matched category: ${matchedCat.name} (${matchedCat.id})`);
                             fetchPosts(1, '', matchedCat.id);
                         } else {
                             console.warn(`Category slug "${initialSlug}" not found in categories.`);
-                            fetchPosts(); // fallback
+                            fetchPosts(); 
                         }
                     } else {
                         fetchPosts();
                     }
 
-                    // ✅ Add event listener sa lahat ng selects
                     categorySelects.forEach(select => {
                         select.addEventListener('change', function () {
                             currentCategory = this.value;
                             console.log('Selected category:', currentCategory);
                             fetchPosts(1, '', currentCategory);
 
-                            // Kung may Bootstrap modal, isara ito
                             const modalEl = document.getElementById('filterModal');
                             if (modalEl) {
                                 const modal = bootstrap.Modal.getInstance(modalEl);
                                 if (modal) modal.hide();
                             }
 
-                            // Sync lahat ng selects sa parehong value
                             categorySelects.forEach(sel => sel.value = currentCategory);
                         });
                     });
@@ -368,11 +360,10 @@
                     categorySelects.forEach(select => {
                         select.innerHTML = `<option disabled>Error loading categories</option>`;
                     });
-                    fetchPosts(); // fallback
+                    fetchPosts(); 
                 }
             }
 
-            // ===== Fetch Posts (same as before) =====
             async function fetchPosts(page = 1, search = '', category = '', from = '', to = '') {
                 let url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=${perPage}&page=${page}&search=${encodeURIComponent(search)}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
                 if (category) url += `&categories=${category}`;
@@ -452,7 +443,6 @@
                 }
             }
 
-            // ===== Render Pagination =====
             function renderPagination() {
                 window.scrollTo({
                     top: 0,
@@ -463,7 +453,6 @@
                 const ul = document.createElement("ul");
                 ul.className = "pagination justify-content-center";
 
-                // Prev button
                 const prev = document.createElement("li");
                 prev.className = `page-item ${currentPage === 1 ? "disabled" : ""}`;
                 prev.innerHTML = `<a class="page-link" href="#">Prev</a>`;
@@ -476,8 +465,8 @@
                 });
                 ul.appendChild(prev);
 
-                // Determine page range
-                const maxVisible = 5; // how many numbers to show
+
+                const maxVisible = 5; 
                 let startPage = Math.max(1, currentPage - 2);
                 let endPage = Math.min(totalPages, currentPage + 2);
 
@@ -489,7 +478,6 @@
                     }
                 }
 
-                // First page + ellipsis
                 if (startPage > 1) {
                     const firstLi = document.createElement("li");
                     firstLi.className = "page-item";
@@ -509,7 +497,6 @@
                     }
                 }
 
-                // Middle pages
                 for (let i = startPage; i <= endPage; i++) {
                     const li = document.createElement("li");
                     li.className = `page-item ${i === currentPage ? "active" : ""}`;
@@ -522,7 +509,6 @@
                     ul.appendChild(li);
                 }
 
-                // Last page + ellipsis
                 if (endPage < totalPages) {
                     if (endPage < totalPages - 1) {
                         const dots = document.createElement("li");
@@ -542,7 +528,6 @@
                     ul.appendChild(lastLi);
                 }
 
-                // Next button
                 const next = document.createElement("li");
                 next.className = `page-item ${currentPage === totalPages ? "disabled" : ""}`;
                 next.innerHTML = `<a class="page-link" href="#">Next</a>`;
@@ -559,7 +544,6 @@
             }
 
 
-            // ===== Events =====
             categorySelect?.addEventListener('change', () => {
                 currentCategory = categorySelect.value;
                 currentPage = 1;
@@ -585,7 +569,7 @@
                 fetchPosts(currentPage, currentSearch, currentCategory, fromDate, toDate);
             });
 
-            // ===== Initial load =====
+
             fetchCategories();
 
         });

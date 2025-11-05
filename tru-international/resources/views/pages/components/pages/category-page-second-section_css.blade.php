@@ -22,6 +22,7 @@
         font-style: normal;
         font-weight: 700;
         line-height: normal;
+        
     }
 
     .blog-category-first-section-navigation {
@@ -155,7 +156,7 @@
         overflow: hidden;
         text-overflow: ellipsis;
         transition: 0.3s;
-        /* margin-top: 20px; */
+        letter-spacing: 0.5px;
     }
 
     .blog-category-first-section-content-title:hover {
@@ -197,7 +198,7 @@
         margin-top: 14px;
         color: #000;
         /* font-family: "Articulat CF"; */
-        font-size: 16px;
+        font-size: 14px;
         font-style: normal;
         /* font-weight: 400;
         line-height: 24px; */
@@ -209,6 +210,8 @@
         -webkit-box-orient: vertical;
         overflow: hidden;
         text-overflow: ellipsis;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
     }
 
     .blog-category-first-section-details-btn {
