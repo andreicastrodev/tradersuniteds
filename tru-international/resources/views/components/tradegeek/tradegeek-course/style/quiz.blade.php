@@ -39,7 +39,7 @@
     border-radius: 16px;
     padding: 1.25rem;
     margin: 0 auto;
-    max-width: 550px;
+    max-width: 650px;
     width: 100%;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
     position: relative;
@@ -365,7 +365,7 @@
     padding: 1.5rem 1.25rem;
     margin-bottom: 1.5rem;
     margin-top: 0.25rem;
-    max-width: 550px;
+    max-width: 650px;
     margin-left: auto;
     margin-right: auto;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
@@ -642,10 +642,55 @@
 .el-landing-section .quiz-description {
     font-size: 1rem !important;
     color: #697386 !important;
-    line-height: 1.5 !important;
+    line-height: 1.8 !important;
     margin-bottom: 0.25rem !important;
     text-align: left !important;
     max-width: 800px !important;
+}
+
+/* Style CKEditor content */
+.el-landing-section .quiz-description p {
+    margin-bottom: 1em;
+    line-height: 1.8;
+}
+
+.el-landing-section .quiz-description p:last-child {
+    margin-bottom: 0;
+}
+
+.el-landing-section .quiz-description strong {
+    font-weight: 600;
+    color: #0a2540;
+}
+
+.el-landing-section .quiz-description blockquote {
+    margin: 1.5em 0;
+    padding: 1em 1.5em;
+    border-left: 4px solid #0C81C1;
+    background: #f8f9fa;
+    border-radius: 4px;
+}
+
+.el-landing-section .quiz-description blockquote ol,
+.el-landing-section .quiz-description blockquote ul {
+    margin: 0.5em 0;
+    padding-left: 1.5em;
+}
+
+.el-landing-section .quiz-description blockquote li {
+    margin-bottom: 0.5em;
+    line-height: 1.8;
+}
+
+.el-landing-section .quiz-description ol,
+.el-landing-section .quiz-description ul {
+    margin: 1em 0;
+    padding-left: 1.5em;
+}
+
+.el-landing-section .quiz-description li {
+    margin-bottom: 0.5em;
+    line-height: 1.8;
 }
 
 /* Hide progress bar */

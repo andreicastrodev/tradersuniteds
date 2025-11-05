@@ -28,8 +28,36 @@
     margin-top: 0 !important;
 }
 
+/* Quiz Results Page Header Styles - Center title section like quiz page */
+.el-landing-section-container {
+    max-width: 800px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+.el-landing-section-first-div {
+    text-align: center !important;
+}
+
+.el-landing-section .lesson-title-page {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    color: #0C81C1 !important;
+    line-height: 1.2 !important;
+    margin-bottom: 0.75rem !important;
+    text-align: center !important;
+}
+
+.el-landing-section .lesson-publish-date {
+    text-align: center !important;
+}
+
+.el-landing-section .lesson-publish-date.fw-bold {
+    text-align: left !important;
+}
+
 .quiz-container {
-    max-width: 900px;
+    max-width: 650px;
     margin: 0 auto;
     padding: 0 1.5rem;
 }
@@ -51,9 +79,6 @@
     margin-bottom: 1.5rem;
 }
 
-.results-icon svg {
-    
-}
 
 .quiz-results-summary.failed .results-icon svg {
     color: #dc3545;
@@ -105,7 +130,7 @@
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
     gap: 1rem;
     width: 100%;
-    max-width: 900px;
+    max-width: 650px;
 }
 
 .score-detail-item {

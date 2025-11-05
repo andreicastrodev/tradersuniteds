@@ -20,7 +20,7 @@
                 <h1 class="lesson-title-page mt-2 ms-2">{{ $quiz->title }}</h1>
                 <p class="lesson-publish-date fw-bold ms-2 quiz-module-title">Quiz • Module {{ $module->sort_id }}: {{ $module->name_module }}</p>
                 @if($quiz->description)
-                    <p class="lesson-publish-date ms-2 quiz-description">{{ $quiz->description }}</p>
+                    <div class="lesson-publish-date ms-2 quiz-description">{!! $quiz->description !!}</div>
                 @endif
             </div>
         </div>
