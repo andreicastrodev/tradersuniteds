@@ -15,7 +15,7 @@
         }
 
         .cor-section.collapsed {
-            max-height: 650px;
+            max-height:650.45px;
             padding-bottom: 75px;
         }
 
@@ -617,8 +617,8 @@
     </section>
 
     @if(!empty($cor) && $cor > 0 && !empty($company->details['rich_text']))
-        <section id="cor_section" class="rating-view-landing-section" style="scroll-margin-top:120px;">
-            <div class="rating-view-landing-section-container row mx-auto">
+        <section id="cor_section" class="rating-view-cor-section" style="scroll-margin-top:120px;">
+            <div class="rating-view-cor-section-container row mx-auto">
                 <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
                     <div class="col-12 col-lg-8 order-2 order-lg-1" style="padding:0;">
                         <div class="rating-view-landing-section-header-details cor-section">
@@ -634,13 +634,13 @@
                                     </svg>
                                 </button>
                             </div>
-                            <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Comprehensive Organization Rating
+                            <h3 style="font-size:24px;font-weight:700">Comprehensive Organization Rating
                             </h3>
-                            <div class="cor-content">{!! $company->details['rich_text'] !!}</div>
+                            <div class="px-2 cor-content">{!! $company->details['rich_text'] !!}</div>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-landing-section-header-rating d-flex" style="position: relative;background:#fafafa;border-top-right-radius: 12px;border-bottom-right-radius: 12px;">
-                        <div class="mx-auto" style="padding-top:24px;position:sticky; top:150px; max-height:675px;">
+                    <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-cor-section-header-rating d-flex">
+                        <div class="mx-auto rating-view-cor-section-header-rating-content" style="">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
                                     <h3 class="text-center" style="font-size:36px; font-weight:700; color: {{ $corColor }};">
@@ -653,7 +653,7 @@
 
                             {{-- ✅ Static factor names + loop only scores --}}
 
-                            <div class="">
+                            <div class="cor-ratio-div">
                                 @foreach ($factorNames as $index => $name)
                                     @php
                                         $score = $factorScores[$index] ?? 0;
@@ -674,17 +674,7 @@
                                             $color = '#eeeeeeff';
                                     @endphp
 
-                                    {{-- <div class="d-flex rating-view-landing-section-second-content-div-content-category">
-                                        <div class="rating-view-landing-section-second-content-div-content-title my-auto">
-                                            
-                                        </div>
-                                        <div class="rating-view-landing-section-second-content-div-content-rate ms-auto my-auto"
-                                            style="color: ; font-weight:600;">
-                                            
-                                        </div>
-                                    </div> --}}
-
-                                        <div style="background:#fff; width:100%;padding: 12px;border-radius:12px;margin-bottom:6px;box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);">
+                                        <div class="cor-ratio">
                                             <div class="d-flex">
                                                 <div class="ms-auto" style="width:8px;height:8px;border-radius:50%;background:{{ $color }};">
                                                 </div>

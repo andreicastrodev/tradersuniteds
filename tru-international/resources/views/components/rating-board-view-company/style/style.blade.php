@@ -112,7 +112,7 @@
 
     .rating-view-landing-section-header-details.expanded {
         max-height: 100%;
-        padding-bottom: 75px !important;
+        padding-bottom: 30px !important;
     }
 
     .rating-view-landing-section-header-rating {
@@ -186,8 +186,44 @@
 
 
     /* COR Section Styles */
+    .rating-view-cor-section {
+        background-color: #fff;
+        position: relative;
+    }
    
+   .rating-view-cor-section-container {
+       max-width: 1000px;
+       padding: 24px;
 
+   }
+
+   .cor-content h3 span {
+        font-size: 16px;
+        font-weight: 500;
+   }
+
+   .cor-ratio {
+        background:#fff; 
+        width:100%;
+        padding: 12px;
+        border-radius:12px;
+        margin-top:6px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+   }
+
+   .rating-view-cor-section-header-rating {
+        border-left:1px solid #E6E7E7;
+        position: relative;
+        background:#fafafa;border-top-right-radius: 12px;border-bottom-right-radius: 12px;
+        padding:0px !important;
+   }
+
+   .rating-view-cor-section-header-rating-content {
+        padding:24px 0px;
+        position:sticky; 
+        top:150px; 
+        max-height:650.45px;
+    }
 
     @media (max-width: 991.98px) { /* Bootstrap 'lg' breakpoint */
         .rating-view-landing-section-header-details-content {
@@ -204,6 +240,32 @@
             margin:auto;
             border-left: none;
         }
+
+        /* COR Section Styles */
+        .rating-view-cor-section-header-rating {
+            border-bottom:1px solid #E6E7E7;
+            border-left: none;
+            border-top-right-radius: 12px;border-top-left-radius: 12px;
+            border-bottom-right-radius: 0px;
+        }
+
+        .cor-ratio-div {
+            display: flex;
+            gap:12px;
+            overflow: scroll;
+            padding:12px;
+        }
+
+        .cor-ratio {
+            min-width: 175px;
+        }
+
+        .rating-view-cor-section-header-rating-content {
+            overflow-x:auto;
+            padding:0px !important;
+            padding-top:24px !important;
+        }
+        
     }
 
     @media (max-width: 575.98px) { /* below sm breakpoint */
@@ -245,8 +307,19 @@
             width: 75px;
             height: 75px;
         }
+        
+        .rating-view-cor-section-container {
+            padding: 12px;
+        }
 
+    }
 
+    @media (max-height: 810px) {
+    .rating-view-cor-section-header-rating-content {
+        max-height: 400px;
+        overflow-y: auto;
+        padding:24px;
+    }
     }
 
 </style>
