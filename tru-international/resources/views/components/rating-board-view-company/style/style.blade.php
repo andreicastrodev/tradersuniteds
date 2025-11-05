@@ -34,15 +34,15 @@
         padding:12px 0px;
         display:none;
         left:50%; 
-        transform:translateX(-50%);max-width:1200px;
+        transform:translateX(-50%);max-width:1000px;
         width:100%;
     }
 
     .rating-view-landing-section-header-details-img-fixed {
         border-radius: 6px;
         border: 1px solid #E6E7E7;
-        width: 45px;
-        height: 45px;
+        width: 60px;
+        height: 60px;
         overflow: hidden;
         background: #fff;
     }
@@ -67,7 +67,7 @@
     }
 
     .rating-view-landing-section-container {
-        max-width: 1200px;
+        max-width: 1000px;
         padding: 24px;
 
     }
@@ -110,8 +110,12 @@
         margin: 6px 0px;
     }
 
+    .rating-view-landing-section-header-details.expanded {
+        max-height: 100%;
+        padding-bottom: 75px !important;
+    }
+
     .rating-view-landing-section-header-rating {
-        width:287.5px;
         border-left:1px solid #E6E7E7;
     }
 
@@ -131,12 +135,15 @@
         border: none;
         background: #1681C2;
         color: #FFF;
-        font-size: 16px;
+        font-size: 14px;
         font-weight: 400;
         padding: 8px;
         display: block;
         text-align: center;
         text-decoration: none;
+        width: 100%;
+        align-items: center;
+        justify-content: center;
     }
 
     .visit-website-btn {
@@ -177,6 +184,9 @@
         margin-bottom: 6px;
     }
 
+
+    /* COR Section Styles */
+   
 
 
     @media (max-width: 991.98px) { /* Bootstrap 'lg' breakpoint */
@@ -229,6 +239,11 @@
         .fixed-banner-div {
             margin-right: 12px;
             display: block;
+        }
+
+        .rating-view-landing-section-header-details-img-fixed {
+            width: 75px;
+            height: 75px;
         }
 
 
