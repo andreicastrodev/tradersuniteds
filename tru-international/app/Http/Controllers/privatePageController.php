@@ -326,7 +326,7 @@ class PrivatePageController extends Controller
         $progressPercent = $totalLessons > 0 ? round(($completedCount / $totalLessons) * 100, 2) : 0;
 
         // Organize lessons by module
-        $modulesWithLessons = $modules->map(function($module) use ($allLessons, $completedLessons) {
+        $modulesWithLessons = $modules->map(function($module) use ($allLessons, $completedLessons, $courseId, $course, $topic, $user) {
             $moduleLessons = $allLessons->where('education_module_id', $module->id);
             
             $lessons = $moduleLessons->map(function($lesson) use ($completedLessons) {
@@ -339,6 +339,51 @@ class PrivatePageController extends Controller
                 ];
             });
 
+            // Check if module has a quiz
+            $quiz = \App\Models\EducationQuiz::where('education_module_id', $module->id)
+                ->where('education_course_id', $courseId)
+                ->where('delete_flg', 0)
+                ->first();
+            
+            if (!$quiz) {
+                // Try with just module_id
+                $quiz = \App\Models\EducationQuiz::where('education_module_id', $module->id)
+                    ->where('delete_flg', 0)
+                    ->first();
+            }
+
+            $quizInfo = null;
+            if ($quiz) {
+                // Check if all lessons in module are completed
+                $allModuleLessonsCompleted = $moduleLessons->count() > 0 && 
+                    $moduleLessons->every(function($lesson) use ($completedLessons) {
+                        return in_array($lesson->id, $completedLessons);
+                    });
+
+                // Check if user has passed the quiz
+                $latestAttempt = \App\Models\EducationQuizAttempt::where('education_quiz_id', $quiz->id)
+                    ->where('user_id', $user->id)
+                    ->orderBy('created_date', 'desc')
+                    ->first();
+
+                $hasPassedQuiz = $latestAttempt && $latestAttempt->is_passed;
+                $quizUrl = "/tradegeek/{$topic->name_topic}/{$course->course_slug}/quiz/" . numhash($module->id);
+                
+                // Get results URL if quiz was passed
+                $quizResultsUrl = null;
+                if ($hasPassedQuiz && $latestAttempt) {
+                    $quizResultsUrl = "/tradegeek/{$topic->name_topic}/{$course->course_slug}/quiz/" . numhash($module->id) . "/results/" . numhash($latestAttempt->id);
+                }
+
+                $quizInfo = [
+                    'exists' => true,
+                    'url' => $quizUrl,
+                    'results_url' => $quizResultsUrl,
+                    'all_lessons_completed' => $allModuleLessonsCompleted,
+                    'has_passed' => $hasPassedQuiz,
+                ];
+            }
+
             return [
                 'id' => $module->id,
                 'name' => $module->name_module,
@@ -346,6 +391,7 @@ class PrivatePageController extends Controller
                 'order' => $module->id,
                 'lessons' => $lessons,
                 'lesson_count' => $lessons->count(),
+                'quiz' => $quizInfo,
             ];
         });
 

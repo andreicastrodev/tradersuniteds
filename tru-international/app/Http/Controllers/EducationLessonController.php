@@ -6,6 +6,10 @@ use Illuminate\Http\Request;
 // use App\Models\EducationModule;
 // use App\Models\EducationCourse;
 use App\Models\EducationLesson;
+use App\Models\EducationModule;
+use App\Models\EducationQuiz;
+use App\Models\EducationTopic;
+use App\Models\EducationCourse;
 use Illuminate\Support\Carbon; // Import Carbon
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -243,6 +247,64 @@ class EducationLessonController extends Controller
                 'created_date' => $now,
                 'updated_date' => $now,
             ]);
+        }
+
+        // Check if this is the last lesson in the module and redirect to quiz if available
+        if ($moduleId) {
+            $module = EducationModule::find($moduleId);
+            if ($module) {
+                // Get all lessons in this module
+                $allLessonsInModule = EducationLesson::where('education_module_id', $moduleId)
+                    ->where('delete_flg', 0)
+                    ->orderBy('sort_id', 'asc')
+                    ->get();
+                
+                // Check if this is the last lesson
+                $lastLesson = $allLessonsInModule->last();
+                if ($lastLesson && $lastLesson->id == $lessonId) {
+                    // Check if all lessons in module are now completed
+                    $completedLessonsInModule = DB::table('user_course_progress')
+                        ->where('user_id', $user->id)
+                        ->where('education_module_id', $moduleId)
+                        ->where('education_course_id', $courseId)
+                        ->where('is_completed', 1)
+                        ->where('delete_flg', 0)
+                        ->pluck('education_lesson_id')
+                        ->toArray();
+                    
+                    $allLessonsCompleted = $allLessonsInModule->count() > 0 && 
+                        count($completedLessonsInModule) === $allLessonsInModule->count();
+                    
+                    // If all lessons completed, check for quiz
+                    if ($allLessonsCompleted) {
+                        $quiz = EducationQuiz::where('education_module_id', $moduleId)
+                            ->where('education_course_id', $courseId)
+                            ->where('delete_flg', 0)
+                            ->first();
+                        
+                        if (!$quiz) {
+                            // Try with just module_id
+                            $quiz = EducationQuiz::where('education_module_id', $moduleId)
+                                ->where('delete_flg', 0)
+                                ->first();
+                        }
+                        
+                        if ($quiz) {
+                            // Get topic and course slugs for redirect
+                            $topic = EducationTopic::find($topicId);
+                            $course = EducationCourse::find($courseId);
+                            
+                            if ($topic && $course) {
+                                $quizUrl = "/tradegeek/{$topic->name_topic}/{$course->course_slug}/quiz/" . numhash($moduleId);
+                                return response()->json([
+                                    'message' => 'Lesson progress saved',
+                                    'redirect' => $quizUrl
+                                ]);
+                            }
+                        }
+                    }
+                }
+            }
         }
 
         return response()->json(['message' => 'Lesson progress saved']);
