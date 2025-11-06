@@ -112,12 +112,13 @@ class PrivatePageController extends Controller
         $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
         // ✅ Add your session cookies here
-        $cookies = env('COMMUNITRADE_COOKIES');
+        $cookies = config('services.communitytrade.cookies');
 
         // 🔧 Fetch community info with required cookies (authenticated request)
         $responseCommunity = Http::withHeaders([
             'Cookie' => $cookies
         ])->get("https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view");
+
 
         $communityInfo = $responseCommunity->successful() ? $responseCommunity->json() : null;
 
@@ -150,6 +151,8 @@ class PrivatePageController extends Controller
             'verificationFileGrouped' => $verificationFileGrouped,
             'transactions' => $transactions
         ]);
+
+        
     }
 
     private function getUserViewTradegeek($view, $title)

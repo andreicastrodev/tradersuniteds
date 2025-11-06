@@ -1,3 +1,8 @@
+<script>
+    const communityInfo = @json($communityInfo);
+    console.log(communityInfo);
+</script>
+
 
 <style>
     .gamification-button {
@@ -194,27 +199,31 @@
     <div class="gamification-next-level-text me-1">{{ $comunitradeGamification[0]['points_to_next_level'] }} points to level up</div>
 </div>
 <hr>
-@php
-    // Assuming $communityInfo is available and contains the profile fields
-    $visibleFields = $communityInfo['profile_fields']['visible'];
-    $titles = ['Bio', 'Header', 'Trading Experience'];
-@endphp
-@foreach($titles as $index => $title)
-    {{-- Check if the visible field is available and has a display value --}}
-    @if(isset($visibleFields[$index]['community_member_profile_field']['display_value']) && !empty($visibleFields[$index]['community_member_profile_field']['display_value']))
-        <div class="mb-3">
-            <div class="user-info-title">{{ $title }}</div>
-            <div class="user-info-description" id="{{ strtolower(str_replace(' ', '-', $title)) }}-info">
-                {{-- Check if display_value is an array --}}
-                @if(is_array($visibleFields[$index]['community_member_profile_field']['display_value']))
-                    {{ implode(', ', $visibleFields[$index]['community_member_profile_field']['display_value']) }}
-                @else
-                    {{ $visibleFields[$index]['community_member_profile_field']['display_value'] }}
-                @endif
+@if (!empty($communityInfo['profile_fields']['visible']))
+    @php
+        $visibleFields = $communityInfo['profile_fields']['visible'];
+        $titles = ['Bio', 'Header', 'Trading Experience'];
+    @endphp
+
+    @foreach ($titles as $index => $title)
+        @php
+            $field = $visibleFields[$index]['community_member_profile_field']['display_value'] ?? null;
+        @endphp
+
+        @if (!empty($field))
+            <div class="mb-3">
+                <div class="user-info-title">{{ $title }}</div>
+                <div class="user-info-description" id="{{ strtolower(str_replace(' ', '-', $title)) }}-info">
+                    @if (is_array($field))
+                        {{ implode(', ', $field) }}
+                    @else
+                        {{ $field }}
+                    @endif
+                </div>
             </div>
-        </div>
-    @endif
-@endforeach
+        @endif
+    @endforeach
+@endif
 <hr>
 @if($userInfo->verification_status != 0)
 

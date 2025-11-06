@@ -36,4 +36,9 @@ return [
         'webhook_secret' => env('STRIPE_WEBHOOK_SECRET'),
     ],
 
+    'communitytrade' => [
+        'cookies' => env('COMMUNITRADE_COOKIES'),
+    ],
+
+
 ];
