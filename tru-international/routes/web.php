@@ -21,6 +21,7 @@ use App\Http\Controllers\VerificationController;
 use App\Http\Controllers\RatingBoardController;
 use App\Http\Controllers\UserIPController;
 use App\Http\Controllers\StripeController;
+use App\Http\Controllers\EducationQuizController;
 
 use Illuminate\Support\Facades\Http;
 
@@ -179,6 +180,15 @@ Route::get('/tradegeek', [publicPageController::class, 'tradeGeek']);
 Route::get('/tradegeek/{slug}', [publicPageController::class, 'tradeGeekCourses']);
 Route::get('/tradegeek/{topic}/{slug}', [publicPageController::class, 'tradeGeekCourse']);
 Route::get('/tradegeek/{topic}/{course}/{slug}', [publicPageController::class, 'tradeGeekLesson']);
+
+/* ----------------------------------------- Quiz Routes ---------------------------------------------------------*/
+
+Route::middleware('auth')->group(function () {
+    Route::get('/tradegeek/{topic}/{course}/quiz/{module_id}', [EducationQuizController::class, 'show'])->name('quiz.show');
+    Route::post('/quiz/start', [EducationQuizController::class, 'start'])->name('quiz.start');
+    Route::post('/quiz/submit', [EducationQuizController::class, 'submit'])->name('quiz.submit');
+    Route::get('/tradegeek/{topic}/{course}/quiz/{module_id}/results/{attempt_id}', [EducationQuizController::class, 'results'])->name('quiz.results');
+});
 
 /* ----------------------------------------- Send a Email API ---------------------------------------------------------*/
 
