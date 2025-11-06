@@ -2,7 +2,8 @@
 
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
-  <meta name="description" content="{{ $metaDescription }}">
+    <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ url()->current() }}" />
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"
@@ -22,22 +23,94 @@
                     <div class="container mt-4">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item "><a href="/blog" class="blogback">Blog /</a></li>
-                                  <div id="test33" style="margin-left:3px;"></div>
+                                <li class="breadcrumb-item"><a href="/blog" class="blogback">Blog </a></li>
+
+                                @if(!empty($blogBack))
+                                    <li class="breadcrumb-item">
+                                        <a href="/blog-category/{{ $blogBack['categorySlug'] }}" class="blogback">
+                                            {{ $blogBack['categoryName'] }} 
+                                        </a>
+                                    </li>
+                                @endif
                                 <li class="breadcrumb-item active" aria-current="page">
-                                    <span id="content-div22" class="content-div22"></span>
+                                    <span id="content-div22" class="content-div22">
+                                        {{ \Illuminate\Support\Str::limit($title, 20, '...') }}
+                                    </span>
                                 </li>
                             </ol>
                         </nav>
+
+
                     </div>
                     <div id="content-div" class="content-div">
                         @if($featuredImage)
                             <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
                         @endif
-                        <h2 class="fw-bold mb-2">{{ $title }}</h2>
+
+                        <h1 class="fw-bold mb-2">{{ $title }}</h1>
                         <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
-                        <div id="post-content" class="article-content">{!! $content !!}</div>
+
+                        {{-- Main content before FAQ --}}
+                        <div id="post-content" class="article-content">
+                            {!! $content !!}
+                        </div>
+                        </strong>
+                        {{-- Continue content after FAQ --}}
+                        @if(!empty($continueContent22))
+                            <div id="continue-content" class="article-content mt-4">
+                                {!! $continueContent22 !!}
+                            </div>
+                        @endif
+                 @if(!empty($faqContent22))
+                    <div class="faq-wrapper-article">
+                        <h2 class="faq-wrapper-article-header">
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="ct-section-first-div">
+                            <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
+
+                                @foreach($faqContent22 as $index => $faq)
+                                    <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
+                                        <h3 id="faq-question-{{ $index }}" class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#flush-{{ $index }}" aria-expanded="false" aria-controls="flush-{{ $index }}">
+                                                
+                                                <div class="faq-send">
+                                                    <div class="faq-name">
+                                                        {{ $faq['location'] ?? '' }}
+                                                    </div>
+                                                    <div class="faq-comment">
+                                                        {{ $faq['question'] }}
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        </h3>
+
+                                        <div id="flush-{{ $index }}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body d-flex justify-content-end">
+                                                <div class="faq-response faq-response-lg">
+                                                    <div class="faq-response-name">
+                                                        <span>TradersUnited</span>
+                                                    </div>
+                                                    <div class="faq-respponse-comment">
+                                                        {!! $faq['answer'] !!}
+                                                    </div>
+                                                </div>
+                                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                                    class="faq-response-img"
+                                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                            </div>
+                                        </div>
+                                    </div>
+                                @endforeach
+
+                            </div>
+                        </div>
                     </div>
+                    @endif
+
+                    </div>
+
                 </div>
 
                 <!-- Right Sidebar: Latest Articles -->
@@ -102,252 +175,143 @@
         </div>
     </section>
 
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const contentDiv = document.getElementById('content-div');
-    const tocDiv = document.getElementById('lesson-toc');
-    const latestArticlesContainer = document.getElementById('latest-articles');
-    const div22 = document.getElementById("content-div22");
-    const div33 = document.getElementById("test33");
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const contentDiv = document.getElementById('content-div');
+            const tocDiv = document.getElementById('lesson-toc');
+            const latestArticlesContainer = document.getElementById('latest-articles');
+            const div22 = document.getElementById("content-div22");
+            const div33 = document.getElementById("test33");
+                  
+             generateTOC();
+            function generateTOC() {
+                const tocDiv = document.getElementById("lesson-toc");
+                if (!tocDiv) return;
 
-    // ===== Load Article by Slug =====
-    function loadArticle(slug) {
-        const apiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?slug=${slug}&_embed=true`;
+                const containers = [
+                    document.getElementById("post-content"),
+                    document.getElementById("continue-content"),
+                    document.querySelector(".faq-wrapper-article")
+                ];
 
-        contentDiv.innerHTML = `
-          <div class="main-article-skeleton">
-            <div class="skeleton-image"></div>
-            <div class="skeleton-title"></div>
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line long"></div>
-          </div>
-        `;
+                let headings = [];
+                containers.forEach(container => {
+                    if (container) {
+                        headings = headings.concat(Array.from(container.querySelectorAll("h2, h3, h4")));
+                    }
+                });
 
-        tocDiv.innerHTML = `
-          <div class="toc-skeleton">
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line"></div>
-          </div>
-        `;
-
-        fetch(apiUrl)
-            .then(res => res.json())
-            .then(posts => {
-                if (!posts.length) {
-                    window.location.href = "/blog";
-                    contentDiv.innerHTML = "";
+                if (!headings.length) {
+                    tocDiv.innerHTML = "<p class='text-muted'>No headings found.</p>";
                     return;
                 }
 
-                const post = posts[0];
-                const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const content = post.content.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const date = new Date(post.date).toLocaleDateString();
-                const author = post._embedded?.author?.[0]?.name || "Unknown";
-                const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "";
+                let tocHtml = "<ul class='list-unstyled'>";
+                headings.forEach((heading, index) => {
+                    const id = `heading-${index}`;
+                    heading.id = id;
 
-                div22.textContent = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+                    let indent = '';
+                    if (heading.tagName === 'H3') indent = 'ms-3';
+                    else if (heading.tagName === 'H4') indent = 'ms-5';
 
-                const firstCategory = post.class_list.slice(7)
-                    .map(cls => cls.replace(/^category-/, ''))[0]; // only first
-
-                const displayText = firstCategory
-                    .replace(/-/g, ' ')
-                    .replace(/\b\w/g, c => c.toUpperCase());
-
-                div33.innerHTML = `
-                    <li class="breadcrumb-item">
-                        <a href="/blog-category/${firstCategory}" class="blogback" style="margin-right:3px;">
-                            ${displayText} /
-                        </a>
-                    </li>`;
-
-                // Inject Article
-                contentDiv.innerHTML = `
-                    ${featuredImage ? `<img src="${featuredImage}" class="img-fluid mb-3" alt="${title}">` : ""}
-                    <h2 class="fw-bold mb-2">${title}</h2>
-                    <p class="text-muted mb-3">By ${author} | Published on ${date}</p>
-                    <div id="post-content" class="article-content">${content}</div>
-                `;
-
-                // ===== Fix internal blog links =====
-                const articleLinks = contentDiv.querySelectorAll("#post-content a[href]");
-                articleLinks.forEach(link => {
-                    try {
-                        const url = new URL(link.href);
-                        // If link points to blog.tradersunited.org → make relative (/blog/...)
-                        if (url.hostname === 'blog.tradersunited.org') {
-                            const cleanPath = url.pathname.replace(/^\/+/, ''); // remove leading slashes
-                            link.href = `/blog/${cleanPath}`;
-                            link.removeAttribute('target');
-                            link.removeAttribute('rel');
-                        } else {
-                            // external site: open in new tab
-                            link.target = "_blank";
-                            link.rel = "noopener noreferrer";
-                        }
-                    } catch (err) {
-                        console.warn("Invalid link skipped:", link.href);
-                    }
+                    tocHtml += `
+                <li class="mb-3 d-flex align-items-start ${indent}">
+                    <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+                </li>`;
                 });
+                tocHtml += "</ul>";
+                tocDiv.innerHTML = tocHtml;
 
-                // ===== Enable AJAX for internal blog links =====
-                contentDiv.querySelectorAll("#post-content a[href^='/blog/']").forEach(link => {
-                    link.addEventListener("click", function(e) {
-                        e.preventDefault();
-                        const slug = this.href.split("/blog/")[1].replace(/\/$/, "");
-                        history.pushState({ slug }, "", `/blog/${slug}`);
-                        loadArticle(slug);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                    });
-                });
-
-                // ===== Generate ToC =====
-                const headings = contentDiv.querySelectorAll("#post-content h2, #post-content h3, #post-content h4");
-                if (headings.length) {
-                    let tocHtml = "<ul class='list-unstyled'>";
+                // --- Scrollspy ---
+                const tocItems = tocDiv.querySelectorAll("li");
+                function onScrollSpy() {
+                    let indexInView = 0;
                     headings.forEach((heading, index) => {
-                        const id = `heading-${index}`;
-                        heading.id = id;
-
-                        let indent = '';
-                        if (heading.tagName === 'H3') indent = 'ms-3';
-                        else if (heading.tagName === 'H4') indent = 'ms-5';
-
-                        tocHtml += `
-                            <li class="mb-3 d-flex align-items-start ${indent}">
-                                <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-                            </li>`;
+                        const rect = heading.getBoundingClientRect();
+                        if (rect.top <= window.innerHeight / 3) {
+                            indexInView = index;
+                        }
                     });
-                    tocHtml += "</ul>";
-                    tocDiv.innerHTML = tocHtml;
 
-                    // Scrollspy
-                    const tocItems = tocDiv.querySelectorAll("li");
-                    function onScrollSpy() {
-                        let indexInView = 0;
-                        headings.forEach((heading, index) => {
-                            const rect = heading.getBoundingClientRect();
-                            if (rect.top <= window.innerHeight / 3) {
-                                indexInView = index;
-                            }
-                        });
-
-                        tocItems.forEach((li, i) => {
-                            li.classList.toggle('active', i === indexInView);
-                            const oldSvg = li.querySelector("svg");
-                            if (oldSvg) oldSvg.remove();
-                            if (i === indexInView) {
-                                li.insertAdjacentHTML("afterbegin", `
-                                    <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                                         width="15" height="18" viewBox="0 0 15 18" fill="none">
-                                        <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                                    </svg>
-                                `);
-                            }
-                        });
-                    }
-                    document.addEventListener("scroll", onScrollSpy);
-                    window.addEventListener("resize", onScrollSpy);
-                    onScrollSpy();
-
-                    // Smooth scroll offset
-                    tocDiv.querySelectorAll("a").forEach(link => {
-                        link.addEventListener("click", function (e) {
-                            e.preventDefault();
-                            const targetId = this.getAttribute("href").substring(1);
-                            const targetEl = document.getElementById(targetId);
-                            const headerOffset = 120;
-                            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
-                            const offsetPosition = elementPosition - headerOffset;
-
-                            window.scrollTo({
-                                top: offsetPosition,
-                                behavior: "smooth"
-                            });
-                        });
+                    tocItems.forEach((li, i) => {
+                        li.classList.toggle('active', i === indexInView);
+                        const oldSvg = li.querySelector("svg");
+                        if (oldSvg) oldSvg.remove();
+                        if (i === indexInView) {
+                            li.insertAdjacentHTML("afterbegin", `
+                        <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                             width="15" height="18" viewBox="0 0 15 18" fill="none">
+                            <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                        </svg>
+                    `);
+                        }
                     });
                 }
-            })
-            .catch(err => {
-                console.error(err);
-                contentDiv.innerHTML = "<p>Failed to load article.</p>";
-            });
-    }
+                document.addEventListener("scroll", onScrollSpy);
+                window.addEventListener("resize", onScrollSpy);
+                onScrollSpy();
 
-    // ===== Get slug from URL =====
-    function getSlugFromUrl() {
-        const pathParts = window.location.pathname.split("/");
-        return pathParts[pathParts.length - 1] || null;
-    }
+                tocDiv.querySelectorAll("a").forEach(link => {
+                    link.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute("href").substring(1);
+                        const targetEl = document.getElementById(targetId);
+                        if (!targetEl) return;
 
-    // ===== Initial load =====
-    const initialSlug = getSlugFromUrl();
-    if (initialSlug) {
-        loadArticle(initialSlug);
-    }
+                        const headerOffset = 120; 
+                        const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
 
-    // ===== Load Latest Articles =====
-    const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    });
+                });
+            }
 
-    fetch(latestApiUrl)
-        .then(res => res.json())
-        .then(posts => {
-            latestArticlesContainer.innerHTML = posts.map(post => {
-                const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const slug = post.slug;
-                const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-                    || "https://via.placeholder.com/80x50";
 
-                return `
+
+    
+
+            // ===== Load Latest Articles =====
+            const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
+
+            fetch(latestApiUrl)
+                .then(res => res.json())
+                .then(posts => {
+                    latestArticlesContainer.innerHTML = posts.map(post => {
+                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                        const slug = post.slug;
+                        const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+                            || "https://via.placeholder.com/80x50";
+
+                        // Use normal href link
+                        return `
                   <div class="article-item d-flex mb-3">
                     <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
-                    <a href="/blog/${slug}" class="article-title text-decoration-none article-link" data-slug="${slug}">
+                    <a href="/blog/${slug}" class="article-title text-decoration-none">
                       ${title}
                     </a>
                   </div>
                 `;
-            }).join("");
-
-            // Intercept clicks for latest articles
-            document.querySelectorAll(".article-link").forEach(link => {
-                link.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    const slug = this.getAttribute("data-slug");
-                    history.pushState({ slug: slug }, "", `/blog/${slug}`);
-                    loadArticle(slug);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
+                    }).join("");
+                })
+                .catch(err => {
+                    console.error(err);
+                    latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
                 });
-            });
-        })
-        .catch(err => {
-            console.error(err);
-            latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
+    
         });
-
-    // Handle back/forward button
-    window.addEventListener("popstate", function (event) {
-        const slug = event.state?.slug || getSlugFromUrl();
-        if (slug) {
-            loadArticle(slug);
-        }
-    });
-});
-</script>
+    </script>
 
     <style scoped>
         .right-div {
             border-radius: 35px;
             position: relative;
             /* z-index: 999;
-                    top: 100px; */
+                        top: 100px; */
         }
 
         .right-div-content {
@@ -384,15 +348,15 @@ document.addEventListener("DOMContentLoaded", function () {
         }
 
         .latest-articles .article-title {
-        font-size: 14px;
-        color: #333;
-        letter-spacing: 0.5px;
-        line-height: 1.4;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical; 
-        overflow: hidden; 
-        text-overflow: ellipsis;
+            font-size: 14px;
+            color: #333;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .latest-articles .article-title:hover {
@@ -412,8 +376,9 @@ document.addEventListener("DOMContentLoaded", function () {
             /* spacing between letters */
             line-height: 1.8;
             /* spacing between lines */
-              color: #333;
-              font-size: 14px;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .main-article-content-container .article-content h2 {
@@ -428,7 +393,7 @@ document.addEventListener("DOMContentLoaded", function () {
             font-size: 22px;
             margin-top: 20px;
             margin-block-end: 1rem;
-             margin-block-start: .5rem;
+            margin-block-start: .5rem;
         }
 
         /* CSS */
@@ -686,37 +651,347 @@ document.addEventListener("DOMContentLoaded", function () {
                 transform: scale(1);
             }
         }
-        .article-content p{
+
+        .article-content p {
             margin-bottom: 1rem;
         }
 
         .article-content a {
-  color: #157AB8;
-}
-.article-content h1 {
-  font-weight: 700;
-}
+            color: #157AB8;
+        }
 
-.article-content h2 {
-  font-weight: 600;
-}
+        .article-content h1 {
+            font-weight: 700;
+        }
 
-.article-content h3 {
-  font-weight: 600;
-}
+        .article-content h2 {
+            font-weight: 600;
+        }
 
-.article-content h4 {
-  font-weight: 600;
-}
+        .article-content h3 {
+            font-weight: 600;
+        }
 
-.article-content h5 {
-  font-weight: 600;
-}
-.article-content a:hover {
-  color: #46b8feff;
-}
-        /* .content-div p{
-    text-align: justify;
-        } */
+        .article-content h4 {
+            font-weight: 600;
+        }
+
+        .article-content h5 {
+            font-weight: 600;
+        }
+
+        .article-content a:hover {
+            color: #46b8feff;
+        }
+
+     
+
+    .rating-fourth-section {
+        position: relative;
+        background: #FAFAFA;
+    }
+
+    .rating-fourth-section-container {
+        max-width: 1000px;
+        height: 100%;
+        padding: 20px;
+    }
+
+    .rating-fourth-section-first-div {
+        margin: auto;
+        padding: 48px 0px;
+        margin-top: 4px;
+
+    }
+
+    .rating-fourth-section-first-content-title {
+        color: #131313;
+        font-size: 42px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    .rating-fourth-section-first-content {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+
+    .rating-fourth-section-content-description {
+        color: #131313;
+        font-size: 18px;
+        
+        font-weight: 400;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    /* FIFTH SECTION */
+
+    .faq-wrapper-article {
+        background: #fff;
+        position: relative;
+        padding: 48px 0px;
+    }
+
+    .faq-wrapper-article-container {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .faq-wrapper-article-header {
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        font-size: 40px;
+        
+        font-weight: 700;
+        letter-spacing: 0.9px;
+    }
+
+    .faq-send {
+        margin-left: 18px;
+    }
+
+    .faq-profiles {
+        border-radius: 60px;
+    }
+
+    .faq-name {
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-name span {
+        color: #1681c2;
+    }
+
+    .faq-comment {
+        color: #131313;
+        font-size: 17px;
+        
+        font-weight: 500;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        letter-spacing: 0.5px;
+       
+    }
+
+    .faq-wrapper-article-show-more {
+        margin-top: 24px;
+        color: #1681c2;
+        text-align: center;
+        font-size: 16px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        text-decoration-line: underline;
+    }
+
+    .faq-wrapper-article .accordion {
+        max-width: 750px;
+        margin-top: 52px;
+    }
+
+    .faq-wrapper-article .accordion-item {
+        margin-bottom: 10px;
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button {
+        padding: 24px !important;
+    }
+
+    .faq-wrapper-article .accordion-button::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-down.webp') }}") !important;
+       width: 24px;
+        height: 24px;
+        position: absolute;
+        right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed) {
+        background-color: #fff;
+        border-radius: 24px 24px 0 0px !important;
+        border-bottom: 1px solid rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed)::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-up.webp') }}") !important;
+        transform: rotate(180deg);
+       width: 24px;
+        height: 24px;
+        position: absolute;
+          right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:focus {
+        box-shadow: none;
+    }
+
+    .faq-wrapper-article .collapsed {
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-body {
+        padding: 24px !important;
+        justify-content: flex-end;
+        display: flex;
+    }
+
+    .accordion-body .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 710px;
+    }
+
+    .faq-response-name {
+        text-align: end;
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-respponse-comment {
+        text-align: end;
+        color: #333;
+        font-size: 14px;
+        
+        font-weight: 400;
+        /* line-height: normal; */
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+                line-height: 1.8;
+    }
+
+       .faq-respponse-comment a{
+        text-align: end;
+          color: #1681c2;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 400;
+        /* line-height: normal; */
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+                line-height: 1.5;
+    }
+          .faq-respponse-comment a:hover{
+color: #6ac6ffff;
+        text-decoration: underline;
+    }
+
+    .faq-response-name span {
+        color: #1681c2;
+    }
+
+    .faq-response-sm {
+        display: none !important;
+    }
+
+    .faq-hidden {
+        display: none;
+    }
+
+    .faq-wrapper-article-show-more {
+        cursor: pointer;
+    }
+
+
+
+    
     </style>
+  {{-- SEO Structured Data --}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {!! json_encode($title) !!},
+  "url": "{{ url()->current() }}",
+  "description": {!! json_encode($metaDescription) !!},
+  "inLanguage": "en",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blog",
+        "item": "{{ url('/blog') }}"
+      }
+      @if(!empty($blogBack))
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {!! json_encode($blogBack['categoryName']) !!},
+        "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+      }
+      @endif
+      ,{
+        "@type": "ListItem",
+        "position": {{ !empty($blogBack) ? 3 : 2 }},
+        "name": {!! json_encode($title) !!},
+        "item": "{{ url()->current() }}"
+      }
+    ]
+  }
+}
+</script>
+
+@if(!empty($faqContent22))
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    @foreach($faqContent22 as $index => $faq)
+      {
+        "@type": "Question",
+        "name": {!! json_encode($faq['question']) !!},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {!! json_encode(strip_tags($faq['answer'])) !!}
+        }
+      }@if(!$loop->last),@endif
+    @endforeach
+  ]
+}
+</script>
+@endif
+
 @endsection
+
+
