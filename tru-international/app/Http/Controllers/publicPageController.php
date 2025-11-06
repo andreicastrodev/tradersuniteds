@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Carbon;
 
 use App\Models\userInformation;
@@ -18,6 +19,8 @@ use App\Models\documents;
 use App\Models\User;
 use App\Models\PageContent;
 use App\Models\EducationCourse;
+use App\Models\EducationQuiz;
+use App\Models\EducationQuizAttempt;
 
 use App\Models\rating_board_user;
 use App\Models\communitrade_members;
@@ -1363,6 +1366,108 @@ private function fetchMetaDescriptionFromUrl($url)
                 $courseProgress = $totalLessons > 0 ? round(($completedLessons / $totalLessons) * 100, 1) : 0;
             }
 
+            // Check if this is the last lesson in the module and if a quiz exists
+            $isLastLessonInModule = false;
+            $hasQuiz = false;
+            $quizUrl = null;
+            $hasPassedQuiz = false;
+            $showTakeQuiz = false;
+            $allModuleLessonsCompleted = false;
+
+            // Check if this is the last lesson in the current module
+            // Method 1: Check if there's no next lesson in the same module
+            $nextLessonInSameModule = EducationLesson::where('sort_id', $educationLesson->sort_id + 1)
+                ->where('education_module_id', $educationModule->id)
+                ->where('delete_flg', 0)
+                ->first();
+            
+            // Method 2: Get the last lesson by sort_id in this module
+            $lastLessonInModule = EducationLesson::where('education_module_id', $educationModule->id)
+                ->where('delete_flg', 0)
+                ->orderBy('sort_id', 'desc')
+                ->first();
+
+            // If there's no next lesson in the same module, we're on the last lesson
+            if (!$nextLessonInSameModule || ($lastLessonInModule && $lastLessonInModule->id == $educationLesson->id)) {
+                $isLastLessonInModule = true;
+                
+                // DEBUG: Log last lesson detection
+                Log::info('Last lesson detection', [
+                    'current_lesson_id' => $educationLesson->id,
+                    'current_lesson_sort_id' => $educationLesson->sort_id,
+                    'module_id' => $educationModule->id,
+                    'next_lesson_in_same_module' => $nextLessonInSameModule ? 'YES' : 'NO',
+                    'last_lesson_in_module_id' => $lastLessonInModule ? $lastLessonInModule->id : 'NONE',
+                    'is_last_lesson' => 'YES'
+                ]);
+
+                // Check if all lessons in this module are completed
+                $allLessonsInModule = EducationLesson::where('education_module_id', $educationModule->id)
+                    ->where('delete_flg', 0)
+                    ->get();
+
+                $completedLessonsInModule = DB::table('user_course_progress')
+                    ->where('user_id', $user->id)
+                    ->where('education_module_id', $educationModule->id)
+                    ->where('education_course_id', $educationCourse->id)
+                    ->where('is_completed', 1)
+                    ->where('delete_flg', 0)
+                    ->pluck('education_lesson_id')
+                    ->toArray();
+
+                // Check if all lessons in module are completed (including current)
+                $allModuleLessonsCompleted = $allLessonsInModule->count() > 0 && 
+                    count($completedLessonsInModule) === $allLessonsInModule->count();
+
+                // Check if quiz exists for this module
+                // Try to find quiz by module_id first (most specific)
+                $quiz = EducationQuiz::where('education_module_id', $educationModule->id)
+                    ->where('delete_flg', 0)
+                    ->first();
+                
+                // DEBUG: Log what we're looking for
+                Log::info('Quiz lookup for module', [
+                    'module_id' => $educationModule->id,
+                    'course_id' => $educationCourse->id,
+                    'topic_id' => $educationTopic->id,
+                    'quiz_found_by_module' => $quiz ? 'YES' : 'NO'
+                ]);
+                
+                // If not found, try with course and topic as well
+                if (!$quiz) {
+                    $quiz = EducationQuiz::where('education_module_id', $educationModule->id)
+                        ->where('education_course_id', $educationCourse->id)
+                        ->where('delete_flg', 0)
+                        ->first();
+                    Log::info('Quiz lookup attempt 2', ['quiz_found' => $quiz ? 'YES' : 'NO']);
+                }
+                
+                // If still not found, try just with course_id (in case topic/module matching is off)
+                if (!$quiz) {
+                    $quiz = EducationQuiz::where('education_course_id', $educationCourse->id)
+                        ->where('delete_flg', 0)
+                        ->first();
+                    Log::info('Quiz lookup attempt 3', ['quiz_found' => $quiz ? 'YES' : 'NO']);
+                }
+
+                if ($quiz) {
+                    $hasQuiz = true;
+                    $quizUrl = "/tradegeek/{$educationTopic->name_topic}/{$educationCourse->course_slug}/quiz/" . numhash($educationModule->id);
+                    
+                    // Check if user has passed the quiz
+                    $latestAttempt = EducationQuizAttempt::where('education_quiz_id', $quiz->id)
+                        ->where('user_id', $user->id)
+                        ->orderBy('created_date', 'desc')
+                        ->first();
+
+                    $hasPassedQuiz = $latestAttempt && $latestAttempt->is_passed;
+
+                    // Don't show "Take Quiz" button - instead show "Complete Lesson" button
+                    // After completing lesson, user will be redirected to quiz
+                    $showTakeQuiz = false;
+                }
+            }
+
             return view($view, [
                 'title' => "TradersUnited - $educationLesson->meta_title",
                 'user_id' => $numhashed_id,
@@ -1387,6 +1492,12 @@ private function fetchMetaDescriptionFromUrl($url)
                 'courseProgress' => $courseProgress,
                 'completedLessons' => $completedLessons,
                 'totalLessons' => $totalLessons,
+                'isLastLessonInModule' => $isLastLessonInModule,
+                'hasQuiz' => $hasQuiz,
+                'quizUrl' => $quizUrl,
+                'showTakeQuiz' => $showTakeQuiz,
+                'hasPassedQuiz' => $hasPassedQuiz ?? false,
+                'allModuleLessonsCompleted' => $allModuleLessonsCompleted,
             ]);
 
         } else {

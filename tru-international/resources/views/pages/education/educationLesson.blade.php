@@ -119,36 +119,81 @@
                                     $blocked = isset($hasUnmetPrereqs) && $hasUnmetPrereqs; 
                                 @endphp
                                 
-                                <a href="{{ ($completed || $blocked) ? 'javascript:void(0);' : $Next_slug }}" 
-                                   class="nav-btn nav-btn-primary complete-lesson-btn {{ ($completed || $blocked) ? 'disabled' : '' }}" 
-                                   data-next="{{ $Next_slug }}" 
-                                   {{ ($completed || $blocked) ? 'aria-disabled=true' : '' }}>
-                                    @if($completed)
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-                                        </svg>
-                                        Completed
-                                    @elseif($blocked)
+                                @php
+                                    // Show "Take Quiz" button if:
+                                    // 1. showTakeQuiz is true (lesson completed, quiz exists, not passed yet) AND
+                                    // 2. quizUrl is set
+                                    $showTakeQuizButton = isset($showTakeQuiz) && $showTakeQuiz && isset($quizUrl) && $quizUrl;
+                                    
+                                    // If lesson is completed but quiz hasn't been passed, show "Take Quiz" instead of "Completed"
+                                    $hasPassedQuiz = isset($hasPassedQuiz) ? $hasPassedQuiz : false;
+                                    $hasQuiz = isset($hasQuiz) ? $hasQuiz : false;
+                                    
+                                    // Override: If lesson is completed but quiz exists and hasn't been passed, show "Take Quiz"
+                                    if ($completed && $hasQuiz && !$hasPassedQuiz && isset($quizUrl) && $quizUrl) {
+                                        $showTakeQuizButton = true;
+                                    }
+                                    
+                                    // DEBUG: Uncomment these lines to see what's happening
+                                    if (isset($isLastLessonInModule)) {
+                                        echo "<!-- DEBUG: isLastLessonInModule = " . ($isLastLessonInModule ? 'YES' : 'NO') . " -->";
+                                        echo "<!-- DEBUG: hasQuiz = " . ($hasQuiz ? 'YES' : 'NO') . " -->";
+                                        echo "<!-- DEBUG: hasPassedQuiz = " . ($hasPassedQuiz ? 'YES' : 'NO') . " -->";
+                                        echo "<!-- DEBUG: completed = " . ($completed ? 'YES' : 'NO') . " -->";
+                                        echo "<!-- DEBUG: showTakeQuiz = " . (isset($showTakeQuiz) && $showTakeQuiz ? 'YES' : 'NO') . " -->";
+                                        echo "<!-- DEBUG: quizUrl = " . (isset($quizUrl) ? $quizUrl : 'NOT SET') . " -->";
+                                        echo "<!-- DEBUG: showTakeQuizButton = " . ($showTakeQuizButton ? 'YES' : 'NO') . " -->";
+                                    }
+                                @endphp
+
+                                @if($showTakeQuizButton)
+                                    <a href="{{ $quizUrl }}" class="nav-btn nav-btn-primary">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
                                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
-                                            <path d="M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+                                            <path d="M10.97 4.97a.235.235 0 0 0-.02.022L7.477 9.417 5.384 7.323a.75.75 0 0 0-1.06 1.061L6.97 11.03a.75.75 0 0 0 1.079-.02l3.992-4.99a.75.75 0 0 0-1.071-1.05z"/>
                                         </svg>
-                                        Complete Previous Lessons
-                                    @else
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                            <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
-                                        </svg>
-                                        Complete Lesson
-                                    @endif
-                                </a>
-
-                                @if ($Next_name)
-                                    <a href="{{ $Next_slug }}" class="nav-btn nav-btn-secondary">
-                                        Next Lesson
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-                                            <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
-                                        </svg>
+                                        Take Quiz
                                     </a>
+                                @else
+                                    <a href="{{ ($completed || $blocked) ? 'javascript:void(0);' : $Next_slug }}" 
+                                       class="nav-btn nav-btn-primary complete-lesson-btn {{ ($completed || $blocked) ? 'disabled' : '' }}" 
+                                       data-next="{{ $Next_slug }}" 
+                                       {{ ($completed || $blocked) ? 'aria-disabled=true' : '' }}>
+                                        @if($completed)
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                                            </svg>
+                                            Completed
+                                        @elseif($blocked)
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14zm0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16z"/>
+                                                <path d="M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+                                            </svg>
+                                            Complete Previous Lessons
+                                        @else
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0z"/>
+                                            </svg>
+                                            Complete Lesson
+                                        @endif
+                                    </a>
+
+                                    @php
+                                        // Hide "Next Lesson" button if we're on the last lesson of the module and there's a quiz
+                                        // BUT only if the quiz hasn't been passed yet
+                                        // (Complete Lesson button will redirect to quiz instead)
+                                        $hasPassedQuiz = isset($hasPassedQuiz) ? $hasPassedQuiz : false;
+                                        $hideNextLesson = isset($isLastLessonInModule) && $isLastLessonInModule && isset($hasQuiz) && $hasQuiz && !$hasPassedQuiz;
+                                    @endphp
+                                    
+                                    @if ($Next_name && !$hideNextLesson)
+                                        <a href="{{ $Next_slug }}" class="nav-btn nav-btn-secondary">
+                                            Next Lesson
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                                <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708z"/>
+                                            </svg>
+                                        </a>
+                                    @endif
                                 @endif
                             </div>
                         </div>
