@@ -433,16 +433,34 @@ public function blogCompanies($slug = null)
                         ?? "Default fallback meta description here";
                         $faqContent22 =  $this->extractFAQtootther($faqContent);
                         $continueContent22 =  $this->continuestocontent($faqContent);
-//         dd([
+    $blogBack = $this->generateBlogBack($slug, $post['class_list']);
+
+                        //         dd([
 //     'faqContent22' => $faqContent22,
 //     'continueContent22' => $continueContent22,
 // ]);
 // dd($continueContent22 );
+// dd($blogBack );
     return view('pages/blogCompanyArticles', compact(
-        'slug', 'title', 'content', 'faqContent22','continueContent22','date', 'author', 'featuredImage', 'post', 'metaDescription'
+        'slug', 'title', 'content', 'blogBack','faqContent22','continueContent22','date', 'author', 'featuredImage', 'post', 'metaDescription'
     ));
 }
+private function generateBlogBack($slug, $classList)
+{
+    $displayTitle = implode(' ', array_map(function($w){
+        return ucfirst($w);
+    }, explode('-', $slug)));
 
+    $firstCategory = $classList[7] ?? ''; // adjust if needed
+    $firstCategory = str_replace('category-', '', $firstCategory);
+    $displayCategory = ucwords(str_replace('-', ' ', $firstCategory));
+
+    return [
+        'categorySlug' => $firstCategory,
+        'categoryName' => $displayCategory,
+        'title' => $displayTitle
+    ];
+}
 private function continuestocontent($html)
 {
       if (!$html) return null;

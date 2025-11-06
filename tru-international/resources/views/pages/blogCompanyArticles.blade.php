@@ -2,7 +2,7 @@
 
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
-  <meta name="description" content="{{ $metaDescription }}">
+    <meta name="description" content="{{ $metaDescription }}">
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"
@@ -22,48 +22,59 @@
                     <div class="container mt-4">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
-                                <li class="breadcrumb-item "><a href="/blog" class="blogback">Blog /</a></li>
-                                  <div id="test33" style="margin-left:3px;"></div>
+                                <li class="breadcrumb-item"><a href="/blog" class="blogback">Blog </a></li>
+
+                                @if(!empty($blogBack))
+                                    <li class="breadcrumb-item">
+                                        <a href="/blog-category/{{ $blogBack['categorySlug'] }}" class="blogback">
+                                            {{ $blogBack['categoryName'] }} 
+                                        </a>
+                                    </li>
+                                @endif
                                 <li class="breadcrumb-item active" aria-current="page">
-                                    <span id="content-div22" class="content-div22"></span>
+                                    <span id="content-div22" class="content-div22">
+                                        {{ \Illuminate\Support\Str::limit($title, 20, '...') }}
+                                    </span>
                                 </li>
                             </ol>
                         </nav>
+
+
                     </div>
                     <div id="content-div" class="content-div">
-    @if($featuredImage)
-        <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
-    @endif
+                        @if($featuredImage)
+                            <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
+                        @endif
 
-    <h2 class="fw-bold mb-2">{{ $title }}</h2>
-    <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
+                        <h1 class="fw-bold mb-2">{{ $title }}</h1>
+                        <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
 
-    {{-- Main content before FAQ --}}
-    <div id="post-content" class="article-content">
-        {!! $content !!}
-    </div>
-</strong>
-    {{-- Continue content after FAQ --}}
-    @if(!empty($continueContent22))
-        <div id="continue-content" class="article-content mt-4">
-            {!! $continueContent22 !!}
-        </div>
-    @endif
+                        {{-- Main content before FAQ --}}
+                        <div id="post-content" class="article-content">
+                            {!! $content !!}
+                        </div>
+                        </strong>
+                        {{-- Continue content after FAQ --}}
+                        @if(!empty($continueContent22))
+                            <div id="continue-content" class="article-content mt-4">
+                                {!! $continueContent22 !!}
+                            </div>
+                        @endif
 
-    {{-- FAQ Section --}}
-    @if(!empty($faqContent22))
-        <div class="faq-section mt-4">
-            <h3 style="color:#e7aa2d; font-weight:bold;">Frequently Asked Questions</h3>
+                        {{-- FAQ Section --}}
+                        @if(!empty($faqContent22))
+                            <div class="faq-section mt-4">
+                                <h2 style="color:#e7aa2d; font-weight:bold;">Frequently Asked Questions</h2>
 
-            @foreach($faqContent22 as $faq)
-                <div class="faq-item mt-3">
-                    <p style="font-weight:bold;">{{ $faq['question'] }}</p>
-                    <p>{!! $faq['answer'] !!}</p>
-                </div>
-            @endforeach
-        </div>
-    @endif
-</div>
+                                @foreach($faqContent22 as $faq)
+                                    <div class="faq-item mt-3">
+                                        <p style="font-weight:bold;">{{ $faq['question'] }}</p>
+                                        <p>{!! $faq['answer'] !!}</p>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                    </div>
 
                 </div>
 
@@ -129,332 +140,147 @@
         </div>
     </section>
 
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const contentDiv = document.getElementById('content-div');
-    const tocDiv = document.getElementById('lesson-toc');
-    const latestArticlesContainer = document.getElementById('latest-articles');
-    const div22 = document.getElementById("content-div22");
-    const div33 = document.getElementById("test33");
-function generateTOC() {
-    const tocDiv = document.getElementById("lesson-toc");
-    if (!tocDiv) return;
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const contentDiv = document.getElementById('content-div');
+            const tocDiv = document.getElementById('lesson-toc');
+            const latestArticlesContainer = document.getElementById('latest-articles');
+            const div22 = document.getElementById("content-div22");
+            const div33 = document.getElementById("test33");
+                  
+             generateTOC();
+            function generateTOC() {
+                const tocDiv = document.getElementById("lesson-toc");
+                if (!tocDiv) return;
 
-    // Grab all content containers you want to include
-    const containers = [
-        document.getElementById("post-content"),
-        document.getElementById("continue-content"),
-        document.querySelector(".faq-section")
-    ];
+                // Grab all content containers you want to include
+                const containers = [
+                    document.getElementById("post-content"),
+                    document.getElementById("continue-content"),
+                    document.querySelector(".faq-section")
+                ];
 
-    // Collect all headings from these containers
-    let headings = [];
-    containers.forEach(container => {
-        if (container) {
-            headings = headings.concat(Array.from(container.querySelectorAll("h2, h3, h4")));
-        }
-    });
+                // Collect all headings from these containers
+                let headings = [];
+                containers.forEach(container => {
+                    if (container) {
+                        headings = headings.concat(Array.from(container.querySelectorAll("h2, h3, h4")));
+                    }
+                });
 
-    if (!headings.length) {
-        tocDiv.innerHTML = "<p class='text-muted'>No headings found.</p>";
-        return;
-    }
-
-    // --- Generate TOC HTML ---
-    let tocHtml = "<ul class='list-unstyled'>";
-    headings.forEach((heading, index) => {
-        const id = `heading-${index}`;
-        heading.id = id;
-
-        let indent = '';
-        if (heading.tagName === 'H3') indent = 'ms-3';
-        else if (heading.tagName === 'H4') indent = 'ms-5';
-
-        tocHtml += `
-            <li class="mb-3 d-flex align-items-start ${indent}">
-                <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-            </li>`;
-    });
-    tocHtml += "</ul>";
-    tocDiv.innerHTML = tocHtml;
-
-    // --- Scrollspy ---
-    const tocItems = tocDiv.querySelectorAll("li");
-    function onScrollSpy() {
-        let indexInView = 0;
-        headings.forEach((heading, index) => {
-            const rect = heading.getBoundingClientRect();
-            if (rect.top <= window.innerHeight / 3) {
-                indexInView = index;
-            }
-        });
-
-        tocItems.forEach((li, i) => {
-            li.classList.toggle('active', i === indexInView);
-            const oldSvg = li.querySelector("svg");
-            if (oldSvg) oldSvg.remove();
-            if (i === indexInView) {
-                li.insertAdjacentHTML("afterbegin", `
-                    <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                         width="15" height="18" viewBox="0 0 15 18" fill="none">
-                        <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                    </svg>
-                `);
-            }
-        });
-    }
-    document.addEventListener("scroll", onScrollSpy);
-    window.addEventListener("resize", onScrollSpy);
-    onScrollSpy();
-
-    // --- Smooth Scroll ---
-    tocDiv.querySelectorAll("a").forEach(link => {
-        link.addEventListener("click", function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute("href").substring(1);
-            const targetEl = document.getElementById(targetId);
-            if (!targetEl) return;
-
-            const headerOffset = 120; // Adjust if you have a fixed header
-            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
-            const offsetPosition = elementPosition - headerOffset;
-
-            window.scrollTo({
-                top: offsetPosition,
-                behavior: "smooth"
-            });
-        });
-    });
-}
-
-    // ===== Load Article by Slug =====
-    function loadArticle(slug) {
-        const apiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?slug=${slug}&_embed=true`;
-
-        contentDiv.innerHTML = `
-          <div class="main-article-skeleton">
-            <div class="skeleton-image"></div>
-            <div class="skeleton-title"></div>
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line long"></div>
-          </div>
-        `;
-
-        tocDiv.innerHTML = `
-          <div class="toc-skeleton">
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line long"></div>
-            <div class="skeleton-line"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line short"></div>
-            <div class="skeleton-line"></div>
-          </div>
-        `;
-
-        fetch(apiUrl)
-            .then(res => res.json())
-            .then(posts => {
-                if (!posts.length) {
-                    window.location.href = "/blog";
-                    contentDiv.innerHTML = "";
+                if (!headings.length) {
+                    tocDiv.innerHTML = "<p class='text-muted'>No headings found.</p>";
                     return;
                 }
 
-                const post = posts[0];
-                const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const content = post.content.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const date = new Date(post.date).toLocaleDateString();
-                const author = post._embedded?.author?.[0]?.name || "Unknown";
-                const featuredImage = post._embedded?.['wp:featuredmedia']?.[0]?.source_url || "";
+                // --- Generate TOC HTML ---
+                let tocHtml = "<ul class='list-unstyled'>";
+                headings.forEach((heading, index) => {
+                    const id = `heading-${index}`;
+                    heading.id = id;
 
-                div22.textContent = slug.split("-").map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(" ");
+                    let indent = '';
+                    if (heading.tagName === 'H3') indent = 'ms-3';
+                    else if (heading.tagName === 'H4') indent = 'ms-5';
 
-                const firstCategory = post.class_list.slice(7)
-                    .map(cls => cls.replace(/^category-/, ''))[0]; // only first
-
-                const displayText = firstCategory
-                    .replace(/-/g, ' ')
-                    .replace(/\b\w/g, c => c.toUpperCase());
-
-                div33.innerHTML = `
-                    <li class="breadcrumb-item">
-                        <a href="/blog-category/${firstCategory}" class="blogback" style="margin-right:3px;">
-                            ${displayText} /
-                        </a>
-                    </li>`;
-
-                // Inject Article
-                contentDiv.innerHTML = `
-                    ${featuredImage ? `<img src="${featuredImage}" class="img-fluid mb-3" alt="${title}">` : ""}
-                    <h2 class="fw-bold mb-2">${title}</h2>
-                    <p class="text-muted mb-3">By ${author} | Published on ${date}</p>
-                    <div id="post-content" class="article-content">${content}</div>
-                `;
-
-                // ===== Fix internal blog links =====
-                const articleLinks = contentDiv.querySelectorAll("#post-content a[href]");
-                articleLinks.forEach(link => {
-                    try {
-                        const url = new URL(link.href);
-                        // If link points to blog.tradersunited.org → make relative (/blog/...)
-                        if (url.hostname === 'blog.tradersunited.org') {
-                            const cleanPath = url.pathname.replace(/^\/+/, ''); // remove leading slashes
-                            link.href = `/blog/${cleanPath}`;
-                            link.removeAttribute('target');
-                            link.removeAttribute('rel');
-                        } else {
-                            // external site: open in new tab
-                            link.target = "_blank";
-                            link.rel = "noopener noreferrer";
-                        }
-                    } catch (err) {
-                        console.warn("Invalid link skipped:", link.href);
-                    }
+                    tocHtml += `
+                <li class="mb-3 d-flex align-items-start ${indent}">
+                    <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+                </li>`;
                 });
+                tocHtml += "</ul>";
+                tocDiv.innerHTML = tocHtml;
 
-                // ===== Enable AJAX for internal blog links =====
-                contentDiv.querySelectorAll("#post-content a[href^='/blog/']").forEach(link => {
-                    link.addEventListener("click", function(e) {
-                        e.preventDefault();
-                        const slug = this.href.split("/blog/")[1].replace(/\/$/, "");
-                        history.pushState({ slug }, "", `/blog/${slug}`);
-                        loadArticle(slug);
-                        window.scrollTo({ top: 0, behavior: "smooth" });
-                    });
-                });
-
-                // ===== Generate ToC =====
-                const headings = contentDiv.querySelectorAll("#post-content h2, #post-content h3, #post-content h4");
-                if (headings.length) {
-                    let tocHtml = "<ul class='list-unstyled'>";
+                // --- Scrollspy ---
+                const tocItems = tocDiv.querySelectorAll("li");
+                function onScrollSpy() {
+                    let indexInView = 0;
                     headings.forEach((heading, index) => {
-                        const id = `heading-${index}`;
-                        heading.id = id;
-
-                        let indent = '';
-                        if (heading.tagName === 'H3') indent = 'ms-3';
-                        else if (heading.tagName === 'H4') indent = 'ms-5';
-
-                        tocHtml += `
-                            <li class="mb-3 d-flex align-items-start ${indent}">
-                                <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-                            </li>`;
+                        const rect = heading.getBoundingClientRect();
+                        if (rect.top <= window.innerHeight / 3) {
+                            indexInView = index;
+                        }
                     });
-                    tocHtml += "</ul>";
-                    tocDiv.innerHTML = tocHtml;
 
-                    // Scrollspy
-                    const tocItems = tocDiv.querySelectorAll("li");
-                    function onScrollSpy() {
-                        let indexInView = 0;
-                        headings.forEach((heading, index) => {
-                            const rect = heading.getBoundingClientRect();
-                            if (rect.top <= window.innerHeight / 3) {
-                                indexInView = index;
-                            }
-                        });
-
-                        tocItems.forEach((li, i) => {
-                            li.classList.toggle('active', i === indexInView);
-                            const oldSvg = li.querySelector("svg");
-                            if (oldSvg) oldSvg.remove();
-                            if (i === indexInView) {
-                                li.insertAdjacentHTML("afterbegin", `
-                                    <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                                         width="15" height="18" viewBox="0 0 15 18" fill="none">
-                                        <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                                    </svg>
-                                `);
-                            }
-                        });
-                    }
-                    document.addEventListener("scroll", onScrollSpy);
-                    window.addEventListener("resize", onScrollSpy);
-                    onScrollSpy();
-
-                    // Smooth scroll offset
-                    tocDiv.querySelectorAll("a").forEach(link => {
-                        link.addEventListener("click", function (e) {
-                            e.preventDefault();
-                            const targetId = this.getAttribute("href").substring(1);
-                            const targetEl = document.getElementById(targetId);
-                            const headerOffset = 120;
-                            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
-                            const offsetPosition = elementPosition - headerOffset;
-
-                            window.scrollTo({
-                                top: offsetPosition,
-                                behavior: "smooth"
-                            });
-                        });
+                    tocItems.forEach((li, i) => {
+                        li.classList.toggle('active', i === indexInView);
+                        const oldSvg = li.querySelector("svg");
+                        if (oldSvg) oldSvg.remove();
+                        if (i === indexInView) {
+                            li.insertAdjacentHTML("afterbegin", `
+                        <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                             width="15" height="18" viewBox="0 0 15 18" fill="none">
+                            <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                        </svg>
+                    `);
+                        }
                     });
                 }
-            })
-            .catch(err => {
-                console.error(err);
-                contentDiv.innerHTML = "<p>Failed to load article.</p>";
-            });
-    }
+                document.addEventListener("scroll", onScrollSpy);
+                window.addEventListener("resize", onScrollSpy);
+                onScrollSpy();
 
-    // ===== Get slug from URL =====
-    function getSlugFromUrl() {
-        const pathParts = window.location.pathname.split("/");
-        return pathParts[pathParts.length - 1] || null;
-    }
+                // --- Smooth Scroll ---
+                tocDiv.querySelectorAll("a").forEach(link => {
+                    link.addEventListener("click", function (e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute("href").substring(1);
+                        const targetEl = document.getElementById(targetId);
+                        if (!targetEl) return;
 
-    // ===== Initial load =====
-    const initialSlug = getSlugFromUrl();
-    if (initialSlug) {
-        // loadArticle(initialSlug);
-         generateTOC();
-    }
+                        const headerOffset = 120; // Adjust if you have a fixed header
+                        const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+                        const offsetPosition = elementPosition - headerOffset;
 
-    // ===== Load Latest Articles =====
-    const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: "smooth"
+                        });
+                    });
+                });
+            }
 
-    fetch(latestApiUrl)
-    .then(res => res.json())
-    .then(posts => {
-        latestArticlesContainer.innerHTML = posts.map(post => {
-            const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-            const slug = post.slug;
-            const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-                || "https://via.placeholder.com/80x50";
 
-            // Use normal href link
-            return `
-              <div class="article-item d-flex mb-3">
-                <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
-                <a href="/blog/${slug}" class="article-title text-decoration-none">
-                  ${title}
-                </a>
-              </div>
-            `;
-        }).join("");
-    })
-    .catch(err => {
-        console.error(err);
-        latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
-    });
-    // Handle back/forward button
-    window.addEventListener("popstate", function (event) {
-        const slug = event.state?.slug || getSlugFromUrl();
-        if (slug) {
-            loadArticle(slug);
-        }
-    });
-});
-</script>
+
+    
+
+            // ===== Load Latest Articles =====
+            const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
+
+            fetch(latestApiUrl)
+                .then(res => res.json())
+                .then(posts => {
+                    latestArticlesContainer.innerHTML = posts.map(post => {
+                        const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+                        const slug = post.slug;
+                        const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+                            || "https://via.placeholder.com/80x50";
+
+                        // Use normal href link
+                        return `
+                  <div class="article-item d-flex mb-3">
+                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
+                    <a href="/blog/${slug}" class="article-title text-decoration-none">
+                      ${title}
+                    </a>
+                  </div>
+                `;
+                    }).join("");
+                })
+                .catch(err => {
+                    console.error(err);
+                    latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
+                });
+    
+        });
+    </script>
 
     <style scoped>
         .right-div {
             border-radius: 35px;
             position: relative;
             /* z-index: 999;
-                    top: 100px; */
+                        top: 100px; */
         }
 
         .right-div-content {
@@ -491,15 +317,15 @@ function generateTOC() {
         }
 
         .latest-articles .article-title {
-        font-size: 14px;
-        color: #333;
-        letter-spacing: 0.5px;
-        line-height: 1.4;
-        display: -webkit-box;
-        -webkit-line-clamp: 3;
-        -webkit-box-orient: vertical; 
-        overflow: hidden; 
-        text-overflow: ellipsis;
+            font-size: 14px;
+            color: #333;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .latest-articles .article-title:hover {
@@ -519,9 +345,9 @@ function generateTOC() {
             /* spacing between letters */
             line-height: 1.8;
             /* spacing between lines */
-              color: #333;
-              font-size: 14px;
-              font-weight: 500;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
         }
 
         .main-article-content-container .article-content h2 {
@@ -536,7 +362,7 @@ function generateTOC() {
             font-size: 22px;
             margin-top: 20px;
             margin-block-end: 1rem;
-             margin-block-start: .5rem;
+            margin-block-start: .5rem;
         }
 
         /* CSS */
@@ -794,37 +620,41 @@ function generateTOC() {
                 transform: scale(1);
             }
         }
-        .article-content p{
+
+        .article-content p {
             margin-bottom: 1rem;
         }
 
         .article-content a {
-  color: #157AB8;
-}
-.article-content h1 {
-  font-weight: 700;
-}
+            color: #157AB8;
+        }
 
-.article-content h2 {
-  font-weight: 600;
-}
+        .article-content h1 {
+            font-weight: 700;
+        }
 
-.article-content h3 {
-  font-weight: 600;
-}
+        .article-content h2 {
+            font-weight: 600;
+        }
 
-.article-content h4 {
-  font-weight: 600;
-}
+        .article-content h3 {
+            font-weight: 600;
+        }
 
-.article-content h5 {
-  font-weight: 600;
-}
-.article-content a:hover {
-  color: #46b8feff;
-}
+        .article-content h4 {
+            font-weight: 600;
+        }
+
+        .article-content h5 {
+            font-weight: 600;
+        }
+
+        .article-content a:hover {
+            color: #46b8feff;
+        }
+
         /* .content-div p{
-    text-align: justify;
-        } */
+        text-align: justify;
+            } */
     </style>
 @endsection
