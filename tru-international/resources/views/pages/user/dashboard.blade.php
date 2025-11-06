@@ -197,25 +197,30 @@
             @endif
         </div>
         <div>
-            <div class="user-name-profile text-center">{{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}</div>
+            <div class="user-name-profile text-center">
+                {{ $communityInfo['first_name'] ?? '' }} {{ $communityInfo['last_name'] ?? '' }}
+            </div>
             <div class="user-id-profile text-center">TRU ID: {{ $user_id }}</div>
         </div>
         <div class="container-communitrade-member-tags d-flex justify-content-center" style="flex-wrap: wrap;">
-        @foreach ($communityInfo['member_tags'] as $tag)
-            @php
-                // Determine text color based on background color
-                $textColor = $tag['color'] === '#ffffff' ? '#414141' : '#ffffff'; // Assuming you want white text for any color other than white
-            @endphp
-            <div id="{{ $tag['id'] }}" class="m-2 communitrade-member-tag d-flex" style="background: {{ $tag['color'] }}; padding: 3px 10px; border-radius: 999px; box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;">
-                <div class="tag-image d-flex">
-                    @if ($tag['custom_emoji_url'])
-                        <img class="my-auto" src="{{ $tag['custom_emoji_url'] }}" alt="" width="14">
-                    @else
-                        <img class="my-auto" src="default-image-url.png" alt="" width="14">
-                    @endif
+        @if (!empty($communityInfo['member_tags']))
+            @foreach ($communityInfo['member_tags'] as $tag)
+                @php
+                    // Determine text color based on background color
+                    $textColor = $tag['color'] === '#ffffff' ? '#414141' : '#ffffff';
+                @endphp
+                <div id="{{ $tag['id'] }}" class="m-2 communitrade-member-tag d-flex"
+                    style="background: {{ $tag['color'] }}; padding: 3px 10px; border-radius: 999px; box-shadow: rgba(0, 0, 0, 0.05) 0px 0px 0px 1px;">
+                    <div class="tag-image d-flex">
+                        @if (!empty($tag['custom_emoji_url']))
+                            <img class="my-auto" src="{{ $tag['custom_emoji_url'] }}" alt="" width="14">
+                        @else
+                            <img class="my-auto" src="default-image-url.png" alt="" width="14">
+                        @endif
+                    </div>
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+        @endif
     </div>
 </div>
 
