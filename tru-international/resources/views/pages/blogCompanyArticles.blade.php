@@ -2,6 +2,7 @@
 
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
+    <!-- <link rel="canonical" href="{{ url()->current() }}" /> -->
   <meta name="description" content="{{ $metaDescription }}">
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
@@ -37,6 +38,10 @@
                         <h2 class="fw-bold mb-2">{{ $title }}</h2>
                         <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
                         <div id="post-content" class="article-content">{!! $content !!}</div>
+                        <div id="conclucion" class="faq-conclucion mt-4"></div>
+                        <div class="wp-block-buttons mt-5 is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-a89b3969 wp-block-buttons-is-layout-flex">
+                            <div class="wp-block-button"><a class="wp-block-button__link has-white-color has-vivid-cyan-blue-background-color has-text-color has-background has-link-color wp-element-button" href="https://tradersunited.org/register" target="_blank" rel="noopener noreferrer"><strong>Join&nbsp;CommuniTrade&nbsp;Today</strong></a></div>
+                        </div>
                     </div>
                 </div>
 
@@ -93,14 +98,20 @@
                                         <div class="loader-line long"></div>
                                     </div>
                                 </div>
-                            </div>
+                            </div>   
                         </div>
                     </div>
                 </div>
-
+                
             </div>
         </div>
+        <section class="faq-wrapper-article" id="faq">
+                    <div id="faq-section" class="faq-section mt-4"></div> 
+        </section>
+
+             
     </section>
+    
 
   <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -145,7 +156,9 @@ document.addEventListener("DOMContentLoaded", function () {
                     contentDiv.innerHTML = "";
                     return;
                 }
+                      const morePostsLocal2 = @json($content);
 
+                // console.log("morePostsLocal2", morePostsLocal2);
                 const post = posts[0];
                 const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
                 const content = post.content.rendered.replace("[TRU_current_year]", new Date().getFullYear());
@@ -210,7 +223,9 @@ document.addEventListener("DOMContentLoaded", function () {
                 });
 
                 // ===== Generate ToC =====
-                const headings = contentDiv.querySelectorAll("#post-content h2, #post-content h3, #post-content h4");
+             
+                const headings = content.querySelectorAll("#post-content h2, #post-content h3, #post-content h4");
+                console.log(headings);
                 if (headings.length) {
                     let tocHtml = "<ul class='list-unstyled'>";
                     headings.forEach((heading, index) => {
@@ -291,7 +306,7 @@ document.addEventListener("DOMContentLoaded", function () {
     // ===== Initial load =====
     const initialSlug = getSlugFromUrl();
     if (initialSlug) {
-        loadArticle(initialSlug);
+        // loadArticle(initialSlug);
     }
 
     // ===== Load Latest Articles =====
@@ -322,7 +337,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     e.preventDefault();
                     const slug = this.getAttribute("data-slug");
                     history.pushState({ slug: slug }, "", `/blog/${slug}`);
-                    loadArticle(slug);
+                    // loadArticle(slug);
                     window.scrollTo({ top: 0, behavior: "smooth" });
                 });
             });
@@ -336,11 +351,170 @@ document.addEventListener("DOMContentLoaded", function () {
     window.addEventListener("popstate", function (event) {
         const slug = event.state?.slug || getSlugFromUrl();
         if (slug) {
-            loadArticle(slug);
+            // loadArticle(slug);
         }
     });
 });
 </script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const postContent = document.querySelector('#post-content');
+  const faqSection = document.querySelector('#faq-section');
+  const conclusionSection = document.querySelector('#conclucion'); // note spelling
+
+  if (!postContent || !faqSection || !conclusionSection) {
+    console.warn("⚠️ Missing #post-content, #faq-section or #conclucion element.");
+    return;
+  }
+
+  // --- STEP 1: Hanapin ang FAQ section
+  const regex = /(Frequently Asked Questions[\s\S]*)|(You may also be asking[\s\S]*)/i;
+  const html = postContent.innerHTML;
+  const match = html.match(regex);
+
+  if (!match) {
+    console.log("⚠️ No FAQ or 'You may also be asking' section found.");
+    return;
+  }
+
+  const faqHtml = (match[1] || match[2]).trim();
+  const faqHeading = match[1] ? 'Frequently Asked Questions' : 'You may also be asking…';
+
+  // --- STEP 2: Tanggalin ang FAQ mula sa main content
+  postContent.innerHTML = html.replace(regex, '');
+
+  // --- STEP 3: Extract structured JSON
+  const tempContainer = document.createElement('div');
+  tempContainer.innerHTML = faqHtml;
+  const children = Array.from(tempContainer.children);
+
+  const faqJson = {
+    FAQ: [],
+    Conclusion: []
+  };
+
+  let isConclusion = false;
+
+  children.forEach(el => {
+    const text = el.innerText.trim();
+    if (!text) return;
+
+    // Detect heading ng Conclusion
+    if (/^Conclusion/i.test(text) || (el.tagName === 'H2' && /conclusion/i.test(el.innerText))) {
+      isConclusion = true;
+      return; // skip heading itself
+    }
+
+    if (isConclusion) {
+      // Skip element with Join CommuniTrade Today class
+      const skipClass = "wp-block-buttons is-content-justification-center is-layout-flex wp-container-core-buttons-is-layout-a89b3969 wp-block-buttons-is-layout-flex";
+      if (el.className === skipClass) return;
+
+      faqJson.Conclusion.push({
+        text: text,
+        class: el.getAttribute('class') || '',
+        tag: el.tagName
+      });
+    } else {
+      faqJson.FAQ.push(text);
+    }
+  });
+
+// --- STEP 4: Inject into FAQ div using full accordion HTML
+faqSection.innerHTML = `
+<div class="faq-wrapper-article-container">
+  <div class="faq-wrapper-article-header">${faqHeading}</div>
+  <div class="ct-section-first-div">
+    <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample"></div>
+  </div>
+</div>
+`;
+
+const accordionContainer = faqSection.querySelector('#accordionFlushExample');
+
+// Loop through FAQ array in pairs (question + answer)
+for (let i = 0; i < faqJson.FAQ.length; i += 2) {
+  const question = faqJson.FAQ[i];
+  const answer = faqJson.FAQ[i + 1] || ""; // fallback if no answer
+
+  const index = i / 2 + 1; // unique index for accordion IDs
+
+  const accordionItem = document.createElement('div');
+  accordionItem.className = 'accordion-item';
+
+  // Button (question)
+  const button = document.createElement('button');
+  button.className = 'accordion-button collapsed';
+  button.type = 'button';
+  button.setAttribute('data-bs-toggle', 'collapse');
+  button.setAttribute('data-bs-target', `#flush-${index}`);
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', `flush-${index}`);
+
+  button.innerHTML = `
+    
+    <div class="faq-send">
+      <div class="faq-comment">${question}</div>
+    </div>
+  `;
+
+  // Collapse container (answer)
+  const collapseDiv = document.createElement('div');
+  collapseDiv.id = `flush-${index}`;
+  collapseDiv.className = 'accordion-collapse collapse';
+  collapseDiv.setAttribute('data-bs-parent', '#accordionFlushExample');
+
+  const accordionBody = document.createElement('div');
+  accordionBody.className = 'accordion-body d-flex';
+
+  const faqResponse = document.createElement('div');
+  faqResponse.className = 'faq-response faq-response-lg order-2 order-md-1';
+
+  const faqAnswer = document.createElement('div');
+  faqAnswer.className = 'faq-respponse-comment';
+  faqAnswer.innerHTML = answer;
+
+  faqResponse.appendChild(faqAnswer);
+
+  // Optional logo image
+  const responseImg = document.createElement('img');
+  responseImg.className = 'faq-response-img order-1 order-md-2';
+  responseImg.alt = 'Decoration Images';
+  responseImg.loading = 'lazy';
+  responseImg.decoding = 'async';
+  responseImg.width = 60;
+  responseImg.height = 60;
+  responseImg.src = 'https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0';
+
+  accordionBody.appendChild(faqResponse);
+  accordionBody.appendChild(responseImg);
+  collapseDiv.appendChild(accordionBody);
+
+  accordionItem.appendChild(button);
+  accordionItem.appendChild(collapseDiv);
+  accordionContainer.appendChild(accordionItem);
+}
+
+
+  // --- STEP 5: Inject into Conclusion div with original classes
+const conclusionHeadingEl = document.createElement('h2');
+conclusionHeadingEl.className = 'wp-block-heading';
+conclusionHeadingEl.id = 'heading-7'; 
+conclusionHeadingEl.innerHTML = '<strong>Conclusion&nbsp;</strong>';
+conclusionSection.appendChild(conclusionHeadingEl);
+
+faqJson.Conclusion.forEach(item => {
+  const el = document.createElement(item.tag);
+  el.textContent = item.text;
+  if (item.class) el.setAttribute('class', item.class); // preserve original classes
+  conclusionSection.appendChild(el);
+});
+
+  console.log("📦 FAQ + Conclusion arrays injected with classes (Join CommuniTrade Today removed):", faqJson);
+});
+</script>
+
+
 
     <style scoped>
         .right-div {
@@ -416,6 +590,14 @@ document.addEventListener("DOMContentLoaded", function () {
               font-size: 14px;
         }
 
+        .main-article-content-container .article-content ul li {
+              letter-spacing: 0.5px;
+            /* spacing between letters */
+            line-height: 1.8;
+            /* spacing between lines */
+              color: #333;
+              font-size: 14px;
+        }
         .main-article-content-container .article-content h2 {
             letter-spacing: 0.5px;
             /* spacing between letters */
@@ -671,7 +853,7 @@ document.addEventListener("DOMContentLoaded", function () {
             transition: 0.3s ease-in-out;
             border: 2px solid #e7aa2d;
         }
-
+        
         /* Simple continuous scaling */
         @keyframes attention {
             0% {
@@ -715,8 +897,249 @@ document.addEventListener("DOMContentLoaded", function () {
 .article-content a:hover {
   color: #46b8feff;
 }
+#conclucion p{
+    letter-spacing: 0.5px;
+    line-height: 1.8;
+    color: #333;
+    font-size: 14px;
+}
+/* .bl3{
+    display:none !important;
+} */
         /* .content-div p{
     text-align: justify;
         } */
+
+
+
+    /* FAQ Section SECTION */
+
+    .rating-fourth-section {
+        position: relative;
+        background: #FAFAFA;
+    }
+
+    .rating-fourth-section-container {
+        max-width: 1000px;
+        height: 100%;
+        padding: 20px;
+    }
+
+    .rating-fourth-section-first-div {
+        margin: auto;
+        padding: 48px 0px;
+        margin-top: 4px;
+
+    }
+
+    .rating-fourth-section-first-content-title {
+        color: #131313;
+        font-size: 42px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    .rating-fourth-section-first-content {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+
+    .rating-fourth-section-content-description {
+        color: #131313;
+        font-size: 18px;
+        
+        font-weight: 400;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    /* FIFTH SECTION */
+
+    .faq-wrapper-article {
+        background: #fff;
+        position: relative;
+        padding: 48px 0px;
+    }
+
+    .faq-wrapper-article-container {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .faq-wrapper-article-header {
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        font-size: 40px;
+        
+        font-weight: 700;
+        letter-spacing: 0.9px;
+    }
+
+    .faq-send {
+        margin-left: 18px;
+    }
+
+    .faq-profiles {
+        border-radius: 60px;
+    }
+
+    .faq-name {
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-name span {
+        color: #1681c2;
+    }
+
+    .faq-comment {
+        color: #131313;
+        font-size: 17px;
+        
+        font-weight: 500;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        letter-spacing: 0.5px;
+    }
+
+    .faq-wrapper-article-show-more {
+        margin-top: 24px;
+        color: #1681c2;
+        text-align: center;
+        font-size: 16px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        text-decoration-line: underline;
+    }
+
+    .faq-wrapper-article .accordion {
+        max-width: 750px;
+        margin-top: 52px;
+    }
+
+    .faq-wrapper-article .accordion-item {
+        margin-bottom: 10px;
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button {
+        padding: 24px !important;
+    }
+
+    .faq-wrapper-article .accordion-button::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-down.webp') }}") !important;
+       width: 24px;
+        height: 24px;
+        position: absolute;
+        right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed) {
+        background-color: #fff;
+        border-radius: 24px 24px 0 0px !important;
+        border-bottom: 1px solid rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed)::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-up.webp') }}") !important;
+        transform: rotate(180deg);
+       width: 24px;
+        height: 24px;
+        position: absolute;
+          right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:focus {
+        box-shadow: none;
+    }
+
+    .faq-wrapper-article .collapsed {
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-body {
+        padding: 24px !important;
+        justify-content: flex-end;
+        display: flex;
+    }
+
+    .accordion-body .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 710px;
+    }
+
+    .faq-response-name {
+        text-align: end;
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-respponse-comment {
+        text-align: end;
+        color: #131313;
+        font-size: 14px;
+        
+        font-weight: 400;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+    }
+
+    .faq-response-name span {
+        color: #1681c2;
+    }
+
+    .faq-response-sm {
+        display: none !important;
+    }
+
+    .faq-hidden {
+        display: none;
+    }
+
+    .faq-wrapper-article-show-more {
+        cursor: pointer;
+    }
+
+
+
+    
     </style>
 @endsection
