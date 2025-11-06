@@ -93,7 +93,7 @@ class CircleApiController extends Controller
                     $apiUrl = "https://communitrade.tradersunited.org/internal_api/community_members/$circle_id?";
                     \Log::info('API URL: ' . $apiUrl); // Log the API URL
 
-                    $cookies = env('COMMUNITRADE_COOKIES');
+                    $cookies = config('services.communitytrade.cookies');
 
                     // Prepare the body for the API request
                     $body = [

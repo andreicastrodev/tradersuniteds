@@ -163,7 +163,7 @@ class FormController extends Controller
 
         $community_url = "https://communitrade.tradersunited.org/internal_api/profiles/$public_uid?page_name=profile_view";
 
-        $cookies = env('COMMUNITRADE_COOKIES');
+        $cookies = config('services.communitytrade.cookies');
 
         $response = Http::withHeaders([
             'Cookie' => $cookies,

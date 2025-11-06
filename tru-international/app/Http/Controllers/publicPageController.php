@@ -483,7 +483,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -566,7 +566,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -610,7 +610,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -655,7 +655,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -763,7 +763,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -834,7 +834,7 @@ class publicPageController extends Controller
                 $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
                 // ✅ Add your session cookies here
-                $cookies = env('COMMUNITRADE_COOKIES');
+                $cookies = config('services.communitytrade.cookies');
 
                 // 🔧 Fetch community info with required cookies (authenticated request)
                 $responseCommunity = Http::withHeaders([
@@ -990,7 +990,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -1141,7 +1141,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
@@ -1162,7 +1162,7 @@ class publicPageController extends Controller
             $encodedName = urlencode($name);
 
 
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
 
             $responseCourseTrack = "https://communitrade.tradersunited.org/internal_api/courses/1330902/students?page=1&query=$encodedName";
@@ -1303,7 +1303,7 @@ class publicPageController extends Controller
             $user_communitrade_id = $user_auth->CommuniTrade_ID;
 
             // ✅ Add your session cookies here
-            $cookies = env('COMMUNITRADE_COOKIES');
+            $cookies = config('services.communitytrade.cookies');
 
             // 🔧 Fetch community info with required cookies (authenticated request)
             $responseCommunity = Http::withHeaders([
