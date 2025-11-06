@@ -1,68 +1,8 @@
 @extends('header.subpage')
 @section('additional-head-content')
-    {{-- @include('pages.components.pages.rating_view_company_css') --}}
     @include('components.rating-board-view-company.style.style')
-    <style>
-        .rating-view-landing-section-header-details {
-            overflow: hidden;
-            position: relative;
-
-        }
-
-        .company-information.collapsed {
-            max-height: 300px;
-            padding-bottom: 75px;
-        }
-
-        .cor-section.collapsed {
-            max-height:650.45px;
-            padding-bottom: 75px;
-        }
-
-        .show-more-overlay {
-            background: linear-gradient(to top,
-                    rgba(255, 255, 255, 1) 30%,
-                    rgba(255, 255, 255, 0.7) 80%,
-                    rgba(255, 255, 255, 0) 100%);
-            display: none;
-            border-radius: 0 0 12px 12px;
-            padding: 24px;
-            width: 100%;
-            height: 75px;
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            z-index: 1;
-        }
-
-        .show-button.rotate svg {
-            transform: rotate(180deg);
-        }
-    </style>
-
-
-    <style>
-        .cor-content h2 {
-            font-size: 18px;
-            font-weight: 600;
-            color: #1681C2;
-            margin-top: 12px;
-        }
-
-        .cor-content h3 {
-            font-size: 16px;
-            font-weight: 500;
-            margin-top: 12px;
-        }
-
-        .cor-content p {
-            font-size: 14px;
-            margin-top: 12px;
-        }
-    </style>
 @endsection
 @section('content')
-
     {{-- ✅ Overall COR Score --}}
     @php
         $cor = $company->cor_score ?? 0;
@@ -122,7 +62,6 @@
 
     @php
         $reviews = $company->reviews ?? collect();
-
         // Count reviews per star rating (1–5)
         $ratingCounts = [
             5 => $reviews->where('rating', 5)->count(),
@@ -131,9 +70,7 @@
             2 => $reviews->where('rating', 2)->count(),
             1 => $reviews->where('rating', 1)->count(),
         ];
-
         $totalReviews = $reviews->count();
-
         // Compute percentages (avoid division by zero)
         $ratingPercentages = [];
         foreach ($ratingCounts as $stars => $count) {
@@ -153,7 +90,6 @@
             'Trading Platform & Technology',
             'Customer Experience & Support'
         ];
-
         $factorScores = $company->factors->pluck('score')->toArray() ?? [];
     @endphp
 
@@ -168,55 +104,36 @@
                             : env('DEFAULT_RATING_IMG_URL');
                     @endphp
 
-                    <img 
-                        src="{{ $companyImage }}" 
-                        class="w-100 my-auto" 
-                        alt="{{ $company->company_name }} logo"
-                    />
+                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
                 </div>
-
                 <div class="my-auto">
                     <div class="d-flex gap-2">
                         <svg width="18" viewBox="0 0 24 24" fill="none">
-                            <path
-                                d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
-                                fill="{{ $truColor }}"></path>
+                            <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="{{ $truColor }}"></path>
                         </svg>
                         <h3 class="text-center" style="font-size: 27px; font-weight:700;">
                             {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
                         </h3>
                     </div>
-
                     <div>
-                        <h4 class="text-center" style="font-size: 12px; font-weight:600;">
-                            TRU Rating
-                        </h4>
+                        <h4 class="text-center" style="font-size: 12px; font-weight:600;">TRU Rating</h4>
                     </div>
-
                 </div>
             </div>
 
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank"
                     class="d-flex gap-2 write-review-btn" style="">
-                    <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none"
-                        xmlns="http://www.w3.org/2000/svg">
+                    <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z"
-                            fill="white" />
-                        <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3"
-                            width="18" height="19">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z" fill="white" />
+                            d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z" fill="white"/>
+                        <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z" fill="white"/>
                         </mask>
                         <g mask="url(#mask0_6122_3846)">
-                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z"
-                                fill="white" />
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z" fill="white" />
                         </g>
-                        <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z"
-                            fill="white" />
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z" fill="white" />
                     </svg>
                     <span class="my-auto">Write&nbsp;Review</span>
                 </a>
@@ -226,51 +143,36 @@
     </div>
 
     <section id="overview" class="rating-view-landing-section">
-
         <div class="rating-view-landing-section-container row mx-auto">
             <div class="rating-view-landing-section-header w-100" style="padding:0;">
                 <div class="row">
                     <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-8" style="padding:24px;">
                             <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
                                 <div class="rating-view-landing-section-header-details-img m-auto d-flex">
-                               @php
-                                    $companyImage = !empty($company->details['image'])
-                                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
-                                        : env('DEFAULT_RATING_IMG_URL');
-                                @endphp
-
-                                <img 
-                                    src="{{ $companyImage }}" 
-                                    class="w-100 my-auto" 
-                                    alt="{{ $company->company_name }} logo"
-                                />
+                                    @php
+                                        $companyImage = !empty($company->details['image'])
+                                            ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}" : env('DEFAULT_RATING_IMG_URL');
+                                    @endphp
+                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
                                 </div>
                                 <div class="rating-view-landing-section-header-details-information my-auto">
                                     <div class="claimed-wrap d-flex">
                                         <div class="d-flex gap-1 align-content-center"
                                             style="border: 1px solid #E6E7E7; padding: 3px 6px; border-radius: 6px;">
                                             @if(!empty($company->details['claimed']) && $company->details['claimed'] == 1)
-                                                {{-- ✅ Claimed --}}
                                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_claimed" style="mask-type:luminance"
                                                         maskUnits="userSpaceOnUse" x="4" y="2" width="17" height="21">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                                            d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M4.00024 2.0004H20.9671V22.356H4.00024V2.0004Z" fill="white"/>
                                                     </mask>
                                                     <g mask="url(#mask0_claimed)">
-                                                        <path fill-rule="evenodd" clip-rule="evenodd"
-                                                            d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z"
-                                                            fill="#E7AA2D"/>
+                                                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12.4837 3.5C11.6357 3.5 6.28566 5.384 5.66866 5.899C5.48666 6.082 5.47966 6.4 5.51866 8.529C5.53666 9.555 5.56166 10.949 5.56166 12.879C5.56166 18.08 11.2837 20.389 12.4827 20.814C13.6807 20.387 19.4057 18.065 19.4057 12.879C19.4057 10.947 19.4307 9.552 19.4497 8.526C19.4877 6.399 19.4807 6.081 19.2877 5.889C18.6827 5.384 13.3317 3.5 12.4837 3.5ZM12.4837 22.356C12.4107 22.356 12.3377 22.346 12.2667 22.324C11.9317 22.223 4.06166 19.761 4.06166 12.879C4.06166 10.962 4.03666 9.575 4.01866 8.557C3.97266 6.014 3.96266 5.484 4.61966 4.828C5.40466 4.041 11.3497 2 12.4837 2C13.6167 2 19.5617 4.041 20.3487 4.828C21.0047 5.484 20.9947 6.014 20.9487 8.554C20.9307 9.572 20.9057 10.959 20.9057 12.879C20.9057 19.761 13.0357 22.223 12.7007 22.324C12.6297 22.346 12.5567 22.356 12.4837 22.356Z" fill="#E7AA2D"/>
                                                     </g>
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z"
-                                                        fill="#E7AA2D"/>
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
                                                 </svg>
                                                 <div class="my-auto" style="font-weight: 600; font-size: 14px;">Claimed</div>
-
                                             @else
-                                                {{-- ❌ Unclaimed --}}
                                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_unclaimed" style="mask-type:luminance"
@@ -620,8 +522,11 @@
             </div> --}}
 
     @if(!empty($cor) && $cor > 0 && !empty($company->details['rich_text']))
+                 
         <section id="cor_section" class="rating-view-cor-section" style="scroll-margin-top:120px;">
             <div class="rating-view-cor-section-container row mx-auto">
+                <h3 class="cor-title">Comprehensive Organization Rating
+                </h3>
                 <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
                     <div class="col-12 col-lg-8 order-2 order-lg-1" style="padding:0;">
                         <div class="rating-view-landing-section-header-details cor-section">
@@ -637,22 +542,92 @@
                                     </svg>
                                 </button>
                             </div>
-                            <h3 style="font-size:24px;font-weight:700">Comprehensive Organization Rating
-                            </h3>
-                            <div class="px-2 cor-content">{!! $company->details['rich_text'] !!}</div>
+                            <div class="cor-content">{!! $company->details['rich_text'] !!}</div>
                         </div>
                     </div>
                     <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-cor-section-header-rating d-flex">
                         <div class="mx-auto rating-view-cor-section-header-rating-content" style="">
-                            <div class="d-flex mx-auto flex-column">
-                                <div class="d-flex gap-2 mx-auto">
-                                    <h3 class="text-center" style="font-size:36px; font-weight:700; color: {{ $corColor }};">
-                                        {{ number_format($cor, 2) }}</h3>
-                                </div>
-                                <h2 class="text-center mx-auto"
-                                    style="max-width:200px; font-size:16px; font-weight:600;">Comprehensive
-                                    Organization Rating</h2>
-                            </div>
+                            <div class="rating-container text-center mx-auto" style="width: 200px;"">
+                            @php
+                                $totalFactors = count($factorScores);
+                            @endphp
+
+                            <svg viewBox="0 0 200 120" style="width: 100%; height: auto;">
+                                <defs>
+                                    <linearGradient id="ratingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        @foreach ($factorScores as $index => $score)
+                                            @php
+                                                if ($score <= 0)
+                                                    $color = '#eee';
+                                                elseif ($score >= 9)
+                                                    $color = '#08C165';
+                                                elseif ($score >= 7)
+                                                    $color = '#7FE100';
+                                                elseif ($score >= 5)
+                                                    $color = '#D9E600';
+                                                elseif ($score >= 3)
+                                                    $color = '#F3A600';
+                                                elseif ($score >= 1)
+                                                    $color = '#D12020';
+                                                else
+                                                    $color = '#eee';
+
+                                                $offset = ($index / max($totalFactors - 1, 1)) * 100;
+                                            @endphp
+                                            <stop offset="{{ $offset }}%" stop-color="{{ $color }}" />
+                                        @endforeach
+                                    </linearGradient>
+                                </defs>
+
+                                <path d="M 10 100 A 90 90 0 0 1 190 100" 
+                                    stroke="#e5e5e5" 
+                                    stroke-width="10" 
+                                    fill="none" 
+                                    stroke-linecap="round" />
+
+                                <path id="ratingArc" 
+                                    d="M 10 100 A 90 90 0 0 1 190 100"
+                                    stroke="url(#ratingGradient)"
+                                    stroke-width="10"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="283"
+                                    stroke-dashoffset="283"
+                                    style="transition: stroke-dashoffset 1s ease;" />
+
+                                <text id="ratingValue" 
+                                    x="100" y="75" 
+                                    text-anchor="middle" 
+                                    font-size="36" 
+                                    font-weight="700" 
+                                    fill="#131313">
+                                    {{ number_format($cor, 1) }}
+                                    <tspan dx="-6" font-weight="500" font-size="20" fill="#878686">/10</tspan>
+                                </text>
+
+                                <text x="100" y="100" 
+                                    text-anchor="middle" 
+                                    font-size="14" 
+                                    font-weight="600" 
+                                    fill="#878686">
+                                    COR SCORE
+                                </text>
+                            </svg>
+
+                            <script>
+                            document.addEventListener("DOMContentLoaded", function() {
+                                const score = {{ $cor ?? 0 }};
+                                const maxScore = 10;
+                                const percent = Math.min(score / maxScore, 1);
+                                const arc = document.getElementById("ratingArc");
+
+                                // full semicircle length ≈ 283
+                                const totalLength = 283;
+                                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+                            });
+                            </script>
+
+                        </div>
 
                             {{-- ✅ Static factor names + loop only scores --}}
 
@@ -698,12 +673,20 @@
         <div class="rating-view-mcr-section-container m-auto">
             <div class="rating-view-mcr-section-header row" style="padding:0;">
                 <div class="col-8" style="padding:0;">
-                    <div class="rating-view-landing-section-header-details d-flex flex-column" style="min-height:350px;">
+                    <div class="rating-view-mcr-section-header-details d-flex flex-column">
                         <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
+
+                        @if ($company->reviews->isEmpty())
+                            <div class="empty-div m-auto d-flex flex-column justify-content-center align-items-center" style="height:100%; text-align:center;padding:24px;">
+                                <svg width="75" height="75" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g fill="#1681C2" fill-rule="evenodd" clip-rule="evenodd"> <path d="M8.302 3.288A3.633 3.633 0 002.756 7.76c.124.237.112.49.102.61a2.984 2.984 0 01-.084.468 7.853 7.853 0 01-.2.655c.26-.09.52-.17.75-.223a.7.7 0 11.312 1.365c-.34.078-.837.258-1.278.434a23.211 23.211 0 00-.701.295l-.042.018-.01.005-.003.001a.7.7 0 01-.925-.927v-.001l.002-.004.008-.018.03-.07a21.252 21.252 0 00.43-1.047c.113-.3.211-.592.27-.822.021-.09.034-.157.041-.205a5.033 5.033 0 017.74-6.082.7.7 0 01-.896 1.076zM1.463 8.226v0z"></path> <path d="M4.75 9.333a5.083 5.083 0 119.657 2.221c.006.033.015.077.029.133.05.197.14.453.248.734.087.223.178.443.262.646l.06.146c.049.118.094.23.131.326.03.082.074.2.097.306a.75.75 0 01-.734.905c-.169 0-.332-.04-.447-.072a4.867 4.867 0 01-.394-.134c-.188-.072-.402-.162-.606-.248l-.216-.09a7.634 7.634 0 00-.705-.265 1.739 1.739 0 00-.095-.026A5.083 5.083 0 014.75 9.333zm1.5 0a3.583 3.583 0 116.763 1.654c-.124.239-.12.485-.11.614.01.155.043.313.08.456.054.214.132.448.216.676a7.37 7.37 0 00-.643-.231 2.456 2.456 0 00-.443-.093 1.113 1.113 0 00-.626.104 3.583 3.583 0 01-5.237-3.18zm8.15 2.16l-.001-.012v.013z"></path> </g> </g></svg>
+                                <p style="font-size:14px; font-weight:400; color:#131313; margin-top:12px;max-width:300px;">
+                                    It looks like there are no reviews yet. <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank">Be the first to share your experience and help others!</a>
+                                </p>
+                            </div>
+                        @else
 
                         @foreach ($company->reviews as $review)
                             @php
-                                // Determine display name based on anonymity
                                 if ($review->is_anonymous) {
                                     $reviewerName = 'TRU Member';
                                 } elseif (!empty($review->user['full_name'])) {
@@ -711,24 +694,22 @@
                                 } else {
                                     $reviewerName = 'Anonymous';
                                 }
-
                                 $avatarPath = $review->user['communiTrade_avatar'] ?? 'default-avatar.png';
                                 $userImage = "https://communitrade.tradersunited.org/{$avatarPath}";
                                 $country = $review->user['country'] ?? '';
                                 $timeAgo = \Carbon\Carbon::parse($review->created_date)->diffForHumans();
                                 $rating = $review->rating ?? 0;
 
-                                // ✅ Rating color logic
                                 if ($rating >= 5) {
-                                    $ratingColor = '#008f4c'; // excellent — deep green
+                                    $ratingColor = '#008f4c';
                                 } elseif ($rating >= 4) {
-                                    $ratingColor = '#7fcf3f'; // good — lime
+                                    $ratingColor = '#7fcf3f';
                                 } elseif ($rating >= 3) {
-                                    $ratingColor = '#e6d12a'; // fair — warm yellow
+                                    $ratingColor = '#e6d12a';
                                 } elseif ($rating >= 2) {
-                                    $ratingColor = '#ef8a00'; // poor — orange
+                                    $ratingColor = '#ef8a00';
                                 } else {
-                                    $ratingColor = '#d34343'; // bad — strong red
+                                    $ratingColor = '#d34343';
                                 }
                             @endphp
 
@@ -766,9 +747,8 @@
                                         <div class="review-user-images d-flex"
                                             style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:#131313; border: 1px solid var(--subtle-light, #AFB1B6);">
                                             <img class="w-100 m-auto"
-                                                src="{{ !empty($userImage) ? env('IMG_PATH_RATING_URL') . $userImage : env('DEFAULT_RATING_IMG_URL') }}"
-                                                alt="{{ $reviewerName }}"
-                                                onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';" />
+                                                src="{{ $userImage }}"
+                                                alt="{{ $reviewerName }}"/>
                                         </div>
                                     @endif
 
@@ -863,35 +843,25 @@
                                 </div>
                             </a>
                         @endforeach
+
+                        @endif
                     </div>
                 </div>
+                
                 <div class="col-4 rating-view-mcr-section-header-rating d-flex"
                     style="position: relative;padding: 0px; ">
-                    <div class="mx-auto" style="padding:24px; position:sticky; top:145px;height:350px;width: 100%;">
+                    <div class="mx-auto rating-view-mcr-section-header-rating-content">
                         <div class="d-flex mx-auto flex-column" style="margin-bottom:12px;">
                             <div class="d-flex gap-2 mx-auto">
-                                <h3 class="text-center" style="font-size:36px; font-weight:700; color: #131313;">
-                                    {{ $mcr !== null ? number_format($mcr, 2) : 'N/A' }}</h3>
-                            </div>
-                            <div class="d-flex gap-1 mx-auto">
-                                {{-- Full Stars --}}
-                                @for ($i = 0; $i < $fullStars; $i++)
-                                    <svg width="24" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}"
-                                        stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
-                                    </svg>
-                                @endfor
-                                {{-- Empty Stars --}}
-                                @for ($i = 0; $i < $emptyStars; $i++)
-                                    <svg width="24" viewBox="0 0 24 24" fill="none" stroke="{{ $mcrColor }}" stroke-width="1.5"
-                                        xmlns="http://www.w3.org/2000/svg">
-                                        <path
-                                            d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
-                                    </svg>
-                                @endfor
+                                {{-- <h3 class="text-center" style="font-size:36px; font-weight:700; color: #131313;">
+                                    {{ $mcr !== null ? number_format($mcr, 2) : 'N/A' }}<span style="font-size:18px;color: #878686;font-weight:400;">/10.0</span></h3> --}}
+
+                                <div style="background:#d6f2e1;border-radius:999px;height:120px;width:120px;display:flex;"> <h3 class="text-center" style="margin:auto;font-size:32px; font-weight:600; color:{{$mcrColor}};">
+                                    {{ $mcr !== null ? number_format($mcr, 2) : 'N/A' }}</h3></div>
                             </div>
 
+                            
+                            
                             <h2 class="text-center mx-auto"
                                 style="max-width:200px; font-size:16px; font-weight:600;margin:6px;">Member <br> Collective
                                 Rating</h2>
@@ -899,29 +869,7 @@
                                 Reviews</p>
                         </div>
                         <style>
-                            .rating-row {
-                                transition: all 0.2s ease;
-                                transform-origin: center;
-                                opacity: 1;
-                            }
-
-                            .rating-row:hover {
-                                transform: scale(1.03);
-                                background-color: #f9f9f9;
-                                border-radius: 8px;
-                            }
-
-                            .rating-row.dimmed {
-                                opacity: 0.6;
-                                transform: scale(1);
-                            }
-
-                            .rating-row.selected {
-                                opacity: 1;
-                                transform: scale(1.03);
-                                background-color: #f5f8ff;
-                                border-radius: 8px;
-                            }
+                            
                         </style>
 
                         <div style="margin:12px 0;" id="rating-filter-group">
@@ -1019,288 +967,6 @@
             });
         });
     </script>
-
-    <!-- <a classs="reviews-id" style="border: 1px solid #E6E7E7;border-radius: 12px;overflow:hidden;margin-bottom:24px;">
-        <div class="d-flex" style="gap:24px;padding: 12px;border-bottom: 1px solid #E6E7E7;">
-            <div class="review-user-images d-flex" style="width:100px;height:100px;border-radius: 12px;overflow:hidden;background:#131313;">
-                <svg class="m-auto" width="75" height="75" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#ffffff"></path> </g></svg>
-            </div>
-            <div class="review-user-details my-auto">
-                <h3 style="font-size:24px;font-weight:700;margin-bottom: 3px;">TRU Member</h3>
-                <h4 style="font-size:16px;color:#878686;margin-bottom: 6px;">Philippines • 1 review</h4>
-                <div class="review-rating d-flex gap-1">
-                    <svg width="16" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="none" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="none" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="review-user-tags"></div>
-        </div>
-
-        <div class="d-flex" style="padding: 24px; gap: 24px;">
-            <div>
-                <h2 style="font-size:18px; font-weight:600; color:#1681C2; margin-bottom:6px;">
-                    Excellent Trading Experience with XM
-                </h2>
-                <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">4 months ago</h3>
-                <p style="font-size:14px;">
-                    I’ve been trading with XM for over a year and the platform is incredibly reliable. Execution is fast, spreads are tight, and the customer support is always responsive. I feel confident placing trades here.
-                </p>
-            </div>
-        </div>
-
-        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
-            <div class="w-100">
-                <div style="padding:12px 16px;   border-radius:8px;">
-                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                        <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                            <img src="{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
-                        </div>
-                        <div class="review-user-details my-auto">
-                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
-                                Response from XM Team
-                            </h2>
-                            <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">1 week ago</h3>
-                        </div>
-                    </div>
-                    <p style="font-size:14px; color:#333;">
-                        Thank you for your kind feedback! We’re glad to hear that you’ve had a great trading experience with XM.
-                        Our team is always here to provide reliable support and ensure smooth trading for all clients.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="d-flex" style="padding: 12px; gap: 24px;border-top: 1px solid #E6E7E7;">
-            <div class="d-flex" style="gap:24px;">
-                <button class="d-flex gap-2" style="border:none;background:none;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <mask id="mask0_6142_3955" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"/>
-                        </mask>
-                        <g mask="url(#mask0_6142_3955)">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="#B6AFAF"/>
-                        </g>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="#B6AFAF"/>
-                    </svg>
-                    <span class="my-auto" style="font-size:16px;font-size:500;">Helpful</span>
-                </button>
-
-                <button class="d-flex gap-2" style="border:none;background:none;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="#AFB1B6"/> <mask id="mask0_6143_3972" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2"> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"/> </mask> <g mask="url(#mask0_6143_3972)"> <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="#AFB1B6"/> </g> <mask id="mask1_6143_3972" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8"> <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white"/> </mask> <g mask="url(#mask1_6143_3972)"> <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="#AFB1B6"/> </g> </svg>
-                    <span class="my-auto" style="font-size:16px;font-size:500;">Share</span>
-                </button>
-            </div>
-        </div>
-        </a> -->
-
-    <!-- <a classs="reviews-id" style="border: 1px solid #E6E7E7;border-radius: 12px;overflow:hidden;">
-        <div class="d-flex" style="gap:24px;padding: 12px;border-bottom: 1px solid #E6E7E7;">
-            <div class="review-user-images d-flex" style="width:100px;height:100px;border-radius: 12px;overflow:hidden;background:#131313;">
-                <svg class="m-auto" width="75" height="75" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#ffffff"></path> </g></svg>
-            </div>
-            <div class="review-user-details my-auto">
-                <h3 style="font-size:24px;font-weight:700;margin-bottom: 3px;">TRU Member</h3>
-                <h4 style="font-size:16px;color:#878686;margin-bottom: 6px;">Philippines • 1 review</h4>
-                <div class="review-rating d-flex gap-1">
-                    <svg width="16" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="{{ $mcrColor }}" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="none" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                    <svg width="18" viewBox="0 0 24 24" fill="none" stroke="{{ $mcrColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                    </svg>
-                </div>
-            </div>
-            <div class="review-user-tags"></div>
-        </div>
-
-        <div class="d-flex" style="padding: 24px; gap: 24px;">
-            <div>
-                <h2 style="font-size:18px; font-weight:600; color:#1681C2; margin-bottom:6px;">
-                    Excellent Trading Experience with XM
-                </h2>
-                <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">4 months ago</h3>
-                <p style="font-size:14px;">
-                    I’ve been trading with XM for over a year and the platform is incredibly reliable. Execution is fast, spreads are tight, and the customer support is always responsive. I feel confident placing trades here.
-                </p>
-            </div>
-        </div>
-        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
-            <div class="w-100">
-                <div style="padding:12px 16px;   border-radius:8px;">
-                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                        <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
-                            <img src="{{ $company->details['image'] }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
-                        </div>
-                        <div class="review-user-details my-auto">
-                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
-                                Response from XM Team
-                            </h2>
-                            <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">1 week ago</h3>
-                        </div>
-                    </div>
-                    <p style="font-size:14px; color:#333;">
-                        Thank you for your kind feedback! We’re glad to hear that you’ve had a great trading experience with XM.
-                        Our team is always here to provide reliable support and ensure smooth trading for all clients.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <div class="d-flex" style="padding: 24px; gap: 12px;border-top: 1px solid #E6E7E7;">
-            <div class="w-100">
-                <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                    <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;background:#131313;">
-                        <svg class="m-auto" width="50" height="50" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#ffffff"></path> </g></svg>
-                    </div>
-                    <div class="review-user-details my-auto">
-                        <h2 style="font-size:16px; font-weight:600; color:#131313; margin-bottom:6px;">
-                            TRU Member
-                        </h2>
-                        <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">1 week ago</h3>
-                    </div>
-                </div>
-
-                <p style="font-size:14px;width:100%;">
-                    Thank you so much for your kind words! We’re thrilled to hear that Jada has made your experiences with DuGood so easy and enjoyable. She truly loves helping our members, and we’ll be sure to share your wonderful feedback with her. We appreciate your loyalty and are grateful to be your go-to credit union in Southeast Texas.
-                </p>
-            </div>
-        </div>
-
-        <div class="d-flex" style="padding: 12px; gap: 24px;border-top: 1px solid #E6E7E7;">
-            <div class="d-flex" style="gap:24px;">
-                <button class="d-flex gap-2" style="border:none;background:none;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <mask id="mask0_6142_3955" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"/>
-                        </mask>
-                        <g mask="url(#mask0_6142_3955)">
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="#B6AFAF"/>
-                        </g>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="#B6AFAF"/>
-                    </svg>
-                    <span class="my-auto" style="font-size:16px;font-size:500;">Helpful</span>
-                </button>
-
-                <button class="d-flex gap-2" style="border:none;background:none;">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="#AFB1B6"/> <mask id="mask0_6143_3972" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2"> <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"/> </mask> <g mask="url(#mask0_6143_3972)"> <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="#AFB1B6"/> </g> <mask id="mask1_6143_3972" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8"> <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white"/> </mask> <g mask="url(#mask1_6143_3972)"> <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="#AFB1B6"/> </g> </svg>
-                    <span class="my-auto" style="font-size:16px;font-size:500;">Share</span>
-                </button>
-            </div>
-        </div>
-        </a> -->
-
-
-    <!-- <div class="no-reviews text-center m-auto" style="padding: 24px;">
-        <h4 style="font-weight: 700; font-size: 18px;">No reviews</h4>
-        <p style="font-size: 14px; color: #666; margin-bottom: 16px;">
-            This company hasn’t received any reviews yet.
-        </p>
-        <a href="" 
-        class="btn btn-warning" 
-        style="background-color:#e7aa2d; border:none; font-weight:600;">
-            Be the first to review this company
-        </a>
-        </div> -->
-
-
-    <!--     <section class="rating-view-fourth-section">
-                <div class="rating-view-fourth-section-container row mx-auto">
-                    <div class="rating-view-fourth-section-first-div row">
-                        <div class="rating-view-fourth-section-first-content d-flex col-12">
-                            <div class="my-auto w-100">
-                                <h1 class="rating-view-fourth-section-first-content-title text-center">
-                                    How was your experience with <br>{company name}?
-                                </h1>
-                                <div class="rating-view-fourth-section-first-content-description text-center">
-                                    Add it to TRU Rating Board and write its first review!    
-                                </div>
-                                <div class="d-flex">
-                                    <a class="mx-auto rating-view-fourth-section-first-content-btn">Write a Review</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section> -->
-
-    <!-- <script>
-            function toggleFAQ(){var hiddenElements=document.querySelectorAll('.faq-hidden');var showMoreButton=document.querySelector('.fifth-section-show-more');hiddenElements.forEach(function(element){if(element.style.display==='none'||element.style.display===''){element.style.display='block';showMoreButton.textContent='Show less'}else{element.style.display='none';showMoreButton.textContent='Show more'}})}
-        </script> -->
-    <!-- 
-        <script>
-            document.addEventListener('DOMContentLoaded', () => {
-                document.querySelectorAll('.rating-view-landing-section-nav .nav-link').forEach(link => {
-                    link.addEventListener('click', function(e) {
-                        e.preventDefault();
-
-                        // Update active class
-                        document.querySelectorAll('.rating-view-landing-section-nav .nav-link')
-                            .forEach(el => el.classList.remove('active'));
-                        this.classList.add('active');
-
-                        const targetId = this.getAttribute('data-tab');
-                        const targetSection = document.getElementById(targetId);
-                        if (targetSection) {
-                            const rect = targetSection.getBoundingClientRect();
-                            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-                            const targetPosition = rect.top + scrollTop - 100;
-                            lenis.scrollTo(targetPosition, {
-                                offset: 0,
-                                duration: 2,
-                                easing: (t) => 1 - Math.pow(1 - t, 4)
-                            });
-                        }
-                    });
-                });
-            });
-        </script>
-
-        <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script> -->
-
-    <!-- <script>
-            var swiper = new Swiper(".mySwiper", {
-                slidesPerView: 2,
-                spaceBetween: 30,
-                navigation: {
-                nextEl: ".swiper-button-next",
-                prevEl: ".swiper-button-prev",
-                },
-            });
-        </script> -->
-
-
-    <!-- <script>
-            document.querySelectorAll('.toggle-header').forEach(header => {
-                header.addEventListener('click', () => {
-                    const content = header.nextElementSibling;
-                    const icon = header.querySelector('.toggle-icon');
-
-                    content.classList.toggle('open');
-                    icon.textContent = content.classList.contains('open') ? '−' : '+';
-                });
-            });
-        </script> -->
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
