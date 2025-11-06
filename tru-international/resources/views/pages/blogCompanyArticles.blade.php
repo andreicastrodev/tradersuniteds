@@ -3,6 +3,7 @@
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
     <meta name="description" content="{{ $metaDescription }}">
+    <link rel="canonical" href="{{ url()->current() }}" />
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"
@@ -60,20 +61,54 @@
                                 {!! $continueContent22 !!}
                             </div>
                         @endif
+                 @if(!empty($faqContent22))
+                    <div class="faq-wrapper-article">
+                        <h2 class="faq-wrapper-article-header">
+                            Frequently Asked Questions
+                        </h2>
+                        <div class="ct-section-first-div">
+                            <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
 
-                        {{-- FAQ Section --}}
-                        @if(!empty($faqContent22))
-                            <div class="faq-section mt-4">
-                                <h2 style="color:#e7aa2d; font-weight:bold;">Frequently Asked Questions</h2>
+                                @foreach($faqContent22 as $index => $faq)
+                                    <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
+                                        <h3 id="faq-question-{{ $index }}" class="accordion-header">
+                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                                data-bs-target="#flush-{{ $index }}" aria-expanded="false" aria-controls="flush-{{ $index }}">
+                                                
+                                                <div class="faq-send">
+                                                    <div class="faq-name">
+                                                        {{ $faq['location'] ?? '' }}
+                                                    </div>
+                                                    <div class="faq-comment">
+                                                        {{ $faq['question'] }}
+                                                    </div>
+                                                </div>
+                                            </button>
+                                        </h3>
 
-                                @foreach($faqContent22 as $faq)
-                                    <div class="faq-item mt-3">
-                                        <p style="font-weight:bold;">{{ $faq['question'] }}</p>
-                                        <p>{!! $faq['answer'] !!}</p>
+                                        <div id="flush-{{ $index }}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                            <div class="accordion-body d-flex justify-content-end">
+                                                <div class="faq-response faq-response-lg">
+                                                    <div class="faq-response-name">
+                                                        <span>TradersUnited</span>
+                                                    </div>
+                                                    <div class="faq-respponse-comment">
+                                                        {!! $faq['answer'] !!}
+                                                    </div>
+                                                </div>
+                                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
+                                                    class="faq-response-img"
+                                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                            </div>
+                                        </div>
                                     </div>
                                 @endforeach
+
                             </div>
-                        @endif
+                        </div>
+                    </div>
+                    @endif
+
                     </div>
 
                 </div>
@@ -153,14 +188,12 @@
                 const tocDiv = document.getElementById("lesson-toc");
                 if (!tocDiv) return;
 
-                // Grab all content containers you want to include
                 const containers = [
                     document.getElementById("post-content"),
                     document.getElementById("continue-content"),
-                    document.querySelector(".faq-section")
+                    document.querySelector(".faq-wrapper-article")
                 ];
 
-                // Collect all headings from these containers
                 let headings = [];
                 containers.forEach(container => {
                     if (container) {
@@ -173,7 +206,6 @@
                     return;
                 }
 
-                // --- Generate TOC HTML ---
                 let tocHtml = "<ul class='list-unstyled'>";
                 headings.forEach((heading, index) => {
                     const id = `heading-${index}`;
@@ -220,7 +252,6 @@
                 window.addEventListener("resize", onScrollSpy);
                 onScrollSpy();
 
-                // --- Smooth Scroll ---
                 tocDiv.querySelectorAll("a").forEach(link => {
                     link.addEventListener("click", function (e) {
                         e.preventDefault();
@@ -228,7 +259,7 @@
                         const targetEl = document.getElementById(targetId);
                         if (!targetEl) return;
 
-                        const headerOffset = 120; // Adjust if you have a fixed header
+                        const headerOffset = 120; 
                         const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
                         const offsetPosition = elementPosition - headerOffset;
 
@@ -653,8 +684,314 @@
             color: #46b8feff;
         }
 
-        /* .content-div p{
-        text-align: justify;
-            } */
+     
+
+    .rating-fourth-section {
+        position: relative;
+        background: #FAFAFA;
+    }
+
+    .rating-fourth-section-container {
+        max-width: 1000px;
+        height: 100%;
+        padding: 20px;
+    }
+
+    .rating-fourth-section-first-div {
+        margin: auto;
+        padding: 48px 0px;
+        margin-top: 4px;
+
+    }
+
+    .rating-fourth-section-first-content-title {
+        color: #131313;
+        font-size: 42px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    .rating-fourth-section-first-content {
+        flex: 0 0 auto;
+        width: 58.33333333%;
+    }
+
+    .rating-fourth-section-content-description {
+        color: #131313;
+        font-size: 18px;
+        
+        font-weight: 400;
+        line-height: normal;
+        font-family: "Schibsted Grotesk", sans-serif;
+        font-optical-sizing: auto;
+        margin-bottom: 24px;
+    }
+
+    /* FIFTH SECTION */
+
+    .faq-wrapper-article {
+        background: #fff;
+        position: relative;
+        padding: 48px 0px;
+    }
+
+    .faq-wrapper-article-container {
+        max-width: 1400px;
+        margin: auto;
+    }
+
+    .faq-wrapper-article-header {
+        font-family: "Poppins", sans-serif;
+        text-align: center;
+        font-size: 40px;
+        
+        font-weight: 700;
+        letter-spacing: 0.9px;
+    }
+
+    .faq-send {
+        margin-left: 18px;
+    }
+
+    .faq-profiles {
+        border-radius: 60px;
+    }
+
+    .faq-name {
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-name span {
+        color: #1681c2;
+    }
+
+    .faq-comment {
+        color: #131313;
+        font-size: 17px;
+        
+        font-weight: 500;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        letter-spacing: 0.5px;
+       
+    }
+
+    .faq-wrapper-article-show-more {
+        margin-top: 24px;
+        color: #1681c2;
+        text-align: center;
+        font-size: 16px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+        text-decoration-line: underline;
+    }
+
+    .faq-wrapper-article .accordion {
+        max-width: 750px;
+        margin-top: 52px;
+    }
+
+    .faq-wrapper-article .accordion-item {
+        margin-bottom: 10px;
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button {
+        padding: 24px !important;
+    }
+
+    .faq-wrapper-article .accordion-button::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-down.webp') }}") !important;
+       width: 24px;
+        height: 24px;
+        position: absolute;
+        right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed) {
+        background-color: #fff;
+        border-radius: 24px 24px 0 0px !important;
+        border-bottom: 1px solid rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-button:not(.collapsed)::after {
+        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-up.webp') }}") !important;
+        transform: rotate(180deg);
+       width: 24px;
+        height: 24px;
+        position: absolute;
+          right: 42px;
+        top: 26px;
+    }
+
+    .faq-wrapper-article .accordion-button:focus {
+        box-shadow: none;
+    }
+
+    .faq-wrapper-article .collapsed {
+        border-radius: 24px !important;
+        background: #fff !important;
+        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+    }
+
+    .faq-wrapper-article .accordion-body {
+        padding: 24px !important;
+        justify-content: flex-end;
+        display: flex;
+    }
+
+    .accordion-body .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .faq-response {
+        margin-right: 18px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        max-width: 710px;
+    }
+
+    .faq-response-name {
+        text-align: end;
+        color: #414141;
+        font-size: 15px;
+        
+        font-weight: 700;
+        line-height: normal;
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+    }
+
+    .faq-respponse-comment {
+        text-align: end;
+        color: #333;
+        font-size: 14px;
+        
+        font-weight: 400;
+        /* line-height: normal; */
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+                line-height: 1.8;
+    }
+
+       .faq-respponse-comment a{
+        text-align: end;
+          color: #1681c2;
+        font-size: 14px;
+        text-decoration: none;
+        font-weight: 400;
+        /* line-height: normal; */
+        font-family: "Poppins", sans-serif;
+        font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+                line-height: 1.5;
+    }
+          .faq-respponse-comment a:hover{
+color: #6ac6ffff;
+        text-decoration: underline;
+    }
+
+    .faq-response-name span {
+        color: #1681c2;
+    }
+
+    .faq-response-sm {
+        display: none !important;
+    }
+
+    .faq-hidden {
+        display: none;
+    }
+
+    .faq-wrapper-article-show-more {
+        cursor: pointer;
+    }
+
+
+
+    
     </style>
+  {{-- SEO Structured Data --}}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": {!! json_encode($title) !!},
+  "url": "{{ url()->current() }}",
+  "description": {!! json_encode($metaDescription) !!},
+  "inLanguage": "en",
+  "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Blog",
+        "item": "{{ url('/blog') }}"
+      }
+      @if(!empty($blogBack))
+      ,{
+        "@type": "ListItem",
+        "position": 2,
+        "name": {!! json_encode($blogBack['categoryName']) !!},
+        "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+      }
+      @endif
+      ,{
+        "@type": "ListItem",
+        "position": {{ !empty($blogBack) ? 3 : 2 }},
+        "name": {!! json_encode($title) !!},
+        "item": "{{ url()->current() }}"
+      }
+    ]
+  }
+}
+</script>
+
+@if(!empty($faqContent22))
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    @foreach($faqContent22 as $index => $faq)
+      {
+        "@type": "Question",
+        "name": {!! json_encode($faq['question']) !!},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {!! json_encode(strip_tags($faq['answer'])) !!}
+        }
+      }@if(!$loop->last),@endif
+    @endforeach
+  ]
+}
+</script>
+@endif
+
 @endsection
+
+
