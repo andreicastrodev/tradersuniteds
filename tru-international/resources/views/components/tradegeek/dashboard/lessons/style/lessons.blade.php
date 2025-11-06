@@ -267,6 +267,9 @@
         border-top: 2px solid #e9ecef;
         margin-top: 0.5rem;
         background-color: #f8f9fa;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
     }
 
     .quiz-link {
@@ -311,6 +314,19 @@
     .quiz-review:hover {
         background: #218838;
         box-shadow: 0 4px 12px rgba(40, 167, 69, 0.35);
+        transform: translateY(-1px);
+        color: white;
+    }
+
+    .quiz-retake {
+        background: linear-gradient(135deg, #dc3545 0%, #ff4757 100%);
+        color: white;
+        box-shadow: 0 2px 8px rgba(220, 53, 69, 0.25);
+    }
+
+    .quiz-retake:hover {
+        background: linear-gradient(135deg, #c82333 0%, #dc3545 100%);
+        box-shadow: 0 4px 12px rgba(220, 53, 69, 0.35);
         transform: translateY(-1px);
         color: white;
     }

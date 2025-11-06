@@ -360,18 +360,21 @@ class PrivatePageController extends Controller
                         return in_array($lesson->id, $completedLessons);
                     });
 
-                // Check if user has passed the quiz
+                // Check if user has attempted the quiz
                 $latestAttempt = \App\Models\EducationQuizAttempt::where('education_quiz_id', $quiz->id)
                     ->where('user_id', $user->id)
                     ->orderBy('created_date', 'desc')
                     ->first();
 
+                $hasAttempted = $latestAttempt !== null;
                 $hasPassedQuiz = $latestAttempt && $latestAttempt->is_passed;
+                $hasFailedQuiz = $hasAttempted && !$hasPassedQuiz;
+                
                 $quizUrl = "/tradegeek/{$topic->name_topic}/{$course->course_slug}/quiz/" . numhash($module->id);
                 
-                // Get results URL if quiz was passed
+                // Get results URL if quiz was attempted (for both passed and failed)
                 $quizResultsUrl = null;
-                if ($hasPassedQuiz && $latestAttempt) {
+                if ($hasAttempted && $latestAttempt) {
                     $quizResultsUrl = "/tradegeek/{$topic->name_topic}/{$course->course_slug}/quiz/" . numhash($module->id) . "/results/" . numhash($latestAttempt->id);
                 }
 
@@ -381,6 +384,8 @@ class PrivatePageController extends Controller
                     'results_url' => $quizResultsUrl,
                     'all_lessons_completed' => $allModuleLessonsCompleted,
                     'has_passed' => $hasPassedQuiz,
+                    'has_attempted' => $hasAttempted,
+                    'has_failed' => $hasFailedQuiz,
                 ];
             }
 

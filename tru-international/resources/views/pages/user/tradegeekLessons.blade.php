@@ -68,6 +68,14 @@
                                     </svg>
                                     Review Quiz
                                 </a>
+                            @elseif(isset($module['quiz']['has_failed']) && $module['quiz']['has_failed'])
+                                <a href="{{ $module['quiz']['url'] }}" class="quiz-link quiz-retake">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                        <path fill-rule="evenodd" d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                                        <path d="M8.354.146a.5.5 0 0 0-.708 0l-3 3a.5.5 0 0 0 0 .708l3 3a.5.5 0 1 0 .708-.708L5.707 4 8.354 1.354a.5.5 0 0 0 0-.708z"/>
+                                    </svg>
+                                    Retake Quiz
+                                </a>
                             @else
                                 <a href="{{ $module['quiz']['url'] }}" class="quiz-link quiz-take">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
