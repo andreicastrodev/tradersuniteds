@@ -411,43 +411,189 @@ class publicPageController extends Controller
 }
 
 
-        public function blogCompanies($slug = null)
-    {
+public function blogCompanies($slug = null)
+{
     $post = $this->fetchPostBySlug($slug);
 
     if (!$post) {
         return redirect('/blog'); 
     }
-        $url = "https://blog.tradersunited.org/{$slug}/";
-            $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
-            $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
-            $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
-            $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
-            $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
-            $metaDescription = $this->fetchMetaDescriptionFromUrl($url) 
-                            ?? "Default fallback meta description here";
-            return view('pages/blogCompanyArticles', compact(
-                'slug', 'title', 'content', 'date', 'author', 'featuredImage', 'post' , 'metaDescription'
-            ));
+
+    $url = "https://blog.tradersunited.org/{$slug}/";
+    $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+    $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+
+    // --- Extract FAQ section and remove it from main content ---
+    [$content, $faqContent] = $this->extractFaqSection($content);
+
+    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+    $metaDescription = $this->fetchMetaDescriptionFromUrl($url)
+                        ?? "Default fallback meta description here";
+                        $faqContent22 =  $this->extractFAQtootther($faqContent);
+                        $continueContent22 =  $this->continuestocontent($faqContent);
+//         dd([
+//     'faqContent22' => $faqContent22,
+//     'continueContent22' => $continueContent22,
+// ]);
+// dd($continueContent22 );
+    return view('pages/blogCompanyArticles', compact(
+        'slug', 'title', 'content', 'faqContent22','continueContent22','date', 'author', 'featuredImage', 'post', 'metaDescription'
+    ));
+}
+
+private function continuestocontent($html)
+{
+      if (!$html) return null;
+
+    // 🔹 Step 1: Remove all FAQ headings and anchors BEFORE continuation
+    $html = preg_replace([
+        '/<p[^>]*>(\s|&nbsp;)*(Frequently Asked Questions|You may also be asking)(\s|&nbsp;)*<\/p>/i',
+        '/<a[^>]*class="toc-anchor"[^>]*><\/a>/i',
+        '/<p>(\s|&nbsp;)*<\/p>/i'
+    ], '', $html);
+
+    // 🔹 Step 2: Find where the "real" continuation starts (e.g., Final Thoughts)
+    $possibleEndings = [
+        'Conclusion',
+        'Summary',
+        'Final Thoughts',
+        'Final Verdict',
+        'Bottom Line',
+        'Takeaway',
+        'In Conclusion',
+        'Overall',
+        'Wrapping Up',
+        'The Verdict'
+    ];
+
+    $pos = false;
+
+    foreach ($possibleEndings as $word) {
+        // Match <h2> or <h2><strong>
+        $pattern = '/<h2[^>]*>\s*(<strong>)?' . preg_quote($word, '/') . '.*?<\/h2>/i';
+        if (preg_match($pattern, $html, $match, PREG_OFFSET_CAPTURE)) {
+            $pos = $match[0][1];
+            break;
+        }
+    }
+
+    // 🔹 Step 3: Substring from the first ending section
+    if ($pos !== false) {
+        $cleaned = substr($html, $pos);
+    } else {
+        $cleaned = $html; // fallback
+    }
+
+    // 🔹 Step 4: Cleanup extra spacers
+    $cleaned = preg_replace('/<div[^>]*class="wp-block-spacer"[^>]*>.*?<\/div>/is', '', $cleaned);
+
+    // 🔹 Step 5: Fix broken HTML
+    libxml_use_internal_errors(true);
+    $dom = new \DOMDocument();
+    $dom->loadHTML('<?xml encoding="utf-8" ?>' . $cleaned, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    $fixedHtml = $dom->saveHTML();
+
+    // 🔹 Step 6: Trim empty tags
+    $fixedHtml = preg_replace('/<p>(\s|&nbsp;)*<\/p>/', '', $fixedHtml);
+
+    return trim($fixedHtml);
+}
+
+
+
+private function extractFAQtootther($html)
+{
+   $faqPairs = [];
+
+    // Match both <h2> and <h3> headings (FAQ questions)
+    preg_match_all('/<(h2|h3)[^>]*>(.*?)<\/\1>/is', $html, $matches, PREG_SET_ORDER);
+
+    for ($i = 0; $i < count($matches); $i++) {
+        $questionRaw = $matches[$i][2];
+        $question = trim(strip_tags(html_entity_decode($questionRaw)));
+
+        // Only process if may question mark
+        if (!str_contains($question, '?')) {
+            continue;
         }
 
-        private function fetchPostBySlug($slug)
-        {
-            $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
-            $response = Http::get($apiUrl);
-            $posts = $response->json();
-            return $posts[0] ?? null;
-        }
-        private function fetchMetaDescriptionFromUrl($url)
-        {
-            $response = Http::get($url);
-            if (!$response->ok()) return null;
-            $html = $response->body();
-            if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
-                return $matches[1] ?? null;
+        // Get content right after the question tag
+        $after = substr($html, strpos($html, $matches[$i][0]) + strlen($matches[$i][0]));
+
+        // Hanapin ang kasunod na <p> (answer)
+        if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $after, $answerMatch)) {
+            // Preserve full HTML (retain links)
+            $answerHtml = trim($answerMatch[1]);
+
+            // Clean up common unwanted whitespace
+            $answerHtml = preg_replace('/\s+/', ' ', $answerHtml);
+            $answerHtml = html_entity_decode($answerHtml);
+
+            // Optional: skip "Conclusion" or promotional parts
+            if (stripos($answerHtml, 'Join CommuniTrade') !== false || stripos($answerHtml, 'Conclusion') !== false) {
+                continue;
             }
-            return null;
+
+            $faqPairs[] = [
+                'question' => $question,
+                'answer'   => $answerHtml,
+            ];
         }
+    }
+
+    return $faqPairs;
+}
+private function extractFaqSection($html)
+{
+    // Hanapin kung saan nag-uumpisa ang FAQ section
+    $faqStart = strpos($html, 'You may also be asking');
+    if ($faqStart === false) {
+        $faqStart = strpos($html, 'Frequently Asked Questions');
+    }
+
+    // Kapag wala talagang FAQ
+    if ($faqStart === false) {
+        return [$html, null];
+    }
+
+    // Kunin lang mula sa "You may also be asking" hanggang bago ang susunod na <h2> na hindi FAQ
+    $faqPart = substr($html, $faqStart);
+
+    // Hanapin kung may kasunod na <h2> (halimbawa, "Conclusion" o ibang section)
+    $pattern = '/(<a[^>]*><h2[^>]*>(?:(?!<h2).)*?)(?=<h2[^>]*>)/is';
+    preg_match($pattern, $faqPart, $matches);
+
+    // Fallback: kung hindi gumana regex, gamitin simple substring cut
+    $faqHtml = $matches[0] ?? $faqPart;
+
+    // Alisin ang FAQ part mula sa main content
+    $cleanedContent = str_replace($faqHtml, '', $html);
+
+    return [$cleanedContent, trim($faqHtml)];
+}
+
+private function fetchPostBySlug($slug)
+{
+    $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
+    $response = Http::get($apiUrl);
+    $posts = $response->json();
+    return $posts[0] ?? null;
+}
+
+private function fetchMetaDescriptionFromUrl($url)
+{
+    $response = Http::get($url);
+    if (!$response->ok()) return null;
+    $html = $response->body();
+    if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
+        return $matches[1] ?? null;
+    }
+    return null;
+}
+
 
 
 

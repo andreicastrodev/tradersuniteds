@@ -31,13 +31,40 @@
                         </nav>
                     </div>
                     <div id="content-div" class="content-div">
-                        @if($featuredImage)
-                            <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
-                        @endif
-                        <h2 class="fw-bold mb-2">{{ $title }}</h2>
-                        <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
-                        <div id="post-content" class="article-content">{!! $content !!}</div>
-                    </div>
+    @if($featuredImage)
+        <img src="{{ $featuredImage }}" class="img-fluid mb-3" alt="{{ $title }}">
+    @endif
+
+    <h2 class="fw-bold mb-2">{{ $title }}</h2>
+    <p class="text-muted mb-3">By {{ $author }} | Published on {{ $date }}</p>
+
+    {{-- Main content before FAQ --}}
+    <div id="post-content" class="article-content">
+        {!! $content !!}
+    </div>
+</strong>
+    {{-- Continue content after FAQ --}}
+    @if(!empty($continueContent22))
+        <div id="continue-content" class="article-content mt-4">
+            {!! $continueContent22 !!}
+        </div>
+    @endif
+
+    {{-- FAQ Section --}}
+    @if(!empty($faqContent22))
+        <div class="faq-section mt-4">
+            <h3 style="color:#e7aa2d; font-weight:bold;">Frequently Asked Questions</h3>
+
+            @foreach($faqContent22 as $faq)
+                <div class="faq-item mt-3">
+                    <p style="font-weight:bold;">{{ $faq['question'] }}</p>
+                    <p>{!! $faq['answer'] !!}</p>
+                </div>
+            @endforeach
+        </div>
+    @endif
+</div>
+
                 </div>
 
                 <!-- Right Sidebar: Latest Articles -->
@@ -109,6 +136,96 @@ document.addEventListener("DOMContentLoaded", function () {
     const latestArticlesContainer = document.getElementById('latest-articles');
     const div22 = document.getElementById("content-div22");
     const div33 = document.getElementById("test33");
+function generateTOC() {
+    const tocDiv = document.getElementById("lesson-toc");
+    if (!tocDiv) return;
+
+    // Grab all content containers you want to include
+    const containers = [
+        document.getElementById("post-content"),
+        document.getElementById("continue-content"),
+        document.querySelector(".faq-section")
+    ];
+
+    // Collect all headings from these containers
+    let headings = [];
+    containers.forEach(container => {
+        if (container) {
+            headings = headings.concat(Array.from(container.querySelectorAll("h2, h3, h4")));
+        }
+    });
+
+    if (!headings.length) {
+        tocDiv.innerHTML = "<p class='text-muted'>No headings found.</p>";
+        return;
+    }
+
+    // --- Generate TOC HTML ---
+    let tocHtml = "<ul class='list-unstyled'>";
+    headings.forEach((heading, index) => {
+        const id = `heading-${index}`;
+        heading.id = id;
+
+        let indent = '';
+        if (heading.tagName === 'H3') indent = 'ms-3';
+        else if (heading.tagName === 'H4') indent = 'ms-5';
+
+        tocHtml += `
+            <li class="mb-3 d-flex align-items-start ${indent}">
+                <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+            </li>`;
+    });
+    tocHtml += "</ul>";
+    tocDiv.innerHTML = tocHtml;
+
+    // --- Scrollspy ---
+    const tocItems = tocDiv.querySelectorAll("li");
+    function onScrollSpy() {
+        let indexInView = 0;
+        headings.forEach((heading, index) => {
+            const rect = heading.getBoundingClientRect();
+            if (rect.top <= window.innerHeight / 3) {
+                indexInView = index;
+            }
+        });
+
+        tocItems.forEach((li, i) => {
+            li.classList.toggle('active', i === indexInView);
+            const oldSvg = li.querySelector("svg");
+            if (oldSvg) oldSvg.remove();
+            if (i === indexInView) {
+                li.insertAdjacentHTML("afterbegin", `
+                    <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                         width="15" height="18" viewBox="0 0 15 18" fill="none">
+                        <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                    </svg>
+                `);
+            }
+        });
+    }
+    document.addEventListener("scroll", onScrollSpy);
+    window.addEventListener("resize", onScrollSpy);
+    onScrollSpy();
+
+    // --- Smooth Scroll ---
+    tocDiv.querySelectorAll("a").forEach(link => {
+        link.addEventListener("click", function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute("href").substring(1);
+            const targetEl = document.getElementById(targetId);
+            if (!targetEl) return;
+
+            const headerOffset = 120; // Adjust if you have a fixed header
+            const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
+            const offsetPosition = elementPosition - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: "smooth"
+            });
+        });
+    });
+}
 
     // ===== Load Article by Slug =====
     function loadArticle(slug) {
@@ -291,47 +408,37 @@ document.addEventListener("DOMContentLoaded", function () {
     // ===== Initial load =====
     const initialSlug = getSlugFromUrl();
     if (initialSlug) {
-        loadArticle(initialSlug);
+        // loadArticle(initialSlug);
+         generateTOC();
     }
 
     // ===== Load Latest Articles =====
     const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
 
     fetch(latestApiUrl)
-        .then(res => res.json())
-        .then(posts => {
-            latestArticlesContainer.innerHTML = posts.map(post => {
-                const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
-                const slug = post.slug;
-                const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
-                    || "https://via.placeholder.com/80x50";
+    .then(res => res.json())
+    .then(posts => {
+        latestArticlesContainer.innerHTML = posts.map(post => {
+            const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
+            const slug = post.slug;
+            const thumb = post._embedded?.['wp:featuredmedia']?.[0]?.source_url
+                || "https://via.placeholder.com/80x50";
 
-                return `
-                  <div class="article-item d-flex mb-3">
-                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
-                    <a href="/blog/${slug}" class="article-title text-decoration-none article-link" data-slug="${slug}">
-                      ${title}
-                    </a>
-                  </div>
-                `;
-            }).join("");
-
-            // Intercept clicks for latest articles
-            document.querySelectorAll(".article-link").forEach(link => {
-                link.addEventListener("click", function (e) {
-                    e.preventDefault();
-                    const slug = this.getAttribute("data-slug");
-                    history.pushState({ slug: slug }, "", `/blog/${slug}`);
-                    loadArticle(slug);
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                });
-            });
-        })
-        .catch(err => {
-            console.error(err);
-            latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
-        });
-
+            // Use normal href link
+            return `
+              <div class="article-item d-flex mb-3">
+                <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
+                <a href="/blog/${slug}" class="article-title text-decoration-none">
+                  ${title}
+                </a>
+              </div>
+            `;
+        }).join("");
+    })
+    .catch(err => {
+        console.error(err);
+        latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
+    });
     // Handle back/forward button
     window.addEventListener("popstate", function (event) {
         const slug = event.state?.slug || getSlugFromUrl();
@@ -414,6 +521,7 @@ document.addEventListener("DOMContentLoaded", function () {
             /* spacing between lines */
               color: #333;
               font-size: 14px;
+              font-weight: 500;
         }
 
         .main-article-content-container .article-content h2 {
