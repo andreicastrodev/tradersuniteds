@@ -546,120 +546,144 @@
                         </div>
                     </div>
                     <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-cor-section-header-rating d-flex">
-                        <div class="mx-auto rating-view-cor-section-header-rating-content" style="">
-                            <div class="rating-container text-center mx-auto" style="width: 200px;"">
-                            @php
-                                $totalFactors = count($factorScores);
-                            @endphp
+                        <div class="mx-auto rating-view-cor-section-header-rating-content">
+                            <div class="rating-container text-center mx-auto" style="width: 240px;">
+                                <svg viewBox="0 0 200 120" style="width: 100%; height: auto;">
+                                    <defs>
+                                        @php
+                                            $cor = $company->cor_score ?? 0;
 
-                            <svg viewBox="0 0 200 120" style="width: 100%; height: auto;">
-                                <defs>
-                                    <linearGradient id="ratingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
-                                        @foreach ($factorScores as $index => $score)
-                                            @php
-                                                if ($score <= 0)
-                                                    $color = '#eee';
-                                                elseif ($score >= 9)
-                                                    $color = '#08C165';
-                                                elseif ($score >= 7)
-                                                    $color = '#7FE100';
-                                                elseif ($score >= 5)
-                                                    $color = '#D9E600';
-                                                elseif ($score >= 3)
-                                                    $color = '#F3A600';
-                                                elseif ($score >= 1)
-                                                    $color = '#D12020';
-                                                else
-                                                    $color = '#eee';
+                                            // Define color stops
+                                            $stops = [
+                                                ['offset' => 0,   'color' => '#d34343'], // bad (red)
+                                                ['offset' => 25,  'color' => '#ef8a00'], // poor (orange)
+                                                ['offset' => 50,  'color' => '#e6d12a'], // fair (yellow)
+                                                ['offset' => 75,  'color' => '#7fcf3f'], // good (lime)
+                                                ['offset' => 100, 'color' => '#008f4c'], // excellent (green)
+                                            ];
 
-                                                $offset = ($index / max($totalFactors - 1, 1)) * 100;
-                                            @endphp
-                                            <stop offset="{{ $offset }}%" stop-color="{{ $color }}" />
-                                        @endforeach
-                                    </linearGradient>
-                                </defs>
+                                            // Compute cutoff percentage based on COR (scale 0–10 to 0–100)
+                                            $cutoff = min(($cor / 10) * 100, 100);
 
-                                <path d="M 10 100 A 90 90 0 0 1 190 100" 
-                                    stroke="#e5e5e5" 
-                                    stroke-width="10" 
-                                    fill="none" 
-                                    stroke-linecap="round" />
+                                            // Keep only relevant stops up to the cutoff
+                                            $filteredStops = collect($stops)
+                                                ->filter(fn($s) => $s['offset'] <= $cutoff)
+                                                ->values()
+                                                ->all();
 
-                                <path id="ratingArc" 
-                                    d="M 10 100 A 90 90 0 0 1 190 100"
-                                    stroke="url(#ratingGradient)"
-                                    stroke-width="10"
-                                    fill="none"
-                                    stroke-linecap="round"
-                                    stroke-dasharray="283"
-                                    stroke-dashoffset="283"
-                                    style="transition: stroke-dashoffset 1s ease;" />
+                                            // If cutoff is between stops, interpolate color between last and next stop
+                                            if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
+                                                $prev = end($filteredStops);
+                                                $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
 
-                                <text id="ratingValue" 
-                                    x="100" y="75" 
-                                    text-anchor="middle" 
-                                    font-size="36" 
-                                    font-weight="700" 
-                                    fill="#131313">
-                                    {{ number_format($cor, 1) }}
-                                    <tspan dx="-6" font-weight="500" font-size="20" fill="#878686">/10</tspan>
-                                </text>
+                                                if ($next) {
+                                                    $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
 
-                                <text x="100" y="100" 
-                                    text-anchor="middle" 
-                                    font-size="14" 
-                                    font-weight="600" 
-                                    fill="#878686">
-                                    COR SCORE
-                                </text>
-                            </svg>
+                                                    // simple RGB interpolation
+                                                    $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
+                                                    [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
+                                                    [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
+                                                    $midColor = sprintf("#%02x%02x%02x",
+                                                        $lerp($r1, $r2, $t),
+                                                        $lerp($g1, $g2, $t),
+                                                        $lerp($b1, $b2, $t)
+                                                    );
+
+                                                    $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
+                                                }
+                                            }
+                                        @endphp
+
+                                        <linearGradient id="ratingGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                            @foreach ($filteredStops as $stop)
+                                                <stop offset="{{ $stop['offset'] }}%" stop-color="{{ $stop['color'] }}" />
+                                            @endforeach
+                                        </linearGradient>
+                                    </defs>
+
+                                    <path
+                                        d="M 10 100 A 90 90 0 0 1 190 100"
+                                        stroke="#e5e5e5"
+                                        stroke-width="10"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                    />
+
+                                    <!-- Dynamic progress arc -->
+                                    <path
+                                        id="ratingArc"
+                                        d="M 10 100 A 90 90 0 0 1 190 100"
+                                        stroke="url(#ratingGradient)"
+                                        stroke-width="10"
+                                        fill="none"
+                                        stroke-linecap="round"
+                                        stroke-dasharray="283"
+                                        stroke-dashoffset="283"
+                                        style="transition: stroke-dashoffset 1s ease;"
+                                    />
+
+                                    <!-- Center text -->
+                                    <text
+                                        id="ratingValue"
+                                        x="100"
+                                        y="75"
+                                        text-anchor="middle"
+                                        font-size="36"
+                                        font-weight="700"
+                                        fill="#131313"
+                                    >
+                                        {{ number_format($cor, 1) }}
+                                    </text>
+                                    <text
+                                        x="100"
+                                        y="100"
+                                        text-anchor="middle"
+                                        font-size="12"
+                                        font-weight="500"
+                                        fill="#878686"
+                                    >
+                                        COR SCORE
+                                    </text>
+                                </svg>
+                            </div>
 
                             <script>
-                            document.addEventListener("DOMContentLoaded", function() {
-                                const score = {{ $cor ?? 0 }};
-                                const maxScore = 10;
-                                const percent = Math.min(score / maxScore, 1);
-                                const arc = document.getElementById("ratingArc");
-
-                                // full semicircle length ≈ 283
-                                const totalLength = 283;
-                                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
-                            });
+                                document.addEventListener("DOMContentLoaded", function () {
+                                    const score = {{ $cor ?? 0 }};
+                                    const maxScore = 10;
+                                    const percent = Math.min(score / maxScore, 1);
+                                    const arc = document.getElementById("ratingArc");
+                                    const totalLength = 283; // full semicircle length
+                                    arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+                                });
                             </script>
-
-                        </div>
-
-                            {{-- ✅ Static factor names + loop only scores --}}
 
                             <div class="cor-ratio-div">
                                 @foreach ($factorNames as $index => $name)
                                     @php
                                         $score = $factorScores[$index] ?? 0;
 
-                                        if ($score <= 0)
-                                            $color = '#eee';
-                                        elseif ($score >= 9)
-                                            $color = '#08C165';
-                                        elseif ($score >= 7)
-                                            $color = '#7FE100';
-                                        elseif ($score >= 5)
-                                            $color = '#D9E600';
-                                        elseif ($score >= 3)
-                                            $color = '#F3A600';
-                                        elseif ($score >= 1)
-                                            $color = '#D12020';
-                                        else
-                                            $color = '#eeeeeeff';
+                                        if ($score <= 0) $color = '#eee';
+                                        elseif ($score >= 9) $color = '#08C165';
+                                        elseif ($score >= 7) $color = '#7FE100';
+                                        elseif ($score >= 5) $color = '#D9E600';
+                                        elseif ($score >= 3) $color = '#F3A600';
+                                        elseif ($score >= 1) $color = '#D12020';
+                                        else $color = '#eeeeeeff';
                                     @endphp
 
-                                        <div class="cor-ratio">
-                                            <div class="d-flex">
-                                                <div class="ms-auto" style="width:8px;height:8px;border-radius:50%;background:{{ $color }};">
-                                                </div>
-                                            </div>
-                                            <h4 style="font-size:16px;font-weight:600;margin-bottom:3px;">{{ number_format($score, 2) }}</h4>
-                                            <p style="font-size:10px;">{{ $name }}</p>
+                                    <div class="cor-ratio">
+                                        <div class="d-flex">
+                                            <div
+                                                class="ms-auto"
+                                                style="width: 8px; height: 8px; border-radius: 50%; background: {{ $color }};"
+                                            ></div>
                                         </div>
+                                        <h4 style="font-size: 16px; font-weight: 600; margin-bottom: 3px;">
+                                            {{ number_format($score, 2) }}
+                                        </h4>
+                                        <p style="font-size: 10px;">{{ $name }}</p>
+                                    </div>
                                 @endforeach
                             </div>
                         </div>
@@ -847,30 +871,123 @@
                         @endif
                     </div>
                 </div>
+
+
+                @php
+    $mcr = $company->mcr_score ?? 0;
+
+    // ✅ Base gradient stops (always use $stops here)
+    $stops = [
+        ['offset' => 0,   'color' => '#ff4e4e'], // poor
+        ['offset' => 25,  'color' => '#ffb347'], // fair
+        ['offset' => 50,  'color' => '#ffe53b'], // average
+        ['offset' => 75,  'color' => '#7fcf3f'], // good (lime)
+        ['offset' => 100, 'color' => '#008f4c'], // excellent (green)
+    ];
+
+    // Scale score 0–10 → 0–100%
+    $cutoff = min(($mcr / 10) * 100, 100);
+
+    // Keep only stops up to cutoff
+    $filteredStops = collect($stops)
+        ->filter(fn($s) => $s['offset'] <= $cutoff)
+        ->values()
+        ->all();
+
+    // If cutoff is between two stops, interpolate a new color
+    if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
+        $prev = end($filteredStops);
+        $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
+
+        if ($next) {
+            $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
+            $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
+
+            [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
+            [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
+
+            $midColor = sprintf("#%02x%02x%02x",
+                $lerp($r1, $r2, $t),
+                $lerp($g1, $g2, $t),
+                $lerp($b1, $b2, $t)
+            );
+
+            $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
+        }
+    }
+@endphp
+
                 
                 <div class="col-4 rating-view-mcr-section-header-rating d-flex"
                     style="position: relative;padding: 0px; ">
                     <div class="mx-auto rating-view-mcr-section-header-rating-content">
-                        <div class="d-flex mx-auto flex-column" style="margin-bottom:12px;">
-                            <div class="d-flex gap-2 mx-auto">
-                                {{-- <h3 class="text-center" style="font-size:36px; font-weight:700; color: #131313;">
-                                    {{ $mcr !== null ? number_format($mcr, 2) : 'N/A' }}<span style="font-size:18px;color: #878686;font-weight:400;">/10.0</span></h3> --}}
+                        <div class="rating-container text-center mx-auto" style="width: 240px;">
+                            <svg viewBox="0 0 200 120" style="width: 100%; height: auto;">
+                                <defs>
+                                    <linearGradient id="mcrGradient" x1="0%" y1="100%" x2="100%" y2="0%">
+                                        @foreach ($filteredStops as $stop)
+                                            <stop offset="{{ $stop['offset'] }}%" stop-color="{{ $stop['color'] }}" />
+                                        @endforeach
+                                    </linearGradient>
+                                </defs>
 
-                                <div style="background:#d6f2e1;border-radius:999px;height:120px;width:120px;display:flex;"> <h3 class="text-center" style="margin:auto;font-size:32px; font-weight:600; color:{{$mcrColor}};">
-                                    {{ $mcr !== null ? number_format($mcr, 2) : 'N/A' }}</h3></div>
-                            </div>
+                                <!-- Background arc -->
+                                <path
+                                    d="M 10 100 A 90 90 0 0 1 190 100"
+                                    stroke="#e5e5e5"
+                                    stroke-width="10"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                />
 
-                            
-                            
-                            <h2 class="text-center mx-auto"
-                                style="max-width:200px; font-size:16px; font-weight:600;margin:6px;">Member <br> Collective
-                                Rating</h2>
-                            <p style="font-size:12px;margin:auto;color:#878686;">{{ number_format($totalReviews) ?? N / A }}
-                                Reviews</p>
+                                <!-- Dynamic progress arc -->
+                                <path
+                                    id="mcrArc"
+                                    d="M 10 100 A 90 90 0 0 1 190 100"
+                                    stroke="url(#mcrGradient)"
+                                    stroke-width="10"
+                                    fill="none"
+                                    stroke-linecap="round"
+                                    stroke-dasharray="283"
+                                    stroke-dashoffset="283"
+                                    style="transition: stroke-dashoffset 1s ease;"
+                                />
+
+                                <!-- Center text -->
+                                <text
+                                    id="mcrValue"
+                                    x="100"
+                                    y="75"
+                                    text-anchor="middle"
+                                    font-size="36"
+                                    font-weight="700"
+                                    fill="#131313"
+                                >
+                                    {{ number_format($mcr, 1) }}
+                                </text>
+                                <text
+                                    x="100"
+                                    y="100"
+                                    text-anchor="middle"
+                                    font-size="12"
+                                    font-weight="500"
+                                    fill="#878686"
+                                >
+                                    MCR SCORE
+                                </text>
+                            </svg>
                         </div>
-                        <style>
-                            
-                        </style>
+
+                        <script>
+                            document.addEventListener("DOMContentLoaded", function () {
+                                const score = {{ $mcr ?? 0 }};
+                                const maxScore = 10;
+                                const percent = Math.min(score / maxScore, 1);
+                                const arc = document.getElementById("mcrArc");
+                                const totalLength = 283; // full semicircle length
+                                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+                            });
+                        </script>
 
                         <div style="margin:12px 0;" id="rating-filter-group">
                             @foreach ([5, 4, 3, 2, 1] as $star)
