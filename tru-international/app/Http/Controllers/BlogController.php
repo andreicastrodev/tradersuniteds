@@ -209,7 +209,11 @@ class BlogController extends Controller
             $faqStart = $match[0][1];
         } elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|frequently-asked-questions)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
             $faqStart = $match[0][1];
-        } else {
+        }
+        elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|frequently-asked-questions-faq)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
+            $faqStart = $match[0][1];
+        }
+        else {
             // Walang FAQ section
             return [$html, null];
         }
