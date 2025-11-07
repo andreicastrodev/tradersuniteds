@@ -62,7 +62,7 @@
                         @if(!empty($faqContent22))
                             <div class="faq-wrapper-article">
                                 <h2 class="faq-wrapper-article-header">
-                                    Frequently Asked Questions
+                                    You may also be asking…
                                 </h2>
                                 <div class="ct-section-first-div">
                                     <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
