@@ -1,6 +1,6 @@
 @extends('header.subpage')
 @section('additional-head-content')
-@include('pages.components.pages.blog_3_css')
+  @include('pages.components.pages.blog_3_css')
 @endsection
 @section('content')
   <section class="blog-container" style="background-color:#fff;">
@@ -38,31 +38,32 @@
       </div>
     </div>
     <div id="hero-posts-container" style="display:none !important;">
-        @foreach($heroPosts as $post)
-          <div class="hero-post">
-            <div class="section-first-img">
-              <div style="background-color:transparent;"></div>
-              <img
-                src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
-                alt="{{ $post['title']['rendered'] }}">
-            </div>
-            
-            <div class="text-whites section-first-details p-4">
-               @foreach($post['class_list'] as $cls)
-                  @if(str_starts_with($cls, 'category-'))
-                    <a href="/blog-category/{{ str_replace('category-', '', $cls) }}"
-                      class="text-white text-decoration-none hero-category-button">
-                      {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
-                    </a>
-                  @endif
-                @endforeach
+      @foreach($heroPosts as $post)
+        <div class="hero-post">
+          <div class="section-first-img">
+            <div style="background-color:transparent;"></div>
+            <img
+              src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
+              alt="{{ $post['title']['rendered'] }}">
+          </div>
 
-              <h1 class="fw-bold">
-                    <a href="/blog/{{ $post['slug'] }}" class="hero-title-dir" >   {{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}</a>
-                  </h1>
-    
-                 
-         
+          <div class="text-whites section-first-details p-4">
+            @foreach($post['class_list'] as $cls)
+              @if(str_starts_with($cls, 'category-'))
+                <a href="/blog-category/{{ str_replace('category-', '', $cls) }}"
+                  class="text-white text-decoration-none hero-category-button">
+                  {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
+                </a>
+              @endif
+            @endforeach
+
+            <h1 class="fw-bold">
+              <a href="/blog/{{ $post['slug'] }}" class="hero-title-dir">
+                {{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}</a>
+            </h1>
+
+
+
             <p class="fst-italic small">
               By {{ $post['_embedded']['author'][0]['name'] ?? 'Unknown' }}
               on {{ date('M d, Y', strtotime($post['date'])) }}
@@ -126,7 +127,7 @@
   </section>
   <section class="blog-container" style="background-color:#fff;">
     <div class="home-page">
-      <div class="section-3-trending-wrap">
+      <div class="section-3-trending-wrap" id="section-3-trending-wrap">
         <div class="section-3-trending-wrap-articles">
           <h2 class="fw-bold section-2-trending-topic">Trending Topics</h2>
           <div class="more-articles" id="moreArticlesContainer">
@@ -230,7 +231,7 @@
             <a href="/blog-category"><button class="view-all-btn">View all</button></a>
           </div>
         </div>
-        <div class="section-3-trending-wrap-ads">
+        <div class="section-3-trending-wrap-ads" id="ad-container">
           <div class="follow-section">
             <h6 class="h677">Follow TED</h6>
             <div class="follow-icons">
@@ -351,14 +352,27 @@
       const heroPosts = await heroResponse.json();
       const featuredPostIds = heroPosts.map(post => post.id);
       const morePostsLocal = @json($morePosts);
+      const adContainer = document.getElementById('ad-container');
+      const sectionTrendingWrap = document.getElementById('section-3-trending-wrap');
+
+
 
       const recentUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=7&exclude=${featuredPostIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
       let posts = [];
       let recentPosts = [];
       let currentIndex = 0;
+      let showAds = true; 
 
-      // HERO RENDER
+
+      if (showAds) {
+        adContainer.style.display = 'block';
+        sectionTrendingWrap.style.paddingLeft = '140px';
+      } else {
+        adContainer.style.display = 'none';
+        sectionTrendingWrap.style.paddingLeft = '0'; 
+      }
+
       function renderPost(post) {
         const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
         const excerpt = post.excerpt.rendered;
@@ -384,22 +398,22 @@
           return `<a href="/blog-category/${cat}" class="text-white text-decoration-none hero-category-button" >${displayText}</a>`;
         }).join(' &nbsp;');
         return `
-        <div class="section-first-img">
-          <div style="background-color:transparent;"></div>
-          <img src="${image}" alt="${title}" />
-        </div>
-        <div class="text-whites section-first-details p-4">
-          <p class="text-uppercase small" style="margin-top:70px; margin-bottom:5px">
-            ${categoryHTML}
-          </p>
-          <h1 class="fw-bold">${title}</h1><br>
-          <p class="fst-italic small">By ${author} on ${date}</p><br>
-          <p>${excerpt}</p>
-          <div style="margin-top:20px;">
-            <a href="/blog/${slug}" class="read-more-btn">Read more</a>
+          <div class="section-first-img">
+            <div style="background-color:transparent;"></div>
+            <img src="${image}" alt="${title}" />
           </div>
-        </div>
-      `;
+          <div class="text-whites section-first-details p-4">
+            <p class="text-uppercase small" style="margin-top:70px; margin-bottom:5px">
+              ${categoryHTML}
+            </p>
+            <h1 class="fw-bold">${title}</h1><br>
+            <p class="fst-italic small">By ${author} on ${date}</p><br>
+            <p>${excerpt}</p>
+            <div style="margin-top:20px;">
+              <a href="/blog/${slug}" class="read-more-btn">Read more</a>
+            </div>
+          </div>
+        `;
       }
 
 
@@ -422,7 +436,7 @@
       function showPost(index) {
         if (isFirstPost) {
           blogContainer.innerHTML = heroPostsElements[index].innerHTML;
-          isFirstPost = false; 
+          isFirstPost = false;
         } else {
           blogContainer.classList.remove("fadeon");
           blogContainer.classList.add("fadeof");
@@ -480,29 +494,29 @@
 
 
             return `<a href="/blog-category/${cat}" class="text-decoration-none">
-                <small class="category-button-wrap" style="font-size:12px;">${displayText}</small>
-              </a>`;
+                  <small class="category-button-wrap" style="font-size:12px;">${displayText}</small>
+                </a>`;
           }).join(' ');
 
           // ✅ Build the carousel item
           const itemDiv = document.createElement("div");
           itemDiv.classList.add("carousel-item");
           itemDiv.innerHTML = `
-                <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
-                  <div class="card shadow">
-                    <img src="${image}" class="card-img-top" alt="${title}">
-                    <div class="card-body">
-                      <h6 class="mb-2">${categoryHTML}</h6>
-                      <h5 class="card-title fw-bold">
-                        <a href="/blog/${slug}">${title}</a>
-                      </h5>
-                      <p class="text-muted small mb-0 paragraph-carousel-card">
-                        <b>${author}</b> &nbsp; | &nbsp; ${date}
-                      </p>
+                  <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
+                    <div class="card shadow">
+                      <img src="${image}" class="card-img-top" alt="${title}">
+                      <div class="card-body">
+                        <h6 class="mb-2">${categoryHTML}</h6>
+                        <h5 class="card-title fw-bold">
+                          <a href="/blog/${slug}">${title}</a>
+                        </h5>
+                        <p class="text-muted small mb-0 paragraph-carousel-card">
+                          <b>${author}</b> &nbsp; | &nbsp; ${date}
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              `;
+                `;
 
           track.appendChild(itemDiv);
         });
@@ -581,37 +595,37 @@
           skeleton.classList.add("col-md-6", "card-article");
           skeleton.innerHTML = `
 
-                    <div class="card-dan border-0">
-                      <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                        <div style="width:40%">
-                          <div class=" skeleton-image " style="height: 100%;"></div>
-                        </div>
-                        <div style="width:60%">
-                          <small class="text-muted">
-                            <div class="skeleton-line short"></div>
-                          </small>
-                          <h5 class="section-3-h1-title">
-                            <div class="skeleton-line long"></div>
-                            <div class="skeleton-line long"></div>
-                          </h5>
-                          <div>
-                            <small class="text-secondary">
+                      <div class="card-dan border-0">
+                        <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                          <div style="width:40%">
+                            <div class=" skeleton-image " style="height: 100%;"></div>
+                          </div>
+                          <div style="width:60%">
+                            <small class="text-muted">
                               <div class="skeleton-line short"></div>
                             </small>
+                            <h5 class="section-3-h1-title">
+                              <div class="skeleton-line long"></div>
+                              <div class="skeleton-line long"></div>
+                            </h5>
+                            <div>
+                              <small class="text-secondary">
+                                <div class="skeleton-line short"></div>
+                              </small>
+                            </div>
                           </div>
                         </div>
-                      </div>
-                      <div class="text-muted pb-2">
-                        <p class="mt-2 text-muted">
-                        <div class="skeleton-line long"></div>
-                        <div class="skeleton-line long"></div>
-                        <div class="skeleton-line short"></div>
-                        </p>
+                        <div class="text-muted pb-2">
+                          <p class="mt-2 text-muted">
+                          <div class="skeleton-line long"></div>
+                          <div class="skeleton-line long"></div>
+                          <div class="skeleton-line short"></div>
+                          </p>
 
+                        </div>
                       </div>
-                    </div>
 
-              `;
+                `;
           moreArticlesContainer.appendChild(skeleton);
         }
       }
@@ -644,25 +658,25 @@
 
         posts.forEach((post, index) => {
           // === INSERT AD ON 5TH ITEM ===
-          if (index === 4) {
+          if (index === 4 && showAds) {
             const adDiv = document.createElement("div");
             adDiv.classList.add("col-md-6", "card-article");
             adDiv.innerHTML = `
-              <div class="card-dan border-0 text-center p-3 position-relative"
-                   style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
-                <button class="btn-close position-absolute"
-                        style="top:8px; right:10px; opacity:0.6;"
-                        aria-label="Close"></button>
-                <h6 class="mt-2">Sponsored Ad</h6>
-                <div>
-                  <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
-                       alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
-                </div>
-                <div class="text-center mt-2">
-                  <a href="#" class="text-muted small report-link"
-                     style="font-size:12px; text-decoration:none;">Report this ad</a>
-                </div>
-              </div>`;
+                <div class="card-dan border-0 text-center p-3 position-relative"
+                     style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
+                  <button class="btn-close position-absolute"
+                          style="top:8px; right:10px; opacity:0.6;"
+                          aria-label="Close"></button>
+                  <h6 class="mt-2">Sponsored Ad</h6>
+                  <div>
+                    <img src="https://blog-cdn.quarkly.io/2023/02/Hostinger-Review-One-of-the-cheapest-hosting-providers.png"
+                         alt="Ad Banner" class="img-fluid rounded mt-2" style="object-fit:cover;">
+                  </div>
+                  <div class="text-center mt-2">
+                    <a href="#" class="text-muted small report-link"
+                       style="font-size:12px; text-decoration:none;">Report this ad</a>
+                  </div>
+                </div>`;
             moreArticlesContainer.appendChild(adDiv);
           }
 
@@ -688,36 +702,36 @@
               .replace(/-/g, ' ')
               .replace(/\b\w/g, c => c.toUpperCase());
             return `
-              <a href="/blog-category/${cat}" class="text-decoration-none">
-                <small class="category-button-wrap">${displayText}</small>
-              </a>
-            `;
+                <a href="/blog-category/${cat}" class="text-decoration-none">
+                  <small class="category-button-wrap">${displayText}</small>
+                </a>
+              `;
           }).join(' ');
 
           const div = document.createElement("div");
           div.classList.add("col-md-6", "card-article");
           div.innerHTML = `
-            <div class="card-dan border-0">
-              <div style="display:flex; flex-direction:row-reverse; gap:10px;">
-                <div style="width:40%">
-                  <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
-                </div>
-                <div style="width:60%">
-                  ${categoryHTML}
-                  <h5 class="section-3-h1-title">
-                    <a href="/blog/${post.slug}">${title}</a>
-                  </h5>
-                  <div style="margin-bottom:10px; margin-top:10px;">
-                    <small class="text-muted">By ${author} on ${date}</small>
+              <div class="card-dan border-0">
+                <div style="display:flex; flex-direction:row-reverse; gap:10px;">
+                  <div style="width:40%">
+                    <img src="${image}" class="card-img-top section-4-card-img-articles" alt="${title}">
+                  </div>
+                  <div style="width:60%">
+                    ${categoryHTML}
+                    <h5 class="section-3-h1-title">
+                      <a href="/blog/${post.slug}">${title}</a>
+                    </h5>
+                    <div style="margin-bottom:10px; margin-top:10px;">
+                      <small class="text-muted">By ${author} on ${date}</small>
+                    </div>
                   </div>
                 </div>
+                <div class="text-secondary pb-2 exerpt-paragraph">
+                  <p class="mt-2 text-secondary">${excerpt}</p>
+                </div>
+                <div class="line"></div>
               </div>
-              <div class="text-secondary pb-2 exerpt-paragraph">
-                <p class="mt-2 text-secondary">${excerpt}</p>
-              </div>
-              <div class="line"></div>
-            </div>
-          `;
+            `;
 
           moreArticlesContainer.appendChild(div);
         });
@@ -818,39 +832,39 @@
       renderInitialMoreArticles();
     });
   </script>
- <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BlogPosting",
-  "mainEntityOfPage": {
-    "@type": "WebPage",
-    "@id": "{{ url()->current() }}"
-  },
-  "headline": "{{ $heroPosts[0]['title']['rendered'] }}",
-  "image": [
-    "{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] }}"
-  ],
-  "author": {
-    "@type": "Person",
-    "name": "{{ $heroPosts[0]['_embedded']['author'][0]['name'] ?? 'Unknown' }}"
-    @if(!empty($heroPosts[0]['_embedded']['author'][0]['link']))
-    ,"url": "{{ $heroPosts[0]['_embedded']['author'][0]['link'] }}"
-    @endif
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "TradersUnited",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://tradersunited.org/assets/images/logo.webp?v=1.0.3"
-    }
-  },
-  "datePublished": "{{ $heroPosts[0]['date'] }}",
-  "dateModified": "{{ $heroPosts[0]['modified'] }}",
-  "description": "{{ strip_tags($heroPosts[0]['excerpt']['rendered']) }}",
-  "keywords": "{{ implode(', ', $heroPosts[0]['tags'] ?? []) }}"
-}
-</script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "{{ url()->current() }}"
+    },
+    "headline": "{{ $heroPosts[0]['title']['rendered'] }}",
+    "image": [
+      "{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] }}"
+    ],
+    "author": {
+      "@type": "Person",
+      "name": "{{ $heroPosts[0]['_embedded']['author'][0]['name'] ?? 'Unknown' }}"
+      @if(!empty($heroPosts[0]['_embedded']['author'][0]['link']))
+        ,"url": "{{ $heroPosts[0]['_embedded']['author'][0]['link'] }}"
+      @endif
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "TradersUnited",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://tradersunited.org/assets/images/logo.webp?v=1.0.3"
+      }
+    },
+    "datePublished": "{{ $heroPosts[0]['date'] }}",
+    "dateModified": "{{ $heroPosts[0]['modified'] }}",
+    "description": "{{ strip_tags($heroPosts[0]['excerpt']['rendered']) }}",
+    "keywords": "{{ implode(', ', $heroPosts[0]['tags'] ?? []) }}"
+  }
+  </script>
 
 
 @endsection

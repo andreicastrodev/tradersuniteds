@@ -922,7 +922,10 @@
   .section-3-trending-wrap {
     display: flex;
     flex-direction: row;
-    padding-left: 140px;
+        display: flex;
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
 
   }
 
