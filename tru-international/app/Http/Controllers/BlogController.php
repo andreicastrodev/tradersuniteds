@@ -48,38 +48,48 @@ class BlogController extends Controller
 
 
     public function blogCompanies($slug = null)
-    {
-        $post = $this->fetchPostBySlug($slug);
-        if (!$post) {
-            return redirect('/blog');
-        }
-        $url = "https://blog.tradersunited.org/{$slug}/";
-        $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
-        $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
-
-        [$content, $faqContent] = $this->extractFaqSection($content);
-        $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
-        $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
-        $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
-        $meta_description = $this->fetchMetaDescriptionFromUrl($url)
-            ?? "Default fallback meta description here";
-        $faqContent22 = $this->extractFAQtootther($faqContent);
-        $continueContent22 = $this->continuestocontent($faqContent);
-        $blogBack = $this->generateBlogBack($slug, $post['class_list']);
-        return view('pages/blogCompanyArticles', compact(
-            'slug',
-            'title',
-            'content',
-            'blogBack',
-            'faqContent22',
-            'continueContent22',
-            'date',
-            'author',
-            'featuredImage',
-            'post',
-            'meta_description'
-        ));
+{
+    $post = $this->fetchPostBySlug($slug);
+    if (!$post) {
+        return redirect('/blog');
     }
+
+    $url = "https://blog.tradersunited.org/{$slug}/";
+    $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+    $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+
+    // Palitan ang href sa content
+    $originalBase = 'https://blog.tradersunited.org';
+    $testBase = 'https://test.tradersunited.org/blog';
+    $content = str_replace("{$originalBase}/{$slug}", "{$testBase}/{$slug}", $content);
+
+    [$content, $faqContent] = $this->extractFaqSection($content);
+
+    $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+    $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+    $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+    $meta_description = $this->fetchMetaDescriptionFromUrl($url)
+        ?? "Default fallback meta description here";
+
+    $faqContent22 = $this->extractFAQtootther($faqContent);
+    $continueContent22 = $this->continuestocontent($faqContent);
+    $blogBack = $this->generateBlogBack($slug, $post['class_list']);
+
+    return view('pages/blogCompanyArticles', compact(
+        'slug',
+        'title',
+        'content',
+        'blogBack',
+        'faqContent22',
+        'continueContent22',
+        'date',
+        'author',
+        'featuredImage',
+        'post',
+        'meta_description'
+    ));
+}
+
     private function generateBlogBack($slug, $classList)
     {
         $displayTitle = implode(' ', array_map(function ($w) {
@@ -155,7 +165,9 @@ class BlogController extends Controller
             'In Conclusion',
             'Overall',
             'Wrapping Up',
-            'The Verdict'
+            'The Verdict',
+            'Unbiased',
+            'Unbiased take'
         ];
 
         preg_match_all('/<(h2|h3)[^>]*>(.*?)<\/\1>/is', $html, $matches, PREG_SET_ORDER);
@@ -211,6 +223,13 @@ class BlogController extends Controller
             $faqStart = $match[0][1];
         }
         elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|frequently-asked-questions-faq)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
+            $faqStart = $match[0][1];
+        }
+              elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|faqs)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
+            $faqStart = $match[0][1];
+        }
+        
+              elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|faq)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
             $faqStart = $match[0][1];
         }
         else {
