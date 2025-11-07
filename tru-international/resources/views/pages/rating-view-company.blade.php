@@ -874,47 +874,48 @@
 
 
                 @php
-                    $mcr = $company->mcr_score ?? 0;
+    $mcr = $company->mcr_score ?? 0;
 
-                    // Define color stops
-                    $filteredStops = [
-                        ['offset' => 0,   'color' => '#ff4e4e'],  // poor
-                        ['offset' => 25,  'color' => '#ffb347'],  // fair
-                        ['offset' => 50,  'color' => '#ffe53b'],  // average
-                        ['offset' => 75,  'color' => '#7fcf3f'],  // good (lime)
-                        ['offset' => 100, 'color' => '#008f4c'],  // smooth back to lime
-                    ];
+    // ✅ Base gradient stops (always use $stops here)
+    $stops = [
+        ['offset' => 0,   'color' => '#ff4e4e'], // poor
+        ['offset' => 25,  'color' => '#ffb347'], // fair
+        ['offset' => 50,  'color' => '#ffe53b'], // average
+        ['offset' => 75,  'color' => '#7fcf3f'], // good (lime)
+        ['offset' => 100, 'color' => '#008f4c'], // excellent (green)
+    ];
 
-                    // Compute cutoff percentage based on MCR (scale 0–10 to 0–100)
-                    $cutoff = min(($mcr / 10) * 100, 100);
+    // Scale score 0–10 → 0–100%
+    $cutoff = min(($mcr / 10) * 100, 100);
 
-                    // Keep only relevant stops up to the cutoff
-                    $filteredStops = collect($stops)
-                        ->filter(fn($s) => $s['offset'] <= $cutoff)
-                        ->values()
-                        ->all();
+    // Keep only stops up to cutoff
+    $filteredStops = collect($stops)
+        ->filter(fn($s) => $s['offset'] <= $cutoff)
+        ->values()
+        ->all();
 
-                    // Interpolate last color if between two stops
-                    if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
-                        $prev = end($filteredStops);
-                        $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
+    // If cutoff is between two stops, interpolate a new color
+    if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
+        $prev = end($filteredStops);
+        $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
 
-                        if ($next) {
-                            $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
+        if ($next) {
+            $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
+            $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
 
-                            $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
-                            [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
-                            [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
-                            $midColor = sprintf("#%02x%02x%02x",
-                                $lerp($r1, $r2, $t),
-                                $lerp($g1, $g2, $t),
-                                $lerp($b1, $b2, $t)
-                            );
+            [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
+            [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
 
-                            $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
-                        }
-                    }
-                @endphp
+            $midColor = sprintf("#%02x%02x%02x",
+                $lerp($r1, $r2, $t),
+                $lerp($g1, $g2, $t),
+                $lerp($b1, $b2, $t)
+            );
+
+            $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
+        }
+    }
+@endphp
 
                 
                 <div class="col-4 rating-view-mcr-section-header-rating d-flex"
