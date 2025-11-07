@@ -419,7 +419,6 @@ public function blogCompanies($slug = null)
     $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
     
     [$content, $faqContent] = $this->extractFaqSection($content);
-    dd($content);
     $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
     $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
     $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
