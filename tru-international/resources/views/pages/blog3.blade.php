@@ -3,8 +3,6 @@
 @include('pages.components.pages.blog_3_css')
 @endsection
 @section('content')
-  <meta name="description" content="{{ $metaDescription }}">
-    <link rel="canonical" href="{{ url()->current() }}" />
   <section class="blog-container" style="background-color:#fff;">
     <div class="home-page" style="background-color:#000000e8; overflow:hidden;">
       <div style="display:flex; width:100%; min-height:540px;" class="fadeon">

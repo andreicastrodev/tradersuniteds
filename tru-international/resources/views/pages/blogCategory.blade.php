@@ -1,8 +1,10 @@
 @extends('header.subpage')
+
 @section('content')
     @include('pages.components.pages.category-page-second-section_css')
     @include('pages.components.pages.index-blog_css')
     @include('pages.components.pages.pagination_css')
+    
     <div class="main">
         <section id="blog-category-first-section" class="blog-category-first-section">
             <div class="text-center mb-5 pt-4">

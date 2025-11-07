@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, minimum-scale=1">
         <title>{{ $title }}</title>
@@ -8,11 +9,13 @@
         <link rel="preload" href="https://tradersunited.org/assets/font/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="preload" as="image" href="{{ asset('assets/images/logo.webp') }}?v=1.0.1">
         <link rel="preload" as="image" href="{{ asset('assets/images/circum_search.webp') }}">
+            <link rel="canonical" href="{{ url()->current() }}" />
         <meta name="ahrefs-site-verification" content="04f3582c57c22b284322904004fefed6215b71a67fa5469227af19845036263c">
         <meta name="csrf-token" content="{{ csrf_token() }}">
         @if(!empty($meta_description))
             <meta name="description" content="{{ $meta_description }}">
         @endif
+
         @include('pages.components.bootstrap')
         @include('pages.components.navbar')
         @include('pages.components.swiper')

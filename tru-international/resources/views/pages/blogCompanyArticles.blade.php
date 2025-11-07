@@ -2,8 +2,6 @@
 
 @section('content')
     @include('pages.components.pages.tradegeek.lesson')
-    <meta name="description" content="{{ $metaDescription }}">
-    <link rel="canonical" href="{{ url()->current() }}" />
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"
@@ -1001,7 +999,7 @@
       "@type": "WebPage",
       "name": {!! json_encode($title) !!},
       "url": "{{ url()->current() }}",
-      "description": {!! json_encode($metaDescription) !!},
+      "description": {!! json_encode($meta_description) !!},
       "inLanguage": "en",
       "breadcrumb": {
         "@type": "BreadcrumbList",

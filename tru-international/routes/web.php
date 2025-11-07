@@ -22,7 +22,7 @@ use App\Http\Controllers\RatingBoardController;
 use App\Http\Controllers\UserIPController;
 use App\Http\Controllers\StripeController;
 use App\Http\Controllers\EducationQuizController;
-
+use App\Http\Controllers\BlogController;
 use Illuminate\Support\Facades\Http;
 
 
@@ -59,10 +59,10 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
     ->where('companyId', '.*');
 
 
-Route::get('/blog/{slug}', [publicPageController::class, 'blogCompanies']);
-Route::get('/blog', [publicPageController::class, 'blog']);
+Route::get('/blog/{slug}', [BlogController::class, 'blogCompanies']);
+Route::get('/blog', [BlogController::class, 'blog']);
 // Route::get('/blog-category', [publicPageController::class, 'blogCategoryPage']);
-Route::get('/blog-category/{slug?}', [publicPageController::class, 'blogCategoryPage']);
+Route::get('/blog-category/{slug?}', [BlogController::class, 'blogCategoryPage']);
 
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);
 Route::get('/documents', [publicPageController::class, 'documents']);

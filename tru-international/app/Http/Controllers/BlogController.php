@@ -1,0 +1,258 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Carbon;
+
+
+
+class BlogController extends Controller
+{
+    public function blogCategoryPage($slug = null)
+    {
+        // Assuming $slug is the category slug
+        $categoryTitle = $slug ? ucfirst(str_replace('-', ' ', $slug)) . ' - Blog' : 'Blog';
+        $categoryDescription = "Explore articles under the {$categoryTitle} category.";
+
+        return view('pages.blogCategory', [
+            'title' => $categoryTitle,
+            'meta_description' => $categoryDescription,
+            'canonical' => url()->current(),
+            'ogTitle' => $categoryTitle,
+            'ogDescription' => $categoryDescription,
+            'ogUrl' => url()->current(),
+            'ogType' => 'website',
+            'slug' => $slug
+        ]);
+    }
+
+
+    public function blog()
+    {
+        $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
+        $response = Http::get($url);
+        $allPosts = $response->successful() ? $response->json() : [];
+        $heroPosts = array_slice($allPosts, 0, 3);    // top 3
+        $recentPosts = array_slice($allPosts, 3, 7);  // next 7
+        $morePosts = array_slice($allPosts, 9);      // rest
+        $title = "TradersUnited - Blog";
+        $meta_description = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+        return view('pages/blog3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'meta_description'));
+    }
+
+
+    public function blogCompanies($slug = null)
+    {
+        $post = $this->fetchPostBySlug($slug);
+        if (!$post) {
+            return redirect('/blog');
+        }
+        $url = "https://blog.tradersunited.org/{$slug}/";
+        $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+        $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+
+        [$content, $faqContent] = $this->extractFaqSection($content);
+        $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
+        $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
+        $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
+        $meta_description = $this->fetchMetaDescriptionFromUrl($url)
+            ?? "Default fallback meta description here";
+        $faqContent22 = $this->extractFAQtootther($faqContent);
+        $continueContent22 = $this->continuestocontent($faqContent);
+        $blogBack = $this->generateBlogBack($slug, $post['class_list']);
+        return view('pages/blogCompanyArticles', compact(
+            'slug',
+            'title',
+            'content',
+            'blogBack',
+            'faqContent22',
+            'continueContent22',
+            'date',
+            'author',
+            'featuredImage',
+            'post',
+            'meta_description'
+        ));
+    }
+    private function generateBlogBack($slug, $classList)
+    {
+        $displayTitle = implode(' ', array_map(function ($w) {
+            return ucfirst($w);
+        }, explode('-', $slug)));
+        $firstCategory = $classList[7] ?? '';
+        $firstCategory = str_replace('category-', '', $firstCategory);
+        $displayCategory = ucwords(str_replace('-', ' ', $firstCategory));
+        return [
+            'categorySlug' => $firstCategory,
+            'categoryName' => $displayCategory,
+            'title' => $displayTitle
+        ];
+    }
+    private function continuestocontent($html)
+    {
+        if (!$html)
+            return null;
+        $html = preg_replace([
+            '/<p[^>]*>(\s|&nbsp;)*(Frequently Asked Questions|You may also be asking)(\s|&nbsp;)*<\/p>/i',
+            '/<a[^>]*class="toc-anchor"[^>]*><\/a>/i',
+            '/<p>(\s|&nbsp;)*<\/p>/i'
+        ], '', $html);
+        $possibleEndings = [
+            'Conclusion',
+            'Summary',
+            'Final Thoughts',
+            'Final Verdict',
+            'Bottom Line',
+            'Takeaway',
+            'In Conclusion',
+            'Overall',
+            'Wrapping Up',
+            'The Verdict'
+        ];
+
+        $pos = false;
+
+        foreach ($possibleEndings as $word) {
+            $pattern = '/<h2[^>]*>\s*(<strong>)?' . preg_quote($word, '/') . '.*?<\/h2>/i';
+            if (preg_match($pattern, $html, $match, PREG_OFFSET_CAPTURE)) {
+                $pos = $match[0][1];
+                break;
+            }
+        }
+        if ($pos !== false) {
+            $cleaned = substr($html, $pos);
+        } else {
+            $cleaned = $html;
+        }
+        $cleaned = preg_replace('/<div[^>]*class="wp-block-spacer"[^>]*>.*?<\/div>/is', '', $cleaned);
+        libxml_use_internal_errors(true);
+        $dom = new \DOMDocument();
+        $dom->loadHTML('<?xml encoding="utf-8" ?>' . $cleaned, LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD);
+        libxml_clear_errors();
+        $fixedHtml = $dom->saveHTML();
+        $fixedHtml = preg_replace('/<p>(\s|&nbsp;)*<\/p>/', '', $fixedHtml);
+        return trim($fixedHtml);
+    }
+
+
+
+    private function extractFAQtootther($html)
+    {
+        $faqPairs = [];
+        $possibleEndings = [
+            'Conclusion',
+            'Summary',
+            'Final Thoughts',
+            'Final Verdict',
+            'Bottom Line',
+            'Takeaway',
+            'In Conclusion',
+            'Overall',
+            'Wrapping Up',
+            'The Verdict'
+        ];
+
+        preg_match_all('/<(h2|h3)[^>]*>(.*?)<\/\1>/is', $html, $matches, PREG_SET_ORDER);
+
+        for ($i = 0; $i < count($matches); $i++) {
+            $questionRaw = $matches[$i][2];
+            $question = trim(strip_tags(html_entity_decode($questionRaw)));
+
+            if (!str_contains($question, '?')) {
+                continue;
+            }
+
+            $isEnding = false;
+            foreach ($possibleEndings as $ending) {
+                if (stripos($question, $ending) !== false) {
+                    $isEnding = true;
+                    break;
+                }
+            }
+            if ($isEnding) {
+                break;
+            }
+
+            $after = substr($html, strpos($html, $matches[$i][0]) + strlen($matches[$i][0]));
+            if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $after, $answerMatch)) {
+                $answerHtml = trim($answerMatch[1]);
+                $answerHtml = preg_replace('/\s+/', ' ', $answerHtml);
+                $answerHtml = html_entity_decode($answerHtml);
+                if (stripos($answerHtml, 'Join CommuniTrade') !== false) {
+                    continue;
+                }
+
+                $faqPairs[] = [
+                    'question' => $question,
+                    'answer' => $answerHtml,
+                ];
+            }
+        }
+
+        return $faqPairs;
+    }
+
+    private function extractFaqSection($html)
+    {
+        // Normalize HTML para alisin entities at whitespace
+        $normalizedHtml = html_entity_decode($html);
+        $normalizedHtml = preg_replace('/\s+/', ' ', $normalizedHtml);
+
+        // Hanapin FAQ heading (<h2> o <h3>) by text
+        if (preg_match('/<h[2-3][^>]*>\s*(You may also be asking|Frequently Asked Questions)\s*<\/h[2-3]>/i', $normalizedHtml, $match, PREG_OFFSET_CAPTURE)) {
+            $faqStart = $match[0][1];
+        } elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|frequently-asked-questions)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
+            $faqStart = $match[0][1];
+        } else {
+            // Walang FAQ section
+            return [$html, null];
+        }
+
+        // Kunin ang FAQ part mula sa heading pababa
+        $faqPart = substr($html, $faqStart);
+        $contentPart = substr($html, 0, $faqStart);
+
+        // Optional cleanup ng mga empty <p> o spacer divs
+        $faqPart = preg_replace('/<div[^>]*class="wp-block-spacer"[^>]*>.*?<\/div>/is', '', $faqPart);
+        $faqPart = preg_replace('/<p>(\s|&nbsp;)*<\/p>/', '', $faqPart);
+
+        return [trim($contentPart), trim($faqPart)];
+    }
+
+
+    private function fetchPostBySlug($slug)
+    {
+        $apiUrl = "https://blog.tradersunited.org/wp-json/wp/v2/posts?slug={$slug}&_embed=true";
+        $response = Http::get($apiUrl);
+        $posts = $response->json();
+        return $posts[0] ?? null;
+    }
+
+    private function fetchMetaDescriptionFromUrl($url)
+    {
+        $response = Http::get($url);
+        if (!$response->ok())
+            return null;
+        $html = $response->body();
+        if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
+            return $matches[1] ?? null;
+        }
+        return null;
+    }
+
+
+
+
+
+
+}
+
+
+
+
