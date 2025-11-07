@@ -40,28 +40,31 @@
       </div>
     </div>
     <div id="hero-posts-container" style="display:none !important;">
-      @foreach($heroPosts as $post)
-        <div class="hero-post">
-          <div class="section-first-img">
-            <div style="background-color:transparent;"></div>
-            <img
-              src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
-              alt="{{ $post['title']['rendered'] }}">
-          </div>
-          <div class="text-whites section-first-details p-4">
-            <p class="text-uppercase small mb-1">
-              @foreach($post['class_list'] as $cls)
-                @if(str_starts_with($cls, 'category-'))
-                  <a href="/blog-category/{{ str_replace('category-', '', $cls) }}"
-                    class="text-white text-decoration-none hero-category-button">
-                    {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
-                  </a>
-                @endif
-              @endforeach
-            </p>
-            <h1 class="fw-bold">
-              {{ str_replace('[TRU_current_year]', date('Y'), $heroPosts[0]['title']['rendered']) }}
-            </h1><br>
+        @foreach($heroPosts as $post)
+          <div class="hero-post">
+            <div class="section-first-img">
+              <div style="background-color:transparent;"></div>
+              <img
+                src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
+                alt="{{ $post['title']['rendered'] }}">
+            </div>
+            
+            <div class="text-whites section-first-details p-4">
+               @foreach($post['class_list'] as $cls)
+                  @if(str_starts_with($cls, 'category-'))
+                    <a href="/blog-category/{{ str_replace('category-', '', $cls) }}"
+                      class="text-white text-decoration-none hero-category-button">
+                      {{ ucwords(str_replace('-', ' ', str_replace('category-', '', $cls))) }}
+                    </a>
+                  @endif
+                @endforeach
+
+              <h1 class="fw-bold">
+                    <a href="/blog/{{ $post['slug'] }}" class="hero-title-dir" >   {{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}</a>
+                  </h1>
+    
+                 
+         
             <p class="fst-italic small">
               By {{ $post['_embedded']['author'][0]['name'] ?? 'Unknown' }}
               on {{ date('M d, Y', strtotime($post['date'])) }}

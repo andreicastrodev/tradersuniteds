@@ -1117,7 +1117,9 @@
     color: #ffffffff;
     cursor: pointer;
     transition: transform 0.3s, background-color 0.3s, color 0.3s;
-    font-size: 9px;
+    font-size: 10px;
+    padding: 7px 11px;
+    margin-bottom: 5px;
   }
 
   .hero-category-button:hover {
@@ -1126,4 +1128,13 @@
     transform: scale(1);
     border: 1px solid #ffffffff;
   }
+   .hero-title-dir{
+transition:0.2s;
+text-decoration: none;
+  }
+  .hero-title-dir:hover{
+color: #c4c4c4ff;
+text-decoration: none;
+  }
+
 </style>
