@@ -54,6 +54,11 @@ Route::get('/rating-board/companies', [PublicPageController::class, 'ratingCompa
 Route::get('/rating-board/companies/review/{companyId}', [PublicPageController::class, 'ratingCompanyReview'])
     ->where('companyId', '.*');
 
+// ✅ Single review page: `/rating-board/companies/{company-directory}/{review-id}`
+Route::get('/rating-board/companies/{companyDirectory}/{reviewId}', [PublicPageController::class, 'ratingViewSingleReview'])
+    ->where('companyDirectory', '.*')
+    ->where('reviewId', '.*');
+
 // ✅ Generic fallback: `/rating-board/{companyId}`
 Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
     ->where('companyId', '.*');

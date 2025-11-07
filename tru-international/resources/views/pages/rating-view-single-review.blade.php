@@ -1,0 +1,587 @@
+@extends('header.subpage')
+@section('additional-head-content')
+@include('components.rating-board-view-company.style.style')
+<style>
+    .single-review-container {
+        margin: 0 auto;
+        padding: 24px;
+        background: #fff;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+
+    }
+
+    .single-review-wrapper {
+        background: #fff;
+        border: 1px solid #E6E7E7;
+        border-radius: 12px;
+        box-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;
+        overflow: hidden;
+        padding: 24px;
+        width: 30%;
+    }
+
+    .review-card-divider {
+        border: none;
+        border-top: 1px solid #E6E7E7;
+        margin: 0;
+    }
+
+    .consumer-info-wrapper {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+        margin-bottom: 16px;
+    }
+
+    .consumer-details-wrapper {
+        flex: 1;
+    }
+
+    .review-content-wrapper {
+        margin: 16px 0;
+    }
+
+    .review-header-rating {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 12px;
+    }
+
+    .review-header-rating .star-rating {
+        display: flex;
+        align-items: center;
+    }
+
+    .review-header-rating .dates-wrapper {
+        font-size: 14px;
+        color: #878686;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-content {
+        margin-top: 12px;
+    }
+
+    .review-badges {
+        margin-top: 12px;
+    }
+
+    .badges-container {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .review-badge {
+        padding: 4px 12px;
+        border-radius: 12px;
+        background: #F8F9FA;
+        font-size: 12px;
+        color: #878686;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .actions-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+    }
+
+    .breadcrumb-nav {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+        color: #878686;
+        margin-bottom: 24px;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .breadcrumb-nav a {
+        color: #1681C2;
+        text-decoration: none;
+    }
+
+    .breadcrumb-nav a:hover {
+        text-decoration: underline;
+    }
+
+    .single-review-card {
+        background: #fff;
+        border: 1px solid #E6E7E7;
+        border-radius: 12px;
+        overflow: hidden;
+        margin-bottom: 24px;
+    }
+
+    .review-header-section {
+        padding: 12px;
+        border-bottom: 1px solid #E6E7E7;
+    }
+
+    .review-user-info {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .review-user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .review-user-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .review-user-avatar-initial {
+        font-size: 24px;
+        font-weight: 700;
+        color: #fff;
+    }
+
+    .review-user-details {
+        flex: 1;
+    }
+
+    .review-user-details h3 {
+        font-size: 18px;
+        font-weight: 600;
+        color: #131313;
+        margin: 0 0 3px 0;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-user-meta {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 14px;
+        color: #878686;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-time-ago {
+        font-size: 14px;
+        color: #878686;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-body-section {
+        padding: 12px;
+    }
+
+    .review-title {
+        font-size: 16px;
+        font-weight: 500;
+        color: #1681C2;
+        margin-bottom: 6px;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-body-text {
+        font-size: 14px;
+        line-height: 1.5;
+        color: #131313;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-dates-info {
+        display: flex;
+        gap: 24px;
+        flex-wrap: wrap;
+        font-size: 14px;
+        color: #878686;
+        margin-top: 12px;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .review-footer-section {
+        padding: 12px;
+        border-top: 1px solid #E6E7E7;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+    }
+
+    .review-actions {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+    }
+
+    .like-btn,
+    .share-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        padding: 4px 8px;
+        border-radius: 4px;
+        transition: background 0.2s;
+        font-size: 16px;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .like-btn:hover,
+    .share-btn:hover {
+        background: rgba(0, 0, 0, 0.05);
+    }
+
+    .company-link-section {
+        margin-top: 24px;
+        padding: 16px;
+        background: #F8F9FA;
+        border-radius: 8px;
+        text-align: center;
+    }
+
+    .company-link-section a {
+        color: #1681C2;
+        text-decoration: none;
+        font-weight: 600;
+        font-family: "Schibsted Grotesk", sans-serif;
+    }
+
+    .company-link-section a:hover {
+        text-decoration: underline;
+    }
+</style>
+@endsection
+@section('content')
+@php
+$rating = $review->rating ?? 0;
+if ($rating >= 5) {
+$ratingColor = '#008f4c';
+} elseif ($rating >= 4) {
+$ratingColor = '#7fcf3f';
+} elseif ($rating >= 3) {
+$ratingColor = '#e6d12a';
+} elseif ($rating >= 2) {
+$ratingColor = '#ef8a00';
+} else {
+$ratingColor = '#d34343';
+}
+
+if ($review->is_anonymous) {
+$reviewerName = 'TRU Member';
+} elseif ($review->user && !empty($review->user['full_name'])) {
+$reviewerName = $review->user['full_name'];
+} else {
+$reviewerName = 'Anonymous';
+}
+
+$avatarPath = $review->user ? ($review->user['communiTrade_avatar'] ?? null) : null;
+$userImage = $avatarPath ? "https://communitrade.tradersunited.org/{$avatarPath}" : null;
+$country = $review->user ? ($review->user['country'] ?? '') : '';
+$timeAgo = \Carbon\Carbon::parse($review->created_date)->diffForHumans();
+$submittedDate = \Carbon\Carbon::parse($review->created_date)->format('M d, Y');
+
+// Random soft background colors for avatar
+$bgColors = ['#1681C2', '#EF8A00', '#008F4C', '#7FCF3F', '#D34343', '#5C5CE7'];
+$randomBg = $bgColors[array_rand($bgColors)];
+$firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ?? 'T') : 'T', 0, 1));
+@endphp
+
+<div class="single-review-container">
+    {{-- Breadcrumb Navigation --}}
+    <div class="breadcrumb-nav">
+        <a href="/rating-board">Rating Board</a>
+        <span>></span>
+        <a href="/rating-board/companies">Companies</a>
+        <span>></span>
+        <a href="/rating-board/companies/{{ $company->company_directory }}">{{ $company->details['name'] ?? $company->company_name }}</a>
+        <span>></span>
+        <span>Review</span>
+    </div>
+
+    {{-- Single Review Card --}}
+    <div class="single-review-wrapper">
+        <div class="single-review-card">
+            {{-- Header Section --}}
+            <div class="review-header-section">
+                <div class="review-user-info">
+                    @if ($review->is_anonymous)
+                    {{-- Anonymous user avatar --}}
+                    <div class="review-user-avatar d-flex" style="background: {{ $randomBg }};">
+                        <svg class="m-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#fff" />
+                        </svg>
+                    </div>
+                    @elseif(empty($userImage))
+                    {{-- No avatar but not anonymous → show first letter --}}
+                    <div class="review-user-avatar d-flex" style="background: {{ $randomBg }}; justify-content:center; align-items:center;">
+                        <span class="review-user-avatar-initial">{{ $firstLetter }}</span>
+                    </div>
+                    @else
+                    {{-- Regular user with avatar --}}
+                    <div class="review-user-avatar d-flex" style="background:#131313; border: 1px solid #AFB1B6;">
+                        <img class="w-100 m-auto" src="{{ $userImage }}" alt="{{ $reviewerName }}" />
+                    </div>
+                    @endif
+
+                    <div class="review-user-details my-auto">
+                        <h3>{{ $reviewerName }}</h3>
+                        <div class="review-user-meta">
+                            @if($country)
+                            <span>{{ $country }}</span>
+                            <span>·</span>
+                            @endif
+                            <span style="display:flex; align-items:center; gap:3px;">
+                                {{ number_format($rating, 1) }}
+                                <svg width="14" viewBox="0 0 24 24" fill="{{ $ratingColor }}" stroke="{{ $ratingColor }}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="review-time-ago ms-auto">{{ $timeAgo }}</div>
+                </div>
+            </div>
+
+            {{-- Body Section --}}
+            <div class="review-body-section">
+                <h1 class="review-title">{{ $review->review_title }}</h1>
+                <div class="review-body-text">{{ $review->review_body }}</div>
+
+                @if($review->experience_start || $review->experience_end)
+                <div class="review-dates-info">
+                    @if($review->experience_start)
+                    <span><strong>Start Date:</strong> {{ \Carbon\Carbon::parse($review->experience_start)->format('M d, Y') }}</span>
+                    @endif
+                    @if($review->experience_end && !$review->is_ongoing)
+                    <span><strong>End Date:</strong> {{ \Carbon\Carbon::parse($review->experience_end)->format('M d, Y') }}</span>
+                    @endif
+                </div>
+                @endif
+            </div>
+
+            {{-- Footer Section --}}
+            <div class="review-footer-section">
+                <div class="d-flex" style="gap:24px;">
+                    <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ $review->id }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
+                            <mask id="mask0_like_single" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"></path>
+                            </mask>
+                            <g mask="url(#mask0_like_single)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
+                            </g>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
+                        </svg>
+                        <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
+                    </button>
+
+                    <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ $review->id }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="share-icon">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
+                            <mask id="mask0_share_single" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"></path>
+                            </mask>
+                            <g mask="url(#mask0_share_single)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
+                            </g>
+                            <mask id="mask1_share_single" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white"></path>
+                            </mask>
+                            <g mask="url(#mask1_share_single)">
+                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
+                            </g>
+                        </svg>
+                        <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{-- Company Link Section --}}
+    <div class="company-link-section">
+        <a href="/rating-board/companies/{{ $company->company_directory }}">← Back to {{ $company->details['name'] ?? $company->company_name }} Reviews</a>
+    </div>
+</div>
+
+<script>
+    // Like and Share Functionality (same as company page)
+    document.addEventListener('DOMContentLoaded', function() {
+        document.querySelectorAll('.like-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const reviewId = this.getAttribute('data-review-id');
+                toggleLike(reviewId, this);
+            });
+        });
+
+        document.querySelectorAll('.share-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                const reviewId = this.getAttribute('data-review-id');
+                shareReview(reviewId, this);
+            });
+        });
+    });
+
+    function toggleLike(reviewId, buttonElement) {
+        fetch(`/user/reviews/${reviewId}/like`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeIcons = buttonElement.querySelectorAll('.like-icon path');
+                    const likeCountSpan = buttonElement.querySelector('.like-count-number');
+                    const likeText = buttonElement.querySelector('.like-count');
+
+                    if (data.liked) {
+                        likeIcons.forEach(icon => {
+                            icon.setAttribute('fill', '#1681C2');
+                        });
+                        if (likeText) {
+                            likeText.style.color = '#1681C2';
+                        }
+                    } else {
+                        likeIcons.forEach(icon => {
+                            icon.setAttribute('fill', '#B6AFAF');
+                        });
+                        if (likeText) {
+                            likeText.style.color = '#131313';
+                        }
+                    }
+
+                    if (likeCountSpan) {
+                        likeCountSpan.textContent = data.like_count || 0;
+                    }
+                } else {
+                    if (data.message && data.message.includes('log in')) {
+                        alert('Please log in to like reviews');
+                    } else {
+                        alert('Failed to like review: ' + (data.message || 'Unknown error'));
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to like review. Please log in first.');
+            });
+    }
+
+    function shareReview(reviewId, buttonElement) {
+        const reviewUrl = window.location.href;
+
+        if (navigator.share) {
+            navigator.share({
+                    title: 'Review',
+                    text: 'Check out this review',
+                    url: reviewUrl
+                })
+                .then(() => {
+                    recordShare(reviewId, buttonElement);
+                })
+                .catch((error) => {
+                    if (error.name !== 'AbortError') {
+                        copyToClipboard(reviewUrl, reviewId, buttonElement);
+                    }
+                });
+        } else {
+            copyToClipboard(reviewUrl, reviewId, buttonElement);
+        }
+    }
+
+    function copyToClipboard(text, reviewId, buttonElement) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Link copied to clipboard!');
+                recordShare(reviewId, buttonElement);
+            }).catch(() => {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    alert('Link copied to clipboard!');
+                    recordShare(reviewId, buttonElement);
+                } catch (err) {
+                    alert('Failed to copy link. Please copy manually: ' + text);
+                }
+                document.body.removeChild(textarea);
+            });
+        } else {
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                alert('Link copied to clipboard!');
+                recordShare(reviewId, buttonElement);
+            } catch (err) {
+                alert('Failed to copy link. Please copy manually: ' + text);
+            }
+            document.body.removeChild(textarea);
+        }
+    }
+
+    function recordShare(reviewId, buttonElement) {
+        fetch(`/user/reviews/${reviewId}/share`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                },
+                body: JSON.stringify({
+                    share_type: 'link'
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const shareCountSpan = buttonElement.querySelector('.share-count-number');
+                    const shareIcon = buttonElement.querySelector('.share-icon');
+                    const shareText = buttonElement.querySelector('.share-text');
+                    const sharePaths = shareIcon ? shareIcon.querySelectorAll('path') : [];
+
+                    if (shareCountSpan) {
+                        shareCountSpan.textContent = data.share_count || 0;
+                    }
+
+                    sharePaths.forEach(path => {
+                        path.setAttribute('fill', '#1681C2');
+                    });
+
+                    if (shareText) {
+                        shareText.style.color = '#1681C2';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error recording share:', error);
+            });
+    }
+</script>
+@endsection
