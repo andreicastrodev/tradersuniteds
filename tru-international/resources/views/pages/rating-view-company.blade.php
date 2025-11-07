@@ -790,54 +790,36 @@
                                 {{-- Footer --}}
                                 <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
                                     <div class="d-flex" style="gap:24px;">
-                                        <button class="d-flex gap-2" style="border:none;background:none;">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <mask id="mask0_6142_3955" style="mask-type:luminance"
-                                                    maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z"
-                                                        fill="white" />
+                                        <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
+                                                <mask id="mask0_like_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"></path>
                                                 </mask>
-                                                <g mask="url(#mask0_6142_3955)">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z"
-                                                        fill="#B6AFAF" />
+                                                <g mask="url(#mask0_like_{{ $review->id }})">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
                                                 </g>
-                                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                                    d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z"
-                                                    fill="#B6AFAF" />
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
                                             </svg>
-                                            <span class="my-auto" style="font-size:16px;">Helpful</span>
+                                            <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
                                         </button>
 
-                                        <button class="d-flex gap-2" style="border:none;background:none;">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                                    d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z"
-                                                    fill="#AFB1B6" />
-                                                <mask id="mask0_6143_3972" style="mask-type:luminance"
-                                                    maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white" />
+                                        <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="share-icon">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
+                                                <mask id="mask0_share_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"></path>
                                                 </mask>
-                                                <g mask="url(#mask0_6143_3972)">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z"
-                                                        fill="#AFB1B6" />
+                                                <g mask="url(#mask0_share_{{ $review->id }})">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
                                                 </g>
-                                                <mask id="mask1_6143_3972" style="mask-type:luminance"
-                                                    maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white" />
+                                                <mask id="mask1_share_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white"></path>
                                                 </mask>
-                                                <g mask="url(#mask1_6143_3972)">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                                        d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z"
-                                                        fill="#AFB1B6" />
+                                                <g mask="url(#mask1_share_{{ $review->id }})">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
                                                 </g>
                                             </svg>
-                                            <span class="my-auto" style="font-size:16px;">Share</span>
+                                            <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
                                         </button>
                                     </div>
                                 </div>
@@ -1039,5 +1021,178 @@
                 }
             });
         });
+    </script>
+
+    {{-- Like and Share Functionality --}}
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const reviewId = this.getAttribute('data-review-id');
+                    toggleLike(reviewId, this);
+                });
+            });
+
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const reviewId = this.getAttribute('data-review-id');
+                    shareReview(reviewId, this);
+                });
+            });
+        });
+
+        function toggleLike(reviewId, buttonElement) {
+            fetch(`/user/reviews/${reviewId}/like`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const likeIcons = buttonElement.querySelectorAll('.like-icon path');
+                    const likeCountSpan = buttonElement.querySelector('.like-count-number');
+                    const likeText = buttonElement.querySelector('.like-count');
+                    
+                    if (data.liked) {
+                        // User liked the review
+                        likeIcons.forEach(icon => {
+                            icon.setAttribute('fill', '#1681C2');
+                        });
+                        if (likeText) {
+                            likeText.style.color = '#1681C2';
+                        }
+                    } else {
+                        // User unliked the review
+                        likeIcons.forEach(icon => {
+                            icon.setAttribute('fill', '#B6AFAF');
+                        });
+                        if (likeText) {
+                            likeText.style.color = '#131313';
+                        }
+                    }
+                    
+                    if (likeCountSpan) {
+                        likeCountSpan.textContent = data.like_count || 0;
+                    }
+                } else {
+                    if (data.message && data.message.includes('log in')) {
+                        alert('Please log in to like reviews');
+                    } else {
+                        alert('Failed to like review: ' + (data.message || 'Unknown error'));
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Failed to like review. Please log in first.');
+            });
+        }
+
+        function shareReview(reviewId, buttonElement) {
+            const reviewUrl = window.location.href;
+            
+            // Check if Web Share API is available
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Review',
+                    text: 'Check out this review',
+                    url: reviewUrl
+                })
+                .then(() => {
+                    // Share was successful, record it
+                    recordShare(reviewId, buttonElement);
+                })
+                .catch((error) => {
+                    // User cancelled or error occurred
+                    if (error.name !== 'AbortError') {
+                        // Fallback: copy to clipboard
+                        copyToClipboard(reviewUrl, reviewId, buttonElement);
+                    }
+                });
+            } else {
+                // Fallback: copy to clipboard
+                copyToClipboard(reviewUrl, reviewId, buttonElement);
+            }
+        }
+
+        function copyToClipboard(text, reviewId, buttonElement) {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Link copied to clipboard!');
+                    recordShare(reviewId, buttonElement);
+                }).catch(() => {
+                    // Fallback for older browsers
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    try {
+                        document.execCommand('copy');
+                        alert('Link copied to clipboard!');
+                        recordShare(reviewId, buttonElement);
+                    } catch (err) {
+                        alert('Failed to copy link. Please copy manually: ' + text);
+                    }
+                    document.body.removeChild(textarea);
+                });
+            } else {
+                // Fallback for older browsers
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                document.body.appendChild(textarea);
+                textarea.select();
+                try {
+                    document.execCommand('copy');
+                    alert('Link copied to clipboard!');
+                    recordShare(reviewId, buttonElement);
+                } catch (err) {
+                    alert('Failed to copy link. Please copy manually: ' + text);
+                }
+                document.body.removeChild(textarea);
+            }
+        }
+
+        function recordShare(reviewId, buttonElement) {
+            fetch(`/user/reviews/${reviewId}/share`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                },
+                body: JSON.stringify({ share_type: 'link' })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    const shareCountSpan = buttonElement.querySelector('.share-count-number');
+                    const shareIcon = buttonElement.querySelector('.share-icon');
+                    const shareText = buttonElement.querySelector('.share-text');
+                    const sharePaths = shareIcon ? shareIcon.querySelectorAll('path') : [];
+                    
+                    if (shareCountSpan) {
+                        shareCountSpan.textContent = data.share_count || 0;
+                    }
+                    
+                    // Highlight share button in blue
+                    sharePaths.forEach(path => {
+                        path.setAttribute('fill', '#1681C2');
+                    });
+                    
+                    if (shareText) {
+                        shareText.style.color = '#1681C2';
+                    }
+                }
+            })
+            .catch(error => {
+                console.error('Error recording share:', error);
+            });
+        }
     </script>
 @endsection

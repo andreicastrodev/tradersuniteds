@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use App\Models\userActivityLog;
@@ -18,6 +19,11 @@ use App\Models\EducationCourse;
 use App\Models\EducationModule;
 use App\Models\EducationLesson;
 use App\Models\Transaction;
+use App\Models\rating_board_companies_reviews;
+use App\Models\rating_board_companies;
+use App\Models\rating_board_companies_details;
+use App\Models\rating_board_companies_reviews_likes;
+use App\Models\rating_board_companies_reviews_shares;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 
@@ -27,6 +33,266 @@ class PrivatePageController extends Controller
     public function dashboard()
     {
         return $this->getUserViewDashboard('pages.user.dashboard', 'TradersUnited - Dashboard');
+    }
+
+    public function reviews()
+    {
+        return $this->getUserViewDashboard('pages.user.reviews', 'TradersUnited - Reviews');
+    }
+
+    public function getReview($reviewId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $reviewId = numhash($reviewId);
+        $review = rating_board_companies_reviews::where('id', $reviewId)
+            ->where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$review) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Review not found'
+            ], 404);
+        }
+
+        return response()->json([
+            'success' => true,
+            'review' => [
+                'id' => $review->id,
+                'review_title' => $review->review_title,
+                'review_body' => $review->review_body,
+                'rating' => $review->rating,
+                'is_ongoing' => $review->is_ongoing,
+                'experience_start' => $review->experience_start,
+                'experience_end' => $review->experience_end,
+                'file_dispute' => $review->file_dispute,
+                'is_anonymous' => $review->is_anonymous
+            ]
+        ]);
+    }
+
+    public function updateReview(Request $request)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $reviewId = numhash($request->review_id);
+        $review = rating_board_companies_reviews::where('id', $reviewId)
+            ->where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$review) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Review not found'
+            ], 404);
+        }
+
+        $review->review_title = $request->review_title;
+        $review->review_body = $request->review_body;
+        $review->rating = $request->rating;
+        $review->is_ongoing = $request->is_ongoing;
+        $review->experience_start = $request->experience_start;
+        $review->experience_end = $request->experience_end ?? null;
+        $review->file_dispute = $request->file_dispute;
+        $review->is_anonymous = $request->is_anonymous;
+        $review->updated_date = Carbon::now('UTC');
+        $review->updated_user = $user->id;
+        $review->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Review updated successfully'
+        ]);
+    }
+
+    public function deleteReview($reviewId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $reviewId = numhash($reviewId);
+        $review = rating_board_companies_reviews::where('id', $reviewId)
+            ->where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$review) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Review not found'
+            ], 404);
+        }
+
+        $review->delete_flg = 1;
+        $review->updated_date = Carbon::now('UTC');
+        $review->updated_user = $user->id;
+        $review->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Review deleted successfully'
+        ]);
+    }
+
+    public function toggleLike($reviewId)
+    {
+        try {
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User needs to log in to like reviews.'
+                ], 401);
+            }
+
+            // Convert hashed ID back to original ID
+            $originalReviewId = numhash((int)$reviewId);
+            $review = rating_board_companies_reviews::where('id', $originalReviewId)
+                ->where('delete_flg', 0)
+                ->first();
+
+            if (!$review) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Review not found'
+                ], 404);
+            }
+
+            // Check if user already liked this review (regardless of delete_flg)
+            $existingLike = rating_board_companies_reviews_likes::where('review_id', $originalReviewId)
+                ->where('user_id', $user->id)
+                ->first();
+
+            if ($existingLike) {
+                if ($existingLike->delete_flg == 0) {
+                    // Unlike: soft delete
+                    $existingLike->delete_flg = 1;
+                    $existingLike->updated_date = Carbon::now('UTC');
+                    $existingLike->updated_user = $user->id;
+                    $existingLike->save();
+                    $liked = false;
+                } else {
+                    // Re-like: restore the existing like
+                    $existingLike->delete_flg = 0;
+                    $existingLike->updated_date = Carbon::now('UTC');
+                    $existingLike->updated_user = $user->id;
+                    $existingLike->save();
+                    $liked = true;
+                }
+            } else {
+                // Like: create new like
+                rating_board_companies_reviews_likes::create([
+                    'review_id' => $originalReviewId,
+                    'user_id' => $user->id,
+                    'created_date' => Carbon::now('UTC'),
+                    'created_user' => $user->id,
+                    'updated_date' => Carbon::now('UTC'),
+                    'updated_user' => $user->id,
+                    'delete_flg' => 0
+                ]);
+                $liked = true;
+            }
+
+            // Get updated like count
+            $likeCount = rating_board_companies_reviews_likes::where('review_id', $originalReviewId)
+                ->where('delete_flg', 0)
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'liked' => $liked,
+                'like_count' => $likeCount
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error in toggleLike: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
+
+    public function shareReview($reviewId, Request $request)
+    {
+        try {
+            $user = Auth::user();
+            if (!$user) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'User needs to log in to share reviews.'
+                ], 401);
+            }
+
+            // Convert hashed ID back to original ID
+            $originalReviewId = numhash((int)$reviewId);
+            $review = rating_board_companies_reviews::where('id', $originalReviewId)
+                ->where('delete_flg', 0)
+                ->first();
+
+            if (!$review) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'Review not found'
+                ], 404);
+            }
+
+            // Check if user already shared this review (prevent duplicate shares)
+            $existingShare = rating_board_companies_reviews_shares::where('review_id', $originalReviewId)
+                ->where('user_id', $user->id)
+                ->where('share_type', $request->share_type ?? 'link')
+                ->where('delete_flg', 0)
+                ->first();
+
+            if (!$existingShare) {
+                // Create share record only if it doesn't exist
+                rating_board_companies_reviews_shares::create([
+                    'review_id' => $originalReviewId,
+                    'user_id' => $user->id,
+                    'share_type' => $request->share_type ?? 'link',
+                    'created_date' => Carbon::now('UTC'),
+                    'created_user' => $user->id,
+                    'updated_date' => Carbon::now('UTC'),
+                    'updated_user' => $user->id,
+                    'delete_flg' => 0
+                ]);
+            }
+
+            // Get updated share count
+            $shareCount = rating_board_companies_reviews_shares::where('review_id', $originalReviewId)
+                ->where('delete_flg', 0)
+                ->count();
+
+            return response()->json([
+                'success' => true,
+                'share_count' => $shareCount
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error in shareReview: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
     }
 
     public function tradegeek()
@@ -139,6 +405,45 @@ class PrivatePageController extends Controller
             ->limit(10)
             ->get();
 
+        // Fetch user reviews
+        $reviews = rating_board_companies_reviews::where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->orderBy('created_date', 'desc')
+            ->get()
+            ->map(function ($review) use ($user) {
+                $company = rating_board_companies::find($review->company_id);
+                $companyDetails = rating_board_companies_details::where('company_id', $review->company_id)->first();
+                
+                // Get like count
+                $likeCount = rating_board_companies_reviews_likes::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                
+                // Get share count
+                $shareCount = rating_board_companies_reviews_shares::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                
+                // Check if current user liked this review
+                $userLiked = rating_board_companies_reviews_likes::where('review_id', $review->id)
+                    ->where('user_id', $user->id)
+                    ->where('delete_flg', 0)
+                    ->exists();
+                
+                $review->company = [
+                    'id' => numhash($company->id ?? 0),
+                    'name' => $companyDetails->name ?? ($company->company_name ?? 'Unknown Company'),
+                    'directory' => $company->company_directory ?? null,
+                    'image' => $companyDetails->image_url ?? null,
+                ];
+                
+                $review->like_count = $likeCount;
+                $review->share_count = $shareCount;
+                $review->user_liked = $userLiked;
+                
+                return $review;
+            });
+
         return view($view, [
             'title' => $title,
             'user_id' => $numhashed_id,
@@ -149,7 +454,8 @@ class PrivatePageController extends Controller
             'comunitradeGamification' => $comunitradeGamification,
             'verificationFile' => $verificationFile,
             'verificationFileGrouped' => $verificationFileGrouped,
-            'transactions' => $transactions
+            'transactions' => $transactions,
+            'reviews' => $reviews
         ]);
 
         

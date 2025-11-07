@@ -85,6 +85,12 @@ Route::post('/search', [SearchController::class, 'search'])->name('search');
 /* ----------------------------------------- User Pages ---------------------------------------------------------*/
 
 Route::get('/user/dashboard', [privatePageController::class, 'dashboard'])->middleware(['auth'])->name('dashboard');
+Route::get('/user/reviews', [privatePageController::class, 'reviews'])->middleware(['auth'])->name('reviews');
+Route::get('/user/reviews/{reviewId}', [privatePageController::class, 'getReview'])->middleware(['auth'])->name('getReview');
+Route::post('/user/reviews/update', [privatePageController::class, 'updateReview'])->middleware(['auth'])->name('updateReview');
+Route::delete('/user/reviews/delete/{reviewId}', [privatePageController::class, 'deleteReview'])->middleware(['auth'])->name('deleteReview');
+Route::post('/user/reviews/{reviewId}/like', [privatePageController::class, 'toggleLike'])->name('toggleLike');
+Route::post('/user/reviews/{reviewId}/share', [privatePageController::class, 'shareReview'])->name('shareReview');
 Route::get('/user/tradegeek', [privatePageController::class, 'tradegeek'])->middleware(['auth'])->name('tradegeek');
 Route::get('/user/tradegeek/lessons/{courseId}', [privatePageController::class, 'tradegeekLessons'])->middleware(['auth'])->name('tradegeekLessons');
 

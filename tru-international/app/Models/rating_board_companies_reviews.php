@@ -29,9 +29,29 @@ class rating_board_companies_reviews extends Model
 
     public $timestamps = false;
 
-    // ✅ Each details record belongs to one company
+    // ✅ Each review belongs to one company
     public function company()
     {
         return $this->belongsTo(rating_board_companies::class, 'company_id', 'id');
+    }
+
+    // ✅ Each review belongs to one user
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'user_id', 'id');
+    }
+
+    // ✅ Each review has many likes
+    public function likes()
+    {
+        return $this->hasMany(rating_board_companies_reviews_likes::class, 'review_id', 'id')
+            ->where('delete_flg', 0);
+    }
+
+    // ✅ Each review has many shares
+    public function shares()
+    {
+        return $this->hasMany(rating_board_companies_reviews_shares::class, 'review_id', 'id')
+            ->where('delete_flg', 0);
     }
 }
