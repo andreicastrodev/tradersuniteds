@@ -417,8 +417,8 @@ public function blogCompanies($slug = null)
     $url = "https://blog.tradersunited.org/{$slug}/";
     $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
     $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
+    
     [$content, $faqContent] = $this->extractFaqSection($content);
-
     $date = \Carbon\Carbon::parse($post['date'])->format('F d, Y');
     $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
     $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
@@ -494,22 +494,53 @@ private function continuestocontent($html)
 
 private function extractFAQtootther($html)
 {
-   $faqPairs = [];
+    $faqPairs = [];
+    $possibleEndings = [
+        'Conclusion',
+        'Summary',
+        'Final Thoughts',
+        'Final Verdict',
+        'Bottom Line',
+        'Takeaway',
+        'In Conclusion',
+        'Overall',
+        'Wrapping Up',
+        'The Verdict'
+    ];
+
+    // Hanapin lahat ng <h2> at <h3>
     preg_match_all('/<(h2|h3)[^>]*>(.*?)<\/\1>/is', $html, $matches, PREG_SET_ORDER);
 
     for ($i = 0; $i < count($matches); $i++) {
         $questionRaw = $matches[$i][2];
         $question = trim(strip_tags(html_entity_decode($questionRaw)));
 
+        // Skip kung hindi question
         if (!str_contains($question, '?')) {
             continue;
         }
+
+        // Check kung nagtatapos na sa mga unwanted endings
+        $isEnding = false;
+        foreach ($possibleEndings as $ending) {
+            if (stripos($question, $ending) !== false) {
+                $isEnding = true;
+                break;
+            }
+        }
+        if ($isEnding) {
+            break; // Hinto na, hindi na ito FAQ
+        }
+
+        // Kunin ang paragraph pagkatapos ng heading
         $after = substr($html, strpos($html, $matches[$i][0]) + strlen($matches[$i][0]));
         if (preg_match('/<p[^>]*>(.*?)<\/p>/is', $after, $answerMatch)) {
             $answerHtml = trim($answerMatch[1]);
             $answerHtml = preg_replace('/\s+/', ' ', $answerHtml);
             $answerHtml = html_entity_decode($answerHtml);
-            if (stripos($answerHtml, 'Join CommuniTrade') !== false || stripos($answerHtml, 'Conclusion') !== false) {
+
+            // Skip kung unwanted phrases
+            if (stripos($answerHtml, 'Join CommuniTrade') !== false) {
                 continue;
             }
 
@@ -522,24 +553,34 @@ private function extractFAQtootther($html)
 
     return $faqPairs;
 }
+
 private function extractFaqSection($html)
 {
+    // Normalize HTML para alisin entities at whitespace
+    $normalizedHtml = html_entity_decode($html);
+    $normalizedHtml = preg_replace('/\s+/', ' ', $normalizedHtml);
 
-    $faqStart = strpos($html, 'You may also be asking');
-    if ($faqStart === false) {
-        $faqStart = strpos($html, 'Frequently Asked Questions');
-    }
-
-    if ($faqStart === false) {
+    // Hanapin FAQ heading (<h2> o <h3>) by text
+    if (preg_match('/<h[2-3][^>]*>\s*(You may also be asking|Frequently Asked Questions)\s*<\/h[2-3]>/i', $normalizedHtml, $match, PREG_OFFSET_CAPTURE)) {
+        $faqStart = $match[0][1];
+    } elseif (preg_match('/<a[^>]*id=["\'](you-may-also-be-asking|frequently-asked-questions)["\'][^>]*>/i', $html, $match, PREG_OFFSET_CAPTURE)) {
+        $faqStart = $match[0][1];
+    } else {
+        // Walang FAQ section
         return [$html, null];
     }
+
+    // Kunin ang FAQ part mula sa heading pababa
     $faqPart = substr($html, $faqStart);
-    $pattern = '/(<a[^>]*><h2[^>]*>(?:(?!<h2).)*?)(?=<h2[^>]*>)/is';
-    preg_match($pattern, $faqPart, $matches);
-    $faqHtml = $matches[0] ?? $faqPart;
-    $cleanedContent = str_replace($faqHtml, '', $html);
-    return [$cleanedContent, trim($faqHtml)];
+    $contentPart = substr($html, 0, $faqStart);
+
+    // Optional cleanup ng mga empty <p> o spacer divs
+    $faqPart = preg_replace('/<div[^>]*class="wp-block-spacer"[^>]*>.*?<\/div>/is', '', $faqPart);
+    $faqPart = preg_replace('/<p>(\s|&nbsp;)*<\/p>/', '', $faqPart);
+
+    return [trim($contentPart), trim($faqPart)];
 }
+
 
 private function fetchPostBySlug($slug)
 {

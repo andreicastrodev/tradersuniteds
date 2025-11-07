@@ -28,7 +28,7 @@
                                 @if(!empty($blogBack))
                                     <li class="breadcrumb-item">
                                         <a href="/blog-category/{{ $blogBack['categorySlug'] }}" class="blogback">
-                                            {{ $blogBack['categoryName'] }} 
+                                            {{ $blogBack['categoryName'] }}
                                         </a>
                                     </li>
                                 @endif
@@ -61,53 +61,55 @@
                                 {!! $continueContent22 !!}
                             </div>
                         @endif
-                 @if(!empty($faqContent22))
-                    <div class="faq-wrapper-article">
-                        <h2 class="faq-wrapper-article-header">
-                            Frequently Asked Questions
-                        </h2>
-                        <div class="ct-section-first-div">
-                            <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
+                        @if(!empty($faqContent22))
+                            <div class="faq-wrapper-article">
+                                <h2 class="faq-wrapper-article-header">
+                                    Frequently Asked Questions
+                                </h2>
+                                <div class="ct-section-first-div">
+                                    <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
 
-                                @foreach($faqContent22 as $index => $faq)
-                                    <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
-                                        <h3 id="faq-question-{{ $index }}" class="accordion-header">
-                                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
-                                                data-bs-target="#flush-{{ $index }}" aria-expanded="false" aria-controls="flush-{{ $index }}">
-                                                
-                                                <div class="faq-send">
-                                                    <div class="faq-name">
-                                                        {{ $faq['location'] ?? '' }}
-                                                    </div>
-                                                    <div class="faq-comment">
-                                                        {{ $faq['question'] }}
+                                        @foreach($faqContent22 as $index => $faq)
+                                            <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
+                                                <h3 id="faq-question-{{ $index }}" class="accordion-header">
+                                                    <button class="accordion-button collapsed" type="button"
+                                                        data-bs-toggle="collapse" data-bs-target="#flush-{{ $index }}"
+                                                        aria-expanded="false" aria-controls="flush-{{ $index }}">
+
+                                                        <div class="faq-send">
+                                                            <div class="faq-name">
+                                                                {{ $faq['location'] ?? '' }}
+                                                            </div>
+                                                            <div class="faq-comment">
+                                                                {{ $faq['question'] }}
+                                                            </div>
+                                                        </div>
+                                                    </button>
+                                                </h3>
+
+                                                <div id="flush-{{ $index }}" class="accordion-collapse collapse"
+                                                    data-bs-parent="#accordionFlushExample">
+                                                    <div class="accordion-body d-flex justify-content-end">
+                                                        <div class="faq-response faq-response-lg">
+                                                            <div class="faq-response-name">
+                                                                <span>TradersUnited</span>
+                                                            </div>
+                                                            <div class="faq-respponse-comment">
+                                                                {!! $faq['answer'] !!}
+                                                            </div>
+                                                        </div>
+                                                        <img alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                                            height="60" class="faq-response-img"
+                                                            src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                                                     </div>
                                                 </div>
-                                            </button>
-                                        </h3>
-
-                                        <div id="flush-{{ $index }}" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
-                                            <div class="accordion-body d-flex justify-content-end">
-                                                <div class="faq-response faq-response-lg">
-                                                    <div class="faq-response-name">
-                                                        <span>TradersUnited</span>
-                                                    </div>
-                                                    <div class="faq-respponse-comment">
-                                                        {!! $faq['answer'] !!}
-                                                    </div>
-                                                </div>
-                                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
-                                                    class="faq-response-img"
-                                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                                             </div>
-                                        </div>
-                                    </div>
-                                @endforeach
+                                        @endforeach
 
+                                    </div>
+                                </div>
                             </div>
-                        </div>
-                    </div>
-                    @endif
+                        @endif
 
                     </div>
 
@@ -182,8 +184,65 @@
             const latestArticlesContainer = document.getElementById('latest-articles');
             const div22 = document.getElementById("content-div22");
             const div33 = document.getElementById("test33");
-                  
-             generateTOC();
+
+            document.querySelectorAll('.faq-respponse-comment').forEach(el => {
+                // replace &nbsp; with normal space
+                el.innerHTML = el.innerHTML.replace(/&nbsp;/g, ' ').trim();
+            });
+
+            const continueEl = document.getElementById("continue-content");
+            const faqContainer =
+                document.querySelector(".faq-wrapper-article .ct-section-first-div") ||
+                document.querySelector(".faq-wrapper-article") ||
+                document.querySelector(".ct-section-first-div");
+
+            if (continueEl && faqContainer) {
+           
+                const cleanText = (html) => {
+                    const tmp = document.createElement("div");
+                    tmp.innerHTML = html || "";
+                    let text = tmp.textContent || tmp.innerText || "";
+                    text = text.replace(/&nbsp;/gi, " ").replace(/\s+/g, " ").trim();
+                    return text.toLowerCase();
+                };
+
+                const faqText = cleanText(faqContainer.innerHTML);
+                const blocks = continueEl.querySelectorAll("p, div, h2, h3, h4, section, article, strong");
+                let removedCount = 0;
+
+                blocks.forEach((el) => {
+                    const text = cleanText(el.innerHTML);
+                    if (!text) return;
+                    const isFaqPattern = /(you\s+may\s+(also\s+)?be\s+asking|faq|frequently\s+asked\s+questions|what\s+is|how\s+does|where\s+can)/i.test(text);
+
+                    const short = text.split(/\s+/).slice(0, 10).join(" ");
+                    const isDuplicate = faqText.includes(short);
+
+                    if (isFaqPattern || isDuplicate) {
+                        el.remove();
+                        removedCount++;
+                    }
+                });
+
+                let inner = continueEl.innerHTML;
+
+                // remove known FAQ text patterns and leftover headings
+                inner = inner
+                    .replace(/&nbsp;/gi, " ")
+                    .replace(/<(strong|b|i|em)[^>]*>(.*?)<\/\1>/gi, "$2")
+                    .replace(/(you\s+may\s+(also\s+)?be\s+asking[\s\S]*?$)/im, "")
+                    .replace(/(frequently\s+asked\s+questions[\s\S]*?$)/im, "")
+                    .replace(/(what\s+is\s+.*?\?|how\s+does\s+.*?\?|where\s+can\s+.*?\?)/gim, "")
+                    .replace(/<p>\s*<\/p>/g, "")
+                    .replace(/<h\d[^>]*>\s*<\/h\d>/g, "")
+                    .replace(/\s{2,}/g, " ");
+
+                continueEl.innerHTML = inner.trim();
+            }
+
+
+
+            generateTOC();
             function generateTOC() {
                 const tocDiv = document.getElementById("lesson-toc");
                 if (!tocDiv) return;
@@ -216,9 +275,9 @@
                     else if (heading.tagName === 'H4') indent = 'ms-5';
 
                     tocHtml += `
-                <li class="mb-3 d-flex align-items-start ${indent}">
-                    <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-                </li>`;
+                    <li class="mb-3 d-flex align-items-start ${indent}">
+                        <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+                    </li>`;
                 });
                 tocHtml += "</ul>";
                 tocDiv.innerHTML = tocHtml;
@@ -240,11 +299,11 @@
                         if (oldSvg) oldSvg.remove();
                         if (i === indexInView) {
                             li.insertAdjacentHTML("afterbegin", `
-                        <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                             width="15" height="18" viewBox="0 0 15 18" fill="none">
-                            <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                        </svg>
-                    `);
+                            <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                                 width="15" height="18" viewBox="0 0 15 18" fill="none">
+                                <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                            </svg>
+                        `);
                         }
                     });
                 }
@@ -259,7 +318,7 @@
                         const targetEl = document.getElementById(targetId);
                         if (!targetEl) return;
 
-                        const headerOffset = 120; 
+                        const headerOffset = 120;
                         const elementPosition = targetEl.getBoundingClientRect().top + window.scrollY;
                         const offsetPosition = elementPosition - headerOffset;
 
@@ -273,7 +332,7 @@
 
 
 
-    
+
 
             // ===== Load Latest Articles =====
             const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
@@ -289,20 +348,20 @@
 
                         // Use normal href link
                         return `
-                  <div class="article-item d-flex mb-3">
-                    <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
-                    <a href="/blog/${slug}" class="article-title text-decoration-none">
-                      ${title}
-                    </a>
-                  </div>
-                `;
+                      <div class="article-item d-flex mb-3">
+                        <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
+                        <a href="/blog/${slug}" class="article-title text-decoration-none">
+                          ${title}
+                        </a>
+                      </div>
+                    `;
                     }).join("");
                 })
                 .catch(err => {
                     console.error(err);
                     latestArticlesContainer.innerHTML = "<p>Failed to load latest articles.</p>";
                 });
-    
+
         });
     </script>
 
@@ -311,7 +370,7 @@
             border-radius: 35px;
             position: relative;
             /* z-index: 999;
-                        top: 100px; */
+                            top: 100px; */
         }
 
         .right-div-content {
@@ -684,314 +743,314 @@
             color: #46b8feff;
         }
 
-     
-
-    .rating-fourth-section {
-        position: relative;
-        background: #FAFAFA;
-    }
-
-    .rating-fourth-section-container {
-        max-width: 1000px;
-        height: 100%;
-        padding: 20px;
-    }
-
-    .rating-fourth-section-first-div {
-        margin: auto;
-        padding: 48px 0px;
-        margin-top: 4px;
-
-    }
-
-    .rating-fourth-section-first-content-title {
-        color: #131313;
-        font-size: 42px;
-        
-        font-weight: 700;
-        line-height: normal;
-        font-family: "Schibsted Grotesk", sans-serif;
-        font-optical-sizing: auto;
-        margin-bottom: 24px;
-    }
-
-    .rating-fourth-section-first-content {
-        flex: 0 0 auto;
-        width: 58.33333333%;
-    }
-
-    .rating-fourth-section-content-description {
-        color: #131313;
-        font-size: 18px;
-        
-        font-weight: 400;
-        line-height: normal;
-        font-family: "Schibsted Grotesk", sans-serif;
-        font-optical-sizing: auto;
-        margin-bottom: 24px;
-    }
-
-    /* FIFTH SECTION */
-
-    .faq-wrapper-article {
-        background: #fff;
-        position: relative;
-        padding: 48px 0px;
-    }
-
-    .faq-wrapper-article-container {
-        max-width: 1400px;
-        margin: auto;
-    }
-
-    .faq-wrapper-article-header {
-        font-family: "Poppins", sans-serif;
-        text-align: center;
-        font-size: 40px;
-        
-        font-weight: 700;
-        letter-spacing: 0.9px;
-    }
-
-    .faq-send {
-        margin-left: 18px;
-    }
-
-    .faq-profiles {
-        border-radius: 60px;
-    }
-
-    .faq-name {
-        color: #414141;
-        font-size: 15px;
-        
-        font-weight: 700;
-        line-height: normal;
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-    }
-
-    .faq-name span {
-        color: #1681c2;
-    }
-
-    .faq-comment {
-        color: #131313;
-        font-size: 17px;
-        
-        font-weight: 500;
-        line-height: normal;
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-        letter-spacing: 0.5px;
-       
-    }
-
-    .faq-wrapper-article-show-more {
-        margin-top: 24px;
-        color: #1681c2;
-        text-align: center;
-        font-size: 16px;
-        
-        font-weight: 700;
-        line-height: normal;
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-        text-decoration-line: underline;
-    }
-
-    .faq-wrapper-article .accordion {
-        max-width: 750px;
-        margin-top: 52px;
-    }
-
-    .faq-wrapper-article .accordion-item {
-        margin-bottom: 10px;
-        border-radius: 24px !important;
-        background: #fff !important;
-        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
-    }
-
-    .faq-wrapper-article .accordion-button {
-        padding: 24px !important;
-    }
-
-    .faq-wrapper-article .accordion-button::after {
-        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-down.webp') }}") !important;
-       width: 24px;
-        height: 24px;
-        position: absolute;
-        right: 42px;
-        top: 26px;
-    }
-
-    .faq-wrapper-article .accordion-button:not(.collapsed) {
-        background-color: #fff;
-        border-radius: 24px 24px 0 0px !important;
-        border-bottom: 1px solid rgb(19 19 19 / 0.1);
-    }
-
-    .faq-wrapper-article .accordion-button:not(.collapsed)::after {
-        background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-up.webp') }}") !important;
-        transform: rotate(180deg);
-       width: 24px;
-        height: 24px;
-        position: absolute;
-          right: 42px;
-        top: 26px;
-    }
-
-    .faq-wrapper-article .accordion-button:focus {
-        box-shadow: none;
-    }
-
-    .faq-wrapper-article .collapsed {
-        border-radius: 24px !important;
-        background: #fff !important;
-        box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
-    }
-
-    .faq-wrapper-article .accordion-body {
-        padding: 24px !important;
-        justify-content: flex-end;
-        display: flex;
-    }
-
-    .accordion-body .faq-response {
-        margin-right: 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .faq-response {
-        margin-right: 18px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        max-width: 710px;
-    }
-
-    .faq-response-name {
-        text-align: end;
-        color: #414141;
-        font-size: 15px;
-        
-        font-weight: 700;
-        line-height: normal;
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-    }
-
-    .faq-respponse-comment {
-        text-align: end;
-        color: #333;
-        font-size: 14px;
-        
-        font-weight: 400;
-        /* line-height: normal; */
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-            letter-spacing: 0.5px;
-                line-height: 1.8;
-    }
-
-       .faq-respponse-comment a{
-        text-align: end;
-          color: #1681c2;
-        font-size: 14px;
-        text-decoration: none;
-        font-weight: 400;
-        /* line-height: normal; */
-        font-family: "Poppins", sans-serif;
-        font-optical-sizing: auto;
-            letter-spacing: 0.5px;
-                line-height: 1.5;
-    }
-          .faq-respponse-comment a:hover{
-color: #6ac6ffff;
-        text-decoration: underline;
-    }
-
-    .faq-response-name span {
-        color: #1681c2;
-    }
-
-    .faq-response-sm {
-        display: none !important;
-    }
-
-    .faq-hidden {
-        display: none;
-    }
-
-    .faq-wrapper-article-show-more {
-        cursor: pointer;
-    }
 
 
-
-    
-    </style>
-  {{-- SEO Structured Data --}}
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": {!! json_encode($title) !!},
-  "url": "{{ url()->current() }}",
-  "description": {!! json_encode($metaDescription) !!},
-  "inLanguage": "en",
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blog",
-        "item": "{{ url('/blog') }}"
-      }
-      @if(!empty($blogBack))
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": {!! json_encode($blogBack['categoryName']) !!},
-        "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
-      }
-      @endif
-      ,{
-        "@type": "ListItem",
-        "position": {{ !empty($blogBack) ? 3 : 2 }},
-        "name": {!! json_encode($title) !!},
-        "item": "{{ url()->current() }}"
-      }
-    ]
-  }
-}
-</script>
-
-@if(!empty($faqContent22))
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "en",
-  "mainEntity": [
-    @foreach($faqContent22 as $index => $faq)
-      {
-        "@type": "Question",
-        "name": {!! json_encode($faq['question']) !!},
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": {!! json_encode(strip_tags($faq['answer'])) !!}
+        .rating-fourth-section {
+            position: relative;
+            background: #FAFAFA;
         }
-      }@if(!$loop->last),@endif
-    @endforeach
-  ]
-}
-</script>
-@endif
+
+        .rating-fourth-section-container {
+            max-width: 1000px;
+            height: 100%;
+            padding: 20px;
+        }
+
+        .rating-fourth-section-first-div {
+            margin: auto;
+            padding: 48px 0px;
+            margin-top: 4px;
+
+        }
+
+        .rating-fourth-section-first-content-title {
+            color: #131313;
+            font-size: 42px;
+
+            font-weight: 700;
+            line-height: normal;
+            font-family: "Schibsted Grotesk", sans-serif;
+            font-optical-sizing: auto;
+            margin-bottom: 24px;
+        }
+
+        .rating-fourth-section-first-content {
+            flex: 0 0 auto;
+            width: 58.33333333%;
+        }
+
+        .rating-fourth-section-content-description {
+            color: #131313;
+            font-size: 18px;
+
+            font-weight: 400;
+            line-height: normal;
+            font-family: "Schibsted Grotesk", sans-serif;
+            font-optical-sizing: auto;
+            margin-bottom: 24px;
+        }
+
+        /* FIFTH SECTION */
+
+        .faq-wrapper-article {
+            background: #fff;
+            position: relative;
+            padding: 48px 0px;
+        }
+
+        .faq-wrapper-article-container {
+            max-width: 1400px;
+            margin: auto;
+        }
+
+        .faq-wrapper-article-header {
+            font-family: "Poppins", sans-serif;
+            text-align: center;
+            font-size: 40px;
+
+            font-weight: 700;
+            letter-spacing: 0.9px;
+        }
+
+        .faq-send {
+            margin-left: 18px;
+        }
+
+        .faq-profiles {
+            border-radius: 60px;
+        }
+
+        .faq-name {
+            color: #414141;
+            font-size: 15px;
+
+            font-weight: 700;
+            line-height: normal;
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+        }
+
+        .faq-name span {
+            color: #1681c2;
+        }
+
+        .faq-comment {
+            color: #131313;
+            font-size: 17px;
+
+            font-weight: 500;
+            line-height: normal;
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+
+        }
+
+        .faq-wrapper-article-show-more {
+            margin-top: 24px;
+            color: #1681c2;
+            text-align: center;
+            font-size: 16px;
+
+            font-weight: 700;
+            line-height: normal;
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+            text-decoration-line: underline;
+        }
+
+        .faq-wrapper-article .accordion {
+            max-width: 750px;
+            margin-top: 52px;
+        }
+
+        .faq-wrapper-article .accordion-item {
+            margin-bottom: 10px;
+            border-radius: 24px !important;
+            background: #fff !important;
+            box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+        }
+
+        .faq-wrapper-article .accordion-button {
+            padding: 24px !important;
+        }
+
+        .faq-wrapper-article .accordion-button::after {
+            background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-down.webp') }}") !important;
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            right: 42px;
+            top: 26px;
+        }
+
+        .faq-wrapper-article .accordion-button:not(.collapsed) {
+            background-color: #fff;
+            border-radius: 24px 24px 0 0px !important;
+            border-bottom: 1px solid rgb(19 19 19 / 0.1);
+        }
+
+        .faq-wrapper-article .accordion-button:not(.collapsed)::after {
+            background-image: url("{{ asset('assets/images/RPP-images/sixth-section/arrow-up.webp') }}") !important;
+            transform: rotate(180deg);
+            width: 24px;
+            height: 24px;
+            position: absolute;
+            right: 42px;
+            top: 26px;
+        }
+
+        .faq-wrapper-article .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .faq-wrapper-article .collapsed {
+            border-radius: 24px !important;
+            background: #fff !important;
+            box-shadow: 0 12px 24px 0 rgb(19 19 19 / 0.1);
+        }
+
+        .faq-wrapper-article .accordion-body {
+            padding: 24px !important;
+            justify-content: flex-end;
+            display: flex;
+        }
+
+        .accordion-body .faq-response {
+            margin-right: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 90%;
+        }
+
+        .faq-response {
+            margin-right: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-width: 710px;
+        }
+
+        .faq-response-name {
+            text-align: end;
+            color: #414141;
+            font-size: 15px;
+
+            font-weight: 700;
+            line-height: normal;
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+        }
+
+        .faq-respponse-comment {
+            text-align: end;
+            color: #333;
+            font-size: 14px;
+
+            font-weight: 400;
+            /* line-height: normal; */
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+        }
+
+        .faq-respponse-comment a {
+            text-align: end;
+            color: #1681c2;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: 400;
+            /* line-height: normal; */
+            font-family: "Poppins", sans-serif;
+            font-optical-sizing: auto;
+            letter-spacing: 0.5px;
+            line-height: 1.5;
+        }
+
+        .faq-respponse-comment a:hover {
+            color: #6ac6ffff;
+            text-decoration: underline;
+        }
+
+        .faq-response-name span {
+            color: #1681c2;
+        }
+
+        .faq-response-sm {
+            display: none !important;
+        }
+
+        .faq-hidden {
+            display: none;
+        }
+
+        .faq-wrapper-article-show-more {
+            cursor: pointer;
+        }
+
+        #continue-content {
+            margin-bottom: 4px;
+        }
+    </style>
+    {{-- SEO Structured Data --}}
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      "name": {!! json_encode($title) !!},
+      "url": "{{ url()->current() }}",
+      "description": {!! json_encode($metaDescription) !!},
+      "inLanguage": "en",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Blog",
+            "item": "{{ url('/blog') }}"
+          }
+          @if(!empty($blogBack))
+              ,{
+                "@type": "ListItem",
+                "position": 2,
+                "name": {!! json_encode($blogBack['categoryName']) !!},
+                "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+              }
+          @endif
+          ,{
+            "@type": "ListItem",
+            "position": {{ !empty($blogBack) ? 3 : 2 }},
+            "name": {!! json_encode($title) !!},
+            "item": "{{ url()->current() }}"
+          }
+        ]
+      }
+    }
+    </script>
+
+    @if(!empty($faqContent22))
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          "inLanguage": "en",
+          "mainEntity": [
+            @foreach($faqContent22 as $index => $faq)
+                  {
+                    "@type": "Question",
+                    "name": {!! json_encode($faq['question']) !!},
+                    "acceptedAnswer": {
+                      "@type": "Answer",
+                      "text": {!! json_encode(strip_tags($faq['answer'])) !!}
+                    }
+                  }@if(!$loop->last),@endif
+            @endforeach
+          ]
+        }
+        </script>
+    @endif
 
 @endsection
-
-
