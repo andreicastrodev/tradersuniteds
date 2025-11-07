@@ -302,7 +302,7 @@
         padding:24px;
         position:sticky; 
         top:145px; 
-        max-height:331.09px;
+        max-height:407.89px;
         width: 100%;
         border: 1px solid #E6E7E7;
         border-radius: 12px;
