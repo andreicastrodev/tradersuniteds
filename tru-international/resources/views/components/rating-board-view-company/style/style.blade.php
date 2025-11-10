@@ -29,13 +29,19 @@
     /* Fixed Banner */
     .fixed-banner {
         position: fixed;
-        top:70px;
-        z-index:10;
-        padding:12px 0px;
-        display:none;
-        left:50%; 
-        transform:translateX(-50%);max-width:1000px;
-        width:100%;
+        top: 70px;
+        z-index: 10;
+        padding: 12px 0;
+        display: none;
+        left: 50%;
+        transform: translateX(-50%);
+        max-width: 1000px;
+        width: 100%;
+        pointer-events: none; /* <— allows clicks to pass through */    
+    }
+
+    .fixed-banner * {
+        pointer-events: auto; /* <— re-enables clicks only inside banner */
     }
 
     .rating-view-landing-section-header-details-img-fixed {
@@ -127,6 +133,24 @@
         font-weight: 300;
 
     }
+
+    .rainbow-border {
+  display: inline-block;
+  padding: 10px 12px;
+  font-weight: 700;
+  border: 3px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(90deg,
+      #2a78c9 0%,    /* blue */
+      #5ea89f 25%,   /* teal-green */
+      #a0c272 50%,   /* light green */
+      #d4b348 75%,   /* gold */
+      #e3a332 100%   /* orange */
+    ) border-box;
+    margin-bottom: 12px;
+}
 
 
     .write-review-btn {
@@ -237,7 +261,7 @@
         padding:24px 0px;
         position:sticky; 
         top:150px; 
-        max-height:676.87px;
+        max-height:700.87px;
     }
 
     .cor-section {
@@ -250,7 +274,7 @@
     }
 
     .cor-section.collapsed {
-        max-height:676.87px;
+        max-height:700.87px;
     }
 
 
@@ -291,11 +315,10 @@
     }
 
     .rating-view-mcr-section-header-details {
-        padding: 24px !important;
-        padding-top: 0px !important;
+        padding: 0px 24px;
         overflow:hidden;
         position: relative;
-        min-height:331.09px;
+        width: 100%;
     }
 
     .rating-view-mcr-section-header-rating-content {
@@ -309,6 +332,7 @@
         --tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;
         --tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);
         box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);
+        background: #fafafa;
     }
 
     .rating-row {
@@ -413,6 +437,22 @@
             padding-top:24px !important;
         }
         
+        /* MCR Section Style */
+        .rating-view-mcr-section-header-rating-content {
+            display: flex;
+            gap: 24px;
+        }
+
+        .rating-container {
+            width: 240px;
+            min-width: 240px;
+            margin: auto;
+        }
+
+        .rating-view-mcr-section-header-details {
+            padding: 0px;
+            padding-top: 24px;
+        }
     }
 
 
@@ -466,7 +506,16 @@
 
         .cor-title {
             text-align: center;
-    }
+        }
+
+        /* MCR Section Style */
+
+        .rating-view-mcr-section-container {
+            padding: 24px 12px;
+        }
+        .rating-view-mcr-section-header-rating-content {
+            display: block;
+        }
 
     }
 

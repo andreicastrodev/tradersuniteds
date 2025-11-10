@@ -8,49 +8,28 @@
         $cor = $company->cor_score ?? 0;
         $mcr = $company->mcr_score ?? 0;
 
-        // ✅ TRU Rating Logic
-        // Normalize nulls and handle cases where only one metric is present.
-        // Treat missing (null) metrics differently from explicit zero values.
-        $hasCor = isset($company->cor_score) && $company->cor_score !== null && $company->cor_score !== '';
-        $hasMcr = isset($company->mcr_score) && $company->mcr_score !== null && $company->mcr_score !== '';
-
-        if ($hasCor && $hasMcr) {
-            // Both available -> simple average
+        // Always calculate TRU as 50% COR + 50% MCR
+        if (($cor > 0 || $mcr > 0)) {
             $tru = ($cor + $mcr) / 2;
-        } elseif ($hasCor) {
-            // Only COR available -> use COR as TRU
-            $tru = $cor;
-        } elseif ($hasMcr) {
-            // Only MCR available -> use MCR as TRU
-            $tru = $mcr;
         } else {
-            // Neither available -> leave TRU null so the view can show N/A
-            $tru = null;
+            $tru = null; // N/A if both missing
         }
 
-
+        // Function to get rating color
         $ratingColor = function ($value) {
-            // N/A / base background uses #eee
-            if ($value <= 0)
-                return '#eeeeee';
-
-            // Rebalanced stops (designed to read well on a #eee background)
-            if ($value >= 9)
-                return '#008f4c'; // excellent — deep green
-            if ($value >= 7)
-                return '#7fcf3f'; // good — lime
-            if ($value >= 5)
-                return '#e6d12a'; // fair — warm yellow (not too bright)
-            if ($value >= 3)
-                return '#ef8a00'; // poor — orange
-            if ($value >= 1)
-                return '#d34343'; // bad — strong red
+            if (empty($value) || $value <= 0) return '#eeeeee'; // N/A
+            if ($value >= 9) return '#008f4c';
+            if ($value >= 7) return '#7fcf3f';
+            if ($value >= 5) return '#e6d12a';
+            if ($value >= 3) return '#ef8a00';
+            if ($value >= 1) return '#d34343';
         };
 
         $truColor = $ratingColor($tru);
         $corColor = $ratingColor($cor);
         $mcrColor = $ratingColor($mcr);
     @endphp
+
 
 
     @php
@@ -256,25 +235,20 @@
                             </div>
 
                     </div>
-
                     <div class="col-12 col-lg-4 rating-view-landing-section-header-rating d-flex" style="position: relative">
                         <div class="mx-auto" style="padding: 24px;position: sticky;top:75px;max-height: 200px;" style="">
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
-                                    <svg width="20" viewBox="0 0 24 24" fill="none">
-                                        <path
-                                            d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"
-                                            fill="{{ $truColor }}"></path>
-                                    </svg>
-                                    <h3 class="text-center" style="font-size: 36px; font-weight:700;">
-                                        {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
-                                    </h3>
+                                    <div class="rainbow-border">
+                                        <h3 class="text-center" style="font-size: 30px; font-weight:700;">
+                                            {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
+                                        </h3>
+                                        <h2 class="text-center" style="font-size: 12px; font-weight: 600;">
+                                            TRU Rating
+                                        </h2>
+                                    </div>
                                 </div>
-                                <h2 class="text-center" style="font-size: 16px; font-weight: 600; margin-bottom: 12px;">
-                                    TRU Rating
-                                </h2>
                             </div>
-
                             <div class="d-flex mx-auto" style="flex-direction: column;">
                                 <div class="bg33">
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2"
@@ -301,7 +275,6 @@
                         </div>
                     </div>
                 </div>
-
                 @php
                     $hasContent =
                         !empty($company->details['overview']) ||
@@ -310,9 +283,7 @@
                         (!empty($company->details['support']) && collect($company->details['support'])->pluck('email')->filter()->count() > 0) ||
                         !empty($company->details['registered_address']);
                 @endphp
-
                 @if($hasContent)
-
                     <div class="col-12 rating-view-landing-section-header-details company-information"
                         style="overflow:hidden;position: relative;border-top: 1px solid #E6E7E7;">
                         <div class="gap-2 show-more-overlay">
@@ -327,8 +298,7 @@
                                 </svg>
                             </button>
                         </div>
-                        <h3 style="font-size: 24px;font-weight: 700;margin-bottom:12px;">Overview</h3>
-
+                        {{-- <h3 style="font-size: 24px;font-weight: 700;margin-bottom:12px;">Overview</h3> --}}
                         @if (!empty($company->details['overview']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">
@@ -339,7 +309,6 @@
                                 </p>
                             </div>
                         @endif
-
                         @if (!empty($company->details['countries']) && count($company->details['countries']) > 0)
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Country Availability
@@ -358,8 +327,6 @@
                                 </div>
                             </div>
                         @endif
-
-                        {{-- ✅ Regulatory Reputation --}}
                         @if (!empty($company->details['regulatory_reputation']) && count($company->details['regulatory_reputation']) > 0)
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Regulatory Reputation
@@ -378,17 +345,13 @@
                                 </div>
                             </div>
                         @endif
-
-                        {{-- ✅ Support --}}
                         @if (!empty($company->details['support']) && count($company->details['support']) > 0)
                             @php
-                                // Collect valid emails
                                 $emails = collect($company->details['support'])
                                     ->pluck('email')
                                     ->filter()
                                     ->toArray();
                             @endphp
-
                             @if (count($emails) > 0)
                                 <div class="px-2" style="margin-bottom:12px;">
                                     <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Support</h4>
@@ -403,8 +366,6 @@
                                 </div>
                             @endif
                         @endif
-
-                        {{-- ✅ Registered Address --}}
                         @if (!empty($company->details['registered_address']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Registered Address</h4>
@@ -646,18 +607,6 @@
                                     </text>
                                 </svg>
                             </div>
-
-                            <script>
-                                document.addEventListener("DOMContentLoaded", function () {
-                                    const score = {{ $cor ?? 0 }};
-                                    const maxScore = 10;
-                                    const percent = Math.min(score / maxScore, 1);
-                                    const arc = document.getElementById("ratingArc");
-                                    const totalLength = 283; // full semicircle length
-                                    arc.style.strokeDashoffset = totalLength - (totalLength * percent);
-                                });
-                            </script>
-
                             <div class="cor-ratio-div">
                                 @foreach ($factorNames as $index => $name)
                                     @php
@@ -695,11 +644,10 @@
 
     <section id="mcr_section" class="rating-view-mcr-section">
         <div class="rating-view-mcr-section-container m-auto">
+            <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
             <div class="rating-view-mcr-section-header row" style="padding:0;">
-                <div class="col-8" style="padding:0;">
-                    <div class="rating-view-mcr-section-header-details d-flex flex-column">
-                        <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
-
+                <div class="col-12 col-lg-8 order-2 order-lg-1 d-flex" style="padding:0;">
+                    <div class="rating-view-mcr-section-header-details d-flex flex-column ">
                         @if ($company->reviews->isEmpty())
                             <div class="empty-div m-auto d-flex flex-column justify-content-center align-items-center" style="height:100%; text-align:center;padding:24px;">
                                 <svg width="75" height="75" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g fill="#1681C2" fill-rule="evenodd" clip-rule="evenodd"> <path d="M8.302 3.288A3.633 3.633 0 002.756 7.76c.124.237.112.49.102.61a2.984 2.984 0 01-.084.468 7.853 7.853 0 01-.2.655c.26-.09.52-.17.75-.223a.7.7 0 11.312 1.365c-.34.078-.837.258-1.278.434a23.211 23.211 0 00-.701.295l-.042.018-.01.005-.003.001a.7.7 0 01-.925-.927v-.001l.002-.004.008-.018.03-.07a21.252 21.252 0 00.43-1.047c.113-.3.211-.592.27-.822.021-.09.034-.157.041-.205a5.033 5.033 0 017.74-6.082.7.7 0 01-.896 1.076zM1.463 8.226v0z"></path> <path d="M4.75 9.333a5.083 5.083 0 119.657 2.221c.006.033.015.077.029.133.05.197.14.453.248.734.087.223.178.443.262.646l.06.146c.049.118.094.23.131.326.03.082.074.2.097.306a.75.75 0 01-.734.905c-.169 0-.332-.04-.447-.072a4.867 4.867 0 01-.394-.134c-.188-.072-.402-.162-.606-.248l-.216-.09a7.634 7.634 0 00-.705-.265 1.739 1.739 0 00-.095-.026A5.083 5.083 0 014.75 9.333zm1.5 0a3.583 3.583 0 116.763 1.654c-.124.239-.12.485-.11.614.01.155.043.313.08.456.054.214.132.448.216.676a7.37 7.37 0 00-.643-.231 2.456 2.456 0 00-.443-.093 1.113 1.113 0 00-.626.104 3.583 3.583 0 01-5.237-3.18zm8.15 2.16l-.001-.012v.013z"></path> </g> </g></svg>
@@ -737,7 +685,7 @@
                                 }
                             @endphp
 
-                            <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}" href="/rating-board/companies/{{ $company->company_directory }}/{{ numhash($review->id) }}"
+                            <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"
                                 style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:12px; display:block; text-decoration:none;">
                                 {{-- Header --}}
                                 <div class="d-flex" style="gap:12px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
@@ -761,13 +709,11 @@
                                             </svg>
                                         </div>
                                     @elseif(empty($review->user['communiTrade_avatar']))
-                                        {{-- 🟡 No avatar but not anonymous → show first letter --}}
                                         <div class="review-user-images d-flex"
                                             style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:{{ $randomBg }}; justify-content:center; align-items:center;">
                                             <span style="font-size:24px; font-weight:700; color:#fff;">{{ $firstLetter }}</span>
                                         </div>
                                     @else
-                                        {{-- 🔵 Regular user with avatar --}}
                                         <div class="review-user-images d-flex"
                                             style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:#131313; border: 1px solid var(--subtle-light, #AFB1B6);">
                                             <img class="w-100 m-auto"
@@ -775,16 +721,15 @@
                                                 alt="{{ $reviewerName }}"/>
                                         </div>
                                     @endif
-
-
                                     <div class="review-user-details my-auto">
                                         <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313">
                                             {{ $reviewerName }}
                                         </h3>
-                                        {{-- Country + Rating --}}
                                         <div style="font-size:14px; color:#878686; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
-                                            <span>{{ $country }}</span>
-                                            <span>·</span>
+                                            @if(!empty($country))
+                                                <span>{{ $country }}</span>
+                                                <span>·</span>
+                                            @endif
                                             <span style="display:flex; align-items:center; gap:3px;">
                                                 {{ number_format($rating, 1) }}
                                                 <svg width="14" viewBox="0 0 24 24" fill="{{ $ratingColor }}" stroke="{{ $ratingColor }}"
@@ -795,13 +740,10 @@
                                             </span>
                                         </div>
                                     </div>
-
                                     <div class="review-time-ago ms-auto" style="font-size:14px; color:#878686;">
                                         {{ $timeAgo }}  
                                     </div>
                                 </div>
-
-                                {{-- Body --}}
                                 <div class="d-flex" style="padding: 12px; gap: 24px;">
                                     <div>
                                         <h2 style="font-size:16px; font-weight:500; color:#1681C2; margin-bottom:6px;">
@@ -810,8 +752,6 @@
                                         <p style="font-size:14px;">{{ $review->review_body }}</p>
                                     </div>
                                 </div>
-
-                                {{-- Footer --}}
                                 <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
                                     <div class="d-flex" style="gap:24px;">
                                         <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
@@ -849,59 +789,44 @@
                                 </div>
                             </a>
                         @endforeach
-
                         @endif
                     </div>
                 </div>
 
-
                 @php
-    $mcr = $company->mcr_score ?? 0;
-
-    // ✅ Base gradient stops (always use $stops here)
-    $stops = [
-        ['offset' => 0,   'color' => '#ff4e4e'], // poor
-        ['offset' => 25,  'color' => '#ffb347'], // fair
-        ['offset' => 50,  'color' => '#ffe53b'], // average
-        ['offset' => 75,  'color' => '#7fcf3f'], // good (lime)
-        ['offset' => 100, 'color' => '#008f4c'], // excellent (green)
-    ];
-
-    // Scale score 0–10 → 0–100%
-    $cutoff = min(($mcr / 10) * 100, 100);
-
-    // Keep only stops up to cutoff
-    $filteredStops = collect($stops)
-        ->filter(fn($s) => $s['offset'] <= $cutoff)
-        ->values()
-        ->all();
-
-    // If cutoff is between two stops, interpolate a new color
-    if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
-        $prev = end($filteredStops);
-        $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
-
-        if ($next) {
-            $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
-            $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
-
-            [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
-            [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
-
-            $midColor = sprintf("#%02x%02x%02x",
-                $lerp($r1, $r2, $t),
-                $lerp($g1, $g2, $t),
-                $lerp($b1, $b2, $t)
-            );
-
-            $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
-        }
-    }
-@endphp
-
+                    $mcr = $company->mcr_score ?? 0;
+                    $stops = [
+                        ['offset' => 0,   'color' => '#ff4e4e'],
+                        ['offset' => 25,  'color' => '#ffb347'],
+                        ['offset' => 50,  'color' => '#ffe53b'],
+                        ['offset' => 75,  'color' => '#7fcf3f'],
+                        ['offset' => 100, 'color' => '#008f4c'],
+                    ];
+                    $cutoff = min(($mcr / 10) * 100, 100);
+                    $filteredStops = collect($stops)
+                        ->filter(fn($s) => $s['offset'] <= $cutoff)
+                        ->values()
+                        ->all();
+                    if (count($filteredStops) > 0 && end($filteredStops)['offset'] < $cutoff) {
+                        $prev = end($filteredStops);
+                        $next = collect($stops)->first(fn($s) => $s['offset'] > $cutoff);
+                        if ($next) {
+                            $t = ($cutoff - $prev['offset']) / ($next['offset'] - $prev['offset']);
+                            $lerp = fn($a, $b, $t) => round($a + ($b - $a) * $t);
+                            [$r1, $g1, $b1] = sscanf($prev['color'], "#%02x%02x%02x");
+                            [$r2, $g2, $b2] = sscanf($next['color'], "#%02x%02x%02x");
+                            $midColor = sprintf("#%02x%02x%02x",
+                                $lerp($r1, $r2, $t),
+                                $lerp($g1, $g2, $t),
+                                $lerp($b1, $b2, $t)
+                            );
+                            $filteredStops[] = ['offset' => $cutoff, 'color' => $midColor];
+                        }
+                    }
+                @endphp
                 
-                <div class="col-4 rating-view-mcr-section-header-rating d-flex"
-                    style="position: relative;padding: 0px; ">
+                <div class="col-12 col-lg-4 order-1 order-lg-2 rating-view-mcr-section-header-rating d-flex"
+                    style="position: relative;padding: 0px;">
                     <div class="mx-auto rating-view-mcr-section-header-rating-content">
                         <div class="rating-container text-center mx-auto" style="width: 240px;">
                             <svg viewBox="0 0 200 120" style="width: 100%; height: auto;">
@@ -912,8 +837,6 @@
                                         @endforeach
                                     </linearGradient>
                                 </defs>
-
-                                <!-- Background arc -->
                                 <path
                                     d="M 10 100 A 90 90 0 0 1 190 100"
                                     stroke="#e5e5e5"
@@ -921,8 +844,6 @@
                                     fill="none"
                                     stroke-linecap="round"
                                 />
-
-                                <!-- Dynamic progress arc -->
                                 <path
                                     id="mcrArc"
                                     d="M 10 100 A 90 90 0 0 1 190 100"
@@ -934,8 +855,6 @@
                                     stroke-dashoffset="283"
                                     style="transition: stroke-dashoffset 1s ease;"
                                 />
-
-                                <!-- Center text -->
                                 <text
                                     id="mcrValue"
                                     x="100"
@@ -959,19 +878,7 @@
                                 </text>
                             </svg>
                         </div>
-
-                        <script>
-                            document.addEventListener("DOMContentLoaded", function () {
-                                const score = {{ $mcr ?? 0 }};
-                                const maxScore = 10;
-                                const percent = Math.min(score / maxScore, 1);
-                                const arc = document.getElementById("mcrArc");
-                                const totalLength = 283; // full semicircle length
-                                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
-                            });
-                        </script>
-
-                        <div style="margin:12px 0;" id="rating-filter-group">
+                        <div style="margin:12px 0;width: 100%;" id="rating-filter-group">
                             @foreach ([5, 4, 3, 2, 1] as $star)
                                 @php
                                     $percent = $ratingPercentages[$star];
@@ -1010,47 +917,6 @@
                                 </button>
                             @endforeach
                         </div>
-
-                        <script>
-                            document.addEventListener('DOMContentLoaded', () => {
-                                const buttons = document.querySelectorAll('#rating-filter-group .rating-row');
-                                const reviews = document.querySelectorAll('.reviews-id');
-                                let activeStar = null; // track selected star filter
-
-                                buttons.forEach(btn => {
-                                    btn.addEventListener('click', () => {
-                                        const star = btn.dataset.star;
-
-                                        // Toggle selection (click again to clear filter)
-                                        if (activeStar === star) {
-                                            activeStar = null;
-                                            buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
-                                            reviews.forEach(r => r.style.display = 'block');
-                                            return;
-                                        }
-
-                                        activeStar = star;
-
-                                        // Apply button states
-                                        buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
-                                        btn.classList.add('selected');
-                                        buttons.forEach(b => {
-                                            if (b !== btn) b.classList.add('dimmed');
-                                        });
-
-                                        // Filter reviews by star
-                                        reviews.forEach(review => {
-                                            const rating = parseInt(review.dataset.rating);
-                                            if (rating === parseInt(star)) {
-                                                review.style.display = 'block';
-                                            } else {
-                                                review.style.display = 'none';
-                                            }
-                                        });
-                                    });
-                                });
-                            });
-                        </script>
                     </div>
                 </div>
             </div>
@@ -1066,7 +932,58 @@
             });
         });
     </script>
-
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const score = {{ $cor ?? 0 }};
+            const maxScore = 10;
+            const percent = Math.min(score / maxScore, 1);
+            const arc = document.getElementById("ratingArc");
+            const totalLength = 283; // full semicircle length
+            arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+        });
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const score = {{ $mcr ?? 0 }};
+            const maxScore = 10;
+            const percent = Math.min(score / maxScore, 1);
+            const arc = document.getElementById("mcrArc");
+            const totalLength = 283; // full semicircle length
+            arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('#rating-filter-group .rating-row');
+            const reviews = document.querySelectorAll('.reviews-id');
+            let activeStar = null;
+            buttons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const star = btn.dataset.star;
+                    if (activeStar === star) {
+                        activeStar = null;
+                        buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
+                        reviews.forEach(r => r.style.display = 'block');
+                        return;
+                    }
+                    activeStar = star;
+                    buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
+                    btn.classList.add('selected');
+                    buttons.forEach(b => {
+                        if (b !== btn) b.classList.add('dimmed');
+                    });
+                    reviews.forEach(review => {
+                        const rating = parseInt(review.dataset.rating);
+                        if (rating === parseInt(star)) {
+                            review.style.display = 'block';
+                        } else {
+                            review.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             const containers = document.querySelectorAll('.rating-view-landing-section-header-details');
@@ -1099,12 +1016,10 @@
             });
         });
     </script>
-
     <script>
         const company = @json($company);
         console.log(company);
     </script>
-
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
             anchor.addEventListener('click', function (e) {
@@ -1117,18 +1032,13 @@
                 }
             });
         });
-
     </script>
-
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const fixedBanner = document.querySelector('.fixed-banner');
-
             function getScrollThreshold() {
-                // If screen width ≤ 991.98px, use 400; otherwise, use 200
                 return window.matchMedia("(max-width: 575.98px)").matches ? 500 : 200;
             }
-
             window.addEventListener('scroll', function () {
                 const threshold = getScrollThreshold();
                 if (window.scrollY > threshold) {
