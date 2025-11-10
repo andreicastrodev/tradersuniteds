@@ -745,6 +745,7 @@
             animation: attention 1.5s infinite alternate;
             animation-delay: 2s;
             border: 2px solid #e7aa2d;
+            font-weight:700 !important;
         }
 
         .wp-block-button__link:hover {
