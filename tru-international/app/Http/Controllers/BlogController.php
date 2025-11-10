@@ -272,19 +272,27 @@ class BlogController extends Controller
 
     private function fetchMetaDescriptionFromUrl($url)
     {
-        $response = Http::get($url);
-        if (!$response->ok())
-            return null;
-        $html = $response->body();
-        if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $html, $matches)) {
-            return $matches[1] ?? null;
-        }
+        // Step 1: Call Rank Math’s Headless CMS API
+    $apiUrl = 'https://blog.tradersunited.org/wp-json/rankmath/v1/getHead?url=' . urlencode($url);
+
+    $response = Http::get($apiUrl);
+    if (!$response->ok()) {
         return null;
     }
 
+    $json = $response->json();
+    if (!isset($json['head'])) {
+        return null;
+    }
 
+    $headHtml = html_entity_decode($json['head']); // Decode escaped HTML like \u003Ctitle\u003E → <title>
 
+    if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $headHtml, $matches)) {
+        return $matches[1] ?? null;
+    }
 
+    return null;
+    }
 
 
 }
