@@ -20,6 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('rating_board_company_rankings');
+        // Schema::dropIfExists('rating_board_company_rankings');
     }
 };

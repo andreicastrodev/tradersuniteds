@@ -25,8 +25,8 @@ class AddStripeCustomerIdToUsersTable extends Migration
      */
     public function down()
     {
-        Schema::table('users', function (Blueprint $table) {
-            $table->dropColumn('stripe_customer_id');
-        });
+        // Schema::table('users', function (Blueprint $table) {
+        //     $table->dropColumn('stripe_customer_id');
+        // });
     }
 }

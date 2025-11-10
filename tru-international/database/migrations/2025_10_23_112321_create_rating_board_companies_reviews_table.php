@@ -43,8 +43,8 @@ return new class extends Migration
     public function down(): void
     {
         // ✅ Drop table only if it exists
-        if (Schema::hasTable('rating_board_companies_reviews')) {
-            Schema::dropIfExists('rating_board_companies_reviews');
-        }
+        // if (Schema::hasTable('rating_board_companies_reviews')) {
+        //     Schema::dropIfExists('rating_board_companies_reviews');
+        // }
     }
 };

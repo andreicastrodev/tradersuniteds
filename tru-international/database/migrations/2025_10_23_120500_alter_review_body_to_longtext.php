@@ -32,17 +32,17 @@ return new class extends Migration
      */
     public function down(): void
     {
-        if (Schema::hasTable('rating_board_companies_reviews')) {
-            Schema::table('rating_board_companies_reviews', function (Blueprint $table) {
-                if (Schema::hasColumn('rating_board_companies_reviews', 'review_body')) {
-                    $table->dropColumn('review_body');
-                }
-            });
+        // if (Schema::hasTable('rating_board_companies_reviews')) {
+        //     Schema::table('rating_board_companies_reviews', function (Blueprint $table) {
+        //         if (Schema::hasColumn('rating_board_companies_reviews', 'review_body')) {
+        //             $table->dropColumn('review_body');
+        //         }
+        //     });
 
-            Schema::table('rating_board_companies_reviews', function (Blueprint $table) {
-                // ✅ Recreate as string(255)
-                $table->string('review_body', 255)->after('review_title')->nullable();
-            });
-        }
+        //     Schema::table('rating_board_companies_reviews', function (Blueprint $table) {
+        //         // ✅ Recreate as string(255)
+        //         $table->string('review_body', 255)->after('review_title')->nullable();
+        //     });
+        // }
     }
 };

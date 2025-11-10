@@ -19,12 +19,12 @@ return new class extends Migration
 
     public function down(): void
     {
-        if (Schema::hasTable('rating_board_companies_details')) {
-            Schema::table('rating_board_companies_details', function (Blueprint $table) {
-                if (Schema::hasColumn('rating_board_companies_details', 'claimed')) {
-                    $table->dropColumn('claimed');
-                }
-            });
-        }
+        // if (Schema::hasTable('rating_board_companies_details')) {
+        //     Schema::table('rating_board_companies_details', function (Blueprint $table) {
+        //         if (Schema::hasColumn('rating_board_companies_details', 'claimed')) {
+        //             $table->dropColumn('claimed');
+        //         }
+        //     });
+        // }
     }
 };
