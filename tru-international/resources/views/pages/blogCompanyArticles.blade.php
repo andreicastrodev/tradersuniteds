@@ -60,54 +60,54 @@
                             </div>
                         @endif
                         @if(!empty($faqContent22))
-                            <div class="faq-wrapper-article">
-                                <h2 class="faq-wrapper-article-header">
-                                    You may also be asking…
-                                </h2>
-                                <div class="ct-section-first-div">
-                                    <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
+    <div class="faq-wrapper-article">
+        <h2 class="faq-wrapper-article-header">
+            You may also be asking…
+        </h2>
+        <div class="ct-section-first-div">
+            <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
 
-                                        @foreach($faqContent22 as $index => $faq)
-                                            <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
-                                                <h3 id="faq-question-{{ $index }}" class="accordion-header">
-                                                    <button class="accordion-button collapsed" type="button"
-                                                        data-bs-toggle="collapse" data-bs-target="#flush-{{ $index }}"
-                                                        aria-expanded="false" aria-controls="flush-{{ $index }}">
+                @foreach($faqContent22 as $index => $faq)
+                    <div class="accordion-item" data-aos="fade-right" data-aos-duration="1000">
+                        <h3 id="faq-question-{{ $index }}" class="accordion-header">
+                            <button class="accordion-button" type="button"  
+                                data-bs-toggle="collapse" data-bs-target="#flush-{{ $index }}"
+                                aria-expanded="true" aria-controls="flush-{{ $index }}">
 
-                                                        <div class="faq-send">
-                                                            <div class="faq-name">
-                                                                {{ $faq['location'] ?? '' }}
-                                                            </div>
-                                                            <div class="faq-comment">
-                                                                {{ $faq['question'] }}
-                                                            </div>
-                                                        </div>
-                                                    </button>
-                                                </h3>
-
-                                                <div id="flush-{{ $index }}" class="accordion-collapse collapse"
-                                                    data-bs-parent="#accordionFlushExample">
-                                                    <div class="accordion-body d-flex justify-content-end">
-                                                        <div class="faq-response faq-response-lg">
-                                                            <div class="faq-response-name">
-                                                                <span>TradersUnited</span>
-                                                            </div>
-                                                            <div class="faq-respponse-comment">
-                                                                {!! $faq['answer'] !!}
-                                                            </div>
-                                                        </div>
-                                                        <img alt="Decoration Images" loading="lazy" decoding="async" width="60"
-                                                            height="60" class="faq-response-img"
-                                                            src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        @endforeach
-
+                                <div class="faq-send">
+                                    <div class="faq-name">
+                                        {{ $faq['location'] ?? '' }}
+                                    </div>
+                                    <div class="faq-comment">
+                                        {{ $faq['question'] }}
                                     </div>
                                 </div>
+                            </button>
+                        </h3>
+
+                        <div id="flush-{{ $index }}" class="accordion-collapse collapse show"> <!-- added 'show' -->
+                            <div class="accordion-body d-flex justify-content-end">
+                                <div class="faq-response faq-response-lg">
+                                    <div class="faq-response-name">
+                                        <span>TradersUnited</span>
+                                    </div>
+                                    <div class="faq-respponse-comment">
+                                        {!! $faq['answer'] !!}
+                                    </div>
+                                </div>
+                                <img alt="Decoration Images" loading="lazy" decoding="async" width="60"
+                                    height="60" class="faq-response-img"
+                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                             </div>
-                        @endif
+                        </div>
+                    </div>
+                @endforeach
+
+            </div>
+        </div>
+    </div>
+@endif
+
 
                     </div>
 
