@@ -33,18 +33,27 @@ class BlogController extends Controller
     }
 
 
-    public function blog()
-    {
-        $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
-        $response = Http::get($url);
-        $allPosts = $response->successful() ? $response->json() : [];
-        $heroPosts = array_slice($allPosts, 0, 3);    // top 3
-        $recentPosts = array_slice($allPosts, 3, 7);  // next 7
-        $morePosts = array_slice($allPosts, 9);      // rest
-        $title = "TradersUnited - Blog";
-        $meta_description = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
-        return view('pages/blog3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'meta_description'));
-    }
+  public function blog()
+{
+     $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
+    $response = Http::get($url);
+    $allPosts = $response->successful() ? $response->json() : [];
+
+    // Filter posts na may featured image
+    $postsWithImage = array_filter($allPosts, function ($post) {
+        return isset($post['_embedded']['wp:featuredmedia'][0]['source_url']) 
+               && !empty($post['_embedded']['wp:featuredmedia'][0]['source_url']);
+    });
+
+    $heroPosts = array_slice($postsWithImage, 0, 3);
+    $recentPosts = array_slice($postsWithImage, 3, 7);
+    $morePosts = array_slice($postsWithImage, 10);
+
+    $title = "TradersUnited - Blog";
+    $meta_description = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
+
+    return view('pages/blog3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'meta_description'));
+}
 
 
  public function blogCompanies($slug = null)
