@@ -47,8 +47,9 @@ class BlogController extends Controller
     }
 
 
-    public function blogCompanies($slug = null)
+ public function blogCompanies($slug = null)
 {
+    // Fetch the post by slug
     $post = $this->fetchPostBySlug($slug);
     if (!$post) {
         return redirect('/blog');
@@ -56,12 +57,24 @@ class BlogController extends Controller
 
     $url = "https://blog.tradersunited.org/{$slug}/";
     $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+    $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
+    $title = html_entity_decode($title);
     $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
 
-    // Palitan ang href sa content
     $originalBase = 'https://blog.tradersunited.org';
-    $testBase = 'https://test.tradersunited.org/blog';
-    $content = str_replace("{$originalBase}/{$slug}", "{$testBase}/{$slug}", $content);
+    $testBase = rtrim(request()->getSchemeAndHttpHost(), '/') . '/blog';
+
+    // Replace only href links in <a> tags
+    $content = preg_replace_callback(
+        '#<a\s+([^>]*?)href=["\']https?://blog\.tradersunited\.org(/[^"\']*)["\']#i',
+        function ($matches) use ($testBase) {
+            $attributes = $matches[1]; // Other attributes in <a> tag
+            $path = rtrim($matches[2], '/'); // Original path
+            // Replace full href with dynamic base + path
+            return '<a ' . $attributes . 'href="' . $testBase . $path . '"';
+        },
+        $content
+    );
 
     [$content, $faqContent] = $this->extractFaqSection($content);
 
@@ -89,7 +102,7 @@ class BlogController extends Controller
         'meta_description'
     ));
 }
-
+ 
     private function generateBlogBack($slug, $classList)
     {
         $displayTitle = implode(' ', array_map(function ($w) {

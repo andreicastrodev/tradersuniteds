@@ -18,7 +18,7 @@
 
                 <!-- Main Article Content -->
                 <div class="col-12 col-md-7 main-article-content-container" style="max-width:660px;">
-                    <div class="container mt-4">
+                    <div class=" mt-4" style="padding-left:12px;">
                         <nav aria-label="breadcrumb">
                             <ol class="breadcrumb">
                                 <li class="breadcrumb-item"><a href="/blog" class="blogback">Blog </a></li>
@@ -195,7 +195,7 @@
                 document.querySelector(".ct-section-first-div");
 
             if (continueEl && faqContainer) {
-           
+
                 const cleanText = (html) => {
                     const tmp = document.createElement("div");
                     tmp.innerHTML = html || "";
@@ -273,9 +273,9 @@
                     else if (heading.tagName === 'H4') indent = 'ms-5';
 
                     tocHtml += `
-                    <li class="mb-3 d-flex align-items-start ${indent}">
-                        <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
-                    </li>`;
+                        <li class="mb-3 d-flex align-items-start ${indent}">
+                            <a href="#${id}" class="text-decoration-none">${heading.textContent}</a>
+                        </li>`;
                 });
                 tocHtml += "</ul>";
                 tocDiv.innerHTML = tocHtml;
@@ -297,11 +297,11 @@
                         if (oldSvg) oldSvg.remove();
                         if (i === indexInView) {
                             li.insertAdjacentHTML("afterbegin", `
-                            <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                                 width="15" height="18" viewBox="0 0 15 18" fill="none">
-                                <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
-                            </svg>
-                        `);
+                                <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
+                                     width="15" height="18" viewBox="0 0 15 18" fill="none">
+                                    <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
+                                </svg>
+                            `);
                         }
                     });
                 }
@@ -333,7 +333,7 @@
 
 
             // ===== Load Latest Articles =====
-            const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=8&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
+            const latestApiUrl = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=5&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,meta,categories,tags,class_list,_links,_embedded`;
 
             fetch(latestApiUrl)
                 .then(res => res.json())
@@ -346,13 +346,13 @@
 
                         // Use normal href link
                         return `
-                      <div class="article-item d-flex mb-3">
-                        <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
-                        <a href="/blog/${slug}" class="article-title text-decoration-none">
-                          ${title}
-                        </a>
-                      </div>
-                    `;
+                          <div class="article-item d-flex mb-12px">
+                            <img src="${thumb}" alt="thumb" class="me-2 rounded" style="width:80px;height:55px;object-fit:cover;">
+                            <a href="/blog/${slug}" class="article-title text-decoration-none">
+                              ${title}
+                            </a>
+                          </div>
+                        `;
                     }).join("");
                 })
                 .catch(err => {
@@ -368,7 +368,7 @@
             border-radius: 35px;
             position: relative;
             /* z-index: 999;
-                            top: 100px; */
+                                top: 100px; */
         }
 
         .right-div-content {
@@ -443,6 +443,70 @@
             /* spacing between letters */
             line-height: 1.8;
             /* spacing between lines */
+        }
+
+        .main-article-content-container .article-content ul li {
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            color: #333;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        /* Basic table styling */
+        .wp-block-table {
+            width: 100% !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            overflow-x: auto;
+            /* allow horizontal scroll if needed */
+        }
+
+        /* Make the table scrollable on small screens */
+        .wp-block-table table {
+            width: 100% !important;
+            table-layout: fixed;
+            /* evenly distribute columns */
+            border-collapse: collapse;
+        }
+
+        /* Table cells */
+        .wp-block-table td {
+            letter-spacing: 0.5px;
+            line-height: 1.8;
+            color: #181818ff;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px;
+            /* add padding for mobile readability */
+            word-break: break-word;
+            /* prevent long text from breaking layout */
+        }
+
+        /* Header row */
+        .wp-block-table table tr:first-child {
+            background-color: #e9e9e9ff !important;
+            color: #000;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Responsive: smaller font & spacing on small screens */
+        @media (max-width: 768px) {
+            .wp-block-table td {
+                font-size: 12px;
+                padding: 6px;
+            }
+
+            .wp-block-table table {
+                display: block;
+                overflow-x: auto;
+                /* horizontal scroll */
+            }
+            .breadcrumb{
+                font-size: 14px;
+                margin-bottom: 7px !important;
+            }
         }
 
         .main-article-content-container .wp-block-heading {
@@ -991,64 +1055,93 @@
         #continue-content {
             margin-bottom: 4px;
         }
+
+        .wp-block-table {
+            width: 100% !important;
+            /* figure full width */
+            max-width: 100% !important;
+            /* override theme limits */
+            margin: 0 !important;
+            /* remove auto margin */
+        }
+
+        .wp-block-table table {
+            width: 100% !important;
+            /* table full width */
+            table-layout: fixed;
+            /* evenly distributed columns */
+        }
+
+        .entry-content,
+        .wp-block {
+            max-width: 100% !important;
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+        .content-div img:first-child{
+border-radius: 10px;
+        }
+        .mb-12px{
+            margin-bottom: 12px;
+        }
     </style>
     {{-- SEO Structured Data --}}
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebPage",
-      "name": {!! json_encode($title) !!},
-      "url": "{{ url()->current() }}",
-      "description": {!! json_encode($meta_description) !!},
-      "inLanguage": "en",
-      "breadcrumb": {
-        "@type": "BreadcrumbList",
-        "itemListElement": [
-          {
-            "@type": "ListItem",
-            "position": 1,
-            "name": "Blog",
-            "item": "{{ url('/blog') }}"
-          }
-          @if(!empty($blogBack))
+        {
+          "@context": "https://schema.org",
+          "@type": "WebPage",
+          "name": {!! json_encode($title) !!},
+          "url": "{{ url()->current() }}",
+          "description": {!! json_encode($meta_description) !!},
+          "inLanguage": "en",
+          "breadcrumb": {
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Blog",
+                "item": "{{ url('/blog') }}"
+              }
+              @if(!empty($blogBack))
+                  ,{
+                    "@type": "ListItem",
+                    "position": 2,
+                    "name": {!! json_encode($blogBack['categoryName']) !!},
+                    "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+                  }
+              @endif
               ,{
                 "@type": "ListItem",
-                "position": 2,
-                "name": {!! json_encode($blogBack['categoryName']) !!},
-                "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+                "position": {{ !empty($blogBack) ? 3 : 2 }},
+                "name": {!! json_encode($title) !!},
+                "item": "{{ url()->current() }}"
               }
-          @endif
-          ,{
-            "@type": "ListItem",
-            "position": {{ !empty($blogBack) ? 3 : 2 }},
-            "name": {!! json_encode($title) !!},
-            "item": "{{ url()->current() }}"
+            ]
           }
-        ]
-      }
-    }
-    </script>
+        }
+        </script>
 
     @if(!empty($faqContent22))
         <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "inLanguage": "en",
-          "mainEntity": [
-            @foreach($faqContent22 as $index => $faq)
-                  {
-                    "@type": "Question",
-                    "name": {!! json_encode($faq['question']) !!},
-                    "acceptedAnswer": {
-                      "@type": "Answer",
-                      "text": {!! json_encode(strip_tags($faq['answer'])) !!}
-                    }
-                  }@if(!$loop->last),@endif
-            @endforeach
-          ]
-        }
-        </script>
+                {
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  "inLanguage": "en",
+                  "mainEntity": [
+                    @foreach($faqContent22 as $index => $faq)
+                          {
+                            "@type": "Question",
+                            "name": {!! json_encode($faq['question']) !!},
+                            "acceptedAnswer": {
+                              "@type": "Answer",
+                              "text": {!! json_encode(strip_tags($faq['answer'])) !!}
+                            }
+                          }@if(!$loop->last),@endif
+                    @endforeach
+                  ]
+                }
+                </script>
     @endif
 
 @endsection
