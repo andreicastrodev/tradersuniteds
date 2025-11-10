@@ -292,6 +292,7 @@
                                 <a class="nav-h11 mb-2 d-block ms-3" href="/user/dashboard">Dashboard</a>
                                 <a class="nav-h11 mb-2 d-block ms-3" href="/user/notification">Notification</a>
                                 <a class="nav-h11 mb-2 d-block ms-3" href="https://communitrade.tradersunited.org/">CommuniTrade</a>
+                                <a class="nav-h11 mb-2 d-block ms-3" href="/user/reviews">Reviews</a>
                                 <a class="nav-h11 mb-2 d-block ms-3" href="">Dispute</a>
                                 <a class="nav-h11 mb-2 d-block ms-3" href="">UnityGains</a>
                                 <a class="nav-h11 mb-2 d-block ms-3" href="">Help</a>

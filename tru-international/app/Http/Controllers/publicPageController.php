@@ -30,6 +30,8 @@ use App\Models\rating_board_companies_support;
 use App\Models\rating_board_companies_contact;
 use App\Models\rating_board_companies_countries;
 use App\Models\rating_board_companies_reviews;
+use App\Models\rating_board_companies_reviews_likes;
+use App\Models\rating_board_companies_reviews_shares;
 use App\Models\rating_board_companies_regulatory_reputation;
 use App\Models\rating_board_factor;
 use App\Models\rating_board_sub_factor_comment;
@@ -301,10 +303,11 @@ class publicPageController extends Controller
             : 0;
 
 
+        $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
             ->where('delete_flg', 0)
             ->get()
-            ->map(function ($review) {
+            ->map(function ($review) use ($currentUser) {
                 // 🔹 Get the base user (from users table)
                 $user = User::find($review->created_user);
 
@@ -328,6 +331,39 @@ class publicPageController extends Controller
                 } else {
                     $review->user = null;
                 }
+
+                // Get like count
+                $likeCount = rating_board_companies_reviews_likes::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                
+                // Get share count
+                $shareCount = rating_board_companies_reviews_shares::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                
+                // Check if current user liked this review (if authenticated)
+                $userLiked = false;
+                if ($currentUser) {
+                    $userLiked = rating_board_companies_reviews_likes::where('review_id', $review->id)
+                        ->where('user_id', $currentUser->id)
+                        ->where('delete_flg', 0)
+                        ->exists();
+                }
+                
+                // Check if current user shared this review (if authenticated)
+                $userShared = false;
+                if ($currentUser) {
+                    $userShared = rating_board_companies_reviews_shares::where('review_id', $review->id)
+                        ->where('user_id', $currentUser->id)
+                        ->where('delete_flg', 0)
+                        ->exists();
+                }
+                
+                $review->like_count = $likeCount;
+                $review->share_count = $shareCount;
+                $review->user_liked = $userLiked;
+                $review->user_shared = $userShared;
 
                 return $review;
             });
@@ -379,6 +415,101 @@ class publicPageController extends Controller
             'Company Rating - ' . ($details->name ?? 'Company'),
             $details->overview ?? ''
         )->with('company', $companyData);
+    }
+
+    public function ratingViewSingleReview($companyDirectory, $reviewId)
+    {
+        // Convert hashed review ID back to original
+        $originalReviewId = numhash((int)$reviewId);
+        
+        // Find the review
+        $review = rating_board_companies_reviews::where('id', $originalReviewId)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$review) {
+            abort(404, 'Review not found');
+        }
+
+        // Find the company
+        $company = rating_board_companies::where('company_directory', $companyDirectory)->first();
+
+        if (!$company || $review->company_id != $company->id) {
+            abort(404, 'Company or review not found');
+        }
+
+        // Get company details
+        $details = rating_board_companies_details::where('company_id', $company->id)->first();
+
+        // Get user information
+        $currentUser = Auth::user();
+        $user = User::find($review->created_user);
+        
+        if ($user) {
+            $userInfo = userInformation::where('user_id', $user->id)->first();
+            $communitradeMember = communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+
+            $review->user = [
+                'id' => numhash($user->id),
+                'user_id' => $user->CommuniTrade_ID,
+                'first_name' => $userInfo->first_name ?? '',
+                'last_name' => $userInfo->last_name ?? '',
+                'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                'country' => $userInfo->country ?? null,
+                'verification_status' => $userInfo->verification_status ?? null,
+                'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+            ];
+        } else {
+            $review->user = null;
+        }
+
+        // Get like and share counts (use originalReviewId for queries)
+        $likeCount = rating_board_companies_reviews_likes::where('review_id', $originalReviewId)
+            ->where('delete_flg', 0)
+            ->count();
+        
+        $shareCount = rating_board_companies_reviews_shares::where('review_id', $originalReviewId)
+            ->where('delete_flg', 0)
+            ->count();
+        
+        // Check if current user liked/shared this review
+        $userLiked = false;
+        $userShared = false;
+        if ($currentUser) {
+            $userLiked = rating_board_companies_reviews_likes::where('review_id', $originalReviewId)
+                ->where('user_id', $currentUser->id)
+                ->where('delete_flg', 0)
+                ->exists();
+            
+            $userShared = rating_board_companies_reviews_shares::where('review_id', $originalReviewId)
+                ->where('user_id', $currentUser->id)
+                ->where('delete_flg', 0)
+                ->exists();
+        }
+
+        $review->like_count = $likeCount;
+        $review->share_count = $shareCount;
+        $review->user_liked = $userLiked;
+        $review->user_shared = $userShared;
+        $review->id = numhash($review->id); // Hash the ID for the view
+
+        // Prepare company data
+        $company->id = numhash($company->id);
+        $company->details = $details ? [
+            'name' => $details->name ?? null,
+            'overview' => $details->overview ?? null,
+            'image' => $details->image_url ?? null,
+        ] : null;
+
+        // Return to view
+        return $this->getCompanyDetails(
+            'pages/rating-view-single-review',
+            'Review - ' . ($details->name ?? $company->company_name),
+            $review->review_title ?? ''
+        )->with([
+            'review' => $review,
+            'company' => $company
+        ]);
     }
     // public function termsOfServices()
     // {
