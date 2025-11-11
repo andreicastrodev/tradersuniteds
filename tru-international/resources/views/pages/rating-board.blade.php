@@ -70,10 +70,7 @@
                         <div class="my-auto">
                             <h1 class="rating-fourth-section-first-content-title">Our Top Recommended Brokers</h1>
                             <div class="rating-fourth-section-content-description">
-                                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nam molestie libero vel dapibus
-                                vulputate. Suspendisse feugiat pellentesque ante ac ornare. Praesent finibus mauris nisl, a
-                                faucibus ipsum porta eu. Vivamus dapibus risus ut nisl fringilla, at vehicula libero finibus.
-                                Phasellus congue, tortor in bibendum
+                                Discover our carefully selected list of trusted and regulated brokers. Each platform has been reviewed for reliability, transparency, and performance — helping you trade with confidence.
                             </div>
                             <div class="d-flex align-items-center wrap-learn-more m-btn-learnmore">
                                 <div  onclick="AddaCompany()" class="rating-third-section-first-content-btn">Add a Broker</div>
@@ -81,10 +78,9 @@
                         </div>
                     </div>
    
-             <div class="shadow mr-lg boxwrapshad" style=" background-color:white;  width: 600px; border-radius: 12px;" >
-                <div id="featuredBox"></div>
-             </div>
-      
+                <div class="shadow mr-lg" id="featuredWrapper"style="background-color:white; width:600px; border-radius:12px;">
+                    <div id="featuredBox" style="min-height:500px;"></div>
+                </div>
                      
                     <div class="d-flex align-items-center wrap-learn-more">
                         <a href="" class="rating-third-section-first-content-btn w-btn-learnmore">Learn More</a>
@@ -94,7 +90,7 @@
         </section>
 
         <section class="rating-second-section" id="listofcompany">
-            <div class="rating-second-section-container row mx-auto">
+            <div class="rating-second-section-container row mx-auto" >
                 <div class="d-flex gap-3">
                     <div class="d-flex mb-2 ms-auto">
                         <div class="ms-auto row g-3 align-items-center">

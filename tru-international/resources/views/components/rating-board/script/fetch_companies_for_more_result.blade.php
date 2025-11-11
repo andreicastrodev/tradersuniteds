@@ -1,22 +1,27 @@
-
 <script defer>
 document.addEventListener('DOMContentLoaded', async function () {
     const companyDiv = document.querySelector('.rating-second-section-first-div');
     const searchInput = document.getElementById('search-company-value');
 
-    // ✅ Read all parameters from URL
+    // ✅ Pagination container
+    const paginationContainer = document.createElement('div');
+    paginationContainer.className = 'd-flex justify-content-center my-4';
+    companyDiv.insertAdjacentElement('afterend', paginationContainer);
+
+    let currentPage = 1;
+    const perPage = 5;
+    let totalItems = 0;
+
+    // Read URL params
     const params = new URLSearchParams(window.location.search);
     const claimed = params.get('claimed');
     const regulatoryBody = params.get('regulatory_body');
     const country = params.get('country');
     const query = params.get('query');
     const sort = params.get('sort_by');
-    // ✅ Set input value from query if available
-    if (searchInput && query) {
-        searchInput.value = query;
-    }
 
-    // ✅ Helper functions
+    if (searchInput && query) searchInput.value = query;
+
     function getRatingColor(rating) {
         const value = parseFloat(rating);
         if (isNaN(value) || value <= 0) return '#CCCCCC';
@@ -33,51 +38,104 @@ document.addEventListener('DOMContentLoaded', async function () {
         return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
     }
 
-    async function fetchCompanies() {
+    async function fetchCompanies(page = 1) {
         try {
             let url = '/get-all-company';
-            const queryParams = [];
+            const queryParams = [`page=${page}`, `per_page=${perPage}`];
             if (sort) queryParams.push(`sort_by=${encodeURIComponent(sort)}`);
             if (claimed) queryParams.push(`claimed=${encodeURIComponent(claimed)}`);
             if (regulatoryBody) queryParams.push(`regulatory_body=${encodeURIComponent(regulatoryBody)}`);
             if (country) queryParams.push(`country=${encodeURIComponent(country)}`);
             if (query) queryParams.push(`query=${encodeURIComponent(query)}`);
-
-            if (queryParams.length > 0) {
-                url += `?${queryParams.join('&')}`;
-            }
-
-            console.log("Fetching companies from:", url);
+            url += `?${queryParams.join('&')}`;
 
             const response = await fetch(url);
             const data = await response.json();
-            renderCompanies(data);
+            totalItems = data.total || data.items.length || 0;
+            renderCompanies(data.items || []);
+            renderPagination(totalItems, page);
         } catch (err) {
             console.error('Error fetching companies:', err);
         }
     }
 
-    function renderCompanies(data) {
-        companyDiv.innerHTML = '';
+  function renderPagination(total, page) {
+    const totalPages = Math.ceil(total / perPage);
+    if (totalPages <= 1) {
+        paginationContainer.innerHTML = '';
+        return;
+    }
 
-        if (!data.items || data.items.length === 0) {
+    let html = `<ul class="pagination">`;
+
+    // Prev
+    html += `<li class="page-item ${page === 1 ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${page - 1}">Prev</a>
+             </li>`;
+
+    const delta = 2; // number of pages to show before and after current
+    let range = [];
+    let left = page - delta;
+    let right = page + delta;
+
+    for (let i = 1; i <= totalPages; i++) {
+        if (i === 1 || i === totalPages || (i >= left && i <= right)) {
+            range.push(i);
+        }
+    }
+
+    let last = 0;
+    range.forEach(i => {
+        if (last && i - last > 1) {
+            html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+        }
+        html += `<li class="page-item ${page === i ? 'active' : ''}">
+                    <a class="page-link" href="#" data-page="${i}">${i}</a>
+                 </li>`;
+        last = i;
+    });
+
+    // Next
+    html += `<li class="page-item ${page === totalPages ? 'disabled' : ''}">
+                <a class="page-link" href="#" data-page="${page + 1}">Next</a>
+             </li>`;
+
+    html += `</ul>`;
+    paginationContainer.innerHTML = html;
+
+    paginationContainer.querySelectorAll('.page-link').forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            const selectedPage = parseInt(this.dataset.page);
+            if (!isNaN(selectedPage) && selectedPage >= 1 && selectedPage <= totalPages) {
+                currentPage = selectedPage;
+                fetchCompanies(currentPage);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+    });
+}
+
+
+    function renderCompanies(items) {
+        companyDiv.innerHTML = '';
+        if (!items.length) {
             companyDiv.innerHTML = '<p>No companies found.</p>';
             return;
         }
 
-        data.items.forEach(company => {
+        items.forEach(company => {
             const details = company.details || {};
             const cor = parseFloat(company.overall_score) || 0;
             const mcr = parseFloat(company.mcr_score) || 0;
             const truRating = ((cor + mcr) / 2).toFixed(2);
-
             const truColor = getRatingColor(truRating);
             const corColor = getRatingColor(cor);
             const mcrColor = getRatingColor(mcr);
             const overviewText = details.overview || 'No overview provided.';
             const showButton = overviewText.length > 180;
 
-             const companyHTML = `
+            const companyHTML = `
                 
                  <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
                 <div class="rating-second-section-third-content-search-item-header-wrap-2">
@@ -233,12 +291,61 @@ document.addEventListener('DOMContentLoaded', async function () {
     //     });
     // }
 </script>
-<style>
+
+
+<style scope>
     
+  /* PAGINATION */
+
+
+  .pagination-div {
+    width: 100%;
+    display: flex;
+  }
+
+  .disabled .page-link svg path {
+    fill: #414141;
+
+  }
+
+  .pagination {
+    --bs-pagination-disabled-color: none;
+    --bs-pagination-disabled-bg: none;
+    --bs-pagination-disabled-border-color: none;
+  }
+
+  .active>.page-link,
+  .page-link.active {
+    border-radius: 6px !important;
+    background: #0C81C1 !important;
+  }
+
+  .page-link {
+    cursor: pointer;
+    color: #414141;
+    background-color: #e9e9e98c;
+    /* font-family: "Articulat CF"; */
+    border: none;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 125%;
+    /* 40px */
+    transition: 0.3s ease-in-out;
+    margin-left: 5px;
+    margin-right: 5px;
+  }
+
+  .page-link:hover {
+    border-radius: 6px !important;
+    color: #fff;
+    background: #414141;
+
+  }
+
+  .page-link:hover path {
+    fill: #863b3bff !important;
+
+  }
+
 </style>
-
-
-
-
-
-

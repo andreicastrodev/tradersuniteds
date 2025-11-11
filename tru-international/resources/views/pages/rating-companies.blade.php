@@ -96,18 +96,23 @@
                                 </div>
                             </div>
                         </div>
+
                     </div>
+                      <div id="trendingPagination" class="mt-3"></div>
                 </div>
 
                 <div class="rating-second-section-first-div row">
                     <div class="rating-second-section-third-content-search col-12 my-2 row"></div>
                 </div>
+              
             </div>
         </section>
 
 
 
-        <section class="d-flex mt-5" style="justify-content:center; align-items: center;">
+        <section class="d-flex mt-5" style="justify-content:center; align-items: center;     background-color: #e5e4e454;
+    padding-top: 93px;
+padding-bottom: 93px;">
             <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
                 <div class=" mb-2"
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
@@ -116,6 +121,7 @@
                 <div class="company-container d-flex flex-wrap "></div>
             </div>
         </section>
+
         <section id="rating-third-section" class="rating-third-section">
             <div class="rating-third-section-container row mx-auto">
                 <div class="rating-third-section-first-div row">

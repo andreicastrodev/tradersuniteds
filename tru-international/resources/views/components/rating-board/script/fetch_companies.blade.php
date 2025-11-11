@@ -46,7 +46,7 @@
                 const companyHTML = `
                     <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
                 <div class="rating-second-section-third-content-search-item-header-wrap-2">
-                    <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
+                    <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 14px;">
                         <div class="d-flex gap-2 my-auto">
                          <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
                            <img 
@@ -89,7 +89,7 @@
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-<div style="font-size: 18px;">
+                                <div style="font-size: 18px; margin-bottom:10px;">
                                         ${company.company_website
                                             ?.replace(/^https?:\/\//, 'www.')
                                             .replace(/\/$/, '') || ''}
@@ -139,14 +139,9 @@
                         </div>
                     </div>
                 </div>
-                    <div class="col-12 rating-second-section-third-content-search-item-description" style="padding:24px;border-top: 1px solid #E6E7E7;">
+                    <div class="col-12 rating-second-section-third-content-search-item-description" style=" display:none !important;">
 
-                        <h3 style="font-size: 18px;font-weight: 600;">Overview</h3>
-
-                        <div class="overview-content" id="overviewText-${company.id}" 
-                            style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
-                            ${overviewText}
-                        </div>
+                        
 
                         <div class="wrap-review-btn2">
                         <div class="d-flex gap-2 m-btn-wrap ">
@@ -187,7 +182,7 @@
         }
 
         try {
-            const response = await fetch('/get-all-company');
+            const response = await fetch('/get-all-company?page=1&per_page=5');
             const data = await response.json();
             renderCompanies(data);
         } catch (err) {

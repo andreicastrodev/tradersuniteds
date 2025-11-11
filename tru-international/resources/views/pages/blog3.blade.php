@@ -362,7 +362,7 @@
       let posts = [];
       let recentPosts = [];
       let currentIndex = 0;
-      let showAds = true; 
+      let showAds = false; 
 
 
       if (showAds) {
