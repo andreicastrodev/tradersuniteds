@@ -3,13 +3,13 @@ document.addEventListener('DOMContentLoaded', async function () {
     const companyDiv = document.querySelector('.rating-second-section-first-div');
     const searchInput = document.getElementById('search-company-value');
 
-    // ✅ Pagination container
+    // ✅ Pagination container + per-page selector
     const paginationContainer = document.createElement('div');
-    paginationContainer.className = 'd-flex justify-content-center my-4';
+    paginationContainer.className = 'd-flex flex-column align-items-center my-4';
     companyDiv.insertAdjacentElement('afterend', paginationContainer);
 
     let currentPage = 1;
-    const perPage = 5;
+    let perPage = parseInt(localStorage.getItem('perPage')) || 5; // ✅ default 5, or saved value
     let totalItems = 0;
 
     // Read URL params
@@ -19,7 +19,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     const country = params.get('country');
     const query = params.get('query');
     const sort = params.get('sort_by');
-
     if (searchInput && query) searchInput.value = query;
 
     function getRatingColor(rating) {
@@ -59,63 +58,78 @@ document.addEventListener('DOMContentLoaded', async function () {
         }
     }
 
-  function renderPagination(total, page) {
-    const totalPages = Math.ceil(total / perPage);
-    if (totalPages <= 1) {
-        paginationContainer.innerHTML = '';
-        return;
-    }
-
-    let html = `<ul class="pagination">`;
-
-    // Prev
-    html += `<li class="page-item ${page === 1 ? 'disabled' : ''}">
-                <a class="page-link" href="#" data-page="${page - 1}">Prev</a>
-             </li>`;
-
-    const delta = 2; // number of pages to show before and after current
-    let range = [];
-    let left = page - delta;
-    let right = page + delta;
-
-    for (let i = 1; i <= totalPages; i++) {
-        if (i === 1 || i === totalPages || (i >= left && i <= right)) {
-            range.push(i);
+    function renderPagination(total, page) {
+        const totalPages = Math.ceil(total / perPage);
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
         }
-    }
 
-    let last = 0;
-    range.forEach(i => {
-        if (last && i - last > 1) {
-            html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
-        }
-        html += `<li class="page-item ${page === i ? 'active' : ''}">
-                    <a class="page-link" href="#" data-page="${i}">${i}</a>
+        // ✅ Pagination first, then per-page selector (reversed order)
+        let html = `<ul class="pagination justify-content-center mb-3">`;
+        html += `<li class="page-item ${page === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${page - 1}">Prev</a>
                  </li>`;
-        last = i;
-    });
 
-    // Next
-    html += `<li class="page-item ${page === totalPages ? 'disabled' : ''}">
-                <a class="page-link" href="#" data-page="${page + 1}">Next</a>
-             </li>`;
+        const delta = 2;
+        let range = [];
+        let left = page - delta;
+        let right = page + delta;
+        for (let i = 1; i <= totalPages; i++) {
+            if (i === 1 || i === totalPages || (i >= left && i <= right)) range.push(i);
+        }
 
-    html += `</ul>`;
-    paginationContainer.innerHTML = html;
-
-    paginationContainer.querySelectorAll('.page-link').forEach(link => {
-        link.addEventListener('click', function (e) {
-            e.preventDefault();
-            const selectedPage = parseInt(this.dataset.page);
-            if (!isNaN(selectedPage) && selectedPage >= 1 && selectedPage <= totalPages) {
-                currentPage = selectedPage;
-                fetchCompanies(currentPage);
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
+        let last = 0;
+        range.forEach(i => {
+            if (last && i - last > 1) html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            html += `<li class="page-item ${page === i ? 'active' : ''}">
+                        <a class="page-link" href="#" data-page="${i}">${i}</a>
+                     </li>`;
+            last = i;
         });
-    });
-}
 
+        html += `<li class="page-item ${page === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="#" data-page="${page + 1}">Next</a>
+                 </li>`;
+        html += `</ul>`;
+
+        // ✅ Dropdown below pagination
+        let perPageHTML = `
+            <div class="d-flex justify-content-center align-items-center">
+                <label for="perPageSelect" class="me-2 fw-bold">Show:</label>
+                <select id="perPageSelect" class="form-select form-select-sm" style="width:auto;">
+                    ${[5, 10, 20, 30, 50, 100]
+                        .map(n => `<option value="${n}" ${n === perPage ? 'selected' : ''}>${n}</option>`)
+                        .join('')}
+                </select>
+               
+            </div>
+        `;
+
+        paginationContainer.innerHTML = html + perPageHTML;
+
+        // ✅ Pagination click events
+        paginationContainer.querySelectorAll('.page-link').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const selectedPage = parseInt(link.dataset.page);
+                if (!isNaN(selectedPage) && selectedPage >= 1 && selectedPage <= totalPages) {
+                    currentPage = selectedPage;
+                    fetchCompanies(currentPage);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            });
+        });
+
+        // ✅ Per page change event (saves to localStorage)
+        const perPageSelect = document.getElementById('perPageSelect');
+        perPageSelect.addEventListener('change', () => {
+            perPage = parseInt(perPageSelect.value);
+            localStorage.setItem('perPage', perPage); // ✅ save
+            currentPage = 1;
+            fetchCompanies(currentPage);
+        });
+    }
 
     function renderCompanies(items) {
         companyDiv.innerHTML = '';
@@ -124,7 +138,9 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
+        // ✅ Your existing card rendering logic below...
         items.forEach(company => {
+            // (same as your original)
             const details = company.details || {};
             const cor = parseFloat(company.overall_score) || 0;
             const mcr = parseFloat(company.mcr_score) || 0;
@@ -138,18 +154,18 @@ document.addEventListener('DOMContentLoaded', async function () {
             const companyHTML = `
                 
                  <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
-                <div class="rating-second-section-third-content-search-item-header-wrap-2">
-                    <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
-                        <div class="d-flex gap-2 my-auto">
-                         <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
-                           <img 
-                                src="${details.image ? `{{ env('IMG_PATH_RATING_URL') }}${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}" 
-                                class="w-100 my-auto" 
-                                alt="${company.company_name} logo"
-                                onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
-                            />
-                        </div>                    
-                            <div class="rating-second-section-third-content-search-item-header-details my-auto">
+                    <div class="rating-second-section-third-content-search-item-header-wrap-2">
+                        <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 24px;">
+                            <div class="d-flex gap-2 my-auto">
+                                <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
+                                    <img 
+                                        src="${details.image ? `{{ env('IMG_PATH_RATING_URL') }}${details.image}` : '{{ env('DEFAULT_RATING_IMG_URL') }}'}" 
+                                        class="w-100 my-auto" 
+                                        alt="${company.company_name} logo"
+                                        onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
+                                    />
+                                </div>
+                                <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                    
 
                                 <div class="claimed-status d-flex align-items-center gap-1" style="border: 1px solid #E6E7E7;padding: 3px 6px;border-radius: 6px;  max-width: fit-content;">
@@ -179,10 +195,10 @@ document.addEventListener('DOMContentLoaded', async function () {
                                         </div>`
                                 }
                                 </div>
-                                <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
+                                    <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-<div style="font-size: 18px;">
+                                    <div style="font-size: 18px;">
                                         ${company.company_website
                                             ?.replace(/^https?:\/\//, 'www.')
                                             .replace(/\/$/, '') || ''}
