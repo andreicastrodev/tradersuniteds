@@ -107,7 +107,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     return;
   }
 
-  const items = data.items.slice(0, 7); // ✅ Show only 7 items
+  const items = data.items.slice(0, 5); // ✅ Show only 7 items
 
   const container = document.createElement('div');
   container.className = 'featured-container';
