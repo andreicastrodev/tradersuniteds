@@ -2183,7 +2183,7 @@ width: 70px;
         padding: 4px !important;
         padding-top: 28px !important;
     }
-    .fl33{
+    .fl3333d{
               flex-direction: column !important;
               align-items: flex-end;
     }

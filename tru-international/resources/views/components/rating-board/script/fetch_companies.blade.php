@@ -139,7 +139,7 @@
                         </div>
                     </div>
                 </div>
-                    <div class="col-12 rating-second-section-third-content-search-item-description" style=" display:none !important;">
+                    <div class="col-12 rating-second-section-third-content-search-item-description" style=" display:none">
 
                         
 

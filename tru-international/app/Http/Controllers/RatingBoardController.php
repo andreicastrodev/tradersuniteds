@@ -86,11 +86,12 @@ class RatingBoardController extends Controller
         ], 201);
     }
 
-    public function getCompany(Request $request)
-    {
-        $perPage = (int) $request->query('per_page', 10);
+   public function getCompany(Request $request)
+{
+    $perPage = (int) $request->query('per_page', 10);
     $page = (int) $request->query('page', 1);
     $sortBy = $request->query('sort_by', 'tru_rating');
+    $searchQuery = $request->query('query', null);
 
     $companyIdsWithScores = rating_board_score::distinct()->pluck('rating_board_company_id');
 
@@ -108,6 +109,13 @@ class RatingBoardController extends Controller
         return $company;
     });
 
+    if (!$searchQuery) {
+        $companies = $companies->filter(function ($company) {
+            return ($company->overall_score > 0 || $company->mcr_score > 0);
+        })->values();
+    }
+
+
     $sortField = match ($sortBy) {
         'mcr_sort' => 'mcr_score',
         'cor_sort' => 'overall_score',
@@ -117,7 +125,7 @@ class RatingBoardController extends Controller
     $sortedCompanies = $companies->sort(function ($a, $b) use ($sortField) {
         $aVal = $a->$sortField ?? -INF;
         $bVal = $b->$sortField ?? -INF;
-        return $bVal <=> $aVal; // descending order
+        return $bVal <=> $aVal;
     })->values();
 
     $total = $sortedCompanies->count();
@@ -130,42 +138,42 @@ class RatingBoardController extends Controller
         'per_page' => $perPage,
         'total_pages' => ceil($total / $perPage)
     ]);
+}
+
+   public function searchCompany(Request $request)
+{
+    $query = trim($request->query('query', ''));
+
+    $companiesQuery = rating_board_companies::query()
+        ->when($query, function ($q) use ($query) {
+            $q->join('rating_board_companies_details as d', 'd.company_id', '=', 'rating_board_companies.id')
+              ->where('d.name', 'like', "%{$query}%")
+              ->select('rating_board_companies.*');
+        })
+        ->orderBy('rating_board_companies.created_date', 'desc')
+        ->take(5);
+
+    $companies = $companiesQuery->get();
+
+    if ($companies->isEmpty()) {
+        return response()->json(['items' => [], 'total' => 0]);
     }
 
-    public function searchCompany(Request $request)
-    {
-        $query = trim($request->query('query', ''));
+    // Attach details, compute scores
+    $companies = $companies->map(function ($company) {
+        $company = $this->attachCreatorAndAssignedUsers($company);
+        $company = $this->formatCompanyDetails($company);
+        $company = $this->computeCompanyScore($company);
+        return $company;
+    });
 
-        $companiesQuery = rating_board_companies::query()
-            ->when($query, function ($q) use ($query) {
-                $q->join('rating_board_companies_details as d', 'd.company_id', '=', 'rating_board_companies.id')
-                  ->where('d.name', 'like', "%{$query}%")
-                  ->select('rating_board_companies.*');
-            })
-            ->orderBy('rating_board_companies.created_date', 'desc')
-            ->take(5);
+    $sortedCompanies = $companies->sortByDesc('overall_score')->values();
 
-        $companies = $companiesQuery->get();
-
-        if ($companies->isEmpty()) {
-            return response()->json(['items' => [], 'total' => 0]);
-        }
-
-        // Attach details, compute scores
-        $companies = $companies->map(function ($company) {
-            $company = $this->attachCreatorAndAssignedUsers($company);
-            $company = $this->formatCompanyDetails($company);
-            $company = $this->computeCompanyScore($company);
-            return $company;
-        });
-
-        $sortedCompanies = $companies->sortByDesc('overall_score')->values();
-
-        return response()->json([
-            'items' => $sortedCompanies,
-            'total' => $companies->count()
-        ]);
-    }
+    return response()->json([
+        'items' => $sortedCompanies,
+        'total' => $companies->count()
+    ]);
+}
 
     public function getCompanyWithRanking(Request $request)
     {

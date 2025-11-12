@@ -79,7 +79,7 @@
                             <div class="d-flex justify-content-center">Filter</div>
                         </button>
 
-                        <div class="ms-auto row  fl33">
+                        <div class="ms-auto row  fl3333d">
                             <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>

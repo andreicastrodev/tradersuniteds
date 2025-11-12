@@ -1365,7 +1365,7 @@
         }
       
     
-    .fl33{
+    .fl3333d{
               flex-direction: column !important;
               align-items: flex-end;
     }
