@@ -66,7 +66,7 @@
 
         <section class="rating-second-section" id="listofcompany">
             <div class="rating-second-section-container row mx-auto">
-                <div class="d-flex gap-3">
+                <div class="d-flex ">
                     <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100">
 
                         <button class="Apply Filter rating-search-category-btn334 d-flex" data-bs-toggle="modal"
@@ -91,7 +91,7 @@
                                 <div id="customSortOptions" class="position-absolute bg-white border rounded shadow  mt-1"
                                     style="display:none; z-index:1000; width:100%; max-width:200px;">
                                     <div class="dropdown-item py-2 px-3" data-value="tru_rating">TRU Rating</div>
-                                    <div class="dropdown-item py-2 px-3" data-value="overall_sort">Organization Rating</div>
+                                    <div class="dropdown-item py-2 px-3" data-value="cor_sort">Organization Rating</div>
                                     <div class="dropdown-item py-2 px-3" data-value="mcr_sort">Members Rating</div>
                                 </div>
                             </div>
@@ -197,6 +197,15 @@ padding-bottom: 93px;">
                             <label class="form-label fw-semibold small">Country Registered</label>
                             <select class="form-select" id="countryFilter"></select>
                             <div id="countryChips" class="mt-2 d-flex flex-wrap gap-2"></div>
+                        </div>
+                        <div>
+                        <label class="form-label fw-semibold small">Sort By</label>
+                        <select class="form-select" id="sortFilter">
+                            <option value="">-- Select --</option>
+                            <option value="tru_rating">TRU Rating</option>
+                            <option value="cor_sort">Organization Rating</option>
+                            <option value="mcr_sort">Members Rating</option>
+                        </select>
                         </div>
 
                     </div>

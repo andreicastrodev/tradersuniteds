@@ -98,7 +98,7 @@ function renderCompanies(companies) {
     // Show only the first 3 companies in the dropdown
     const maxDisplay = 3;
     const companiesToShow = companies.slice(0, maxDisplay);
-
+console.log(companiesToShow);
     companiesToShow.forEach(company => {
         const details = company.details || {};
         const imageUrl = details.image ? details.image : '/default-company-logo.png';
@@ -106,9 +106,8 @@ function renderCompanies(companies) {
         const website = normalizeWebsite(details.website || company.company_website);
         const cor = isNaN(parseFloat(company.overall_score)) ? null : parseFloat(company.overall_score);
         const mcr = isNaN(parseFloat(details.company_mcr_rating)) ? null : parseFloat(details.company_mcr_rating);
-        const truRating = (((cor || 0) + (mcr || 0)) / 2).toFixed(2);
+        const truRating =  isNaN(parseFloat(company.tru_rating)) ? null : parseFloat(company.tru_rating);
         const truColor = getRatingColor(truRating);
-
         const companyHTML = `
             <a href="/rating-board/companies/${company.company_directory}" 
             class="dropdown-item d-flex align-items-center gap-3 dropdown-related-search-item"

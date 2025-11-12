@@ -444,7 +444,7 @@
         animation: fadeUp2 0.6s ease forwards;
         opacity: 0; /* start hidden */
         transform: translateY(20px); /* start slightly lower */
-      
+        max-height: fit-content;
     }
 
     .rating-second-section-third-content-search-item-header {

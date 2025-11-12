@@ -54,7 +54,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     // 🔹 Limit to top 5
     data.items.slice(0, 5).forEach((company) => {
       const details = company.details || {};
-      const rating = parseFloat(company.overall_score) || 0;
+      const rating = parseFloat(company.tru_rating) || 0;
       const color = getRatingColor(rating);
 
       const li = document.createElement('li');
@@ -154,7 +154,7 @@ document.addEventListener('DOMContentLoaded', async function () {
   // ✅ Helper: Create Featured Item HTML
   function createItemHtml(company) {
     const details = company.details || {};
-    const rating = parseFloat(company.overall_score) || 0;
+    const rating = parseFloat(company.tru_rating) || 0;
     const color = getRatingColor(rating);
     return `
       <a href="/rating-board/companies/${company.company_directory || '#'}"

@@ -5,7 +5,7 @@
     let lastValue = new URLSearchParams(window.location.search).get('sort_by') || 'tru_rating';
     const initialLabel = {
         'tru_rating': 'TRU Rating',
-        'overall_sort': 'Organization Rating',
+        'cor_sort': 'Organization Rating',
         'mcr_sort': 'Members Rating'
     }[lastValue] || 'TRU Rating';
     selectedSpan.textContent = initialLabel;
