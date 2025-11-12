@@ -95,7 +95,7 @@
                                             .replace(/\/$/, '') || ''}
                                     </div>
                                 
-                                <div class="d-flex gap-2 wrap-review-btn">
+                                <div class="d-flex gap-2 wrap-review-btn" style="max-width:100px;">
                                     <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
                                       class="leave-btn-review"
                                         style="">Leave&nbsp;Review</a>
