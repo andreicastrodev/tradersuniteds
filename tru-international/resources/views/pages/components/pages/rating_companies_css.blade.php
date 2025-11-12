@@ -2341,6 +2341,7 @@ width: 70px;
 
     .wrap-review-btn {
         display: none;
+        max-width: 100px;
     }
 
     .img-m2 img {
