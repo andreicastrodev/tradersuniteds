@@ -164,7 +164,7 @@ document.addEventListener('DOMContentLoaded', async function () {
              width="50" height="50" style="border-radius:8px"
              alt="${details.name || company.company_name}"
              onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';" />
-        <div class="my-auto">
+        <div class="text-start">
           <h4 style="font-size:18px;font-weight:600;color:#1681c2;">${details.name || company.company_name}</h4>
           <p style="font-size:14px;color:#666;margin:0;">
             ${company.company_website ? company.company_website.replace(/^https?:\/\//, '') : 'No website'}
