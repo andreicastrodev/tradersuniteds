@@ -3325,7 +3325,7 @@
     .job-right {
         text-align: right;
         font-size: 0.85rem;
-        color: #4b4b4b;
+        color: #1f1f1f;
         display: flex;
         flex-direction: column;
         align-items: flex-end;
