@@ -3382,7 +3382,7 @@
         mask-size: 100% 100%;
 
         opacity: 0;
-        transition: all 0.5s ease;
+        transition: all 0.2s ease;
     }
 
     .job-item:hover .hover-info {
