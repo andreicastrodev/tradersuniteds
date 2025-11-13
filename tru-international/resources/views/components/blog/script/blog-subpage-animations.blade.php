@@ -480,7 +480,7 @@
       async function fetchTotalPages() {
         const excludeIds = [...featuredPostIds, ...recentPosts.map(p => p.id)];
         page = 1;
-        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=9&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
+        const url = `https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=10&page=${page}&exclude=${excludeIds.join(',')}&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded`;
 
         const res = await fetch(url);
         const total = res.headers.get("X-WP-TotalPages");
