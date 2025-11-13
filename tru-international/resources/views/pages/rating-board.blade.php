@@ -63,10 +63,10 @@
                 </div>
             </div>
         </section>
-        <section id="rating-fourth-section" class="rating-fourth-section">
-            <div class="rating-fourth-section-container row mx-auto hy3" style="    max-width: 1300px !important;">
-                <div class="rating-fourth-section-first-div hn4 " style="justify-content: space-between;">
-                    <div class="rating-fourth-section-first-content d-flex hh3"  >
+        <section id="rating-fourth-section" class="rating-fourth-section ">
+            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="    max-width: 1300px !important;">
+                <div class="rating-fourth-section-first-div top-brokers-con " style="justify-content: space-between;">
+                    <div class="rating-fourth-section-first-content d-flex top-brokers-wrap"  >
                         <div class="my-auto">
                             <h1 class="rating-fourth-section-first-content-title">Our Top Recommended Brokers</h1>
                             <div class="rating-fourth-section-content-description">
@@ -90,7 +90,7 @@
             <div class="rating-second-section-container row mx-auto" >
                 <div class="d-flex">
                     <div class="d-flex mb-2 ms-auto">
-                        <div class="ms-auto row g-3 align-items-center">
+                        <div class="ms-auto row g-3 align-items-center sort-padding-wrap">
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                             </div>

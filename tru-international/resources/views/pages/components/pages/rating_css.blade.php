@@ -53,7 +53,12 @@
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
     }
-
+    .rating-second-section-subpage-trans-scale{
+        transform: scale(0.9) !important;
+    }
+    .sort-padding-wrap{
+        margin-right: 40px !important;
+    }
     .rating-landing-section-first-content-description {
         color: #534949;
         font-size: 24px;
@@ -1867,8 +1872,9 @@
     @media (max-width: 767px) {
            
        .featured-container {
-            padding-top: 23px !important;
-        }
+        padding: 22px 8px 16px 7px !important;
+            gap: 0px !important;
+    }
 
         .wrap-review-btn2 {
             display: block !important;
@@ -2042,6 +2048,7 @@
     }
 
     @media (max-width: 599px) {
+
         .featured-item h4 {
             font-size: 14px !important;
         }
@@ -2260,11 +2267,19 @@
     }
 
     @media (max-width: 767px) {
+        .sort-padding-wrap{
+            margin-right: 0px !important;
+        }
+        .rating-second-section-subpage-trans-scale{
+            transform: scale(1) !important;
+            margin-top: 6px !important;
+              margin-bottom: 6px !important;
+        }
         #featuredWrapper {
             width: 100% !important;
         }
 
-        .hy3 {
+        .m-pad-3 {
             padding: 5px !important;
         }
 
@@ -3226,7 +3241,7 @@
         }
     }
 
-    .boxwrapshad {
+    .fade-up-animation-elegant {
         animation: fadeUpElegant 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
@@ -3234,8 +3249,13 @@
         min-height: 700px;
     }
 
-    .hh3 {
+    .top-brokers-wrap {
         width: 45%;
     }
-    .hn4{display: flex;}
+    .top-brokers-con{display: flex;}
+
+
+
+
+
 </style>

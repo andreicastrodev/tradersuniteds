@@ -44,7 +44,7 @@
                 const textLength = overviewText.length;
                 const showButton = textLength > 180;
                 const companyHTML = `
-                    <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding: 0px; ">
+                    <div class="  rating-second-section-subpage-trans-scale rating-second-section-third-content-search-item w-100 row col-12" style="padding: 0px;  ">
                 <div class="rating-second-section-third-content-search-item-header-wrap-2">
                     <div class="col-8 rating-second-section-third-content-search-item-header" style="padding: 14px;">
                         <div class="d-flex gap-2 my-auto">

@@ -1,6 +1,7 @@
 @extends('header.subpage')
 @section('additional-head-content')
     @include('pages.components.pages.rating_css')
+        @include('pages.components.pages.pagination_css')
 
 @endsection
 @section('content')
