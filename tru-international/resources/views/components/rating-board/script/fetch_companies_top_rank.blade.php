@@ -74,12 +74,12 @@ document.addEventListener('DOMContentLoaded', async function () {
           </svg>
           <strong>${fmt(truRating)}</strong>
         </div>
-        <span>Tru-Rating</span>
+        <span>TRU Rating</span>
       </div>
       <div class="hover-info" style="display:flex; justify-content:flex-end; align-items:center;">
         <div class="btn-group">
-<button class="btn-outline" style=" border-color:2d2d2d;">COR:  <span style="color:${corColor};">${fmt(cor)}</span></button>
-<button class="btn-outline" style=" border-color:2d2d2d;">MCR: <span style="color:${mcrColor}; "> ${fmt(mcr)}</span></button>
+      <button class="btn-outline" style=" border-color:2d2d2d;">COR:  <span style="color:${corColor};">${fmt(cor)}</span></button>
+      <button class="btn-outline" style=" border-color:2d2d2d;">MCR: <span style="color:${mcrColor}; "> ${fmt(mcr)}</span></button>
 
         </div>
       </div>
