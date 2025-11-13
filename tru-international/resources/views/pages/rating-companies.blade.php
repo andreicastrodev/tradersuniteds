@@ -115,7 +115,7 @@
             <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
                 <div class=" "
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; margin-bottom: 20px; ">
-                    People also looked at
+                   Our Top Recommended Brokers
                 </div>
                 <div class="job-list d-flex flex-wrap " id="job-list"></div>
             </div>

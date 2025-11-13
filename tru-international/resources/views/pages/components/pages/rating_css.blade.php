@@ -2069,6 +2069,11 @@
     }
 
     @media (max-width: 599px) {
+            .page-link {
+      font-size: 12px !important;
+      padding: 7px 10px;
+    }
+    
         .short-desc {
             display: block !important;
             text-align: center;
