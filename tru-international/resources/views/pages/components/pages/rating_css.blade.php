@@ -53,12 +53,15 @@
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
     }
-    .rating-second-section-subpage-trans-scale{
+
+    .rating-second-section-subpage-trans-scale {
         transform: scale(0.9) !important;
     }
-    .sort-padding-wrap{
+
+    .sort-padding-wrap {
         margin-right: 40px !important;
     }
+
     .rating-landing-section-first-content-description {
         color: #534949;
         font-size: 24px;
@@ -1853,7 +1856,7 @@
     }
 
     @media (max-width: 1024px) {
- 
+
         .cbx-company-card-wrap {
             width: 50% !important;
         }
@@ -1870,11 +1873,11 @@
     }
 
     @media (max-width: 767px) {
-           
-       .featured-container {
-        padding: 22px 8px 16px 7px !important;
+
+        .featured-container {
+            padding: 22px 8px 16px 7px !important;
             gap: 0px !important;
-    }
+        }
 
         .wrap-review-btn2 {
             display: block !important;
@@ -2127,8 +2130,8 @@
 
             /* background-color: green; */
             width: 100%;
-                 /* padding: 0px 15px 15px 15px !important; */padding: 15px !important
-
+            /* padding: 0px 15px 15px 15px !important; */
+            padding: 15px !important
         }
 
         .rating-second-section-third-content-search-item-description-num {
@@ -2267,14 +2270,16 @@
     }
 
     @media (max-width: 767px) {
-        .sort-padding-wrap{
+        .sort-padding-wrap {
             margin-right: 0px !important;
         }
-        .rating-second-section-subpage-trans-scale{
+
+        .rating-second-section-subpage-trans-scale {
             transform: scale(1) !important;
             margin-top: 6px !important;
-              margin-bottom: 6px !important;
+            margin-bottom: 6px !important;
         }
+
         #featuredWrapper {
             width: 100% !important;
         }
@@ -2377,10 +2382,11 @@
             flex-direction: column !important;
         } */
 
- .fl3333d{
-              flex-direction: column !important;
-              align-items: flex-end;
-    }
+        .fl3333d {
+            flex-direction: column !important;
+            align-items: flex-end;
+        }
+
         .wrap-review-btn {
             flex-direction: column !important;
             gap: 3px !important;
@@ -2638,8 +2644,9 @@
 
 
     .rating-second-company-section-container {
-        max-width: 1155px;
+        max-width: 700px;
         height: 100%;
+        width: 100%;
     }
 
     .cbx-company-card-wrap.visible {
@@ -2757,84 +2764,83 @@
     }
 
 
-    /* staggered delays up to 20 elements */
-    .cbx-company-card-wrap:nth-child(1) {
+    .job-item:nth-child(1) {
         animation-delay: 0.1s;
     }
 
-    .cbx-company-card-wrap:nth-child(2) {
+    .job-item:nth-child(2) {
         animation-delay: 0.2s;
     }
 
-    .cbx-company-card-wrap:nth-child(3) {
+    .job-item:nth-child(3) {
         animation-delay: 0.3s;
     }
 
-    .cbx-company-card-wrap:nth-child(4) {
+    .job-item:nth-child(4) {
         animation-delay: 0.4s;
     }
 
-    .cbx-company-card-wrap:nth-child(5) {
+    .job-item:nth-child(5) {
         animation-delay: 0.5s;
     }
 
-    .cbx-company-card-wrap:nth-child(6) {
+    .job-item:nth-child(6) {
         animation-delay: 0.6s;
     }
 
-    .cbx-company-card-wrap:nth-child(7) {
+    .job-item:nth-child(7) {
         animation-delay: 0.7s;
     }
 
-    .cbx-company-card-wrap:nth-child(8) {
+    .job-item:nth-child(8) {
         animation-delay: 0.8s;
     }
 
-    .cbx-company-card-wrap:nth-child(9) {
+    .job-item:nth-child(9) {
         animation-delay: 0.9s;
     }
 
-    .cbx-company-card-wrap:nth-child(10) {
+    .job-item:nth-child(10) {
         animation-delay: 1s;
     }
 
-    .cbx-company-card-wrap:nth-child(11) {
+    .job-item:nth-child(11) {
         animation-delay: 1.1s;
     }
 
-    .cbx-company-card-wrap:nth-child(12) {
+    .job-item:nth-child(12) {
         animation-delay: 1.2s;
     }
 
-    .cbx-company-card-wrap:nth-child(13) {
+    .job-item:nth-child(13) {
         animation-delay: 1.3s;
     }
 
-    .cbx-company-card-wrap:nth-child(14) {
+    .job-item:nth-child(14) {
         animation-delay: 1.4s;
     }
 
-    .cbx-company-card-wrap:nth-child(15) {
+    .job-item:nth-child(15) {
         animation-delay: 1.5s;
     }
 
-    .cbx-company-card-wrap:nth-child(16) {
+    .job-item:nth-child(16) {
         animation-delay: 1.6s;
     }
 
-    .cbx-company-card-wrap:nth-child(17) {
+    .job-item:nth-child(17) {
         animation-delay: 1.7s;
     }
 
-    .cbx-company-card-wrap:nth-child(18) {
+    .job-item:nth-child(18) {
         animation-delay: 1.8s;
     }
 
-    .cbx-company-card-wrap:nth-child(19) {
+    .job-item:nth-child(19) {
         animation-delay: 1.9s;
     }
 
-    .cbx-company-card-wrap:nth-child(20) {
+    .job-item:nth-child(20) {
         animation-delay: 2s;
     }
 
@@ -3092,7 +3098,7 @@
         display: flex;
         flex-direction: column;
         padding: 24px;
-            gap: 16px;
+        gap: 16px;
         box-sizing: border-box;
     }
 
@@ -3252,10 +3258,162 @@
     .top-brokers-wrap {
         width: 45%;
     }
-    .top-brokers-con{display: flex;}
+
+    .top-brokers-con {
+        display: flex;
+    }
 
 
 
 
+    .job-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
 
+    .job-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid #eee;
+        border-radius: 10px;
+        padding: 18px 22px;
+        transition: all 0.25s ease;
+        background: #fff;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(30px);
+        animation: fadeUp 0.6s ease forwards;
+
+    }
+
+    .job-item:hover {
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.049);
+    }
+
+    .job-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+
+    .job-left img {
+        width: 50px;
+        height: 50px;
+        border-radius: 10px;
+        object-fit: contain;
+        background: #fafafa;
+        border: 1px solid #f0f0f0;
+    }
+
+    .job-info h4 {
+        font-size: 1rem;
+        margin: 0;
+        font-weight: 600;
+    }
+
+    .job-info p {
+        font-size: 0.88rem;
+        color: #4b4b4b;
+        margin: 8px 0 0 0;
+    }
+
+    .job-right {
+        text-align: right;
+        font-size: 0.85rem;
+        color: #4b4b4b;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+
+    .job-right strong {
+        font-size: 18px;
+    }
+
+    .star {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .star svg {
+        width: 18px;
+        height: 18px;
+    }
+
+    .hover-info {
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+        cursor: pointer;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        justify-content: flex-end;
+        padding: 10px;
+        font-size: 0.85rem;
+        color: #000;
+        background: rgba(255, 255, 255);
+        -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0), rgba(0, 0, 0, 1));
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-size: 100% 100%;
+        mask-image: linear-gradient(to right,
+                rgba(0, 0, 0, 0) 0%,
+                rgba(0, 0, 0, 0) 40%,
+                rgba(0, 0, 0, 1) 40%,
+                rgba(0, 0, 0, 1) 100%
+            );
+        mask-repeat: no-repeat;
+        mask-size: 100% 100%;
+
+        opacity: 0;
+        transition: all 0.5s ease;
+    }
+
+    .job-item:hover .hover-info {
+        opacity: 1;
+        background: rgb(255, 255, 255);
+    }
+
+
+    .btn-group {
+        display: flex;
+        gap: 10px;
+        padding-right: 22px;
+    }
+
+    .btn-outline {
+        font-family: 'TUFont', Arial, sans-serif;
+        font-size: 12px;
+        font-weight: 600;
+        color: #2d2d2d;
+        background: #fff;
+        border: 1px solid #ddd;
+        border-radius: 50px;
+        padding: 6px 17px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        letter-spacing: 0.5px;
+        line-height: 1.2;
+    }
+.featured-broker-section-con{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 93px 5px;
+  min-height: 500px;
+  right: 5px;
+}
+
+    
 </style>

@@ -8,7 +8,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <div class="darker-background"></div>
     <div class="main">
-        <section id="rating-landing-section" class="rating-landing-section">
+        <section id="rating-landing-section" class="rating-landing-section ">
             <div class="rating-landing-section-container row mx-auto">
                 <div class="rating-landing-section-first-div row">
                     <div class="rating-landing-section-first-content d-flex col-12">
@@ -65,7 +65,7 @@
             </div>
         </section>
 
-        <section class="rating-second-section" id="listofcompany">
+        <section class="rating-second-section " id="listofcompany">
             <div class="rating-second-section-container row mx-auto">
                 <div class="d-flex ">
                     <div class="filter-sort-wrap d-flex mb-2 ms-auto w-100">
@@ -111,19 +111,17 @@
 
 
 
-        <section class="d-flex mt-5" style="justify-content:center; align-items: center;     background-color: #e5e4e454;
-    padding-top: 93px;
-padding-bottom: 93px;">
+        <section class="d-flex featured-broker-section-con" >
             <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
-                <div class=" mb-2"
-                    style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; ">
+                <div class=" "
+                    style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; margin-bottom: 20px; ">
                     People also looked at
                 </div>
-                <div class="company-container d-flex flex-wrap "></div>
+                <div class="job-list d-flex flex-wrap " id="job-list"></div>
             </div>
         </section>
 
-        <section id="rating-third-section" class="rating-third-section">
+        <section id="rating-third-section" class=" rating-third-section">
             <div class="rating-third-section-container row mx-auto">
                 <div class="rating-third-section-first-div row">
                     <div class="rating-third-section-first-content d-flex col-12">

@@ -2,8 +2,6 @@
 document.addEventListener('DOMContentLoaded', async function () {
     const companyDiv = document.querySelector('.rating-second-section-first-div');
     const searchInput = document.getElementById('search-company-value');
-
-    // ✅ Pagination container + per-page selector
     const paginationContainer = document.createElement('div');
     paginationContainer.className = 'd-flex flex-column align-items-center my-4';
     companyDiv.insertAdjacentElement('afterend', paginationContainer);
@@ -12,7 +10,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     let perPage = parseInt(localStorage.getItem('perPage')) || 5; // ✅ default 5, or saved value
     let totalItems = 0;
 
-    // Read URL params
     const params = new URLSearchParams(window.location.search);
     const claimed = params.get('claimed');
     const regulatoryBody = params.get('regulatory_body');
