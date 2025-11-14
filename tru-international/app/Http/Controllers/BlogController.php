@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Carbon;
 
-
+use App\Models\User;
 
 class BlogController extends Controller
 {
@@ -20,9 +20,8 @@ class BlogController extends Controller
         $categoryTitle = $slug ? ucfirst(str_replace('-', ' ', $slug)) . ' - Blog' : 'Blog';
         $categoryDescription = "Explore articles under the {$categoryTitle} category.";
 
-        return view('pages.blogCategory', [
-            'title' => $categoryTitle,
-            'meta_description' => $categoryDescription,
+           return getCustomView('pages.blogCategory', $categoryTitle, $categoryDescription)
+        ->with([
             'canonical' => url()->current(),
             'ogTitle' => $categoryTitle,
             'ogDescription' => $categoryDescription,
@@ -30,6 +29,7 @@ class BlogController extends Controller
             'ogType' => 'website',
             'slug' => $slug
         ]);
+
     }
 
 public function blog()
@@ -78,7 +78,17 @@ public function blog()
     $title = "TRU Insights - Trading Blogs and Resources";
     $meta_description = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
 
-    return view('pages/blog-v3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'meta_description'));
+return getCustomView('pages/blog-v3', $title, $meta_description)
+        ->with([
+            'heroPosts' => $heroPosts,
+            'recentPosts' => $recentPosts,
+            'morePosts' => $morePosts,
+            'canonical' => url()->current(),
+            'ogTitle' => $title,
+            'ogDescription' => $meta_description,
+            'ogUrl' => url()->current(),
+            'ogType' => 'website',
+        ]);
 }
 
 
@@ -121,19 +131,23 @@ public function blog()
     $continueContent22 = $this->continuestocontent($faqContent);
     $blogBack = $this->generateBlogBack($slug, $post['class_list']);
 
-    return view('pages/blogCompanyArticles', compact(
-        'slug',
-        'title',
-        'content',
-        'blogBack',
-        'faqContent22',
-        'continueContent22',
-        'date',
-        'author',
-        'featuredImage',
-        'post',
-        'meta_description'
-    ));
+    return getCustomView('pages/blogCompanyArticles', $title, $meta_description)
+        ->with([
+            'slug' => $slug,
+            'content' => $content,
+            'blogBack' => $blogBack,
+            'faqContent22' => $faqContent22,
+            'continueContent22' => $continueContent22,
+            'date' => $date,
+            'author' => $author,
+            'featuredImage' => $featuredImage,
+            'post' => $post,
+            'canonical' => $url,
+            'ogTitle' => $title,
+            'ogDescription' => $meta_description,
+            'ogUrl' => $url,
+            'ogType' => 'article',
+        ]);
 }
  
     private function generateBlogBack($slug, $classList)
