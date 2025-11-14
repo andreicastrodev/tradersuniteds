@@ -3443,7 +3443,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 93px 5px;
+  padding: 93px 12px;
   min-height: 500px;
   right: 5px;
 }
