@@ -684,4 +684,12 @@
         .mb-12px {
             margin-bottom: 12px;
         }
+        .list-unstyled a{
+            display: block;       
+            width: 100%;        
+            word-wrap: break-word; 
+            overflow-wrap: break-word;
+            white-space: normal;   
+            text-decoration: none;
+        }
     </style>

@@ -4,7 +4,7 @@
         
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, maximum-scale=1, minimum-scale=1">
-        <title>{{ $title }}</title>
+        <title>@yield('title', $title)</title>
         <link rel="shortcut icon" href="{{ asset('favicon.ico') }}" type="image/x-icon"/>
         <link rel="preload" href="https://tradersunited.org/assets/font/Jqz55SSPQuCQF3t8uOwiUL-taUTtap9Gayo.woff2" as="font" type="font/woff2" crossorigin="anonymous">
         <link rel="preload" as="image" href="{{ asset('assets/images/logo.webp') }}?v=1.0.1">

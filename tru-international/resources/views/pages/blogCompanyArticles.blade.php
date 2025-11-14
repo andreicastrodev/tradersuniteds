@@ -1,11 +1,12 @@
 @extends('header.subpage')
+@section('title', $title)
 @section('content')
     @include('pages.components.pages.blog_article_css')
     @include('pages.components.pages.tradegeek.lesson')
     <section id="el-second-section" class="el-second-section" style="background-color:#fff;">
         <div class="el-second-section-container w-100 mx-auto">
             <div class="el-second-section-first-div w-100 mx-auto row"
-                style="display:flex;justify-content: center; margin-top:120px;">
+                style="display:flex;justify-content: center; margin-top:120px; gap:8px;">
 
                 <!-- Sidebar: Table of Contents -->
                 <div class="highlight-div d-none d-md-block col-4 col-lg-3" style="max-width:231px;font-size:14px;">

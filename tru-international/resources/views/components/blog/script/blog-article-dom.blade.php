@@ -116,8 +116,8 @@
                         if (oldSvg) oldSvg.remove();
                         if (i === indexInView) {
                             li.insertAdjacentHTML("afterbegin", `
-                                            <svg class="me-2 mt-1" xmlns="http://www.w3.org/2000/svg" 
-                                                 width="15" height="18" viewBox="0 0 15 18" fill="none">
+                                            <svg class="me-2 " xmlns="http://www.w3.org/2000/svg" 
+                                                 width="13" height="13" viewBox="0 0 15 18" fill="none">
                                                 <path d="M15 9L0 0.339745L0 17.6603L15 9Z" fill="#0693e3"/>
                                             </svg>
                                         `);

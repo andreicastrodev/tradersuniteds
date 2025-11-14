@@ -1,4 +1,6 @@
+
 @extends('header.subpage')
+@section('title', $title)
 @section('additional-head-content')
 @include('pages.components.pages.blog_v3_css')
 @endsection

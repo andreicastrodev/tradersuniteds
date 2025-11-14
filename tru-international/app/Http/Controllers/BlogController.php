@@ -32,7 +32,6 @@ class BlogController extends Controller
         ]);
     }
 
-
 public function blog()
 {
     $url = 'https://blog.tradersunited.org/wp-json/wp/v2/posts?per_page=20&_embed=true&_fields=id,date,date_gmt,guid,modified,modified_gmt,slug,status,type,link,title,excerpt,author,featured_media,comment_status,ping_status,sticky,template,format,meta,categories,tags,class_list,_links,_embedded';
@@ -41,46 +40,51 @@ public function blog()
 
     $currentYear = now()->year;
 
-    // 🔧 Replace [TRU_current_year] in relevant text fields
-    $allPosts = array_map(function ($post) use ($currentYear) {
+    $cleanText = function ($text) use ($currentYear) {
+        if (!$text) return $text;
+        $text = str_replace('[TRU_current_year]', $currentYear, $text);
+        $text = str_replace('&nbsp;', ' ', $text);
+        $text = html_entity_decode($text, ENT_QUOTES, 'UTF-8');
+        return trim($text);
+    };
+
+    $allPosts = array_map(function ($post) use ($cleanText) {
 
         if (isset($post['title']['rendered'])) {
-            $post['title']['rendered'] = str_replace('[TRU_current_year]', $currentYear, $post['title']['rendered']);
+            $post['title']['rendered'] = $cleanText($post['title']['rendered']);
         }
 
         if (isset($post['excerpt']['rendered'])) {
-            $post['excerpt']['rendered'] = str_replace('[TRU_current_year]', $currentYear, $post['excerpt']['rendered']);
+            $post['excerpt']['rendered'] = $cleanText($post['excerpt']['rendered']);
         }
 
         if (isset($post['content']['rendered'])) {
-            $post['content']['rendered'] = str_replace('[TRU_current_year]', $currentYear, $post['content']['rendered']);
+            $post['content']['rendered'] = $cleanText($post['content']['rendered']);
         }
 
         return $post;
+
     }, $allPosts);
 
-    // ✅ Filter posts na may featured image
     $postsWithImage = array_filter($allPosts, function ($post) {
         return isset($post['_embedded']['wp:featuredmedia'][0]['source_url']) 
             && !empty($post['_embedded']['wp:featuredmedia'][0]['source_url']);
     });
 
-    // ✅ Slice posts for layout
     $heroPosts = array_slice($postsWithImage, 0, 3);
     $recentPosts = array_slice($postsWithImage, 3, 7);
     $morePosts = array_slice($postsWithImage, 10);
 
-    $title = "TradersUnited - Blog";
+    $title = "TRU Insights - Trading Blogs and Resources";
     $meta_description = "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
 
     return view('pages/blog-v3', compact('heroPosts', 'recentPosts', 'morePosts', 'title', 'meta_description'));
 }
 
 
-
  public function blogCompanies($slug = null)
 {
-    // Fetch the post by slug
+ 
     $post = $this->fetchPostBySlug($slug);
     if (!$post) {
         return redirect('/blog');
@@ -95,13 +99,11 @@ public function blog()
     $originalBase = 'https://blog.tradersunited.org';
     $testBase = rtrim(request()->getSchemeAndHttpHost(), '/') . '/blog';
 
-    // Replace only href links in <a> tags
     $content = preg_replace_callback(
         '#<a\s+([^>]*?)href=["\']https?://blog\.tradersunited\.org(/[^"\']*)["\']#i',
         function ($matches) use ($testBase) {
-            $attributes = $matches[1]; // Other attributes in <a> tag
-            $path = rtrim($matches[2], '/'); // Original path
-            // Replace full href with dynamic base + path
+            $attributes = $matches[1]; 
+            $path = rtrim($matches[2], '/'); 
             return '<a ' . $attributes . 'href="' . $testBase . $path . '"';
         },
         $content
@@ -113,7 +115,7 @@ public function blog()
     $author = $post['_embedded']['author'][0]['name'] ?? 'Unknown';
     $featuredImage = $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '';
     $meta_description = $this->fetchMetaDescriptionFromUrl($url)
-        ?? "Default fallback meta description here";
+        ?? "Turn trading insights into profits! Explore TRU Insight and learn effective techniques, strategies, and valuable content to help you be a profitable trader.";
 
     $faqContent22 = $this->extractFAQtootther($faqContent);
     $continueContent22 = $this->continuestocontent($faqContent);
@@ -277,15 +279,11 @@ public function blog()
             $faqStart = $match[0][1];
         }
         else {
-            // Walang FAQ section
             return [$html, null];
         }
 
-        // Kunin ang FAQ part mula sa heading pababa
         $faqPart = substr($html, $faqStart);
         $contentPart = substr($html, 0, $faqStart);
-
-        // Optional cleanup ng mga empty <p> o spacer divs
         $faqPart = preg_replace('/<div[^>]*class="wp-block-spacer"[^>]*>.*?<\/div>/is', '', $faqPart);
         $faqPart = preg_replace('/<p>(\s|&nbsp;)*<\/p>/', '', $faqPart);
 
@@ -303,21 +301,16 @@ public function blog()
 
     private function fetchMetaDescriptionFromUrl($url)
     {
-        // Step 1: Call Rank Math’s Headless CMS API
     $apiUrl = 'https://blog.tradersunited.org/wp-json/rankmath/v1/getHead?url=' . urlencode($url);
-
     $response = Http::get($apiUrl);
     if (!$response->ok()) {
         return null;
     }
-
     $json = $response->json();
     if (!isset($json['head'])) {
         return null;
     }
-
-    $headHtml = html_entity_decode($json['head']); // Decode escaped HTML like \u003Ctitle\u003E → <title>
-
+    $headHtml = html_entity_decode($json['head']); 
     if (preg_match('/<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']\s*\/?>/i', $headHtml, $matches)) {
         return $matches[1] ?? null;
     }
