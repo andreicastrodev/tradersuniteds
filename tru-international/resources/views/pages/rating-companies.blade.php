@@ -183,7 +183,7 @@
                         <div>
                             <label class="form-label fw-semibold small">Claimed</label>
                             <select class="form-select" id="claimedFilter">
-                                <option selected value="">-- Claimed --</option>
+                                <option selected value="">-- Select --</option>
                                 <option value="true">Claimed</option>
                                 <option value="false">Unclaimed</option>
                             </select>
