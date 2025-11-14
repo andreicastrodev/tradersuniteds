@@ -1968,7 +1968,7 @@
         }
 
         .rating-second-section-third-content-search-item-description-num h3 {
-            font-size: 24px !important;
+            font-size: 30px !important;
         }
 
         .rating-second-section-third-content-search-item-description-num h2 {
