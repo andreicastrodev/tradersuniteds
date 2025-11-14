@@ -2155,8 +2155,16 @@ width: 70px;
            padding: 12px;
         }
     }
+      @media (max-width:    375px) {
+            .rating-second-section-third-content-search-item-Name {
+            font-size: 22px;
+        }
+    }
 
     @media (max-width: 475px) {
+            .rating-second-section-third-content-search-item-website-link {
+            font-size: 14px !important;
+        }
         .wrap-review-btn {
             flex-direction: column !important;
         }
@@ -2376,5 +2384,15 @@ width: 70px;
      .m-rating-companies-wrap-container-buttons-bottom{
         display:block;
     }
- 
+    .rating-second-section-third-content-search-item-header-img{
+    width: 30%;
+    max-width: fit-content;
+    }
+    .rating-second-section-third-content-search-item-header-details{
+        width: 70%;
+    }
+    .rating-second-section-third-content-search-item-website-link
+    {
+        font-size: 18px; margin-bottom:10px;     white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+    }
 </style>

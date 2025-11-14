@@ -195,7 +195,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                                     <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-                                    <div style="font-size: 18px;">
+                                    <div class="rating-second-section-third-content-search-item-website-link">
                                         ${company.company_website
                                             ?.replace(/^https?:\/\//, 'www.')
                                             .replace(/\/$/, '') || ''}
@@ -245,7 +245,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                         </div>
                     </div>
                 </div>
-                    <div class="col-12 rating-second-section-third-content-search-item-description" style="padding:24px;border-top: 1px solid #E6E7E7;">
+                    <div class="col-12 rating-second-section-third-content-search-item-description m-pd-15" style="padding:24px;border-top: 1px solid #E6E7E7;">
 
                         <h3 style="font-size: 18px;font-weight: 600;">Overview</h3>
 
@@ -254,7 +254,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                             ${overviewText}
                         </div>
 
-                        <div class="wrap-review-btn2">
+                        <div class="wrap-review-btn2 mt-12p">
                         <div class="d-flex gap-2 m-btn-wrap ">
                                     <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"
                                       class="leave-btn-review"

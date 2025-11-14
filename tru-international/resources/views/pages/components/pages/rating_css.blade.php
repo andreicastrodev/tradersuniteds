@@ -1873,15 +1873,19 @@
     }
 
     @media (max-width: 767px) {
-
+        .mt-12p{
+            margin-top: 12px;
+        }
         .featured-container {
             padding: 22px 8px 16px 7px !important;
             gap: 0px !important;
         }
-
+.m-pd-15{
+    padding: 15px !important;
+}
         .wrap-review-btn2 {
             display: block !important;
-            margin-top: 12px;
+          
             width: 100%;
         }
 
@@ -1947,6 +1951,9 @@
     }
 
     @media (max-width: 425px) {
+        .col-form-label{
+            display: none !important;
+        }
         .leave-btn-review {
             padding: 10px !important;
         }
@@ -2103,6 +2110,9 @@
 
     @media (max-width: 766px) {
 
+           .non-mt-pd {
+        padding: 0 15px 15px 15px !important;
+    }
         .rating-second-section-third-content-item-member-rating span {
             padding: 0px !important;
             text-align: center;
@@ -2136,7 +2146,7 @@
             /* background-color: green; */
             width: 100%;
             /* padding: 0px 15px 15px 15px !important; */
-            padding: 15px !important
+            
         }
 
         .rating-second-section-third-content-search-item-description-num {
@@ -2374,7 +2384,7 @@
         }
 
         .rating-second-section-third-content-search-item-Name {
-            font-size: 30px;
+            font-size: 28px;
         }
 
         .rating-second-section-third-content-item-Rating {
@@ -2382,7 +2392,28 @@
         }
     }
 
+        @media (max-width:    375px) {
+            .rating-second-section-third-content-search-item-Name {
+            font-size: 22px;
+        }
+        }
     @media (max-width: 475px) {
+    
+        .claimed-status{
+                 padding: 2px 4px !important;
+         margin-bottom: 3px !important;
+        }
+        .rating-view-landing-section-first-content-item-tag-name{
+            font-size: 12px !important;
+        }
+        .claimed-status svg {
+        width: 16px;
+        height: 16px;
+        }
+        .rating-second-section-third-content-search-item-website-link {
+            font-size: 14px !important;
+            margin-bottom: 0px !important;
+        }
         /* .wrap-review-btn {
             flex-direction: column !important;
         } */
@@ -3277,22 +3308,21 @@
         gap: 14px;
     }
 
-    .job-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        border: 1px solid #eee;
-        border-radius: 10px;
-        padding: 18px 22px;
-        transition: all 0.25s ease;
-        background: #fff;
-        position: relative;
-        overflow: hidden;
-        opacity: 0;
-        transform: translateY(30px);
-        animation: fadeUp 0.6s ease forwards;
-
-    }
+  .job-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    padding: 12px 15px;
+    transition: all 0.25s ease;
+    background: #fff;
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 0.6s ease forwards;
+}
 
     .job-item:hover {
         box-shadow: 0 6px 12px rgba(0, 0, 0, 0.049);
@@ -3324,7 +3354,6 @@
     .job-info p {
         font-size: 0.88rem;
         color: #4b4b4b;
-        margin: 8px 0 0 0;
     }
 
     .job-right {
@@ -3334,7 +3363,6 @@
         display: flex;
         flex-direction: column;
         align-items: flex-end;
-        gap: 4px;
         letter-spacing: 0.5px;
         line-height: 1.2;
     }
@@ -3394,7 +3422,7 @@
     .btn-group {
         display: flex;
         gap: 10px;
-        padding-right: 22px;
+        padding-right: 12px;
     }
 
     .btn-outline {
@@ -3419,6 +3447,15 @@
   min-height: 500px;
   right: 5px;
 }
-
-    
+.rating-second-section-third-content-search-item-header-img{
+width: 30%;
+max-width: fit-content;
+}
+.rating-second-section-third-content-search-item-header-details{
+    width: 70%;
+}
+        .rating-second-section-third-content-search-item-website-link
+    {
+        font-size: 18px; margin-bottom:10px;     white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+    }
 </style>

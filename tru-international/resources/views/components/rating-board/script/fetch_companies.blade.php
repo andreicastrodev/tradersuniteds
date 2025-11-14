@@ -89,7 +89,7 @@
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-                                <div style="font-size: 18px; margin-bottom:10px;">
+                                <div class="rating-second-section-third-content-search-item-website-link" >
                                         ${company.company_website
                                             ?.replace(/^https?:\/\//, 'www.')
                                             .replace(/\/$/, '') || ''}
@@ -139,7 +139,7 @@
                         </div>
                     </div>
                 </div>
-                    <div class="col-12 rating-second-section-third-content-search-item-description" style=" display:none">
+                    <div class="col-12 rating-second-section-third-content-search-item-description  non-mt-pd" style=" display:none">
 
                         
 

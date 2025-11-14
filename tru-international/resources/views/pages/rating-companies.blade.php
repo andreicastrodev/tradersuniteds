@@ -80,8 +80,8 @@
                             <div class="d-flex justify-content-center">Filter</div>
                         </button>
 
-                        <div class="ms-auto row  fl3333d">
-                            <!-- <div class="d-flex " style="background-color:red; flex-direction:row;"> -->
+                        <div class="ms-auto   fl3333d">
+                            <div class="d-flex " style=" flex-direction:row; gap:4px;">
                             <div class="col-auto">
                                 <label for="rating-search-sort" class="col-form-label">Sort By:</label>
                             </div>
@@ -94,6 +94,7 @@
                                     <div class="dropdown-item py-2 px-3" data-value="tru_rating">TRU Rating</div>
                                     <div class="dropdown-item py-2 px-3" data-value="cor_sort">Organization Rating</div>
                                     <div class="dropdown-item py-2 px-3" data-value="mcr_sort">Members Rating</div>
+                                </div>
                                 </div>
                             </div>
                         </div>
@@ -111,11 +112,11 @@
 
 
 
-        <section class="d-flex featured-broker-section-con" >
+        <section class="d-flex featured-broker-section-con" id="featured-broker-ranking">
             <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
                 <div class=" "
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; margin-bottom: 20px; ">
-                   Our Top Recommended Brokers
+                   Featured Brokers
                 </div>
                 <div class="job-list d-flex flex-wrap " id="job-list"></div>
             </div>
@@ -129,7 +130,7 @@
                             <h1 class="rating-third-section-first-content-title text-center">
                                 Can't find the company you're looking for?
                             </h1>
-                            <div   id="featured-broker-ranking" class="rating-third-section-first-content-description text-center">
+                            <div    class="rating-third-section-first-content-description text-center">
                                 Add it to TRU Rating Board and write its first review!
                             </div>
                             <div class="d-flex">
