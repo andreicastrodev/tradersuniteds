@@ -128,7 +128,7 @@
 
     .rating-view-landing-section-header-rating-content {
         color: var(--black, #131313);
-        font-size: 12px;
+        font-size: 10px;
         font-style: normal;
         font-weight: 300;
 
@@ -136,19 +136,19 @@
 
     .rainbow-border {
   display: inline-block;
-  padding: 10px 12px;
+      padding: 7px 9px;
   font-weight: 700;
   border: 3px solid transparent;
   border-radius: 10px;
   background:
     linear-gradient(#fff, #fff) padding-box,
-    linear-gradient(90deg,
-      #2a78c9 0%,    /* blue */
-      #5ea89f 25%,   /* teal-green */
-      #a0c272 50%,   /* light green */
-      #d4b348 75%,   /* gold */
-      #e3a332 100%   /* orange */
-    ) border-box;
+    /* linear-gradient(90deg,
+      #2a78c9 0%,   
+      #5ea89f 25%, 
+      #a0c272 50%,  
+      #d4b348 75%,   
+      #e3a332 100%   
+    ) border-box; */
     margin-bottom: 12px;
 }
 
@@ -526,5 +526,117 @@
             padding:24px;
         }
     }
+    .shimmer-box::after,
+.jumping-star {
+    animation-delay: 0s; /* magsimula sabay */
+}
+    .shimmer-box {
+    position: relative;
+    overflow: hidden;
+    background: #fafafa;
+    z-index: 1;
+}
 
+/* Shine Layer */
+.shimmer-box::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -150%;
+    width: 50%;
+    height: 100%;
+    
+    /* SLANTED shine effect */
+    background: linear-gradient(
+        120deg,
+        rgba(255,255,255,0) 0%,
+        rgba(255, 255, 255, 1) 50%,
+        rgba(255,255,255,0) 100%
+    );
+    transform: skewX(-20deg);
+
+    animation: shineMove 3s infinite ease-in-out;
+
+    /* Para hindi maapektuhan ang text */
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Make sure content (text, icons) stays on top */
+.shimmer-box > * {
+    position: relative;
+    z-index: 2;
+}
+
+@keyframes shineMove {
+    0% {
+        left: -150%;
+    }
+    100% {
+        left: 150%;
+    }
+}
+.jumping-star {
+    display: inline-block;
+    transform-origin: center;
+    animation: starBounce 3s ease-in-out infinite;
+}
+
+@keyframes starBounce {
+   0% {
+        transform: translateY(0) rotateY(0deg);
+    }
+     35% {
+        transform: translateY(0) rotateY(0deg);
+    }
+    55% {
+        transform: translateY(-3px) rotateY(360deg); /* pataas jump + side flip */
+    }
+    
+    65% {
+        transform: translateY(0) rotateY(360deg); /* balik sa pwesto */
+    }
+      100% {
+        transform: translateY(0) rotateY(360deg); /* balik sa pwesto */
+    }
+}
+.tru-shine {
+    position: relative;
+    display: inline-block;
+    overflow: hidden;
+    
+    /* Black to gray shine */
+    background: linear-gradient(
+        120deg,                /* same slant as shimmer-box */
+        #000 0%,
+        #000 40%,
+        #555 50%,             /* gray shine highlight */
+        #000 60%,
+        #000 100%
+    );
+
+    background-size: 200% auto;
+
+    -webkit-background-clip: text;
+    color: transparent;
+
+    /* sabay sa jumping star (3s) */
+    animation: shineText 5s infinite ease-in-out;
+}
+
+/* same timing as shineMove + starBounce */
+@keyframes shineText {
+    0% {
+        background-position: 200% center;
+    }
+    100% {
+        background-position: -200% center;
+    }
+}
+
+.bg33{
+    gap:5px;
+    display: flex !important;
+    flex-direction: column;
+}
 </style>

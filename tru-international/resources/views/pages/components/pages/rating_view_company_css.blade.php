@@ -93,7 +93,7 @@
 
     .rating-view-landing-section-header-rating-content {
         color: var(--black, #131313);
-        font-size: 12px;
+        font-size: 8px;
         font-style: normal;
         font-weight: 300;
     }

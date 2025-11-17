@@ -2680,7 +2680,7 @@
 
 
     .rating-second-company-section-container {
-        max-width: 700px;
+        max-width: 1000px;
         height: 100%;
         width: 100%;
     }
@@ -3303,12 +3303,13 @@
 
 
     .job-list {
-        display: flex;
+        /* display: flex;
         flex-direction: column;
-        gap: 14px;
+        gap: 14px; */
     }
 
   .job-item {
+    /* width: 50%; */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -3322,6 +3323,7 @@
     opacity: 0;
     transform: translateY(30px);
     animation: fadeUp 0.6s ease forwards;
+    box-shadow: 0 0px 3px rgba(0, 0, 0, 0.049);
 }
 
     .job-item:hover {
@@ -3443,9 +3445,11 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  padding: 93px 12px;
-  min-height: 500px;
+  /* padding: 93px 12px; */
+  /* min-height: 500px; */
+  /* background-color: red; */
   right: 5px;
+      margin-bottom: 2rem;
 }
 .rating-second-section-third-content-search-item-header-img{
 width: 30%;

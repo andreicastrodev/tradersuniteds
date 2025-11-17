@@ -65,9 +65,11 @@ document.addEventListener('DOMContentLoaded', async function () {
       const truColor = getRatingColor(truRating);
 
       const companyHTML = `
-    
+    <div style="padding:6px; width:50%;"
+      onclick="window.open('/rating-board/companies/${company.company_directory || '#'}', '_blank')"
+    >
       <div class="job-item"
-        onclick="window.open('/rating-board/companies/${company.company_directory || '#'}', '_blank')"
+      
       >
         <div class="job-left">
           <img 
@@ -81,6 +83,7 @@ document.addEventListener('DOMContentLoaded', async function () {
         }</p>
         </div>
       </div>
+      
         <div class="job-right">
           <div class="star">
             <svg width="24" viewBox="0 0 24 24" fill="none">
@@ -99,7 +102,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       </div>
        </div>
       
-      
+      </div>
       `;
 
       companyContainer.insertAdjacentHTML('beforeend', companyHTML);
