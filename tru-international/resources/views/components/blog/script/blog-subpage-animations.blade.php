@@ -44,9 +44,11 @@
           day: "numeric",
         });
         const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-        const image =
-          post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ??
-          "https://via.placeholder.com/500x300?text=No+Image";
+        const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+        const image = originalUrl 
+            ? originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp") 
+            : "https://via.placeholder.com/700x400?text=No+Image";
+
 
         // ✅ Extract all category classes after the first 7
         const heroCategories = post.class_list
@@ -131,8 +133,10 @@
         track.innerHTML = "";
 
         items.forEach(post => {
-          const image = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-            "https://via.placeholder.com/700x400?text=No+Image";
+const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
+
+// Direktang WebP muna, fallback sa original kapag broken sa HTML img
+const image = originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp");
           const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
           const slug = post.slug;
           const date = new Date(post.date).toLocaleDateString("en-US", {
@@ -165,7 +169,7 @@
           itemDiv.innerHTML = `
                   <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
                     <div class="card shadow">
-                      <img src="${image}" class="card-img-top" alt="${title}">
+                      <img src="${image}" alt="${title}" onerror="this.onerror=null; this.src='${originalUrl}';">
                       <div class="card-body">
                         <h6 class="mb-2">${categoryHTML}</h6>
                         <h5 class="card-title fw-bold">
@@ -350,9 +354,11 @@
             day: "numeric",
           });
           const author = post._embedded?.author?.[0]?.name ?? "Unknown";
-          const image =
-            post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-            "https://via.placeholder.com/500x300?text=No+Image";
+          const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+          const image = originalUrl 
+              ? originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp") 
+              : "https://via.placeholder.com/700x400?text=No+Image";
+
 
           const trendingCategories = post.class_list
             .slice(7)

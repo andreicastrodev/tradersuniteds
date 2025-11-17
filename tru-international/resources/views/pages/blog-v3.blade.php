@@ -1,8 +1,7 @@
-
 @extends('header.subpage')
 @section('title', $title)
 @section('additional-head-content')
-@include('pages.components.pages.blog_v3_css')
+  @include('pages.components.pages.blog_v3_css')
 @endsection
 @section('content')
   <section class="blog-container" style="background-color:#fff;">
@@ -11,8 +10,10 @@
         <div class="section-first-img">
           <div style="background-color:transparent;"></div>
           <img
-            src="{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
-            alt="{{ $heroPosts[0]['title']['rendered'] }}">
+            src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
+            alt="{{ $heroPosts[0]['title']['rendered'] }}"
+            onerror="this.onerror=null; this.src='{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}';">
+
         </div>
         <div class="text-whites section-first-details p-4">
           <p class="text-uppercase small mb-1">
@@ -45,8 +46,11 @@
           <div class="section-first-img">
             <div style="background-color:transparent;"></div>
             <img
-              src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}"
-              alt="{{ $post['title']['rendered'] }}">
+              src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
+              alt="{{ $post['title']['rendered'] }}"
+              onerror="this.onerror=null; this.src='{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}';">
+
+
           </div>
 
           <div class="text-whites section-first-details p-4">
@@ -94,9 +98,11 @@
               <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
                 <div class="card shadow">
                   <img
-                    src="{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/700x400?text=No+Image' }}"
+                    src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
                     class="card-img-top"
-                    alt="{{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}">
+                    alt="{{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}"
+                    onerror="this.onerror=null; this.src='{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/700x400?text=No+Image' }}';">
+
                   <div class="card-body">
                     <h6 class="mb-2">
                       @foreach($post['class_list'] as $cls)
@@ -341,9 +347,9 @@
   </section>
 
 
-   @include('components.blog.script.blog-subpage-animations')
-    @include('components.blog.script.seo.blog-subpage-seo')
- 
+  @include('components.blog.script.blog-subpage-animations')
+  @include('components.blog.script.seo.blog-subpage-seo')
+
 
 
 @endsection
