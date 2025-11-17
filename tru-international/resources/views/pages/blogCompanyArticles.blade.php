@@ -44,10 +44,10 @@
                     <div id="content-div" class="content-div">
                         @if($featuredImage)
                           <img 
-    src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $featuredImage) }}" 
-    class="img-fluid mb-3" 
-    alt="{{ $title }}"
-    onerror="this.onerror=null; this.src='{{ $featuredImage }}';">
+                            src="{{ preg_replace('/\.(png|jpg|jpeg)$/i', '.webp', $featuredImage) }}" 
+                            class="img-fluid mb-3" 
+                            alt="{{ $title }}"
+                            onerror="this.onerror=null; this.src='{{ $featuredImage }}';">
 
                         @endif
 

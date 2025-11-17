@@ -10,7 +10,7 @@
         <div class="section-first-img">
           <div style="background-color:transparent;"></div>
           <img
-            src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
+            src="{{ preg_replace('/\.(png|jpg|jpeg)$/i', '.webp', $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
             alt="{{ $heroPosts[0]['title']['rendered'] }}"
             onerror="this.onerror=null; this.src='{{ $heroPosts[0]['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/500x300?text=No+Image' }}';">
 
@@ -98,7 +98,7 @@
               <div class="container my-5 section-2-card-carousel" style="max-width: 700px;">
                 <div class="card shadow">
                   <img
-                    src="{{ preg_replace('/\.(png|jpg|jpeg|avif)$/i', '.webp', $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
+                    src="{{ preg_replace('/\.(png|jpg|jpeg)$/i', '.webp', $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? '') }}"
                     class="card-img-top"
                     alt="{{ str_replace('[TRU_current_year]', date('Y'), $post['title']['rendered']) }}"
                     onerror="this.onerror=null; this.src='{{ $post['_embedded']['wp:featuredmedia'][0]['source_url'] ?? 'https://via.placeholder.com/700x400?text=No+Image' }}';">

@@ -46,7 +46,7 @@
         const author = post._embedded?.author?.[0]?.name ?? "Unknown";
         const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
         const image = originalUrl 
-            ? originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp") 
+            ? originalUrl.replace(/\.(png|jpg|jpeg)$/i, ".webp") 
             : "https://via.placeholder.com/700x400?text=No+Image";
 
 
@@ -136,7 +136,7 @@
 const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "https://via.placeholder.com/700x400?text=No+Image";
 
 // Direktang WebP muna, fallback sa original kapag broken sa HTML img
-const image = originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp");
+const image = originalUrl.replace(/\.(png|jpg|jpeg)$/i, ".webp");
           const title = post.title.rendered.replace("[TRU_current_year]", new Date().getFullYear());
           const slug = post.slug;
           const date = new Date(post.date).toLocaleDateString("en-US", {
@@ -356,7 +356,7 @@ const image = originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp");
           const author = post._embedded?.author?.[0]?.name ?? "Unknown";
           const originalUrl = post._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
           const image = originalUrl 
-              ? originalUrl.replace(/\.(png|jpg|jpeg|avif)$/i, ".webp") 
+              ? originalUrl.replace(/\.(png|jpg|jpeg)$/i, ".webp") 
               : "https://via.placeholder.com/700x400?text=No+Image";
 
 
