@@ -143,7 +143,7 @@
               @foreach($morePosts as $index => $post)
                 @if($index === 4)
                   <div class="col-md-6 card-article">
-                    <div class="card-dan border-0 text-center p-3 position-relative"
+                    <!-- <div class="card-dan border-0 text-center p-3 position-relative"
                       style="background:#f8f9fa; border:1px dashed #ccc; border-radius:8px;">
                       <button class="btn-close position-absolute" style="top:8px; right:10px; opacity:0.6;"
                         aria-label="Close"></button>
@@ -157,7 +157,7 @@
                         <a href="#" class="text-muted small report-link" style="font-size:12px; text-decoration:none;">Report
                           this ad</a>
                       </div>
-                    </div>
+                    </div> -->
                   </div>
                 @endif
                 @php
@@ -240,7 +240,7 @@
           </div>
         </div>
         <div class="section-3-trending-wrap-ads" id="ad-container">
-          <div class="follow-section">
+          <!-- <div class="follow-section">
             <h6 class="h677">Follow TED</h6>
             <div class="follow-icons">
             </div>
@@ -264,7 +264,7 @@
             <div class="followad-sline"></div>
             <div class="h677">Subscribe to the TED Talks Daily newsletter.</div>
             <button style="margin-top:30px; margin-left:15px;">Sign Up</button>
-          </div>
+          </div> -->
         </div>
       </div>
       <div class="d-flex flex-column w-100 align-items-center justify-content-center mt-5 pb-5">
