@@ -165,11 +165,11 @@
         </section>
 
         <section class="fifth-section" id="faq">
-            <div class="fifth-section-container">
+            <div class="fifth-section-container" >
                 <div class="fifth-section-header">
                     You may also be asking…
                 </div>
-                <div class="ct-section-first-div">
+                <div class="ct-section-first-div ct-section-first-div2" id="faq2" >
                     <div class="accordion accordion-flush mx-auto p-3" id="accordionFlushExample">
                         <div class="accordion-item">
                             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
@@ -418,7 +418,7 @@
                         
                     </div>
                 </div>
-                <div class="fifth-section-show-more text-center mx-auto" onclick="toggleFAQ()">Show more</div>
+                <div class="fifth-section-show-more text-center mx-auto" onclick="toggleMoreFaq()">Show more</div>
             </div>
         </section>
         <section id="rating-sixth-section" class="rating-sixth-section">

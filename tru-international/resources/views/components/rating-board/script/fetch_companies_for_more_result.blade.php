@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     companyDiv.insertAdjacentElement('afterend', paginationContainer);
 
     let currentPage = 1;
-    let perPage = parseInt(localStorage.getItem('perPage')) || 5; // ✅ default 5, or saved value
+    let perPage = parseInt(localStorage.getItem('perPage')) || 5; 
     let totalItems = 0;
 
     const params = new URLSearchParams(window.location.search);
@@ -61,8 +61,6 @@ document.addEventListener('DOMContentLoaded', async function () {
             paginationContainer.innerHTML = '';
             return;
         }
-
-        // ✅ Pagination first, then per-page selector (reversed order)
         let html = `<ul class="pagination justify-content-center mb-3">`;
         html += `<li class="page-item ${page === 1 ? 'disabled' : ''}">
                     <a class="page-link" href="#" data-page="${page - 1}">Prev</a>
@@ -90,7 +88,6 @@ document.addEventListener('DOMContentLoaded', async function () {
                  </li>`;
         html += `</ul>`;
 
-        // ✅ Dropdown below pagination
         let perPageHTML = `
             <div class="d-flex justify-content-center align-items-center">
                 <label for="perPageSelect" class="me-2 fw-bold">Show:</label>
@@ -105,7 +102,6 @@ document.addEventListener('DOMContentLoaded', async function () {
 
         paginationContainer.innerHTML = html + perPageHTML;
 
-        // ✅ Pagination click events
         paginationContainer.querySelectorAll('.page-link').forEach(link => {
             link.addEventListener('click', e => {
                 e.preventDefault();
@@ -118,7 +114,6 @@ document.addEventListener('DOMContentLoaded', async function () {
             });
         });
 
-        // ✅ Per page change event (saves to localStorage)
         const perPageSelect = document.getElementById('perPageSelect');
         perPageSelect.addEventListener('change', () => {
             perPage = parseInt(perPageSelect.value);
@@ -134,10 +129,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             companyDiv.innerHTML = '<p>No companies found.</p>';
             return;
         }
-
-        // ✅ Your existing card rendering logic below...
         items.forEach(company => {
-            // (same as your original)
             const details = company.details || {};
             const cor = parseFloat(company.overall_score) || 0;
             const mcr = parseFloat(company.mcr_score) || 0;
@@ -246,8 +238,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                     </div>
                 </div>
                     <div class="col-12 rating-second-section-third-content-search-item-description m-pd-15" style="padding:24px;border-top: 1px solid #E6E7E7;">
-
-                        <h3 style="font-size: 18px;font-weight: 600;">Overview</h3>
+                        
+                        <h3 style="font-size: 18px;font-weight: 600;">About ${company.company_name || details.company_name}</h3>
 
                         <div class="overview-content" id="overviewText-${company.id}" 
                             style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
@@ -290,14 +282,11 @@ document.addEventListener('DOMContentLoaded', async function () {
             });
         });
     }
-
-    // ✅ Initial fetch (uses all URL filters)
     fetchCompanies();
 
     document.body.style.display = 'block';
-});
-                               
-    // ✅ Fetch on input change
+});       
+
     // if (searchInput) {
     //     searchInput.addEventListener('input', (e) => {
     //         fetchCompanies(e.target.value);
