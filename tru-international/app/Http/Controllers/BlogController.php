@@ -17,7 +17,7 @@ class BlogController extends Controller
     public function blogCategoryPage($slug = null)
     {
         // Assuming $slug is the category slug
-        $categoryTitle = $slug ? ucfirst(str_replace('-', ' ', $slug)) . ' - Blog' : 'Blog';
+        $categoryTitle = $slug ? ucfirst(str_replace('-', ' ', $slug)) . ' - Blog' : 'Blog Category';
         $categoryDescription = "Explore articles under the {$categoryTitle} category.";
 
            return getCustomView('pages.blogCategory', $categoryTitle, $categoryDescription)
