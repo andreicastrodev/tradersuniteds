@@ -210,6 +210,9 @@
         transition: transform 0.2s ease, color 0.2s ease;
         cursor: pointer;
     }
+    .write-review-btn-2 span{
+               color: #FFF !important;
+    }
 
     .write-review-btn-2:hover {
         transform: scale(1.01);
@@ -696,5 +699,8 @@
         gap: 5px;
         display: flex !important;
         flex-direction: column;
+    }
+    .show-text{
+        color: #e7aa2d !important;
     }
 </style>
