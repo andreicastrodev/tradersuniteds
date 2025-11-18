@@ -37,11 +37,13 @@
         transform: translateX(-50%);
         max-width: 1000px;
         width: 100%;
-        pointer-events: none; /* <— allows clicks to pass through */    
+        pointer-events: none;
+        /* <— allows clicks to pass through */
     }
 
     .fixed-banner * {
-        pointer-events: auto; /* <— re-enables clicks only inside banner */
+        pointer-events: auto;
+        /* <— re-enables clicks only inside banner */
     }
 
     .rating-view-landing-section-header-details-img-fixed {
@@ -54,12 +56,14 @@
     }
 
     .fixed-banner-div {
-        background: rgba(255,255,255,0.05); /* very light */
-        padding:12px 16px; 
-        border-radius:12px; 
-        border:1px solid #E6E7E7;
-        backdrop-filter: blur(6px); /* subtle blur */ 
-        box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        background: rgba(255, 255, 255, 0.05);
+        /* very light */
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 1px solid #E6E7E7;
+        backdrop-filter: blur(6px);
+        /* subtle blur */
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         margin-right: -15px;
         display: flex;
     }
@@ -69,7 +73,7 @@
         background-color: #fff;
         position: relative;
         padding-top: 69px;
-        
+
     }
 
     .rating-view-landing-section-container {
@@ -88,7 +92,7 @@
 
     .rating-view-landing-section-header-details {
         padding: 24px !important;
-        overflow:hidden;
+        overflow: hidden;
         position: relative;
     }
 
@@ -103,7 +107,7 @@
         min-height: 150px;
         overflow: hidden;
     }
-    
+
     .rating-view-landing-section-header-details-information {
         display: flex;
         flex-direction: column;
@@ -123,7 +127,7 @@
     }
 
     .rating-view-landing-section-header-rating {
-        border-left:1px solid #E6E7E7;
+        border-left: 1px solid #E6E7E7;
     }
 
     .rating-view-landing-section-header-rating-content {
@@ -135,22 +139,22 @@
     }
 
     .rainbow-border {
-  display: inline-block;
-      padding: 7px 9px;
-  font-weight: 700;
-  border: 3px solid transparent;
-  border-radius: 10px;
-  background:
-    linear-gradient(#fff, #fff) padding-box,
-    /* linear-gradient(90deg,
+        display: inline-block;
+        padding: 7px 9px;
+        font-weight: 700;
+        border: 3px solid transparent;
+        border-radius: 10px;
+        background:
+            linear-gradient(#fff, #fff) padding-box,
+            /* linear-gradient(90deg,
       #2a78c9 0%,   
       #5ea89f 25%, 
       #a0c272 50%,  
       #d4b348 75%,   
       #e3a332 100%   
     ) border-box; */
-    margin-bottom: 12px;
-}
+            margin-bottom: 12px;
+    }
 
 
     .write-review-btn {
@@ -228,53 +232,70 @@
         background-color: #fff;
         position: relative;
     }
-   
-   .rating-view-cor-section-container {
-       max-width: 1000px;
-       padding: 24px;
-       
-   }
+
+    .rating-view-cor-section-container {
+        max-width: 1000px;
+        padding: 24px;
+
+    }
 
 
-     .rating-view-cor-section-container *{
-         letter-spacing: 0.6px;
-    line-height: 1.5;
-   }
-    .rating-view-landing-section-header-details *{
-         letter-spacing: 0.6px;
-    line-height: 1.5;
+    .rating-view-cor-section-container * {
+        letter-spacing: 0.6px;
+        line-height: 1.5;
     }
-.rating-view-mcr-section-header *{
-         letter-spacing: 0.6px;
-    line-height: 1.5;
+
+    .rating-view-landing-section-header-details * {
+        letter-spacing: 0.6px;
+        line-height: 1.5;
     }
-   .cor-title {
+
+    .rating-view-mcr-section-header * {
+        letter-spacing: 0.6px;
+        line-height: 1.5;
+    }
+
+    .rating-view-cor-section-container span p {
+        color: #333;
+    }
+
+    .rating-view-landing-section-header-details span p {
+          color: #333;
+    }
+
+    .rating-view-mcr-section-header span p {
+          color: #333;
+    }
+
+    .cor-title {
         font-size: 24px;
         font-weight: 700;
         margin-bottom: 12px;
-   }
+    }
 
-   .cor-ratio {
-        background:#fff; 
-        width:100%;
+    .cor-ratio {
+        background: #fff;
+        width: 100%;
         padding: 12px;
-        border-radius:12px;
-        margin-top:6px;
+        border-radius: 12px;
+        margin-top: 6px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-   }
+    }
 
-   .rating-view-cor-section-header-rating {
-        border-left:1px solid #E6E7E7;
+    .rating-view-cor-section-header-rating {
+        border-left: 1px solid #E6E7E7;
         position: relative;
-        background:#fafafa;border-top-right-radius: 12px;border-bottom-right-radius: 12px;
-        padding:0px !important;
-   }
+        background: #fafafa;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        padding: 0px !important;
+    }
 
-   .rating-view-cor-section-header-rating-content {
-        padding:24px 0px;
-        position:sticky; 
-        top:150px; 
-        max-height:700.87px;
+    .rating-view-cor-section-header-rating-content {
+        padding: 24px 0px;
+        position: sticky;
+        top: 150px;
+        max-height: 700.87px;
     }
 
     .cor-section {
@@ -287,11 +308,11 @@
     }
 
     .cor-section.collapsed {
-        max-height:700.87px;
+        max-height: 700.87px;
     }
 
 
-    
+
 
     .cor-content h2 {
         font-size: 20px;
@@ -316,7 +337,7 @@
 
     /* MCR Section Styles */
     .rating-view-mcr-section {
-        scroll-margin-top:120px;
+        scroll-margin-top: 120px;
         background-color: #fff;
         position: relative;
     }
@@ -329,16 +350,16 @@
 
     .rating-view-mcr-section-header-details {
         padding: 0px 24px;
-        overflow:hidden;
+        overflow: hidden;
         position: relative;
         width: 100%;
     }
 
     .rating-view-mcr-section-header-rating-content {
-        padding:24px;
-        position:sticky; 
-        top:145px; 
-        max-height:407.89px;
+        padding: 24px;
+        position: sticky;
+        top: 145px;
+        max-height: 407.89px;
         width: 100%;
         border: 1px solid #E6E7E7;
         border-radius: 12px;
@@ -395,7 +416,9 @@
     }
 
 
-    @media (max-width: 991.98px) { /* Bootstrap 'lg' breakpoint */
+    @media (max-width: 991.98px) {
+
+        /* Bootstrap 'lg' breakpoint */
         .rating-view-landing-section-header-details-content {
             margin-left: auto !important;
             margin-right: auto !important;
@@ -407,15 +430,16 @@
         }
 
         .rating-view-landing-section-header-rating {
-            margin:auto;
+            margin: auto;
             border-left: none;
         }
 
         /* COR Section Styles */
         .rating-view-cor-section-header-rating {
-            border-bottom:1px solid #E6E7E7;
+            border-bottom: 1px solid #E6E7E7;
             border-left: none;
-            border-top-right-radius: 12px;border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+            border-top-left-radius: 12px;
             border-bottom-right-radius: 0px;
         }
 
@@ -424,15 +448,19 @@
             gap: 12px;
             overflow: scroll;
             padding: 12px;
-            scrollbar-width: thin; /* For Firefox */
-            scrollbar-color: #ccc #f1f1f1; /* For Firefox */
+            scrollbar-width: thin;
+            /* For Firefox */
+            scrollbar-color: #ccc #f1f1f1;
+            /* For Firefox */
         }
 
         /* For WebKit browsers (Chrome, Safari, iOS, Android) */
         .cor-ratio-div::-webkit-scrollbar {
-            height: 8px; /* horizontal scrollbar height */
+            height: 8px;
+            /* horizontal scrollbar height */
             background-color: #f1f1f1;
-            display: block; /* Force visibility */
+            display: block;
+            /* Force visibility */
         }
 
         .cor-ratio-div::-webkit-scrollbar-thumb {
@@ -445,11 +473,11 @@
         }
 
         .rating-view-cor-section-header-rating-content {
-            overflow-x:auto;
-            padding:0px !important;
-            padding-top:24px !important;
+            overflow-x: auto;
+            padding: 0px !important;
+            padding-top: 24px !important;
         }
-        
+
         /* MCR Section Style */
         .rating-view-mcr-section-header-rating-content {
             display: flex;
@@ -469,13 +497,15 @@
     }
 
 
-    @media (max-width: 575.98px) { /* below sm breakpoint */
+    @media (max-width: 575.98px) {
+
+        /* below sm breakpoint */
         .rating-view-landing-section-container {
             padding: 12px;
         }
 
         .claimed-wrap {
-            margin:auto;
+            margin: auto;
         }
 
         .rating-view-landing-section-header-details {
@@ -497,10 +527,14 @@
         }
 
         .fixed-banner {
-            top: auto;           /* remove top positioning */
-            bottom: 12px;        /* place 70px above bottom */
-            left: 50%;           /* keep centered horizontally */
-            transform: translateX(-50%); /* maintain center alignment */
+            top: auto;
+            /* remove top positioning */
+            bottom: 12px;
+            /* place 70px above bottom */
+            left: 50%;
+            /* keep centered horizontally */
+            transform: translateX(-50%);
+            /* maintain center alignment */
         }
 
         .fixed-banner-div {
@@ -512,7 +546,7 @@
             width: 75px;
             height: 75px;
         }
-        
+
         .rating-view-cor-section-container {
             padding: 24px 12px;
         }
@@ -526,6 +560,7 @@
         .rating-view-mcr-section-container {
             padding: 24px 12px;
         }
+
         .rating-view-mcr-section-header-rating-content {
             display: block;
         }
@@ -536,120 +571,131 @@
         .rating-view-cor-section-header-rating-content {
             max-height: 400px;
             overflow-y: auto;
-            padding:24px;
+            padding: 24px;
         }
     }
+
     .shimmer-box::after,
-.jumping-star {
-    animation-delay: 0s; /* magsimula sabay */
-}
+    .jumping-star {
+        animation-delay: 0s;
+        /* magsimula sabay */
+    }
+
     .shimmer-box {
-    position: relative;
-    overflow: hidden;
-    background: #fafafa;
-    z-index: 1;
-}
+        position: relative;
+        overflow: hidden;
+        background: #fafafa;
+        z-index: 1;
+    }
 
-/* Shine Layer */
-.shimmer-box::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -150%;
-    width: 50%;
-    height: 100%;
-    
-    /* SLANTED shine effect */
-    background: linear-gradient(
-        120deg,
-        rgba(255,255,255,0) 0%,
-        rgba(255, 255, 255, 1) 50%,
-        rgba(255,255,255,0) 100%
-    );
-    transform: skewX(-20deg);
-
-    animation: shineMove 3s infinite ease-in-out;
-
-    /* Para hindi maapektuhan ang text */
-    pointer-events: none;
-    z-index: 0;
-}
-
-/* Make sure content (text, icons) stays on top */
-.shimmer-box > * {
-    position: relative;
-    z-index: 2;
-}
-
-@keyframes shineMove {
-    0% {
+    /* Shine Layer */
+    .shimmer-box::after {
+        content: "";
+        position: absolute;
+        top: 0;
         left: -150%;
-    }
-    100% {
-        left: 150%;
-    }
-}
-.jumping-star {
-    display: inline-block;
-    transform-origin: center;
-    animation: starBounce 3s ease-in-out infinite;
-}
+        width: 50%;
+        height: 100%;
 
-@keyframes starBounce {
-   0% {
-        transform: translateY(0) rotateY(0deg);
-    }
-     35% {
-        transform: translateY(0) rotateY(0deg);
-    }
-    55% {
-        transform: translateY(-3px) rotateY(360deg); /* pataas jump + side flip */
-    }
-    
-    65% {
-        transform: translateY(0) rotateY(360deg); /* balik sa pwesto */
-    }
-      100% {
-        transform: translateY(0) rotateY(360deg); /* balik sa pwesto */
-    }
-}
-.tru-shine {
-    position: relative;
-    display: inline-block;
-    overflow: hidden;
-    
-    /* Black to gray shine */
-    background: linear-gradient(
-        120deg,                /* same slant as shimmer-box */
-        #000 0%,
-        #000 40%,
-        #555 50%,             /* gray shine highlight */
-        #000 60%,
-        #000 100%
-    );
+        /* SLANTED shine effect */
+        background: linear-gradient(120deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 1) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        transform: skewX(-20deg);
 
-    background-size: 200% auto;
+        animation: shineMove 3s infinite ease-in-out;
 
-    -webkit-background-clip: text;
-    color: transparent;
-
-    /* sabay sa jumping star (3s) */
-    animation: shineText 5s infinite ease-in-out;
-}
-
-/* same timing as shineMove + starBounce */
-@keyframes shineText {
-    0% {
-        background-position: 200% center;
+        /* Para hindi maapektuhan ang text */
+        pointer-events: none;
+        z-index: 0;
     }
-    100% {
-        background-position: -200% center;
-    }
-}
 
-.bg33{
-    gap:5px;
-    display: flex !important;
-    flex-direction: column;
-}
+    /* Make sure content (text, icons) stays on top */
+    .shimmer-box>* {
+        position: relative;
+        z-index: 2;
+    }
+
+    @keyframes shineMove {
+        0% {
+            left: -150%;
+        }
+
+        100% {
+            left: 150%;
+        }
+    }
+
+    .jumping-star {
+        display: inline-block;
+        transform-origin: center;
+        animation: starBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes starBounce {
+        0% {
+            transform: translateY(0) rotateY(0deg);
+        }
+
+        35% {
+            transform: translateY(0) rotateY(0deg);
+        }
+
+        55% {
+            transform: translateY(-3px) rotateY(360deg);
+            /* pataas jump + side flip */
+        }
+
+        65% {
+            transform: translateY(0) rotateY(360deg);
+            /* balik sa pwesto */
+        }
+
+        100% {
+            transform: translateY(0) rotateY(360deg);
+            /* balik sa pwesto */
+        }
+    }
+
+    .tru-shine {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+
+        /* Black to gray shine */
+        background: linear-gradient(120deg,
+                /* same slant as shimmer-box */
+                #000 0%,
+                #000 40%,
+                #555 50%,
+                /* gray shine highlight */
+                #000 60%,
+                #000 100%);
+
+        background-size: 200% auto;
+
+        -webkit-background-clip: text;
+        color: transparent;
+
+        /* sabay sa jumping star (3s) */
+        animation: shineText 5s infinite ease-in-out;
+    }
+
+    /* same timing as shineMove + starBounce */
+    @keyframes shineText {
+        0% {
+            background-position: 200% center;
+        }
+
+        100% {
+            background-position: -200% center;
+        }
+    }
+
+    .bg33 {
+        gap: 5px;
+        display: flex !important;
+        flex-direction: column;
+    }
 </style>
