@@ -243,10 +243,6 @@
     }
 
 
-    .rating-view-cor-section-container * {
-        letter-spacing: 0.6px;
-        line-height: 1.5;
-    }
 
     .rating-view-landing-section-header-details * {
         letter-spacing: 0.6px;

@@ -259,7 +259,7 @@
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2"
                                         style="">
                                         <span
-                                            style="font-size:18px;font-weight:700;border-radius:8px;color:{{ $corColor }};padding:3px 10px;">
+                                            style="min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $corColor }};padding:3px 10px;">
                                             {{ ($cor ?? 0) != 0 ? number_format($cor, 2) : 'N/A' }}
                                         </span>
                                         <a href="#cor_section" class="my-auto ms-auto"
@@ -269,11 +269,11 @@
                                     </div>
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2">
                                         <span
-                                            style="font-size:18px;font-weight:700;border-radius:8px;color:{{ $mcrColor }};padding:3px 10px;">
+                                            style="    min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $mcrColor }};padding:3px 10px;">
                                             {{ ($mcr ?? 0) != 0 ? number_format($mcr, 2) : 'N/A' }}
                                         </span>
                                         <div class="my-auto ms-auto" style="width: 110px;">
-                                            Members Collective Rating
+                                            Members Collective Ratings
                                         </div>
                                     </div>
                             </div>
