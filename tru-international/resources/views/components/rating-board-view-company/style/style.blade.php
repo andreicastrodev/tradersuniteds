@@ -255,17 +255,16 @@
         line-height: 1.5;
     }
 
-    .rating-view-cor-section-container span p {
-        color: #333;
-    }
-
-    .rating-view-landing-section-header-details span p {
-          color: #333;
-    }
-
-    .rating-view-mcr-section-header span p {
-          color: #333;
-    }
+  .rating-view-cor-section-container span,
+.rating-view-cor-section-container p,
+.rating-view-landing-section-header-details span,
+.rating-view-landing-section-header-details p,
+.rating-view-mcr-section-header span,
+.rating-view-mcr-section-header p {
+    color: #333;
+    letter-spacing: 0.6px;
+    line-height: 1.5;
+}
 
     .cor-title {
         font-size: 24px;
