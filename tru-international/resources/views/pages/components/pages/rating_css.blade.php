@@ -26,7 +26,7 @@
     /* FIRST SECTION */
 
     .rating-landing-section {
-
+        margin-bottom: 24px;
         position: relative;
         border-radius: 0 0 48px 48px;
         background: linear-gradient(0deg, #E7AA2D -29.76%, #F8D07D 24.17%, #FFEFCD 104.42%);

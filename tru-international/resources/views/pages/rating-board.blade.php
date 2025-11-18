@@ -5,7 +5,7 @@
 @section('content')
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <div class="darker-background"></div>
-    <div class="main">
+    <div class="main" style="   background: #fafafa;">
         <section id="rating-landing-section" class="rating-landing-section">
             <div class="rating-landing-section-container row mx-auto">
                 <div class="rating-landing-section-first-div row">
@@ -86,7 +86,7 @@
             </div>
         </section>
 
-        <section class="rating-second-section" id="listofcompany">
+        <section class="rating-second-section" id="listofcompany" style="background-color:#fff;">
             <div class="rating-second-section-container row mx-auto" >
                 <div class="d-flex">
                     <div class="d-flex mb-2 ms-auto">

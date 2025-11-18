@@ -232,9 +232,22 @@
    .rating-view-cor-section-container {
        max-width: 1000px;
        padding: 24px;
-
+       
    }
 
+
+     .rating-view-cor-section-container *{
+         letter-spacing: 0.6px;
+    line-height: 1.5;
+   }
+    .rating-view-landing-section-header-details *{
+         letter-spacing: 0.6px;
+    line-height: 1.5;
+    }
+.rating-view-mcr-section-header *{
+         letter-spacing: 0.6px;
+    line-height: 1.5;
+    }
    .cor-title {
         font-size: 24px;
         font-weight: 700;
@@ -294,7 +307,7 @@
 
     .cor-content h3 span {
         font-size: 18px;
-        font-weight: 500 !important;
+        font-weight: 600 !important;
     }
 
     .cor-content p {
