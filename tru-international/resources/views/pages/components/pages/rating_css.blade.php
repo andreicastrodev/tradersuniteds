@@ -3344,6 +3344,10 @@
         line-height: 1.2;
     }
 
+    .job-left h4{
+    color: #1681C2;
+    }
+
     .job-left img {
         width: 50px;
         height: 50px;
@@ -3479,4 +3483,15 @@ max-width: fit-content;
     .featured-company-more-wrap{
         padding:6px; width:50%;
     }
+    .companywebsite-link-blank{
+    text-decoration: none;
+    color: #000;
+    transition: 0.3s;
+    width: fit-content !important;
+    }
+
+  .companywebsite-link-blank:hover {
+    color: #5395ffff;
+    /* text-decoration: underline; */
+}
 </style>

@@ -89,11 +89,13 @@
                                 <div class="rating-second-section-third-content-search-item-Name">${details.name || company.company_name}</div>
                                 
 
-                                <div class="rating-second-section-third-content-search-item-website-link" >
+                                   <a href="${company.company_website}" class="companywebsite-link-blank" target="blank">
+                                    <div class="rating-second-section-third-content-search-item-website-link" >
                                         ${company.company_website
-                                            ?.replace(/^https?:\/\//, 'www.')
+                                            ?.replace(/^https?:\/\//, '')
                                             .replace(/\/$/, '') || ''}
                                     </div>
+                                </a>
                                 
                                 <div class="d-flex gap-2 wrap-review-btn" style="max-width:100px;">
                                     <a href="/rating-board/companies/review/${details.company_directory || company.company_directory}"

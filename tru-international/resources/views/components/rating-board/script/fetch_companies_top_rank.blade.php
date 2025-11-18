@@ -135,7 +135,12 @@ document.addEventListener('DOMContentLoaded', async function () {
               ${details.name || company.company_name}
             </h4>
             <h5 style="font-size:16px;font-weight:400;">
-              ${company.company_website ? company.company_website.replace(/^https?:\/\//, '') : 'No website'}
+             ${company.company_website
+              ? company.company_website
+                  .replace(/^https?:\/\//, '') 
+                  .replace(/\/+$/, '')         
+              : 'No website'
+            }
             </h5>
           </div>
           <div class="ms-auto my-auto d-flex align-items-center gap-1"

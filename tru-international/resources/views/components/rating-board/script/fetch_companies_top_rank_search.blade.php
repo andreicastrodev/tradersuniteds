@@ -77,7 +77,12 @@ document.addEventListener('DOMContentLoaded', async function () {
               ${details.name || company.company_name}
             </h4>
             <h5 style="font-size:16px;font-weight:400;">
-              ${company.company_website ? company.company_website.replace(/^https?:\/\//, '') : 'No website'}
+              ${company.company_website
+                ? company.company_website
+                    .replace(/^https?:\/\//, '')   // tanggal https:// or http://
+                    .replace(/\/+$/, '')           // tanggal slash sa dulo (kahit marami)
+                : 'No website'
+              }
             </h5>
           </div>
           
@@ -167,7 +172,12 @@ document.addEventListener('DOMContentLoaded', async function () {
         <div class="text-start">
           <h4 style="font-size:18px;font-weight:600;color:#1681c2;">${details.name || company.company_name}</h4>
           <p style="font-size:14px;color:#666;margin:0;">
-            ${company.company_website ? company.company_website.replace(/^https?:\/\//, '') : 'No website'}
+           ${company.company_website
+              ? company.company_website
+                  .replace(/^https?:\/\//, '')  
+                  .replace(/\/+$/, '')           
+              : 'No website'
+            }
           </p>
         </div>
         <div class="ms-auto d-flex align-items-center gap-1" 
