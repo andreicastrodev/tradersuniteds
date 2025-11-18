@@ -690,7 +690,7 @@
                                 }
                             @endphp
 
-                            <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"
+                            <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"  href="/rating-board/companies/{{ $company->company_directory }}/{{ numhash($review->id) }}"
                                 style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:12px; display:block; text-decoration:none;">
                                 {{-- Header --}}
                                 <div class="d-flex" style="gap:12px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
