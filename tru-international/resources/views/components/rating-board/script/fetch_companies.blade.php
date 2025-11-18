@@ -70,7 +70,7 @@
                                             </g>
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M11.7771 14.5195C11.5781 14.5195 11.3871 14.4405 11.2461 14.2995L9.35413 12.4055C9.06213 12.1125 9.06213 11.6365 9.35513 11.3445C9.64713 11.0515 10.1231 11.0515 10.4161 11.3445L11.7771 12.7075L15.1451 9.3395C15.4381 9.0465 15.9121 9.0465 16.2051 9.3395C16.4981 9.6325 16.4981 10.1075 16.2051 10.4005L12.3071 14.2995C12.1671 14.4405 11.9761 14.5195 11.7771 14.5195Z" fill="#E7AA2D"/>
                                         </svg>
-                                          <div class="my-auto rating-view-landing-section-first-content-item-tag-name" style="font-weight: 600;font-size: 14px;">
+                                          <div class="my-auto rating-view-landing-section-first-content-item-tag-name" style="font-weight: 600;font-size: 14px;     color: #333;">
                                             Claimed
                                         </div>`
                                     : `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">

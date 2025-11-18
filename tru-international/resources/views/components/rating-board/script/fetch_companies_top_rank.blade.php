@@ -65,7 +65,7 @@ document.addEventListener('DOMContentLoaded', async function () {
       const truColor = getRatingColor(truRating);
 
       const companyHTML = `
-    <div style="padding:6px; width:50%;"
+    <div class="featured-company-more-wrap"
       onclick="window.open('/rating-board/companies/${company.company_directory || '#'}', '_blank')"
     >
       <div class="job-item"

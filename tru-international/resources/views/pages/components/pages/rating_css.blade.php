@@ -1951,6 +1951,7 @@
     }
 
     @media (max-width: 425px) {
+
         .col-form-label{
             display: none !important;
         }
@@ -2014,7 +2015,11 @@
     }
 
     @media (max-width: 769px) {
-
+        .featured-company-more-wrap{
+         width:100% !important;
+         padding-left: 9px !important;
+            padding-right: 9px !important;
+        }
         .ct-sixth-section {
             background-color: #fff;
         }
@@ -2028,7 +2033,8 @@
         }
 
         .accordion-body {
-            display: block !important;
+                   display: flex;
+        flex-direction: column;
         }
 
         .faq-response-img {
@@ -2044,7 +2050,7 @@
         }
 
         .faq-response-lg {
-            display: none !important;
+            /* display: none !important; */
         }
 
         .faq-response-sm {
@@ -2208,7 +2214,7 @@
 
     @media (max-width: 599px) {
         .rating-landing-section-first-content-sub-description {
-
+        font-size: 14px;
             display: flex;
             flex-direction: column;
         }
@@ -3360,7 +3366,7 @@
 
     .job-right {
         text-align: right;
-        font-size: 0.85rem;
+        font-size: 13px;
         color: #1f1f1f;
         display: flex;
         flex-direction: column;
@@ -3461,5 +3467,16 @@ max-width: fit-content;
         .rating-second-section-third-content-search-item-website-link
     {
         font-size: 18px; margin-bottom:10px;     white-space: nowrap;overflow: hidden;text-overflow: ellipsis;
+    }
+    .accordion-body a{
+        text-decoration: none;
+        color: #007dc9;
+    }
+     .accordion-body a:hover{
+        text-decoration: underline;
+        color: #65b5ffff;
+    }
+    .featured-company-more-wrap{
+        padding:6px; width:50%;
     }
 </style>

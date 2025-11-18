@@ -180,7 +180,7 @@
                                 <div class="faq-send">
                                     <div class="faq-name"><span>Sariwati Yuliana Damanyanti,</span> Jakarta, Indonesia</div>
                                     <div class="faq-comment">
-                                        What should I do if my dispute involves a delay in withdrawals?
+                                      How are broker ratings calculated, and what makes TRU’s scoring system trustworthy? 
                                     </div>
                                 </div>
                             </button>
@@ -191,12 +191,8 @@
                                             <span>TradersUnited</span>
                                         </div>
                                         <div class="faq-respponse-comment ">
-                                            You can contact us directly, and we'll liaise with your broker to address the delay
-                                            promptly.
-                                            <br>
-                                            <br>
-                                            For more details on how we can assist you, contact <a
-                                                href="">support@tradersunited.org.</a>
+                                            TRU uses a dual-rating system of the Members' Collective Rating (MCR) and the Company Operational Rating (OCR); each is respectively derived from verified members with first-hand experiences and expert analysis using an array of criteria. This ensures that both parties contribute an equally weighted score on a 10-point scale to maintain fairness and integrity that adheres to this structured rating system.  
+                                           
                                         </div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
@@ -214,7 +210,7 @@
                                 <div class="faq-send">
                                     <div class="faq-name"><span>Renzo Banalatong Ibuna,</span> Taguig City, Philippines</div>
                                     <div class="faq-comment">
-                                        Can I use your DRS service if my issue is with a platform not listed on your website?
+                                        Is the TRU Rating Board compliant with international data protection laws?  
                                     </div>
                                 </div>
                             </button>
@@ -225,11 +221,8 @@
                                             <span>TradersUnited</span>
                                         </div>
                                         <div class="faq-respponse-comment">
-                                            Yes, we assist with all brokers and platforms, even those not listed on our website.
-                                            <br>
-                                            <br>
-                                            File your dispute with <a href="/dsad">TRU DRS</a> today to ensure a swift and
-                                            impartial dispute resolution.
+                                            Yes, TRU adheres to the General Data Protection Act (GDPR) and the Personal Data Protection Act (PDPA). This means that TRU encrypts all sensitive data, limits access to authorized personnel, and process information only with user consent. For full details, please refer to the
+                                             <a href="/privacy-policy"> Privacy Policy.</a>
                                         </div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
@@ -243,11 +236,11 @@
                                 data-bs-target="#flush-3" aria-expanded="false" aria-controls="flush-1">
                                 <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60"
                                     height="60"
-                                    src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/lutfiya.webp?v=5.0.0">
+                                    src="https://assets-v2.circle.so/bxvnsbz0w624nn0vo0ipmqq0ad73">
                                 <div class="faq-send">
-                                    <div class="faq-name"><span>Lutfiya Noor Syahirah,</span> Malacca, Malaysia</div>
+                                    <div class="faq-name"><span>Dichoso Joseph Gabriel,</span> Santa Rosa City, Philippines</div>
                                     <div class="faq-comment">
-                                        How do I know if my case is being handled fairly by your team?
+                                        Is the platform secure enough to protect my account and submitted reviews? 
                                     </div>
                                 </div>
                             </button>
@@ -258,12 +251,8 @@
                                             <span>TradersUnited</span>
                                         </div>
                                         <div class="faq-respponse-comment">
-                                            Our team ensures impartiality by acting as a neutral third-party, always keeping
-                                            both parties' interests in mind while we mediate the dispute.
-                                            <br>
-                                            <br>
-                                            Learn more about how we ensure information from third parties, visit our <a
-                                                href="">privacy policy.</a>
+                                           Yes, TRU implements end-to-end encryption, multi-factor authentication, and role-based access controls. TRU also conducts regular security audits and penetration tests. Details are outlined in the 
+                                           <a href="/terms-of-use"> Terms of Use and Security Practices. </a>
                                         </div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60"
@@ -277,7 +266,7 @@
                                 <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/sipho.webp?v=5.0.0">
                                 <div class="faq-send">
                                     <div class="faq-name"><span>Sipho Lerumo Mokgadi,</span> Cape Town, South Africa</div>
-                                    <div class="faq-comment">Do you have a time frame for resolving disputes?</div>
+                                    <div class="faq-comment">Are the reviews posted on broker profiles moderated? </div>
                                 </div>
                             </button>
                             <div id="flush-4" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
@@ -286,7 +275,7 @@
                                         <div class="faq-response-name">
                                             <span>TradersUnited</span>
                                         </div>
-                                        <div class="faq-respponse-comment">It is imperative that each case be resolved within 24 hours. If, for any reason, the resolution takes longer, an email update outlining the specific reason, anticipated resolution date, and time should be sent out. <br><br> Learn more about the conditions of disputes we resolve on our <a href="">Terms of Use. </a>
+                                        <div class="faq-respponse-comment">Yes. All reviews go through a verification and moderation process. Suspicious or biased submissions are flagged using automated fraud detection tools and reviewed by the moderation team. </a>
                                         </div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
@@ -299,7 +288,7 @@
                                 <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/dalisay.webp?v=5.0.0">
                                 <div class="faq-send">
                                     <div class="faq-name"><span>Dalisay Quimpo Lagdameo,</span> Quezon City, Philippines</div>
-                                    <div class="faq-comment">Is there a fee for using your dispute resolution system?</div>
+                                    <div class="faq-comment">What happens to my personal data when I register and verify my identity on the platform?</div>
                                 </div>
                             </button>
                             <div id="flush-5" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
@@ -308,7 +297,8 @@
                                         <div class="faq-response-name">
                                             <span>TradersUnited</span>
                                         </div>
-                                        <div class="faq-respponse-comment">TradersUnited: Yes, our system is available to members. A basic membership starts at just $12 per year, giving you full access to our dispute resolution services. <br><br> Explore our membership plan <a href="">here</a> and choose one that's best for you.</div>
+                                        <div class="faq-respponse-comment">Your data is used solely for verification, fraud prevention, and compliance purposes. It is never sold or shared without your consent. You can review how we handle your data in the 
+                                            <br><a href="/privacy-policy"> Privacy Policy and Identity Verification Disclosure.</a></div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                                 </div>
@@ -319,7 +309,7 @@
                                 <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/wayan.webp?v=5.0.0">
                                 <div class="faq-send">
                                     <div class="faq-name"><span>Wayan Ardita Suparman,</span> Bali, Indonesia</div>
-                                    <div class="faq-comment">What happens if the broker refuses to cooperate with your dispute resolution process?</div>
+                                    <div class="faq-comment"> What is the Members Collective Rating (MCR) and what does it represent? </div>
                                 </div>
                             </button>
                             <div id="flush-6" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
@@ -329,16 +319,103 @@
                                             <span>TradersUnited</span>
                                         </div>
                                         <div class="faq-respponse-comment">
-                                            We’ll escalate the matter and guide you through further actions, ensuring your case
-                                            gets the attention it deserves.
-                                            <br><br>
-                                            For more details on how we can assist you, contact <a href="mailto:success@tradersunited.org?">support@tradersunited.org.</a>
+                                           The Members Collective Rating (MCR) is an aggregate Members Survey Scores (MSS) that reflect our members’ overall satisfaction and experience with their brokers or service providers. MSS is calculated on a 10-point scale, giving a more nuanced view of member experiences. MCR represents a comprehensive picture of the broker's or service provider's performance as it relates to our members' experiences.
                                         </div>
                                     </div>
                                     <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
                                 </div>
                             </div>
                         </div>
+                        <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-7" aria-expanded="false" aria-controls="flush-1">
+                                <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/faq-images/lutfiya.webp?v=5.0.0">
+                                <div class="faq-send">
+                                    <div class="faq-name"><span>Lutfiya Noor Syahirah,</span> Malacca, Malaysia</div>
+                                    <div class="faq-comment">What is the Comprehensive Organization Rating (COR)? </div>
+                                </div>
+                            </button>
+                            <div id="flush-7" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    <div class="faq-response faq-response-lg order-2 order-md-1" style="">
+                                        <div class="faq-response-name">
+                                            <span>TradersUnited</span>
+                                        </div>
+                                        <div class="faq-respponse-comment">
+                                            The Comprehensive Organization Rating (COR) serves as a cornerstone of the Traders United's Rating Board. It aims to offer a detailed measure of a broker's or service provider's quality, dependability, and credibility within the trading sphere. 
+                                        </div>
+                                    </div>
+                                    <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-8" aria-expanded="false" aria-controls="flush-1">
+                                <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://assets-v2.circle.so/9odae9cacmamgle5mv7ta39ek3kj">
+                                <div class="faq-send">
+                                    <div class="faq-name"><span>Boikanyo Dube,</span> Cape Town, South Africa</div>
+                                    <div class="faq-comment">What categories are evaluated in the Customer Satisfaction Assessment (CSAT)? </div>
+                                </div>
+                            </button>
+                            <div id="flush-8" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    <div class="faq-response faq-response-lg order-2 order-md-1" style="">
+                                        <div class="faq-response-name">
+                                            <span>TradersUnited</span>
+                                        </div>
+                                        <div class="faq-respponse-comment">
+                                           The Customer Satisfaction Assessment (CSAT) evaluates the following aspects or categories: legal registration and regulation, security, pricing, customer service quality, and product range.
+                                        </div>
+                                    </div>
+                                    <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-9" aria-expanded="false" aria-controls="flush-1">
+                                <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://assets-v2.circle.so/19bbss54fevjjs60ggenksy6ql4v">
+                                <div class="faq-send">
+                                    <div class="faq-name"><span>DeMarcus Palmer, </span>Harare, Zimbabwe</div>
+                                    <div class="faq-comment"> In addition to the ratings and scores, what are the additional features of the rating board?</div>
+                                </div>
+                            </button>
+                            <div id="flush-9" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    <div class="faq-response faq-response-lg order-2 order-md-1" style="">
+                                        <div class="faq-response-name">
+                                            <span>TradersUnited</span>
+                                        </div>
+                                        <div class="faq-respponse-comment">
+                                          The rating board is not just a rating board. It also has category badges, user reviews, historical data, transparency metrics, comparison feature, filters, award section, disclaimer, FAQ section, contact information, and updates and news section.
+                                        </div>
+                                    </div>
+                                    <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item faq-hidden" data-aos="fade-right" data-aos-duration="1000">
+                            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-10" aria-expanded="false" aria-controls="flush-1">
+                                <img class="faq-profiles" alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" src="https://assets-v2.circle.so/qv7bea9t9fgz2loqrzy0jxacp28m">
+                                <div class="faq-send">
+                                    <div class="faq-name"><span>Rizqiya Dwi Maheswari, </span>Jakarta, Indonesia</div>
+                                    <div class="faq-comment">What is the TRU Business Plan and how can brokers or service providers benefit from it? </div>
+                                </div>
+                            </button>
+                            <div id="flush-10" class="accordion-collapse collapse" data-bs-parent="#accordionFlushExample">
+                                <div class="accordion-body">
+                                    <div class="faq-response faq-response-lg order-2 order-md-1" style="">
+                                        <div class="faq-response-name">
+                                            <span>TradersUnited</span>
+                                        </div>
+                                        <div class="faq-respponse-comment">
+                                         The TRU Business Plans is designed for brokers and service providers who want to enhance their online reputation and customer relations. It allows them to create and manage their profiles on the TRU site, where they can showcase their strengths, address any issues, and interact with the members. It also gives them access to modules that they can utilize to effectively request for reviews and feedback from their clients.   
+                                        </div>
+                                    </div>
+                                    <img alt="Decoration Images" loading="lazy" decoding="async" width="60" height="60" class="faq-response-img order-1 order-md-2" src="https://promo.tradersunited.org/assets/dispute_images/fifth-section/logo.webp?v=5.0.0">
+                                </div>
+                            </div>
+                        </div>
+                       
+                        
                     </div>
                 </div>
                 <div class="fifth-section-show-more text-center mx-auto" onclick="toggleFAQ()">Show more</div>
