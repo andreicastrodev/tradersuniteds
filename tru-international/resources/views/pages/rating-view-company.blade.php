@@ -118,6 +118,14 @@
                 </a>
             </div>
 
+            <!-- <div class=" w-100 justify-content-center m-d-n">
+                <a href="#overview"  
+                    class="d-flex gap-1 " style="text-decoration:none;">
+                    <svg class="animate-updown" width="20px" height="20px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M17 15L12 10L7 15" stroke="#111111ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                  
+                    <span class="my-auto" style="font-size: 14px;">Go to&nbsp;Top</span>
+                </a>
+            </div> -->
         </div>
     </div>
 
@@ -925,6 +933,14 @@
                     </div>
                 </div>
             </div>
+            <div class="fixed-pageup">
+                <a href="#overview">
+                    <div class="bilog animate-updown" >
+                        <svg class="animate-updown" width="40px" height="40px" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path d="M17 15L12 10L7 15" stroke="#111111ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path> </g></svg>
+                        
+                    </div>
+                </a>
+            </div>
         </div>
     </section>
 
@@ -1041,6 +1057,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             const fixedBanner = document.querySelector('.fixed-banner');
+              const fixedTop = document.querySelector('.fixed-pageup');
             function getScrollThreshold() {
                 return window.matchMedia("(max-width: 575.98px)").matches ? 500 : 200;
             }
@@ -1048,8 +1065,10 @@
                 const threshold = getScrollThreshold();
                 if (window.scrollY > threshold) {
                     fixedBanner.style.display = 'flex';
+                    fixedTop.style.display = 'flex';
                 } else {
                     fixedBanner.style.display = 'none';
+                      fixedTop.style.display = 'none';
                 }
             });
         });

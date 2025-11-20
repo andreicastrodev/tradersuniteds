@@ -1891,16 +1891,14 @@
         }
 
         .longtext-desc {
-            text-align: center;
+            text-align: left;
         }
 
         .rating-second-section-third-content-item-member-rating-wrap-con {
-            /* background-color: red; */
             display: flex;
-            /* width: 100%;
-        gap:24px; */
             margin: 10px;
-            justify-content: space-evenly
+          flex-direction: column;
+                 gap: 5px;
         }
 
         .ct-seventh-section-first-div {
@@ -2129,11 +2127,13 @@
         .m-margin-remover {
             margin-left: 0px !important;
             margin-right: 0px !important;
+            justify-content: center !important;
         }
 
         .rating-second-section-third-content-item-member-rating {
-            flex-direction: column !important;
-            gap: 0px !important;
+            flex-direction: row !important;
+            gap: 8px !important;
+
 
         }
 
@@ -2159,7 +2159,9 @@
         .rating-second-section-third-content-search-item-description-num {
             /* padding: 15px !important; */
             border-top: 1px solid #E6E7E7;
-
+            transform: scale(1) !important;
+            flex-direction: row !important;
+            justify-content: space-around;
         }
 
         .rating-second-section-third-content-search-item-header {
@@ -2583,21 +2585,22 @@
         border: none;
         background: #E7AA2D;
         color: #FFF;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
-        padding: 5px;
+        padding: 8px 12px;
         display: block;
         text-align: center;
         text-decoration: none;
-        transition: all 0.5s ease;
-        border: 2px solid #E7AA2D;
+        transition: all 0.3s ease;
+      
     }
 
     .read-btn-review:hover {
-        background: #FFF;
+  
+          background-color: #fff5dcff;
         color: #E7AA2D;
-        border: 2px solid #E7AA2D;
-        transform: scale(1.05);
+         transform: scale(1.09);
+         box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
     }
 
     .leave-btn-review {
@@ -2606,21 +2609,21 @@
         border: none;
         background: #1681C2;
         color: #FFF;
-        font-size: 12px;
+        font-size: 14px;
         font-weight: 600;
-        padding: 5px;
+        padding:8px 12px;
         display: block;
         text-align: center;
         text-decoration: none;
-        transition: all 0.5s ease;
-        border: 2px solid #1681C2;
+        transition: all 0.3s ease;
+   
     }
 
     .leave-btn-review:hover {
-        background: #FFF;
-        color: #1681C2;
-        border: 2px solid #1681C2;
-        transform: scale(1.05);
+         background-color: #e9f4ffff;
+        color: #1681c2;
+        transform: scale(1.09);
+        box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
     }
 
     .rating-second-section-third-content-search-item-header-wrap-2 {
