@@ -109,10 +109,10 @@
                 </ul>
                 @guest
                 <div class="navbar-nav navbar-login ms-auto">
-                <a class="nav-signUp" href="/register">Sign&nbsp;Up</a>
+                <a class="nav-signUp text-decoration-none" href="/register">Sign&nbsp;Up</a>
                 </div>
                 <div class="border-line"></div>
-                <a id="loginButton" type="button" class="btn btn-login m-auto" href="/login">Login</a>
+                <a id="loginButton" type="button" class="btn btn-login m-auto text-decoration-none" href="/login">Login</a>
                 @else
                 <div class="border-line"></div>
                 <div class="dropdown user-dropdown" id="user-dropdown">
@@ -140,7 +140,7 @@
                         </a>
                     </li>
                     <li class="dropdown-item text-decoration-none user-link d-flex">
-                     <a class="d-flex user-dropdown-item text-decoration-nones" href="https://login.circle.so/destroy?clear_session_only=true&redirect_back_url=https%3A%2F%2Fcommunitrade.tradersunited.org%2Fusers%2Fsign_in%23email">
+                     <a class="d-flex user-dropdown-item text-decoration-none s" href="https://login.circle.so/destroy?clear_session_only=true&redirect_back_url=https%3A%2F%2Fcommunitrade.tradersunited.org%2Fusers%2Fsign_in%23email">
                         <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="side-nav-svg my-auto" fill="#131313">
                            <path d="M1.77778 16C1.28889 16 0.870519 15.8261 0.522667 15.4782C0.174815 15.1304 0.000592593 14.7117 0 14.2222V1.77778C0 1.28889 0.174222 0.870519 0.522667 0.522667C0.871111 0.174815 1.28948 0.000592593 1.77778 0H8V1.77778H1.77778V14.2222H8V16H1.77778ZM11.5556 12.4444L10.3333 11.1556L12.6 8.88889H5.33333V7.11111H12.6L10.3333 4.84444L11.5556 3.55556L16 8L11.5556 12.4444Z" fill="#131313" />
                         </svg>
@@ -270,7 +270,7 @@
                         <div class="border-line my-auto"></div>
 
                         <div class="col-4">
-                            <a id="loginButton" type="button" class="btn btn-login m-auto" href="/login">Login</a>
+                            <a id="loginButton" type="button" class="btn btn-login m-auto text-decoration-none" href="/login">Login</a>
                         </div>
                     </div>
                     @else
