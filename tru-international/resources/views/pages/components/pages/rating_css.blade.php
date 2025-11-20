@@ -415,6 +415,7 @@
 
     .page-link {
         cursor: pointer;
+            background-color: #e9e9e98c
     }
 
     .rating-second-section-second-div-content-company-filter-section {
