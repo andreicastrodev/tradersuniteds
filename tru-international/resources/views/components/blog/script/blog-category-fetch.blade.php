@@ -23,7 +23,12 @@
             let toDate = '';
             let fromDate2 = '';
             let toDate2 = '';
-            const slug3 = window.location.pathname.replace('/blog-category/', '');
+            let slug3 = '';
+            if (window.location.pathname.startsWith('/blog-category/')) {
+                slug3 = window.location.pathname.replace('/blog-category/', '');
+            } else if (window.location.pathname.startsWith('/blog/category/')) {
+                slug3 = window.location.pathname.replace('/blog/category/', '');
+            }
 
             const initialSlug = slug3;
             async function fetchCategories() {
