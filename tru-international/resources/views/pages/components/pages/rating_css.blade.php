@@ -1874,6 +1874,10 @@
     }
 
     @media (max-width: 767px) {
+        .m-w-50p{
+            /* background-color: red; */
+            width: 50%;
+        }
         .mt-12p{
             margin-top: 12px;
         }
@@ -1881,9 +1885,9 @@
             padding: 22px 8px 16px 7px !important;
             gap: 0px !important;
         }
-.m-pd-15{
-    padding: 15px !important;
-}
+        .m-pd-15{
+            padding: 15px !important;
+        }
         .wrap-review-btn2 {
             display: block !important;
           
@@ -1949,8 +1953,10 @@
         }
     }
 
-    @media (max-width: 425px) {
-
+    @media (max-width: 448px) {
+    .longtext-desc {
+        font-size: 10px !important;
+    }
         .col-form-label{
             display: none !important;
         }
@@ -1972,7 +1978,7 @@
         }
 
         .rating-second-section-third-content-search-item-description-num h2 {
-            font-size: 18px !important;
+            font-size: 14px !important;
         }
 
         .rating-second-section-third-content-search-item-header-img img {
@@ -2121,7 +2127,7 @@
         .rating-second-section-third-content-item-member-rating span {
             padding: 0px !important;
             text-align: center;
-            font-size: 25px !important;
+            font-size: 24px !important;
         }
 
         .m-margin-remover {
@@ -2133,7 +2139,7 @@
         .rating-second-section-third-content-item-member-rating {
             flex-direction: row !important;
             gap: 8px !important;
-
+            justify-content: center;
 
         }
 
@@ -3498,4 +3504,38 @@ max-width: fit-content;
     color: #5395ffff;
     /* text-decoration: underline; */
 }
+.tru-shine {
+        position: relative;
+        display: inline-block;
+        overflow: hidden;
+
+        /* Black to gray shine */
+        background: linear-gradient(120deg,
+                /* same slant as shimmer-box */
+                #000 0%,
+                #000 40%,
+                #555 50%,
+                /* gray shine highlight */
+                #000 60%,
+                #000 100%);
+
+        background-size: 200% auto;
+
+        -webkit-background-clip: text;
+        color: transparent;
+
+        /* sabay sa jumping star (3s) */
+        animation: shineText 5s infinite ease-in-out;
+    }
+
+    /* same timing as shineMove + starBounce */
+    @keyframes shineText {
+        0% {
+            background-position: 200% center;
+        }
+
+        100% {
+            background-position: -200% center;
+        }
+    }
 </style>
