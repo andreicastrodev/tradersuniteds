@@ -1953,7 +1953,7 @@
         }
     }
 
-    @media (max-width: 448px) {
+    @media (max-width: 425px) {
     .longtext-desc {
         font-size: 10px !important;
     }
