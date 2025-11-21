@@ -56,7 +56,7 @@
     }
 
     .fixed-banner-div {
-        background: rgba(255, 255, 255, 0.05);
+         background:   rgb(255 255 255 / 30%);
         /* very light */
         padding: 12px 16px;
         border-radius: 12px;
@@ -65,6 +65,7 @@
         /* subtle blur */
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
         margin-right: -15px;
+        margin-right: 23px;
         display: flex;
     }
 
@@ -498,7 +499,7 @@
     }
 
 
-    @media (max-width: 575.98px) {
+    @media (max-width: 991.98px) {
         .fixed-pageup {
         bottom: 176px !important;
         transition: 0.3s;
@@ -547,6 +548,7 @@
 
         .fixed-banner-div {
             margin-right: 12px;
+                margin-right: 0px !important;
             display: block;
         }
 
@@ -734,8 +736,9 @@
     top: auto;
     transform: none;        
 }
-.bilog{
-    background: rgba(255, 255, 255, 0.05);
+.page-up-button{
+    /* background: rgba(255, 255, 255, 0.05); */
+    background:   rgb(255 255 255 / 30%);
     padding: 8px 8px;
     border-radius: 50%;
     border: 1px solid #E6E7E7;
