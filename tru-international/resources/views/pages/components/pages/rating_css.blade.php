@@ -1968,10 +1968,10 @@
             padding: 10px !important;
         }
 
-        .m-btn-wrap {
+        /* .m-btn-wrap {
             gap: 3px !important;
             flex-direction: column;
-        }
+        } */
 
         .rating-second-section-third-content-search-item-description-num h3 {
             font-size: 30px !important;
