@@ -3435,10 +3435,16 @@
         transition: all 0.2s ease;
     }
 
-    .job-item:hover .hover-info {
-        opacity: 1;
-        background: rgb(255, 255, 255);
-    }
+   .job-item:hover .hover-info {
+    opacity: 1;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,  
+         rgba(255, 255, 255, 0) 40%,   
+        rgba(255, 255, 255, 1) 70%,  
+        rgba(255, 255, 255, 1) 100%  
+    ) !important;
+}
 
 
     .btn-group {

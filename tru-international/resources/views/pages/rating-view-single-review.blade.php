@@ -22,6 +22,7 @@
         overflow: hidden;
         padding: 24px;
         width: 30%;
+            min-width: 350px;
     }
 
     .review-card-divider {
