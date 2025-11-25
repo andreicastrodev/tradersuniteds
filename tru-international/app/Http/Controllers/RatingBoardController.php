@@ -258,6 +258,7 @@ class RatingBoardController extends Controller
             'experience_start' => $request->experience_start,
             'experience_end' => $request->experience_end ?? null,
             'file_dispute' => $request->fileDispute,
+            'is_flag' => 0,
             'is_anonymous' => $request->isAnonymous,
             'rating' => $request->rating,
             'created_date' => Carbon::now('UTC'),
@@ -269,6 +270,7 @@ class RatingBoardController extends Controller
 
         return response()->json(['success' => true, 'message' => '✅ Review successfully submitted.'], 200);
     }
+
 
     // -------------------------------
     // Private Helper Methods
@@ -354,11 +356,18 @@ class RatingBoardController extends Controller
 
     $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
 
-    $reviews = rating_board_companies_reviews::where('company_id', $company->id)->where('delete_flg', 0)->get();
+
+    $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+        ->where('delete_flg', 0)
+        ->where(function ($q) {
+            $q->whereNull('is_flag')  
+              ->orWhere('is_flag', '!=', 1);
+        })
+        ->get();
+   
     $mcrScore = ($reviews->count() > 0) ? round(($reviews->avg('rating') / 5) * 10, 2) : 0;
     $company->mcr_score = is_numeric($mcrScore) ? (float)$mcrScore : 0.0;
 
-    // Calculate tru_rating as average of COR and MCR, even if one is 0
     if ($company->overall_score !== null || $company->mcr_score !== null) {
         $company->tru_rating = round(($company->overall_score + $company->mcr_score) / 2, 2);
     } else {
