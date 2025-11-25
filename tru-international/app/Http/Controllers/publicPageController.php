@@ -306,6 +306,7 @@ class publicPageController extends Controller
         $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
             ->where('delete_flg', 0)
+            ->whereIn('is_flag', [0, 2])  
             ->get()
             ->map(function ($review) use ($currentUser) {
                 // 🔹 Get the base user (from users table)

@@ -23,7 +23,8 @@ class rating_board_companies_reviews extends Model
         'updated_date',
         'updated_user',
         'delete_flg',
-        'rating'
+        'rating',
+        'is_flag'
 
     ];
 
