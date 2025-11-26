@@ -75,7 +75,7 @@
     <div class="fixed-banner"
         style="">
         <div class="fixed-banner-div gap-3 my-auto ms-auto">
-            <div class="fixed-banner-content d-flex gap-3">
+            <div class="fixed-banner-content d-flex gap-2">
                 <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
                     @php
                         $companyImage = !empty($company->details['image'])
