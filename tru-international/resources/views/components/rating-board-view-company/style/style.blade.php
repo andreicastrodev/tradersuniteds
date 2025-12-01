@@ -321,6 +321,7 @@
         font-weight: 700;
         color: #1681C2;
         margin-bottom: 12px;
+        font-size: 2rem;
     }
 
     .cor-content h3 {
@@ -848,5 +849,9 @@ ul, ol {
       #tablePopup input {
         margin-bottom: 8px;
       }
-        
+      .image-wrapper img{
+        border: solid 1px #d2d2d2;
+    border-radius: 9px;
+    padding: 9px;
+  } 
 </style>
