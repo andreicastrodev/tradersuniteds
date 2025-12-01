@@ -325,7 +325,8 @@
 
     .cor-content h3 {
         font-size: 18px;
-        font-weight: 500;
+        font-weight: 700;
+       
     }
 
     .cor-content h3 span {
@@ -335,6 +336,7 @@
 
     .cor-content p {
         font-size: 14px;
+        margin-bottom: 20px;
     }
 
     /* MCR Section Styles */
@@ -747,4 +749,104 @@
     margin-right: -15px;
     display: flex;
 }
+ul {
+    list-style-type: disc !important; /* siguruhin may bullet */
+    padding-left: 40px !important;    /* default left padding */
+    margin: 0 0 1em 0 !important;
+}
+ul, ol {
+    list-style-position: outside !important; /* bullet sa labas ng text */
+}
+.BulletListStyle1 {
+    list-style-type: disc !important; /* siguraduhing bilog ang bullet */
+    padding-left: 40px !important;    /* space para lumabas ang bullet sa left */
+    margin: 0 0 1em 0 !important;
+}
+
+.BulletListStyle1 li {
+    display: list-item !important;    /* pinipilit lumabas bilang list item */
+    margin: 0.2em 0 !important;
+    font-family: Aptos, Verdana, sans-serif !important; /* siguraduhing readable */
+}
+
+.BulletListStyle1 li p {
+    display: inline !important; /* para hindi mawala ang bullet kapag may <p> */
+    margin: 0 !important;
+}
+.editor-spacer{
+    opacity: 0 !important;
+}
+      #tablePopup {
+              position: absolute;
+              top: 150px;
+              left: 200px;
+              width: 260px;
+              background: white;
+              border: 1px solid #ddd;
+              border-radius: 12px;
+              padding: 15px;
+              display: none;
+              z-index: 999999;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+      #tableGrid {
+        display: grid;
+        grid-template-columns: repeat(10, 20px);
+        grid-gap: 4px;
+        margin-bottom: 15px;
+      }
+
+      .grid-cell {
+        width: 20px;
+        height: 20px;
+        background: #eee;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      .grid-cell.active {
+        background: #007bff;
+      }
+
+      #tablePopup input {
+        margin-bottom: 8px;
+      }
+              #tablePopup {
+              position: absolute;
+              top: 150px;
+              left: 200px;
+              width: 260px;
+              background: white;
+              border: 1px solid #ddd;
+              border-radius: 12px;
+              padding: 15px;
+              display: none;
+              z-index: 999999;
+              box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            }
+
+      #tableGrid {
+        display: grid;
+        grid-template-columns: repeat(10, 20px);
+        grid-gap: 4px;
+        margin-bottom: 15px;
+      }
+
+      .grid-cell {
+        width: 20px;
+        height: 20px;
+        background: #eee;
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      .grid-cell.active {
+        background: #007bff;
+      }
+
+      #tablePopup input {
+        margin-bottom: 8px;
+      }
+        
 </style>
