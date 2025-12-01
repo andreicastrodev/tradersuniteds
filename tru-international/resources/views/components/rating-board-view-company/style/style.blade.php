@@ -321,7 +321,7 @@
         font-weight: 700;
         color: #1681C2;
         margin-bottom: 12px;
-        font-size: 2rem;
+        font-size: 1.6rem;
     }
 
     .cor-content h3 {
