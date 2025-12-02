@@ -854,4 +854,10 @@ ul, ol {
     border-radius: 9px;
     padding: 9px;
   } 
+      table{
+            width: 100% !important;
+      }
+        tbody{
+            width: 100%;
+        }
 </style>
