@@ -143,6 +143,11 @@ class CircleApiController extends Controller
                         ]
                     );
 
+                    // Activate pending users on the firm server if this is a new user
+                    if ($user->wasRecentlyCreated) {
+                        $this->activatePendingUsers($email);
+                    }
+
                     return response()->json([
                         'message' => 'This user has been invited to the community.',
                         'data' => $responseData
@@ -188,6 +193,9 @@ class CircleApiController extends Controller
                             'displayed_name' => $first_name . ' ' . $last_name,
                             'verification_status' => 0
                         ]);
+
+                        // Activate pending users on the firm server for new user
+                        $this->activatePendingUsers($email);
                     }else {
                         // If user exists, increment the no_attempt column
                         $user->increment('no_attempt');
@@ -205,6 +213,65 @@ class CircleApiController extends Controller
 
         } catch (\Exception $e) {
             return response()->json(['message' => 'Internal Server Error', 'error' => $e->getMessage()], 500);
+        }
+    }
+
+    /**
+     * Activate pending users on the firm server after successful registration
+     *
+     * @param string $email
+     * @return void
+     */
+    private function activatePendingUsers($email)
+    {
+        $firmServerUrl = 'http://192.168.202.72:1000/api/activate-pending-users';
+
+        Log::info('Attempting to activate pending users', [
+            'email' => $email,
+            'url' => $firmServerUrl
+        ]);
+
+        try {
+            $response = Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'Accept' => 'application/json'
+            ])->timeout(10)->post($firmServerUrl, [
+                'email' => $email
+            ]);
+
+            $httpCode = $response->status();
+            
+            Log::info('API response received', [
+                'email' => $email,
+                'http_code' => $httpCode,
+                'response_body' => $response->body()
+            ]);
+
+            if ($httpCode === 200) {
+                Log::info('Pending users activated successfully', [
+                    'email' => $email,
+                    'response' => $response->json()
+                ]);
+            } else {
+                Log::warning('Failed to activate pending users', [
+                    'email' => $email,
+                    'http_code' => $httpCode,
+                    'response' => $response->json()
+                ]);
+            }
+        } catch (\Illuminate\Http\Client\ConnectionException $e) {
+            Log::error('Connection error activating pending users', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+                'url' => $firmServerUrl
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error activating pending users', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+                'error_class' => get_class($e),
+                'trace' => $e->getTraceAsString()
+            ]);
         }
     }
 }

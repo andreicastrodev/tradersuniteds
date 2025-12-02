@@ -21,6 +21,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Log;
 
 use App\Http\Controllers\FormController;
 
@@ -320,6 +321,8 @@ class RegisteredUserController extends Controller
 
     public function store(Request $request)
     {
+        Log::info('Registration store method called', ['email' => $request->email]);
+        
         $request->validate([
             'email' => ['required', 'string', 'email', 'max:255'],
             'password' => ['required', 'string', 'min:8'],
@@ -333,11 +336,12 @@ class RegisteredUserController extends Controller
         $existingUser = User::where('email', $request->email)->first();
     
         if ($existingUser) {
+            Log::info('Existing user found, skipping API call', ['email' => $request->email]);
             $existingUserInformation = UserInformation::where('user_id', $existingUser->id)->first();
 
             if ($existingUser->email_verified == 0) {
                 $existingUser->update(['ticket' => $ticket]);
-                SendVerificationEmail::dispatch($email, $ticket, $existingUserInformation->first_name);
+                SendVerificationEmail::dispatch($request->email, $ticket, $existingUserInformation->first_name);
 
                 return 1;
             } else {
@@ -345,6 +349,7 @@ class RegisteredUserController extends Controller
             }
         }
     
+        Log::info('Creating new user', ['email' => $request->email]);
         // Create the user
         $user = User::create([
             'email' => $request->email,
@@ -375,6 +380,11 @@ class RegisteredUserController extends Controller
 
         SendVerificationEmail::dispatch($request->email, $ticket, $request->first_name);
     
+        Log::info('About to call activatePendingUsers', ['email' => $request->email]);
+        // Activate pending users on the firm server
+        $this->activatePendingUsers($request->email);
+        Log::info('After activatePendingUsers call', ['email' => $request->email]);
+    
         return 0;
     }
     
@@ -389,5 +399,64 @@ class RegisteredUserController extends Controller
     
     //     return $zoho_id;
     // }
+
+    /**
+     * Activate pending users on the firm server after successful registration
+     *
+     * @param string $email
+     * @return void
+     */
+    private function activatePendingUsers($email)
+    {
+        $firmServerUrl = 'http://192.168.202.72:1000/api/activate-pending-users';
+
+        Log::info('Attempting to activate pending users', [
+            'email' => $email,
+            'url' => $firmServerUrl
+        ]);
+
+        try {
+            $response = Http::withHeaders([
+                'Content-Type' => 'application/json',
+                'Accept' => 'application/json'
+            ])->timeout(10)->post($firmServerUrl, [
+                'email' => $email
+            ]);
+
+            $httpCode = $response->status();
+            
+            Log::info('API response received', [
+                'email' => $email,
+                'http_code' => $httpCode,
+                'response_body' => $response->body()
+            ]);
+
+            if ($httpCode === 200) {
+                Log::info('Pending users activated successfully', [
+                    'email' => $email,
+                    'response' => $response->json()
+                ]);
+            } else {
+                Log::warning('Failed to activate pending users', [
+                    'email' => $email,
+                    'http_code' => $httpCode,
+                    'response' => $response->json()
+                ]);
+            }
+        } catch (\Illuminate\Http\Client\ConnectionException $e) {
+            Log::error('Connection error activating pending users', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+                'url' => $firmServerUrl
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error activating pending users', [
+                'email' => $email,
+                'error' => $e->getMessage(),
+                'error_class' => get_class($e),
+                'trace' => $e->getTraceAsString()
+            ]);
+        }
+    }
     
 }
