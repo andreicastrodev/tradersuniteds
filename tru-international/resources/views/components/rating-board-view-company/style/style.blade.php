@@ -316,19 +316,24 @@
 
 
 
-    .cor-content h2 {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1681C2;
-        margin-bottom: 12px;
-        font-size: 1.6rem;
-    }
-
-    .cor-content h3 {
-        font-size: 18px;
-        font-weight: 700;
+  .cor-content h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1681C2;
+    /* margin-bottom: 12px; */
+       font-size: 1.6rem;
        
-    }
+            margin-top: 3rem;
+  }
+
+  .cor-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 1.7rem !important;
+        margin-top: 2.5rem !important;
+
+  }
+
 
     .cor-content h3 span {
         font-size: 18px;
@@ -860,4 +865,22 @@ ul, ol {
         tbody{
             width: 100%;
         }
+            .editor-separator {
+      border: none;
+      border-top: 2px solid #bfbfbfff;
+      margin: 15px 0 25px 0;
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 2rem;
+    }
+    .cor-table {
+        overflow: auto;
+    }
+    .cor-table table{
+        width: 100%;
+        min-width: 500px;
+    }
+
 </style>
