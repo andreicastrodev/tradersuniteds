@@ -755,12 +755,12 @@
     margin-right: -15px;
     display: flex;
 }
-ul {
+.cor-content ul {
     list-style-type: disc !important; /* siguruhin may bullet */
     padding-left: 40px !important;    /* default left padding */
     margin: 0 0 1em 0 !important;
 }
-ul, ol {
+ .cor-content  ul, ol {
     list-style-position: outside !important; /* bullet sa labas ng text */
 }
 .BulletListStyle1 {
