@@ -22,17 +22,17 @@
         dropdown.style.display = 'none';
         overlay.style.display = 'none';
     }
-  searchDiv.addEventListener('mouseover', (e) => {
+  searchDiv.addEventListener('click', (e) => {
     e.stopPropagation();
     showDropdown();
     });
-    searchDiv.addEventListener('mouseleave', () => {
-        const inputValue = input.value.trim();
+    // searchDiv.addEventListener('mouseleave', () => {
+    //     const inputValue = input.value.trim();
 
-        if (inputValue === "") {
-            hideDropdown();
-        }
-    });
+    //     if (inputValue === "") {
+    //         hideDropdown();
+    //     }
+    // });
 
     document.addEventListener('click', (e) => {
         if (!searchDiv.contains(e.target) && !dropdown.contains(e.target)) {
