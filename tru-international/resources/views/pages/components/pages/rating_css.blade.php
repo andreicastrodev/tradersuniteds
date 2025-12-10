@@ -312,7 +312,7 @@
     }
 
     .rating-second-section-third-content-item-member-rating span {
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .rating-second-section-third-content-item-organization-Rating {
@@ -2168,6 +2168,7 @@
             transform: scale(1) !important;
             flex-direction: row !important;
             justify-content: space-around;
+          
         }
 
         .rating-second-section-third-content-search-item-header {
@@ -2643,6 +2644,7 @@
         padding: 18px;
         flex-direction: column;
         transform: scale(0.9);
+          gap:7px;
     }
 
     .short-desc {

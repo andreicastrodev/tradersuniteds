@@ -253,7 +253,7 @@
     }
 
     .rating-second-section-third-content-item-member-rating span {
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .rating-second-section-third-content-item-organization-Rating {
