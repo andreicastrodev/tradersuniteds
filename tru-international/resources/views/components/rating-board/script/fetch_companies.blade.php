@@ -120,7 +120,7 @@
                         </div>
                         <div class="d-flex mx-auto m-margin-remover m-w-50p" style="flex-direction: column;">
                             <div class="rating-second-section-third-content-item-member-rating-wrap-con">
-                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
+                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-3" style="margin-bottom:6px;">
                                     <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px; width:60px;">
                                         ${fmt(cor)}
                                     </span>
@@ -231,7 +231,7 @@
     </div>
     <div class="d-flex mx-auto" style="flex-direction: column;">
         <div>
-            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-3" style="margin-bottom:6px;">
                 <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px;">
                     ${fmt(cor)}
                 </span>
@@ -239,7 +239,7 @@
                     Comprehensive Organization Rating
                 </div>
             </div>
-            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2"">
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-3"">
                 <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;">
                     ${fmt(mcr)}
                 </span>
