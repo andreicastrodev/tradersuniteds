@@ -3546,4 +3546,106 @@ max-width: fit-content;
             background-position: -200% center;
         }
     }
+    @keyframes skeletonShimmer {
+    0% {
+        background-position: -200px 0;
+    }
+    100% {
+        background-position: calc(200px + 100%) 0;
+    }
+}
+
+/* Wrapper of entire skeleton item */
+.skeleton-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+/* Gray animated block with shimmer */
+.skeleton-box {
+    position: relative;
+    overflow: hidden;
+    background: #e0e0e0;
+    border-radius: 6px;
+}
+
+.skeleton-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200px 100%;
+    animation: skeletonShimmer 1.3s infinite;
+}
+
+/* Image square */
+.skeleton-img {
+    width: 50px;
+    height: 50px;
+    border-radius: 8px;
+}
+
+/* Text lines container grows */
+.skeleton-text-wrapper {
+    flex-grow: 1;
+}
+
+/* Text line with shimmer */
+.skeleton-text {
+    height: 14px;
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.skeleton-text::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200px 100%;
+    animation: skeletonShimmer 1.5s infinite;
+}
+
+/* First text line */
+.skeleton-text.line-1 {
+    width: 180px;
+    margin-bottom: 8px;
+}
+
+/* Second text line */
+.skeleton-text.line-2 {
+    width: 130px;
+}
+
+/* Right rating box */
+.skeleton-rating-box {
+    width: 60px;
+    height: 35px;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.skeleton-rating-box::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 50%, rgba(255,255,255,0) 100%);
+    background-size: 200px 100%;
+    animation: skeletonShimmer 1.5s infinite;
+}
 </style>
