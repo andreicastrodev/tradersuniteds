@@ -102,7 +102,8 @@
                 </div>
             </div>
         </section>
-        <section id="rating-fourth-section" class="rating-fourth-section ">
+
+        <section id="rating-fourth-section" class="rating-fourth-section section-remover">
             <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="    max-width: 1300px !important;">
                 <div class="rating-fourth-section-first-div top-brokers-con " style="justify-content: space-between;">
                     <div class="rating-fourth-section-first-content d-flex top-brokers-wrap"  >

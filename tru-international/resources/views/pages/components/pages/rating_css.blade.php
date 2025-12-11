@@ -71,7 +71,9 @@
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
     }
-
+    .section-remover {
+    display: none;
+    }
     .rating-landing-section-first-content-sub-description {
         color: #534949;
         font-size: 18px;
@@ -3306,7 +3308,7 @@
     }
 
     .rating-second-section-first-div {
-        min-height: 700px;
+        /* min-height: 700px; */
     }
 
     .top-brokers-wrap {

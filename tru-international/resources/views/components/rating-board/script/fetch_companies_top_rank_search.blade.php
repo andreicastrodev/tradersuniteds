@@ -1,28 +1,34 @@
 <script defer>
 document.addEventListener('DOMContentLoaded', async function () {
   const trendingList = document.getElementById('trendingList');
+const section2 = document.querySelector('.section-remover');
   const featuredBox = document.getElementById('featuredBox'); 
   if (!trendingList || !featuredBox) {
     console.warn('Missing trendingList or featuredBox element.');
     return;
   }
 
-  async function fetchTrending() {
-    try {
-      const response = await fetch('/get-rank-company');
-      const data = await response.json();
-      if (!data || !data.items) {
-        throw new Error('No data received');
-      }
-      renderTrending(data);
-    } catch (err) {
-      console.error('Error fetching trending companies:', err);
-      trendingList.innerHTML =
-        '<p style="padding:10px;">Failed to load trending companies.</p>';
-      featuredBox.innerHTML =
-        '<div style="padding:20px;text-align:center;">Failed to load featured companies.</div>';
+async function fetchTrending() {
+  try {
+    const response = await fetch('/get-rank-company');
+    const data = await response.json();
+    if (!data || !data.items || data.items.length === 0) {
+
+      section2.style.display = "none";
+      return;
     }
+    section2.style.display = "block";
+    renderTrending(data);
+  } catch (err) {
+    console.error('Error fetching trending companies:', err);
+    section2.style.display = "none";
+    trendingList.innerHTML =
+      '<p style="padding:10px;">.</p>';
+    featuredBox.innerHTML =
+      '<div style="padding:20px;text-align:center;"></div>';
   }
+}
+
 
   function getRatingColor(rating) {
     const value = parseFloat(rating);
@@ -79,8 +85,8 @@ document.addEventListener('DOMContentLoaded', async function () {
             <h5 style="font-size:16px;font-weight:400;">
               ${company.company_website
                 ? company.company_website
-                    .replace(/^https?:\/\//, '')   // tanggal https:// or http://
-                    .replace(/\/+$/, '')           // tanggal slash sa dulo (kahit marami)
+                    .replace(/^https?:\/\//, '')  
+                    .replace(/\/+$/, '')           
                 : 'No website'
               }
             </h5>
