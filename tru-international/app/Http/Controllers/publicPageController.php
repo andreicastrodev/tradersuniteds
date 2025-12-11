@@ -305,69 +305,63 @@ class publicPageController extends Controller
 
         $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+    ->where('delete_flg', 0)
+    ->whereIn('is_flag', [0, 2])
+    ->with(['replies.createdBy']) 
+    ->get()
+    ->map(function ($review) use ($currentUser) {
+        $user = User::find($review->created_user);
+        $userInfo =  userInformation::where('user_id', $user->id)->first();
+
+        if ($user) {
+            $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+
+            $review->user = [
+                'id' => numhash($user->id),
+                'user_id' => $user->CommuniTrade_ID,
+                'first_name' => $userInfo->first_name ?? '',
+                'last_name' => $userInfo->last_name ?? '',
+                'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                'country' => $userInfo->country ?? null,
+                'verification_status' => $userInfo->verification_status ?? null,
+                'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+            ];
+        } else {
+            $review->user = null;
+        }
+        $review->like_count = rating_board_companies_reviews_likes::where('review_id', $review->id)
             ->where('delete_flg', 0)
-            ->whereIn('is_flag', [0, 2])  
-            ->get()
-            ->map(function ($review) use ($currentUser) {
-                // 🔹 Get the base user (from users table)
-                $user = User::find($review->created_user);
+            ->count();
+        $review->share_count = rating_board_companies_reviews_shares::where('review_id', $review->id)
+            ->where('delete_flg', 0)
+            ->count();
+        $review->user_liked = $currentUser
+            ? rating_board_companies_reviews_likes::where('review_id', $review->id)
+                ->where('user_id', $currentUser->id)
+                ->where('delete_flg', 0)
+                ->exists()
+            : false;
+        $review->user_shared = $currentUser
+            ? rating_board_companies_reviews_shares::where('review_id', $review->id)
+                ->where('user_id', $currentUser->id)
+                ->where('delete_flg', 0)
+                ->exists()
+            : false;
 
-                // 🔹 Get extra info from userInformation (if exists)
-                $userInfo =  userInformation::where('user_id', $user->id)->first();
+        $review->replies = $review->replies->map(function ($reply) {
+            return [
+                'id' => $reply->id,
+                'reply_text' => $reply->reply_text,
+                // 'created_by_user_id' => numhash($reply->created_by_user_id),
+                // 'created_by_name' => $reply->createdBy
+                //     ? trim($reply->createdBy->first_name . ' ' . $reply->createdBy->last_name)
+                //     : null,
+                'created_date' => $reply->created_date,
+            ];
+        });
 
-                if ($user) {
-                    // 🔹 Match user with communitrade member record
-                    $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
-
-                    $review->user = [
-                        'id' => numhash($user->id),
-                        'user_id' => $user->CommuniTrade_ID,
-                        'first_name' => $userInfo->first_name ?? '',
-                        'last_name' => $userInfo->last_name ?? '',
-                        'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
-                        'country' => $userInfo->country ?? null,
-                        'verification_status' => $userInfo->verification_status ?? null,
-                        'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
-                    ];
-                } else {
-                    $review->user = null;
-                }
-
-                // Get like count
-                $likeCount = rating_board_companies_reviews_likes::where('review_id', $review->id)
-                    ->where('delete_flg', 0)
-                    ->count();
-                
-                // Get share count
-                $shareCount = rating_board_companies_reviews_shares::where('review_id', $review->id)
-                    ->where('delete_flg', 0)
-                    ->count();
-                
-                // Check if current user liked this review (if authenticated)
-                $userLiked = false;
-                if ($currentUser) {
-                    $userLiked = rating_board_companies_reviews_likes::where('review_id', $review->id)
-                        ->where('user_id', $currentUser->id)
-                        ->where('delete_flg', 0)
-                        ->exists();
-                }
-                
-                // Check if current user shared this review (if authenticated)
-                $userShared = false;
-                if ($currentUser) {
-                    $userShared = rating_board_companies_reviews_shares::where('review_id', $review->id)
-                        ->where('user_id', $currentUser->id)
-                        ->where('delete_flg', 0)
-                        ->exists();
-                }
-                
-                $review->like_count = $likeCount;
-                $review->share_count = $shareCount;
-                $review->user_liked = $userLiked;
-                $review->user_shared = $userShared;
-
-                return $review;
-            });
+        return $review;
+    });
 
         $company->cor_score = round($overallValueOutOf10, 2);
         $company->id = numhash($company->id);
@@ -389,6 +383,11 @@ class publicPageController extends Controller
         )->with('company', $company);
     }
 
+    public function replies()
+{
+    return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')
+        ->where('delete_flg', 0); // only active replies
+}
    public function ratingCompanyReview($companyId)
     {
         $company = rating_board_companies::where('company_directory', $companyId)->first();

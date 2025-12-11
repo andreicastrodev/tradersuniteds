@@ -55,4 +55,17 @@ class rating_board_companies_reviews extends Model
         return $this->hasMany(rating_board_companies_reviews_shares::class, 'review_id', 'id')
             ->where('delete_flg', 0);
     }
+public function replies()
+{
+    return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')
+                ->where('delete_flg', 0);
+}
+
+// Optional: load user with replies
+public function repliesWithUser()
+{
+    return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')
+                ->where('delete_flg', 0)
+                ->with('createdBy');
+}
 }

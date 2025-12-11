@@ -604,7 +604,40 @@
                                         <p style="font-size:14px;">{{ $review->review_body }}</p>
                                     </div>
                                 </div>
-                                <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
+                                
+                                @if($review->replies && count($review->replies) > 0)
+                        @foreach($review->replies as $reply)
+                        @php
+                            $companyImage = !empty($company->details['image'])
+                                ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                                : env('DEFAULT_RATING_IMG_URL');
+                        @endphp
+
+
+
+                        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                            <div class="w-100">
+                                <div style="padding:12px 16px;   border-radius:8px;">
+                                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                        <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
+                                            <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                        </div>
+                                        <div class="review-user-details my-auto">
+                                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
+                                            {{ $company->company_name }}
+                                            </h2>
+                                            <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
+                                        </div>
+                                    </div>
+                                    <p style="font-size:14px; color:#333;">
+                                    {{ $reply['reply_text'] }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                        @endif
+                        <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
                                     <div class="d-flex" style="gap:24px;">
                                         <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
@@ -638,8 +671,13 @@
                                             <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
                                         </button>
                                     </div>
+                                    
                                 </div>
                             </a>
+
+  
+            
+ 
                         @endforeach
                         @endif
                     </div>

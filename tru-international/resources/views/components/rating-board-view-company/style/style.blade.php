@@ -882,5 +882,12 @@
         width: 100%;
         min-width: 500px;
     }
+      .reviews-id:hover{
+   box-shadow: 0 0px 7px rgba(0, 0, 0, 0.16); /* maliit na shadow tulad ng shadow-sm */
+
+    }
+    .reviews-id {
+    transition: box-shadow 0.3s ease; /* smooth transition */
+}
 
 </style>
