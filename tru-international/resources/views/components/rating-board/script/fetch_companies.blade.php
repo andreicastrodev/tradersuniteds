@@ -13,7 +13,7 @@
         }
         function fmt(val) {
             const num = parseFloat(val);
-            return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
+            return !isNaN(num) && num > 0 ? num.toFixed(2) : '0.00';
         }
         function renderCompanies(data) {
             companyDiv.innerHTML = '';
