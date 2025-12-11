@@ -619,7 +619,7 @@
                             <div class="w-100">
                                 <div style="padding:12px 16px;   border-radius:8px;">
                                     <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                                        <div class="review-user-images d-flex" style="width:75px;height:75px;border-radius: 12px;overflow:hidden;border:2px solid var(--subtle-light, #AFB1B6);">
+                                        <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
                                             <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
                                         </div>
                                         <div class="review-user-details my-auto">
