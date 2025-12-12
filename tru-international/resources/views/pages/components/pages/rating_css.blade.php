@@ -2625,6 +2625,7 @@
         text-align: center;
         text-decoration: none;
         transition: all 0.3s ease;
+        
    
     }
 
@@ -3308,7 +3309,7 @@
     }
 
     .rating-second-section-first-div {
-        /* min-height: 700px; */
+        /* min-height: 700px; */ 
     }
 
     .top-brokers-wrap {
