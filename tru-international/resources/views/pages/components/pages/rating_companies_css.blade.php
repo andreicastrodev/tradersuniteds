@@ -88,7 +88,7 @@
     }
 
     .rating-landing-section-search-div {
-        border-radius: 9999px;
+        border-radius: 1045px;
         height: 56px;
         width: 100%;
         padding-right: 6px;
