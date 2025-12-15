@@ -1884,14 +1884,14 @@
   }
 
   .search-name-website-con h4 {
-    font-size: 16px;         /* lumiit muna */
+    font-size: 14px;         /* lumiit muna */
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
   .search-name-website-con h5 {
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1915,7 +1915,7 @@
   /* company name */
   .trending-text-con h4,
   .dropdown-item > .my-auto h4 {
-    font-size: 16px;
+    font-size: 16px !important;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1925,7 +1925,7 @@
   /* website */
   .trending-text-con h5,
   .dropdown-item > .my-auto h5 {
-    font-size: 13px;
+    font-size: 12px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
