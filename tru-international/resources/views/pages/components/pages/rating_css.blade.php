@@ -1876,6 +1876,68 @@
     }
 
     @media (max-width: 767px) {
+          @media (max-width: 768px) {
+  .search-name-website-con {
+    flex: 1;                 /* para hindi matulak */
+    min-width: 0;            /* required for ellipsis */
+    max-width: 500px !important;
+  }
+
+  .search-name-website-con h4 {
+    font-size: 16px;         /* lumiit muna */
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .search-name-website-con h5 {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+
+
+  /* main anchor */
+  .dropdown-item.d-flex {
+    padding: 6px 12px !important;
+  }
+
+  /* text container */
+  .trending-text-con,
+  .dropdown-item > .my-auto {
+  
+    min-width: 0; /* required for ellipsis */
+  }
+
+  /* company name */
+  .trending-text-con h4,
+  .dropdown-item > .my-auto h4 {
+    font-size: 16px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+  }
+
+  /* website */
+  .trending-text-con h5,
+  .dropdown-item > .my-auto h5 {
+    font-size: 13px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin: 0;
+  }
+
+  /* rating box */
+  .dropdown-item > .ms-auto {
+    flex-shrink: 0;
+  }
+
+
         .m-w-50p{
             /* background-color: red; */
             width: 70%;

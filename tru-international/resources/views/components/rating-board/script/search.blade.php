@@ -149,7 +149,7 @@ console.log(companiesToShow);
 
                 </div>
 
-                <div class="d-flex flex-column justify-content-center">
+                <div class="d-flex flex-column justify-content-center search-name-website-con">
                     <h4 style="color:#1681c2;font-size:20px;font-weight:600;margin:0;">${name}</h4>
                     <h5 style="font-size:16px;font-weight:400;margin:0;">${website}</h5>
                 </div>

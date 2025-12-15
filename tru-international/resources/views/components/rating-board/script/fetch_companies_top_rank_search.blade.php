@@ -78,7 +78,7 @@ async function fetchTrending() {
               onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
           />
 
-          <div class="my-auto">
+          <div class="my-auto trending-text-con">
             <h4 style="color:#1681c2;font-size:20px;font-weight:600;">
               ${details.name || company.company_name}
             </h4>
@@ -204,3 +204,6 @@ async function fetchTrending() {
   fetchTrending();
 });
 </script>
+<style>
+  
+<style>
