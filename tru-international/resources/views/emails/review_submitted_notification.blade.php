@@ -67,7 +67,7 @@
                             </div>
                             
                             <div style="text-align: center; margin: 0 0 20px 0;">
-                                <a href="http://192.168.202.72:1000/" 
+                                <a href="http://192.168.202.72:4000/reviews" 
                                    style="display: inline-block; background-color: #1681C2; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; font-weight: 600;">
                                     Reply
                                 </a>
