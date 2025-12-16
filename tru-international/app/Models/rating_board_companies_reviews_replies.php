@@ -12,20 +12,30 @@ class rating_board_companies_reviews_replies extends Model
         'review_id',
         'company_id',
         'reply_text',
-        'created_by_user_id',
+        'created_by_user_id', // Company admin user ID
+        'delete_flg',
+        'created_date',
         'created_user',
-        'created_date',  
         'updated_date',
         'updated_user',
-        'delete_flg'
     ];
 
     public $timestamps = false;
 
-    // ✅ Each like belongs to one review
+    /**
+     * Get the review that this reply belongs to
+     */
     public function review()
     {
-        return $this->belongsTo(rating_board_companies_reviews::class, 'review_id', 'id');
+        return $this->belongsTo(rating_board_companies_reviews::class, 'review_id');
+    }
+
+    /**
+     * Get the user (company admin) who created this reply
+     */
+        public function createdBy()
+    {
+        return $this->belongsTo(rating_board_user::class, 'created_by_user_id');
     }
 }
 

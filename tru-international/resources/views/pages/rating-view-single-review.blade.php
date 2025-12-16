@@ -380,7 +380,7 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
             <div class="review-footer-section">
                 <div class="d-flex" style="gap:24px;">
                     <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ $review->id }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
                             <mask id="mask0_like_single" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"></path>
                             </mask>
@@ -389,7 +389,7 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                             </g>
                             <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
                         </svg>
-                        <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
+                        <span class="my-auto like-count" style="font-size:14px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
                     </button>
 
                     <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ $review->id }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
@@ -408,7 +408,7 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
                             </g>
                         </svg>
-                        <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
+                        <span class="my-auto share-text" style="font-size:14px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
                     </button>
                 </div>
             </div>

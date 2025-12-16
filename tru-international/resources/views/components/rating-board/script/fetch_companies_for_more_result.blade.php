@@ -31,10 +31,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     function fmt(val) {
         const num = parseFloat(val);
-        return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
+        return !isNaN(num) && num > 0 ? num.toFixed(2) : '0.00';
     }
 
     async function fetchCompanies(page = 1) {
+          renderSkeletons(companyDiv, perPage);
         try {
             let url = '/get-all-company';
             const queryParams = [`page=${page}`, `per_page=${perPage}`];
@@ -126,7 +127,21 @@ document.addEventListener('DOMContentLoaded', async function () {
     function renderCompanies(items) {
         companyDiv.innerHTML = '';
         if (!items.length) {
-            companyDiv.innerHTML = '<p>No companies found.</p>';
+            companyDiv.innerHTML = `
+            
+            <div class="empty-div m-auto d-flex flex-column justify-content-center align-items-center" style="height:100%; text-align:center;padding:24px;">
+
+                            <svg width="92px" height="92px" viewBox="0 -0.5 25 25" fill="none" xmlns="http://www.w3.org/2000/svg"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 11.493C5.50364 8.39226 7.69698 5.72579 10.7388 5.12416C13.7807 4.52253 16.8239 6.15327 18.0077 9.0192C19.1915 11.8851 18.186 15.1881 15.6063 16.9085C13.0265 18.6288 9.59077 18.2874 7.4 16.093C6.18148 14.8725 5.49799 13.2177 5.5 11.493Z" stroke="#1681C2" stroke-width="2.425" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M16.062 16.568L19.5 19.993" stroke="#1681C2" stroke-width="2.425" stroke-linecap="round" stroke-linejoin="round"></path> <path d="M10.5303 8.96271C10.2374 8.66982 9.76256 8.66982 9.46967 8.96271C9.17678 9.25561 9.17678 9.73048 9.46967 10.0234L10.5303 8.96271ZM11.4697 12.0234C11.7626 12.3163 12.2374 12.3163 12.5303 12.0234C12.8232 11.7305 12.8232 11.2556 12.5303 10.9627L11.4697 12.0234ZM12.5303 10.9627C12.2374 10.6698 11.7626 10.6698 11.4697 10.9627C11.1768 11.2556 11.1768 11.7305 11.4697 12.0234L12.5303 10.9627ZM13.4697 14.0234C13.7626 14.3163 14.2374 14.3163 14.5303 14.0234C14.8232 13.7305 14.8232 13.2556 14.5303 12.9627L13.4697 14.0234ZM12.5303 12.0234C12.8232 11.7305 12.8232 11.2556 12.5303 10.9627C12.2374 10.6698 11.7626 10.6698 11.4697 10.9627L12.5303 12.0234ZM9.46967 12.9627C9.17678 13.2556 9.17678 13.7305 9.46967 14.0234C9.76256 14.3163 10.2374 14.3163 10.5303 14.0234L9.46967 12.9627ZM11.4697 10.9627C11.1768 11.2556 11.1768 11.7305 11.4697 12.0234C11.7626 12.3163 12.2374 12.3163 12.5303 12.0234L11.4697 10.9627ZM14.5303 10.0234C14.8232 9.73048 14.8232 9.25561 14.5303 8.96271C14.2374 8.66982 13.7626 8.66982 13.4697 8.96271L14.5303 10.0234ZM9.46967 10.0234L11.4697 12.0234L12.5303 10.9627L10.5303 8.96271L9.46967 10.0234ZM11.4697 12.0234L13.4697 14.0234L14.5303 12.9627L12.5303 10.9627L11.4697 12.0234ZM11.4697 10.9627L9.46967 12.9627L10.5303 14.0234L12.5303 12.0234L11.4697 10.9627ZM12.5303 12.0234L14.5303 10.0234L13.4697 8.96271L11.4697 10.9627L12.5303 12.0234Z" fill="#1681C2"></path> </g></svg>
+                              <p style="font-size:14px; font-weight:400; color:#131313; margin-top:12px; max-width:300px;">
+                            No results found. 
+                            <span style="color:#1a73e8; cursor:pointer; text-decoration:underline;" 
+                                onclick="AddaCompany()">
+                                Would you like to add Broker and share your feedback?
+                            </span>
+                        </p>
+
+
+                            </div>`;
             return;
         }
         items.forEach(company => {
@@ -216,8 +231,8 @@ document.addEventListener('DOMContentLoaded', async function () {
                         </div>
                         <div class="d-flex mx-auto m-margin-remover m-w-50p" style="flex-direction: column;">
                             <div class="rating-second-section-third-content-item-member-rating-wrap-con">
-                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
-                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px; width:75px;">
+                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-3" style="margin-bottom:6px;">
+                                    <span style="font-size:22px;font-weight:600;border-radius:8px;color:${corColor};padding:3px 10px; width:60px;">
                                         ${fmt(cor)}
                                     </span>
                                     <div class="my-auto  ms-auto m-margin-remover" style="width: 110px;">
@@ -226,7 +241,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                                     </div>
                                 </div>
                                 <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating m-margin-remover gap-2"">
-                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
+                                    <span style="font-size:22px;font-weight:600;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
                                         ${fmt(mcr)}
                                     </span>
                                     <div class="my-auto ms-auto m-margin-remover" style="width: 110px;">
@@ -292,5 +307,135 @@ document.addEventListener('DOMContentLoaded', async function () {
     //         fetchCompanies(e.target.value);
     //     });
     // }
-</script>
 
+  function renderSkeletons(companyDiv, count = 3) {
+    companyDiv.innerHTML = '';
+
+    for (let i = 0; i < count; i++) {
+        const skeletonHTML = `
+        <div class="rating-second-section-third-content-search-item w-100 row col-12 my-3" style="padding:0;">
+            <div class="rating-second-section-third-content-search-item-header-wrap-2">
+
+                <div class="col-8 rating-second-section-third-content-search-item-header" style="padding:24px;">
+                    <div class="d-flex gap-2 my-auto">
+
+                        <!-- IMAGE -->
+                        <div class="rating-second-section-third-content-search-item-header-img my-auto d-flex">
+                            <div class="loader-skeleton loader-skeleton-img"></div>
+                        </div>
+
+                        <!-- DETAILS -->
+                        <div class="rating-second-section-third-content-search-item-header-details my-auto">
+
+                            <!-- CLAIMED -->
+                            <div class="claimed-status mb-2">
+                                <div class="loader-skeleton loader-skeleton-claimed"></div>
+                            </div>
+
+                            <!-- NAME -->
+                            <div class="rating-second-section-third-content-search-item-Name">
+                                <div class="loader-skeleton loader-skeleton-title"></div>
+                            </div>
+
+                            <!-- WEBSITE -->
+                            <div class="rating-second-section-third-content-search-item-website-link mt-1">
+                                <div class="loader-skeleton loader-skeleton-website"></div>
+                            </div>
+
+                            <!-- BUTTONS -->
+                            <div class="d-flex gap-2 wrap-review-btn mt-2" style="max-width:130px;">
+                                <div class="loader-skeleton loader-skeleton-btn"></div>
+                                <div class="loader-skeleton loader-skeleton-btn"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT SIDE -->
+                <div class="col-4 rating-second-section-third-content-search-item-description-num d-flex">
+
+                    <!-- TRU -->
+                    <div class="d-flex mx-auto flex-column m-margin-remover m-w-50p mb-1">
+                        <div class="d-flex gap-2 mx-auto">
+                            <div class="loader-skeleton loader-skeleton-star"></div>
+                            <div class="loader-skeleton loader-skeleton-tru"></div>
+                        </div>
+                        <div class="loader-skeleton loader-skeleton-tru-label mx-auto mt-1"></div>
+                    </div>
+
+                    <!-- MINI RATINGS -->
+                    <div class="d-flex mx-auto m-margin-remover m-w-50p" style="flex-direction:column;">
+                        <div class="rating-second-section-third-content-item-member-rating-wrap-con">
+                            <div class="loader-skeleton loader-skeleton-mini-rating mb-2"></div>
+                            <div class="loader-skeleton loader-skeleton-mini-rating"></div>
+                        </div>
+                    </div>
+
+                </div>
+
+                
+
+            </div>
+            <!-- ABOUT -->
+                <div class="col-12 rating-second-section-third-content-search-item-description m-pd-15"
+                     style="padding:24px;border-top:1px solid #E6E7E7;">
+                    <div class="loader-skeleton loader-skeleton-about-title mb-3"></div>
+                    <div class="loader-skeleton loader-skeleton-line w-70"></div>
+                    <div class="wrap-review-btn2 mt-12p">
+                        <div class="d-flex gap-2 m-btn-wrap">
+                            <div class="loader-skeleton loader-skeleton-btn"></div>
+                         
+                        </div>
+                    </div>
+
+                </div>
+        </div>
+        `;
+        companyDiv.insertAdjacentHTML('beforeend', skeletonHTML);
+    }
+}
+
+
+
+</script>
+<style>
+    .loader-skeleton {
+    background: #e2e2e2;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+}
+
+.loader-skeleton::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent);
+    animation: shimmer 1.4s infinite;
+}
+
+@keyframes shimmer {
+    100% { transform: translateX(100%); }
+}
+
+/* sizes based on YOUR layout */
+.loader-skeleton-img { width: 100px; height: 100px; }
+.loader-skeleton-claimed { width: 90px; height: 20px; }
+.loader-skeleton-title { width: 200px; height: 18px; }
+.loader-skeleton-website { width: 150px; height: 14px; }
+
+.loader-skeleton-btn { width: 110px; height: 25px; }
+
+.loader-skeleton-star { width: 24px; height: 24px; }
+.loader-skeleton-tru { width: 45px; height: 32px; }
+.loader-skeleton-tru-label { width: 90px; height: 14px; }
+
+.loader-skeleton-mini-rating { width: 180px; height: 28px; }
+
+.loader-skeleton-about-title { width: 220px; height: 18px; }
+.loader-skeleton-line { width: 100%; height: 14px; }
+.w-70 { width: 70%; }
+
+</style>

@@ -17,7 +17,7 @@
 
         // Function to get rating color
         $ratingColor = function ($value) {
-            if (empty($value) || $value <= 0) return '#eeeeee'; // N/A
+            if (empty($value) || $value <= 0) return '#ccccccff'; // N/A
             if ($value >= 9) return '#008f4c';
             if ($value >= 7) return '#7fcf3f';
             if ($value >= 5) return '#e6d12a';
@@ -91,7 +91,7 @@
                             <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="{{ $truColor }}"></path>
                         </svg>
                         <h3 class="text-center" style="font-size: 27px; font-weight:700;">
-                            {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
+                            {{ $tru !== null ? number_format($tru, 2) : '0.0' }}
                         </h3>
                     </div>
                     <div>
@@ -253,7 +253,7 @@
                                             <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" fill="{{ $truColor }}"></path>
                                         </svg>
                                         <h3 class="text-center tru-shine " style="font-size: 36px; font-weight:800; ">
-                                            {{ $tru !== null ? number_format($tru, 2) : 'N/A' }}
+                                            {{ $tru !== null ? number_format($tru, 2) : '0.0' }}
                                         </h3>
                                         </div>
                                         <h2 class="text-center" style="font-size: 14px; font-weight: 600;">
@@ -268,7 +268,7 @@
                                         style="">
                                         <span
                                             style="min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $corColor }};padding:3px 10px;">
-                                            {{ ($cor ?? 0) != 0 ? number_format($cor, 2) : 'N/A' }}
+                                            {{ ($cor ?? 0) != 0 ? number_format($cor, 2) : '0.0' }}
                                         </span>
                                         <a href="#cor_section" class="my-auto ms-auto"
                                             style="width: 110px;text-decoration: none;">
@@ -278,7 +278,7 @@
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2">
                                         <span
                                             style="    min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $mcrColor }};padding:3px 10px;">
-                                            {{ ($mcr ?? 0) != 0 ? number_format($mcr, 2) : 'N/A' }}
+                                            {{ ($mcr ?? 0) != 0 ? number_format($mcr, 2) : '0.0' }}
                                         </span>
                                         <div class="my-auto ms-auto" style="width: 110px;">
                                             Members Collective Ratings
@@ -620,7 +620,40 @@
                                         <p style="font-size:14px;">{{ $review->review_body }}</p>
                                     </div>
                                 </div>
-                                <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
+                                
+                                @if($review->replies && count($review->replies) > 0)
+                        @foreach($review->replies as $reply)
+                        @php
+                            $companyImage = !empty($company->details['image'])
+                                ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                                : env('DEFAULT_RATING_IMG_URL');
+                        @endphp
+
+
+
+                        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                            <div class="w-100">
+                                <div style="padding:12px 16px;   border-radius:8px;">
+                                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                        <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                            <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                        </div>
+                                        <div class="review-user-details my-auto">
+                                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
+                                            {{ $company->company_name }}
+                                            </h2>
+                                            <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
+                                        </div>
+                                    </div>
+                                    <p style="font-size:14px; color:#333;">
+                                    {{ $reply['reply_text'] }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        @endforeach
+                        @endif
+                        <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
                                     <div class="d-flex" style="gap:24px;">
                                         <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
@@ -636,7 +669,7 @@
                                         </button>
 
                                         <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="share-icon">
+                                            <!-- <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="share-icon">
                                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
                                                 <mask id="mask0_share_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
                                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"></path>
@@ -650,12 +683,18 @@
                                                 <g mask="url(#mask1_share_{{ $review->id }})">
                                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
                                                 </g>
-                                            </svg>
+                                            </svg> -->
+                                            <svg width="22" height="22" viewBox="-1 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" class="share-icon"  fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>share</title> <desc>Created with Sketch Beta.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"> <g id="Icon-Set" sketch:type="MSLayerGroup" transform="translate(-312.000000, -726.000000)"  fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"> <path d="M331,750 C329.343,750 328,748.657 328,747 C328,745.343 329.343,744 331,744 C332.657,744 334,745.343 334,747 C334,748.657 332.657,750 331,750 L331,750 Z M317,742 C315.343,742 314,740.657 314,739 C314,737.344 315.343,736 317,736 C318.657,736 320,737.344 320,739 C320,740.657 318.657,742 317,742 L317,742 Z M331,728 C332.657,728 334,729.343 334,731 C334,732.657 332.657,734 331,734 C329.343,734 328,732.657 328,731 C328,729.343 329.343,728 331,728 L331,728 Z M331,742 C329.23,742 327.685,742.925 326.796,744.312 L321.441,741.252 C321.787,740.572 322,739.814 322,739 C322,738.497 321.903,738.021 321.765,737.563 L327.336,734.38 C328.249,735.37 329.547,736 331,736 C333.762,736 336,733.762 336,731 C336,728.238 333.762,726 331,726 C328.238,726 326,728.238 326,731 C326,731.503 326.097,731.979 326.235,732.438 L320.664,735.62 C319.751,734.631 318.453,734 317,734 C314.238,734 312,736.238 312,739 C312,741.762 314.238,744 317,744 C318.14,744 319.179,743.604 320.02,742.962 L320,743 L326.055,746.46 C326.035,746.64 326,746.814 326,747 C326,749.762 328.238,752 331,752 C333.762,752 336,749.762 336,747 C336,744.238 333.762,742 331,742 L331,742 Z" id="share" sketch:type="MSShapeGroup"> </path> </g> </g> </g></svg>
                                             <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
                                         </button>
                                     </div>
+                                    
                                 </div>
                             </a>
+
+  
+            
+ 
                         @endforeach
                         @endif
 

@@ -43,7 +43,7 @@ document.addEventListener('DOMContentLoaded', async function () {
 
   function fmt(val) {
     const num = parseFloat(val);
-    return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
+    return !isNaN(num) && num > 0 ? num.toFixed(2) : '0.00';
   }
 
   function renderCompanies(data) {
@@ -130,7 +130,7 @@ document.addEventListener('DOMContentLoaded', async function () {
               alt="${details.name || company.company_name}"
               onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
           />
-          <div class="my-auto">
+          <div class="my-auto trending-text-con">
             <h4 style="color:#1681c2;font-size:20px;font-weight:600;">
               ${details.name || company.company_name}
             </h4>

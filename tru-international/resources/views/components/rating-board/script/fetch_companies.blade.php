@@ -13,7 +13,7 @@
         }
         function fmt(val) {
             const num = parseFloat(val);
-            return !isNaN(num) && num > 0 ? num.toFixed(2) : 'N/A';
+            return !isNaN(num) && num > 0 ? num.toFixed(2) : '0.00';
         }
         function renderCompanies(data) {
             companyDiv.innerHTML = '';
@@ -120,8 +120,8 @@
                         </div>
                         <div class="d-flex mx-auto m-margin-remover m-w-50p" style="flex-direction: column;">
                             <div class="rating-second-section-third-content-item-member-rating-wrap-con">
-                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
-                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px; width:75px;">
+                                <div class=" d-flex rating-second-section-third-content-item-member-rating gap-3" style="margin-bottom:6px;">
+                                    <span style="font-size:22px;font-weight:600;border-radius:8px;color:${corColor};padding:3px 10px; width:60px;">
                                         ${fmt(cor)}
                                     </span>
                                     <div class="my-auto  ms-auto m-margin-remover" style="width: 110px;">
@@ -130,7 +130,7 @@
                                     </div>
                                 </div>
                                 <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating m-margin-remover gap-2"">
-                                    <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
+                                    <span style="font-size:22px;font-weight:600;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
                                         ${fmt(mcr)}
                                     </span>
                                     <div class="my-auto ms-auto m-margin-remover" style="width: 110px;">
@@ -231,16 +231,16 @@
     </div>
     <div class="d-flex mx-auto" style="flex-direction: column;">
         <div>
-            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2" style="margin-bottom:6px;">
-                <span style="font-size:24px;font-weight:700;border-radius:8px;color:${corColor};padding:3px 10px;">
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-3" style="margin-bottom:6px;">
+                <span style="font-size:22px;font-weight:600;border-radius:8px;color:${corColor};padding:3px 10px;">
                     ${fmt(cor)}
                 </span>
                 <div class="my-auto ms-auto" style="width: 110px;">
                     Comprehensive Organization Rating
                 </div>
             </div>
-            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-2"">
-                <span style="font-size:24px;font-weight:700;border-radius:8px;color:${mcrColor};padding:3px 10px;">
+            <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating gap-3"">
+                <span style="font-size:22px;font-weight:600;border-radius:8px;color:${mcrColor};padding:3px 10px;">
                     ${fmt(mcr)}
                 </span>
                 <div class="my-auto ms-auto" style="width: 110px;">

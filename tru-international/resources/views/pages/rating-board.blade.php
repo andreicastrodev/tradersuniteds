@@ -37,6 +37,45 @@
                                     id="search-results">
                                     <div style="border-top: 1px solid #E6E7E7;">
                                         <div class="dropdown-related-search"></div>
+                                       <div id="search-loader" style="display:none; padding:15px; text-align:center;">
+                                        <div class="skeleton-item">
+                                            <div class="skeleton-box skeleton-img"></div>
+
+                                            <div class="skeleton-text-wrapper">
+                                                <div class="skeleton-text line-1"></div>
+                                                <div class="skeleton-text line-2"></div>
+                                            </div>
+
+                                            <div class="skeleton-box skeleton-rating-box"></div>
+                                        </div>
+
+                                        <!-- Skeleton Item 2 -->
+                                        <div class="skeleton-item">
+                                            <div class="skeleton-box skeleton-img"></div>
+
+                                            <div class="skeleton-text-wrapper">
+                                                <div class="skeleton-text line-1" style="width:150px;"></div>
+                                                <div class="skeleton-text line-2" style="width:120px;"></div>
+                                            </div>
+
+                                            <div class="skeleton-box skeleton-rating-box"></div>
+                                        </div>
+
+                                        <!-- Skeleton Item 3 -->
+                                        <div class="skeleton-item">
+                                            <div class="skeleton-box skeleton-img"></div>
+
+                                            <div class="skeleton-text-wrapper">
+                                                <div class="skeleton-text line-1" style="width:170px;"></div>
+                                                <div class="skeleton-text line-2" style="width:110px;"></div>
+                                            </div>
+
+                                            <div class="skeleton-box skeleton-rating-box"></div>
+                                        </div>
+
+                                        </div>
+
+
                                         <h5
                                             style="padding: 12px 24px 12px 24px;font-size: 16px;color: rgb(10, 10, 10);opacity: 0.5;">
                                             Trending Search</h5>
@@ -63,8 +102,9 @@
                 </div>
             </div>
         </section>
-        <section id="rating-fourth-section" class="rating-fourth-section ">
-            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="max-width: 1300px !important;">
+
+        <section id="rating-fourth-section" class="rating-fourth-section section-remover">
+            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="    max-width: 1300px !important;">
                 <div class="rating-fourth-section-first-div top-brokers-con " style="justify-content: space-between;">
                     <div class="rating-fourth-section-first-content d-flex top-brokers-wrap"  >
                         <div class="my-auto">

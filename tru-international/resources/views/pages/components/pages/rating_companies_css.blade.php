@@ -88,7 +88,7 @@
     }
 
     .rating-landing-section-search-div {
-        border-radius: 9999px;
+        border-radius: 1045px;
         height: 56px;
         width: 100%;
         padding-right: 6px;
@@ -253,7 +253,7 @@
     }
 
     .rating-second-section-third-content-item-member-rating span {
-        font-weight: 700;
+        font-weight: 600;
     }
 
     .rating-second-section-third-content-item-organization-Rating {

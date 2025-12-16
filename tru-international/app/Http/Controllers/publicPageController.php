@@ -305,20 +305,16 @@ class publicPageController extends Controller
 
         $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
-            ->where('delete_flg', 0)
-            ->whereIn('is_flag', [0, 2]) 
-            ->with(['replies']) 
-            ->get()
-            ->map(function ($review) use ($currentUser) {
-                // 🔹 Get the base user (from users table)
-                $user = User::find($review->created_user);
+    ->where('delete_flg', 0)
+    ->whereIn('is_flag', [0, 2])
+    ->with(['replies.createdBy']) 
+    ->get()
+    ->map(function ($review) use ($currentUser) {
+        $user = User::find($review->created_user);
+        $userInfo =  userInformation::where('user_id', $user->id)->first();
 
-                // 🔹 Get extra info from userInformation (if exists)
-                $userInfo =  userInformation::where('user_id', $user->id)->first();
-
-                if ($user) {
-                    // 🔹 Match user with communitrade member record
-                    $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+        if ($user) {
+            $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
 
                     $review->user = [
                         'id' => numhash($user->id),
@@ -361,31 +357,14 @@ class publicPageController extends Controller
                         ->where('delete_flg', 0)
                         ->exists();
                 }
-
-                // 🔥🔥 ADDING REPLIES HERE 🔥🔥
-                $review->replies = $review->replies->map(function ($reply) {
-
-                    // Get user who replied
-                    $replyUser = rating_board_user::find($reply->created_user);
-
-                    return [
-                        'id' => numhash($reply->id),
-                        'reply_text' => $reply->reply_text,
-                        'created_date' => $reply->created_date,
-                        'user' => $replyUser ? [
-                            'id' => numhash($replyUser->id),
-                            'name' => trim($replyUser->first_name . ' ' . $replyUser->last_name),
-                        ] : null
-                    ];
-                });
                 
                 $review->like_count = $likeCount;
                 $review->share_count = $shareCount;
                 $review->user_liked = $userLiked;
                 $review->user_shared = $userShared;
 
-                return $review;
-            });
+        return $review;
+    });
 
         $company->cor_score = round($overallValueOutOf10, 2);
         $company->id = numhash($company->id);
@@ -407,6 +386,11 @@ class publicPageController extends Controller
         )->with('company', $company);
     }
 
+    public function replies()
+{
+    return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')
+        ->where('delete_flg', 0); // only active replies
+}
    public function ratingCompanyReview($companyId)
     {
         $company = rating_board_companies::where('company_directory', $companyId)->first();

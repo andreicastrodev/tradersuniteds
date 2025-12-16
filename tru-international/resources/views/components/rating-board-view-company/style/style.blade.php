@@ -157,8 +157,7 @@
             margin-bottom: 12px;
     }
 
-
-    .write-review-btn {
+        .write-review-btn {
         width: fit-content;
         margin: 6px 0px;
         border-radius: 6px;
@@ -176,6 +175,45 @@
         justify-content: center;
     }
 
+.visit-website-btn {
+    width: 100%;
+    margin: 6px 0;
+    border: none;
+    border-radius: 6px;
+    background: #ffffff; /* white */
+    color: #6c757d !important;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+    height: 36px;
+}
+
+/* default text & icons */
+.visit-website-btn * {
+    color: #6c757d !important;
+    fill: #6c757d !important;
+}
+
+/* hover text & icons */
+.visit-website-btn:hover * {
+    color: #FFF !important;
+    fill: #FFF !important;
+}
+
+/* hover background */
+.visit-website-btn:hover {
+    background: #6c757d; /* darker gray */
+    transform: scale(1.03);
+    box-shadow: 0 .125rem .25rem rgba(177, 177, 177, 0.07);
+}
+
+
     .visit-website-btn {
         width: fit-content;
         margin: 6px 0px;
@@ -184,7 +222,7 @@
         color: #777575;
         border: 1px solid #777575;
         font-size: 14px;
-        font-weight: 400;
+        font-weight: 500;
         padding: 8px;
         display: block;
         text-align: center;
@@ -193,32 +231,45 @@
         align-items: center
     }
 
-    .write-review-btn-2 {
-        width: 130.27px;
-        margin: 6px 0;
-        border: none;
-        border-radius: 6px;
-        background: #1681C2;
-        color: #FFF !important;
-        font-size: 14px;
-        font-weight: 400;
-        padding: 8px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        text-align: center;
-        transition: transform 0.2s ease, color 0.2s ease;
-        cursor: pointer;
-    }
-    .write-review-btn-2 span{
-               color: #FFF !important;
-    }
+   .write-review-btn-2 {
+    height: 36px;
+    width: 100%;
+    margin: 6px 0;
+    border: none;
+    border-radius: 6px;
+    background: #1681C2;
+    color: #FFF !important;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    text-align: center;
+    transition: 0.3s;
+    cursor: pointer;
+}
 
-    .write-review-btn-2:hover {
-        transform: scale(1.01);
-        font-weight: 500;
-    }
+/* Default color ng text at SVG */
+.write-review-btn-2 * {
+    color: #FFF !important;
+    fill: #FFF !important;
+}
+
+/* Hover effect para sa buong content ng button */
+.write-review-btn-2:hover * {
+    color: #1681C2 !important;
+    fill: #1681C2 !important;
+}
+
+/* Hover sa mismong button */
+.write-review-btn-2:hover {
+    background-color: #e9f4ff;
+    transform: scale(1.03);
+    box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
+}
+
 
     .claimed-wrap {
         display: flex;
@@ -316,19 +367,24 @@
 
 
 
-    .cor-content h2 {
-        font-size: 20px;
-        font-weight: 700;
-        color: #1681C2;
-        margin-bottom: 12px;
-        font-size: 1.6rem;
-    }
-
-    .cor-content h3 {
-        font-size: 18px;
-        font-weight: 700;
+  .cor-content h2 {
+    font-size: 20px;
+    font-weight: 700;
+    color: #1681C2;
+    /* margin-bottom: 12px; */
+       font-size: 1.6rem;
        
-    }
+            margin-top: 3rem;
+  }
+
+  .cor-content h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 1.7rem !important;
+        margin-top: 2.5rem !important;
+
+  }
+
 
     .cor-content h3 span {
         font-size: 18px;
@@ -751,12 +807,12 @@
     margin-right: -15px;
     display: flex;
 }
-ul {
+.cor-content ul {
     list-style-type: disc !important; /* siguruhin may bullet */
     padding-left: 40px !important;    /* default left padding */
     margin: 0 0 1em 0 !important;
 }
-ul, ol {
+ .cor-content  ul, ol {
     list-style-position: outside !important; /* bullet sa labas ng text */
 }
 .BulletListStyle1 {
@@ -855,4 +911,35 @@ ul, ol {
     border-radius: 9px;
     padding: 9px;
   } 
+      table{
+            width: 100% !important;
+      }
+        tbody{
+            width: 100%;
+        }
+            .editor-separator {
+      border: none;
+      border-top: 2px solid #bfbfbfff;
+      margin: 15px 0 25px 0;
+      border-radius: 2px;
+      background: transparent;
+      cursor: pointer;
+      transition: 0.3s;
+      margin-bottom: 2rem;
+    }
+    .cor-table {
+        overflow: auto;
+    }
+    .cor-table table{
+        width: 100%;
+        min-width: 500px;
+    }
+      .reviews-id:hover{
+   box-shadow: 0 0px 7px rgba(0, 0, 0, 0.16); 
+
+    }
+    .reviews-id {
+    transition: box-shadow 0.3s ease; 
+}
+
 </style>

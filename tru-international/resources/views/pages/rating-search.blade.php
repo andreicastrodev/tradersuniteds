@@ -373,14 +373,14 @@
                             <div class="rating-second-section-third-content-search-item-header-details my-auto">
                                 <div class="rating-second-section-third-content-search-item-Name">${result.company_name}</div>
                                 <div class="rating-second-section-third-content-item-Rating">TRU Rating: 
-                                    <span style="color: #06E173;">${result.company_tru_rating || 'N/A'}</span>
+                                    <span style="color: #06E173;">${result.company_tru_rating || '0.00'}</span>
                                 </div>
                                 <div class="rating-second-section-third-content-item-Ratings d-flex gap-2">
                                     <div class="rating-second-section-third-content-item-member-rating"> COR: 
-                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.mcr_score || 'N/A'}</span>
+                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.mcr_score || '0.00'}</span>
                                     </div>
                                     <div class="rating-second-section-third-content-item-organization-Rating">  MCR: 
-                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.company_cor_rating || 'N/A'}</span>
+                                        <span style="font-size:14px;border-radius: 8px;color: #06E173;border: 1px solid #06E173;padding: 3px 10px;">${result.company_cor_rating || '0.00'}</span>
                                     </div>
                                 </div>
                                 <a href="/rating/c/${result.company_directory}/review" class="rating-second-section-third-content-item-leave-review-btn">Leave Review</a>

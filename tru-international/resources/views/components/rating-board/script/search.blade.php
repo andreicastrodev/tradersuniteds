@@ -4,7 +4,15 @@
     const overlay = document.querySelector('.darker-background');
     const input = document.getElementById('search-company-value');
     const addCompanyBtn = document.getElementById('add-company-button');
+    const searchLoader = document.getElementById('search-loader');
 
+    function showLoader() {
+        searchLoader.style.display = 'block';
+    }
+
+    function hideLoader() {
+        searchLoader.style.display = 'none';
+    }
 
     function showDropdown() {
         dropdown.style.display = 'block';
@@ -14,10 +22,18 @@
         dropdown.style.display = 'none';
         overlay.style.display = 'none';
     }
-    searchDiv.addEventListener('click', (e) => {
-        e.stopPropagation();
-        showDropdown();
+  searchDiv.addEventListener('click', (e) => {
+    e.stopPropagation();
+    showDropdown();
     });
+    // searchDiv.addEventListener('mouseleave', () => {
+    //     const inputValue = input.value.trim();
+
+    //     if (inputValue === "") {
+    //         hideDropdown();
+    //     }
+    // });
+
     document.addEventListener('click', (e) => {
         if (!searchDiv.contains(e.target) && !dropdown.contains(e.target)) {
             hideDropdown();
@@ -46,24 +62,32 @@
     searchInput.addEventListener('input', function () {
         const query = this.value.trim();
         clearTimeout(searchTimeout);
-        if (query === '') {
+            if (query === '') {
             searchDropdown.innerHTML = '';
+            hideLoader();
             return;
         }
 
         searchTimeout = setTimeout(() => fetchCompanies(query), 300);
     });
 
-    async function fetchCompanies(query = '') {
-        try {
-            const url = `/get-search-company?query=${encodeURIComponent(query)}`;
-            const response = await fetch(url);
-            const data = await response.json();
-            renderCompanies(data.items || []);
-        } catch (error) {
-            console.error('Search error:', error);
-        }
+async function fetchCompanies(query = '') {
+    try {
+        showLoader(); // <-- start loading
+        searchDropdown.innerHTML = ''; // clear old results para visible loader
+
+        const url = `/get-search-company?query=${encodeURIComponent(query)}`;
+        const response = await fetch(url);
+        const data = await response.json();
+
+        hideLoader(); // <-- stop loading
+        renderCompanies(data.items || []);
+    } catch (error) {
+        console.error('Search error:', error);
+        hideLoader();
     }
+}
+
 
     function normalizeWebsite(url) {
         if (!url) return '—';
@@ -125,7 +149,7 @@ console.log(companiesToShow);
 
                 </div>
 
-                <div class="d-flex flex-column justify-content-center">
+                <div class="d-flex flex-column justify-content-center search-name-website-con">
                     <h4 style="color:#1681c2;font-size:20px;font-weight:600;margin:0;">${name}</h4>
                     <h5 style="font-size:16px;font-weight:400;margin:0;">${website}</h5>
                 </div>
