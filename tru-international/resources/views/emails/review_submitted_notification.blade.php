@@ -58,11 +58,18 @@
                                 </tr>
                             </table>
                             
-                            <!-- Call-to-Action Button -->
+                            <!-- Call-to-Action Buttons -->
                             <div style="text-align: center; margin: 30px 0;">
                                 <a href="{{ $reviewUrl }}" 
-                                   style="display: inline-block; background-color: #1681C2; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; font-weight: 600;">
+                                   style="display: inline-block; background-color: #1681C2; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; font-weight: 600; margin-bottom: 15px;">
                                     View Review
+                                </a>
+                            </div>
+                            
+                            <div style="text-align: center; margin: 0 0 20px 0;">
+                                <a href="http://192.168.202.72:1000/" 
+                                   style="display: inline-block; background-color: #1681C2; color: #ffffff; text-decoration: none; padding: 12px 30px; border-radius: 6px; font-size: 16px; font-weight: 600;">
+                                    Reply
                                 </a>
                             </div>
                             
