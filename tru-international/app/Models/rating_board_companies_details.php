@@ -19,7 +19,9 @@ class rating_board_companies_details extends Model
         'created_user',
         'created_date',
         'updated_user',
-        'updated_date'
+        'updated_date',
+         'publish_status'
+
     ];
 
     public $timestamps = false;

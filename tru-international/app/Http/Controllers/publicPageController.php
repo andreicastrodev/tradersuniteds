@@ -181,26 +181,31 @@ class publicPageController extends Controller
         $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
         $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
 
-        if ($details) {
+      if ($details) {
+
+            $publishStatus = (int) $details->publish_status;
+
             $company->details = [
+                'id'        => $details->id,
+                'company_id'=> $details->company_id,
                 'name'      => $details->name ?? null,
                 'address'   => $details->registered_address ?? null,
                 'overview'  => $details->overview ?? null,
                 'registered_address' => $details->registered_address ?? null,
-                'claimed' => $details->claimed ?? 0,
+                'claimed'   => $details->claimed ?? 0,
                 'image'     => $details->image_url ?? null,
-                'rich_text' => $details->rich_text ?? null,
-                'regulatory_reputation' => $reputation->map(function ($rep) {
-                    $acronym = trim($rep->acronym ?? '');
+                'publish_status' => $publishStatus,
+                'rich_text' => $publishStatus === 1
+                    ? $details->rich_text
+                    : null,
 
-                    $name = trim($rep->name ?? '');
-                    // if (!empty($acronym) && stripos($name, $acronym) !== false) $acronym = null;
+                'regulatory_reputation' => $reputation->map(function ($rep) {
                     return [
-                        'name'    => $name,
-                        'acronym' => $acronym,
-               
+                        'name'    => trim($rep->name ?? ''),
+                        'acronym' => trim($rep->acronym ?? ''),
                     ];
                 })->values(),
+
                 'countries' => $countries->map(function ($country) {
                     $code = strtolower($country->country_code);
                     return [
@@ -209,10 +214,10 @@ class publicPageController extends Controller
                         'flag' => "https://flagcdn.com/w40/{$code}.png",
                     ];
                 })->values(),
-                'support' => $support->map(fn($s) => ['email' => $s->email])->values(),
+
+                'support' => $support->map(fn ($s) => ['email' => $s->email])->values(),
             ];
-          
-        }
+        }   
 
         // ✅ Fetch all scores with relationships
         $scores = rating_board_score::where('rating_board_company_id', $company->id)
