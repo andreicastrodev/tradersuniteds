@@ -64,7 +64,7 @@
             </div>
         </section>
         <section id="rating-fourth-section" class="rating-fourth-section ">
-            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="    max-width: 1300px !important;">
+            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="max-width: 1300px !important;">
                 <div class="rating-fourth-section-first-div top-brokers-con " style="justify-content: space-between;">
                     <div class="rating-fourth-section-first-content d-flex top-brokers-wrap"  >
                         <div class="my-auto">
@@ -77,11 +77,12 @@
                             </div>
                         </div>
                     </div>
-   
-                <div class="shadow mr-lg" id="featuredWrapper"style="background-color:white; width:600px; border-radius:12px;">
-                    <div id="featuredBox" style="min-height:300px;"></div>
-                </div>
- 
+                    <div class="shadow mr-lg" id="featuredWrapper"style="background-color:white; width:600px; border-radius:12px;">
+                        <div id="featuredBox" style="min-height:300px;">
+                        
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>

@@ -306,7 +306,8 @@ class publicPageController extends Controller
         $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
             ->where('delete_flg', 0)
-            ->whereIn('is_flag', [0, 2])  
+            ->whereIn('is_flag', [0, 2]) 
+            ->with(['replies']) 
             ->get()
             ->map(function ($review) use ($currentUser) {
                 // 🔹 Get the base user (from users table)
@@ -360,6 +361,23 @@ class publicPageController extends Controller
                         ->where('delete_flg', 0)
                         ->exists();
                 }
+
+                // 🔥🔥 ADDING REPLIES HERE 🔥🔥
+                $review->replies = $review->replies->map(function ($reply) {
+
+                    // Get user who replied
+                    $replyUser = rating_board_user::find($reply->created_user);
+
+                    return [
+                        'id' => numhash($reply->id),
+                        'reply_text' => $reply->reply_text,
+                        'created_date' => $reply->created_date,
+                        'user' => $replyUser ? [
+                            'id' => numhash($replyUser->id),
+                            'name' => trim($replyUser->first_name . ' ' . $replyUser->last_name),
+                        ] : null
+                    ];
+                });
                 
                 $review->like_count = $likeCount;
                 $review->share_count = $shareCount;
