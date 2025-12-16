@@ -33,31 +33,28 @@ document.addEventListener('DOMContentLoaded', async function () {
         const num = parseFloat(val);
         return !isNaN(num) && num > 0 ? num.toFixed(2) : '0.00';
     }
-async function fetchCompanies(page = 1) {
-    renderSkeletons(companyDiv, perPage);
 
-    // Scroll sa top ng companyDiv
-    companyDiv.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    async function fetchCompanies(page = 1) {
+          renderSkeletons(companyDiv, perPage);
+        try {
+            let url = '/get-all-company';
+            const queryParams = [`page=${page}`, `per_page=${perPage}`];
+            if (sort) queryParams.push(`sort_by=${encodeURIComponent(sort)}`);
+            if (claimed) queryParams.push(`claimed=${encodeURIComponent(claimed)}`);
+            if (regulatoryBody) queryParams.push(`regulatory_body=${encodeURIComponent(regulatoryBody)}`);
+            if (country) queryParams.push(`country=${encodeURIComponent(country)}`);
+            if (query) queryParams.push(`query=${encodeURIComponent(query)}`);
+            url += `?${queryParams.join('&')}`;
 
-    try {
-        let url = '/get-all-company';
-        const queryParams = [`page=${page}`, `per_page=${perPage}`];
-        if (sort) queryParams.push(`sort_by=${encodeURIComponent(sort)}`);
-        if (claimed) queryParams.push(`claimed=${encodeURIComponent(claimed)}`);
-        if (regulatoryBody) queryParams.push(`regulatory_body=${encodeURIComponent(regulatoryBody)}`);
-        if (country) queryParams.push(`country=${encodeURIComponent(country)}`);
-        if (query) queryParams.push(`query=${encodeURIComponent(query)}`);
-        url += `?${queryParams.join('&')}`;
-
-        const response = await fetch(url);
-        const data = await response.json();
-        totalItems = data.total || data.items.length || 0;
-        renderCompanies(data.items || []);
-        renderPagination(totalItems, page);
-    } catch (err) {
-        console.error('Error fetching companies:', err);
+            const response = await fetch(url);
+            const data = await response.json();
+            totalItems = data.total || data.items.length || 0;
+            renderCompanies(data.items || []);
+            renderPagination(totalItems, page);
+        } catch (err) {
+            console.error('Error fetching companies:', err);
+        }
     }
-}
 
     function renderPagination(total, page) {
         const totalPages = Math.ceil(total / perPage);

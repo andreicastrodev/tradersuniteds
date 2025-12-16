@@ -204,6 +204,3 @@ async function fetchTrending() {
   fetchTrending();
 });
 </script>
-<style>
-  
-<style>
