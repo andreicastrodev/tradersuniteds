@@ -11,7 +11,7 @@
 
     .main {
         background: #FAFAFA;
-
+        border-radius: 0 0 48px 48px;
     }
 
     body {
@@ -600,7 +600,7 @@ width: 70px;
 
     .rating-fourth-section-content-description {
         color: #131313;
-        font-size: 18px;
+        font-size: 16px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
@@ -792,9 +792,8 @@ width: 70px;
     .rating-sixth-section {
         background: #fff;
         position: relative;
-        margin-bottom: 50px;
+        /* margin-bottom: 50px; */
         border-radius: 0 0 48px 48px;
-        */
     }
 
     .rating-sixth-section-container {

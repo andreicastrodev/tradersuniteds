@@ -382,7 +382,6 @@ class publicPageController extends Controller
             $company->details['overview'] ?? ''
         )->with('company', $company);
     }
-
     public function replies()
 {
     return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')

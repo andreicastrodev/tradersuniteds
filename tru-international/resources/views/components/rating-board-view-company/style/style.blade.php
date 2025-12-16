@@ -410,7 +410,8 @@
     }
 
     .rating-view-mcr-section-header-details {
-        padding: 0px 24px;
+        /* padding: 0px 24px; */
+        padding-right: 24px;
         overflow: hidden;
         position: relative;
         width: 100%;

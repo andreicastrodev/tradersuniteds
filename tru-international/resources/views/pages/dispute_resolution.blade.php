@@ -3,8 +3,59 @@
 <link rel="preload" as="image" href="{{ asset ('assets/images/RPP-images/landing-section/landing-page-img.webp') }}">
 @include('pages.components.pages.dispute_css')
 <style>
-    .ct-sixth-section-show-more{cursor:pointer;}.faq-profiles{border-radius:60px;}.email-input-section{margin-top:24px;margin-left:auto;margin-right:auto}.email-input-div{border-radius:32px;background:#e7e7e7;display:flex;padding:6px 0 6px 10px;align-items:center;height:42px;max-width:400px;position:relative}.landing-section-email-input{box-shadow:none!important;border:none!important;color:#414141;font-size:15px!important;font-weight:600!important;background-color:#e7e7e7}.landing-section-email-input:focus{background-color:#e7e7e7}.sign-up-input-btn{border:none}.btn-get-started,.sign-up-input-btn{font-weight:700;color:#fff;text-align:center}.spinner{display:none;animation:1s linear infinite spin}.rpp-landing-section-first-content-title{text-align:center}@media (min-width:768px){.email-input-section{margin-left:0;margin-right:auto}.rpp-landing-section-first-content-title{text-align:start}}@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.swal2-title{padding:0 1em!important;font-weight:700}.swal2-footer,.swal2-html-container{font-weight:400}.swal2-cancel,.swal2-confirm{border:none;border-radius:64px!important;background-color:#1681c2!important;background:#1681c2;color:#fff;text-align:center;font-size:15px!important;font-weight:700;box-shadow:none}.swal2-cancel:hover:not(:disabled),.swal2-confirm:hover:not(:disabled){background-color:#9ad9ff!important;color:#fff}.swal2-cancel:focus:not(:disabled),.swal2-confirm:focus:not(:disabled){background-color:#1681c2!important;color:#fff;border:2px solid #1681c2;box-shadow:none}
-</style>
+    .ct-sixth-section-show-more{cursor:pointer;}.faq-profiles{border-radius:60px;}.sign-up-input-btn{border:none}.btn-get-started,.sign-up-input-btn{font-weight:700;color:#fff;text-align:center}.spinner{display:none;animation:1s linear infinite spin}.rpp-landing-section-first-content-title{text-align:center}@media (min-width:768px){.rpp-landing-section-first-content-title{text-align:start}}@keyframes spin{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}.swal2-title{padding:0 1em!important;font-weight:700}.swal2-footer,.swal2-html-container{font-weight:400}.swal2-cancel,.swal2-confirm{border:none;border-radius:64px!important;background-color:#1681c2!important;background:#1681c2;color:#fff;text-align:center;font-size:15px!important;font-weight:700;box-shadow:none}.swal2-cancel:hover:not(:disabled),.swal2-confirm:hover:not(:disabled){background-color:#9ad9ff!important;color:#fff}.swal2-cancel:focus:not(:disabled),.swal2-confirm:focus:not(:disabled){background-color:#1681c2!important;color:#fff;border:2px solid #1681c2;box-shadow:none}
+
+    .email-input-section {
+        margin-bottom: 24px;
+    }
+    .email-input-div {
+        border-radius: 32px;
+        display: flex;
+        padding: 6px 0 6px 10px;
+        align-items: center;
+        position: relative;
+        padding: 4px;
+        padding-left: 12px;
+        background: #fff;
+        border: 1px solid #E5E5E5;
+        gap: 12px;
+        max-width: 425px;
+    }
+    .landing-section-email-input {
+        box-shadow: none !important;
+        border: none !important;
+        color: #414141;
+        font-size: 16px !important;
+        font-weight: 500 !important;
+    }
+
+    @media (max-width: 600px) {
+        .email-input-div {
+            background: none;
+            display: block;
+            border: none !important;
+            padding: 0px;
+            margin: auto;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .landing-section-email-input {
+            background: #fff !important;
+            width: 100%;
+            border-radius: 16px;
+            padding: 12px 16px;
+            border: 2px solid #f3f3f3 !important;
+            margin-bottom: 12px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .Be_a_TRU {
+            width: 100%;
+        }
+    }
+    </style>
 @endsection 
 @section('content')
         <div class="main">
@@ -13,14 +64,14 @@
                 <div class="rpp-landing-section-first-div row">
                     <div class="rpp-landing-section-first-content d-flex col-12 col-md-6">
                         <div class="m-auto rpp-landing-section-first-content-txt d-flex">
-                            <h1 class="rpp-landing-section-first-content-title my-3">
+                            <h1 class="rpp-landing-section-first-content-title">
                                 Dispute Resolution System
                             </h1>
-                            <h2 class="rpp-landing-section-first-content-description my-3">
+                            <h2 class="rpp-landing-section-first-content-description">
                                 Resolve, Recover, Realize
                             </h2>
                             @guest
-                            <div class="email-input-section mb-3">
+                            {{-- <div class="email-input-section">
                                 <div class="email-input-div">
                                     <input type="text" class="form-control landing-section-email-input" id="landing-email" aria-describedby="emailHelp" placeholder="Enter your Email">
                                     <button class="save-email-button sign-up-input-btn Be_a_TRU d-flex" onclick="saveEmail()">
@@ -28,9 +79,24 @@
                                         <span class="save-email-button-txt m-auto sign-up-input-btn-txt">Sign Up for FREE</span>
                                     </button>
                                 </div>
+                            </div> --}}
+
+                            <style>
+
+                            </style>
+
+
+                            <div class="email-input-section">
+                                <div class="email-input-div">
+                                    <input type="text" class="form-control landing-section-email-input" id="landing-email" aria-describedby="emailHelp" placeholder="Enter your Email Address">
+                                    <button class="save-email-button Be_a_TRU d-flex" onclick="saveEmail()">
+                                        <img loading="lazy" decoding="async" class="spinner m-auto" height="24" width="24" src="http://localhost:8000/assets/images/Home-images/landing-section/spinner.webp?v=1.0.8" title="Loading spinner for waiting of response" alt="spinner">
+                                        <span class="save-email-button-txt m-auto">Sign&nbsp;Up&nbsp;for&nbsp;FREE</span>
+                                    </button>
+                                </div>
                             </div>
                             @else
-                            <div class="mb-3 px-2 d-flex">
+                            {{-- <div class="mb-3 px-2 d-flex">
                                 <a class="btn-content" href="/register">
                                     @if(!empty($communityInfo))
                                         <span class="btn-title text-center my-auto">
@@ -42,14 +108,14 @@
                                         </span>
                                     @endif
                                 </a>
-                            </div>
+                            </div> --}}
                             @endguest
                         </div>
                     </div>
                     <div class="rpp-landing-section-second-content d-flex col-12 col-md-6">
                         <div class="mx-auto mt-auto">
                             <div class="rpp-landing-section-first-content-img">
-                                <img title="Systematic Dispute Resolution Approach" alt="An illustration of a man using a magnifying glass to analyze a set of trading data" fetchpriority="high" decoding="async" src="{{ asset ('assets/images/RPP-images/landing-section/landing-page-img.webp') }}" width="350" height="252" />
+                                <img title="Systematic Dispute Resolution Approach" alt="An illustration of a man using a magnifying glass to analyze a set of trading data" fetchpriority="high" decoding="async" src="{{ asset ('assets/images/RPP-images/landing-section/landing-page-img.webp') }}" width="350" height="252" style="height:100%;width:100%;" />
                             </div>
                         </div>
                     </div>

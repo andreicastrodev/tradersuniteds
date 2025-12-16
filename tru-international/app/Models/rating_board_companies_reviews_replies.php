@@ -33,8 +33,9 @@ class rating_board_companies_reviews_replies extends Model
     /**
      * Get the user (company admin) who created this reply
      */
-    public function createdBy()
-{
-    return $this->belongsTo(rating_board_user::class, 'created_by_user_id');
+        public function createdBy()
+    {
+        return $this->belongsTo(rating_board_user::class, 'created_by_user_id');
+    }
 }
-}
+
