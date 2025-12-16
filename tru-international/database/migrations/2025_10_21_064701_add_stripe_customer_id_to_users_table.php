@@ -14,7 +14,9 @@ class AddStripeCustomerIdToUsersTable extends Migration
     public function up()
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('stripe_customer_id')->nullable()->after('id');
+            if (!Schema::hasColumn('users', 'stripe_customer_id')) {
+                $table->string('stripe_customer_id')->nullable()->after('id');
+            }
         });
     }
 

@@ -11,7 +11,7 @@
 
     .main {
         background: #fff;
-
+        border-radius: 0 0 48px 48px;
     }
 
     body {
@@ -699,7 +699,7 @@
 
     .rating-fourth-section-content-description {
         color: #131313;
-        font-size: 18px;
+        font-size: 16px;
         font-style: normal;
         font-weight: 400;
         line-height: normal;
@@ -891,9 +891,8 @@
     .rating-sixth-section {
         background: #fff;
         position: relative;
-        margin-bottom: 50px;
+        /* margin-bottom: 50px; */
         border-radius: 0 0 48px 48px;
-        */
     }
 
     .rating-sixth-section-container {
@@ -2726,7 +2725,7 @@
     .read-btn-review {
         width: 100%;
         border-radius: 6px;
-        border: none;
+        border: 1px solid #E7AA2D;
         background: #E7AA2D;
         color: #FFF;
         font-size: 14px;
@@ -2750,7 +2749,7 @@
     .leave-btn-review {
         width: 100%;
         border-radius: 6px;
-        border: none;
+        border: 1px solid #1681C2;
         background: #1681C2;
         color: #FFF;
         font-size: 14px;

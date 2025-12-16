@@ -117,11 +117,12 @@
                             </div>
                         </div>
                     </div>
-   
-                <div class="shadow mr-lg" id="featuredWrapper"style="background-color:white; width:600px; border-radius:12px;">
-                    <div id="featuredBox" style="min-height:300px;"></div>
-                </div>
- 
+                    <div class="shadow mr-lg" id="featuredWrapper"style="background-color:white; width:600px; border-radius:12px;">
+                        <div id="featuredBox" style="min-height:300px;">
+                        
+                        </div>
+                    </div>
+
                 </div>
             </div>
         </section>
