@@ -151,7 +151,8 @@ class publicPageController extends Controller
         return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
     }
 
-    
+    public function ratingViewCompany($companyId)
+    {
         $company = rating_board_companies::where('company_directory', $companyId)->first();
 
         if (!$company) {
