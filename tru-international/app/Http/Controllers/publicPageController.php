@@ -356,7 +356,12 @@ class publicPageController extends Controller
                 ->exists()
             : false;
 
+        // Check review history count
+        $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
+        $review->has_history = $reviewHistoryCount > 0;
+        
         $review->replies = $review->replies->map(function ($reply) {
+            $replyHistoryCount = rating_board_companies_reviews_replies_history::where('reply_id', $reply->id)->count();
             return [
                 'id' => $reply->id,
                 'reply_text' => $reply->reply_text,
@@ -365,6 +370,7 @@ class publicPageController extends Controller
                 //     ? trim($reply->createdBy->first_name . ' ' . $reply->createdBy->last_name)
                 //     : null,
                 'created_date' => $reply->created_date,
+                'has_history' => $replyHistoryCount > 0,
             ];
         });
 
@@ -500,12 +506,18 @@ class publicPageController extends Controller
         $review->user_liked = $userLiked;
         $review->user_shared = $userShared;
         
-        // Process replies similar to company listing page
+        // Check review history count
+        $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $originalReviewId)->count();
+        $review->has_history = $reviewHistoryCount > 0;
+        
+        // Process replies with history count
         $review->replies = $review->replies->map(function ($reply) {
+            $replyHistoryCount = rating_board_companies_reviews_replies_history::where('reply_id', $reply->id)->count();
             return [
                 'id' => $reply->id,
                 'reply_text' => $reply->reply_text,
                 'created_date' => $reply->created_date,
+                'has_history' => $replyHistoryCount > 0,
             ];
         });
         

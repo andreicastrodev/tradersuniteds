@@ -308,12 +308,14 @@
                     </div>
                     <div class="d-flex align-items-center" style="gap: 12px;">
                         <div class="review-time">{{ $timeAgo }}</div>
+                        @if(isset($review->has_history) && $review->has_history)
                         <button type="button" onclick="showReviewHistory({{ numhash($review->id) }})" title="View Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <polyline points="12 6 12 12 16 14"></polyline>
                             </svg>
                         </button>
+                        @endif
                     </div>
                 </div>
 
@@ -404,6 +406,48 @@
                     </div>
                 </div>
 
+                {{-- Broker Reply Section --}}
+                @if($review->replies && count($review->replies) > 0)
+                    @foreach($review->replies as $reply)
+                        @php
+                            $replyCompanyImage = !empty($review->company['image'])
+                                ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$review->company['image']}"
+                                : env('DEFAULT_RATING_IMG_URL');
+                        @endphp
+                        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                            <div class="w-100">
+                                <div style="padding:12px 16px; border-radius:8px;">
+                                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                        <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                            <img src="{{ $replyCompanyImage }}" alt="{{ $review->company['name'] }} logo" class="w-100 my-auto">
+                                        </div>
+                                        <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
+                                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
+                                                {{ $review->company['name'] }}
+                                            </h2>
+                                            <div class="d-flex align-items-center" style="gap: 12px;">
+                                                <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">
+                                                    {{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}
+                                                </h3>
+                                                @if(isset($reply['has_history']) && $reply['has_history'])
+                                                <button type="button" onclick="showReplyHistory('{{ numhash($reply['id']) }}', '{{ numhash($review->id) }}', '{{ $review->company['directory'] ?? '' }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                                        <circle cx="12" cy="12" r="10"></circle>
+                                                        <polyline points="12 6 12 12 16 14"></polyline>
+                                                    </svg>
+                                                </button>
+                                                @endif
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <p style="font-size:14px; color:#333;">
+                                        {{ $reply['reply_text'] }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    @endforeach
+                @endif
             </div>
         @endforeach
     @endif
@@ -417,6 +461,22 @@
             <button type="button" onclick="closeHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
         </div>
         <div id="historyContent">
+            <div style="text-align: center; padding: 40px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reply History Modal -->
+<div id="replyHistoryModal" style="display: none !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: #fff; border-radius: 12px; padding: 24px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="font-size: 24px; font-weight: 700; color: #131313; margin: 0; font-family: 'Schibsted Grotesk', sans-serif;">Reply Edit History</h2>
+            <button type="button" onclick="closeReplyHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
+        </div>
+        <div id="replyHistoryContent">
             <div style="text-align: center; padding: 40px;">
                 <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div>
                 <p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p>
@@ -796,6 +856,11 @@
         const modal = document.getElementById('replyHistoryModal');
         const historyContent = document.getElementById('replyHistoryContent');
         
+        if (!modal || !historyContent) {
+            console.error('Reply history modal elements not found');
+            return;
+        }
+        
         // Show modal
         modal.style.display = 'flex';
         modal.classList.add('d-flex');
@@ -874,6 +939,10 @@
 
     function closeReplyHistoryModal() {
         const modal = document.getElementById('replyHistoryModal');
+        if (!modal) {
+            console.error('Reply history modal not found');
+            return;
+        }
         modal.style.display = 'none';
         modal.classList.remove('d-flex');
     }

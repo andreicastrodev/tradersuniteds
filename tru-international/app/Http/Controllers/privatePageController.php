@@ -25,6 +25,7 @@ use App\Models\rating_board_companies_details;
 use App\Models\rating_board_companies_reviews_likes;
 use App\Models\rating_board_companies_reviews_shares;
 use App\Models\rating_board_companies_reviews_history;
+use App\Models\rating_board_companies_reviews_replies_history;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 
@@ -511,12 +512,18 @@ class PrivatePageController extends Controller
                 $review->share_count = $shareCount;
                 $review->user_liked = $userLiked;
                 
+                // Check review history count
+                $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
+                $review->has_history = $reviewHistoryCount > 0;
+                
                 // Process replies similar to company listing page
                 $review->replies = $review->replies->map(function ($reply) {
+                    $replyHistoryCount = rating_board_companies_reviews_replies_history::where('reply_id', $reply->id)->count();
                     return [
                         'id' => $reply->id,
                         'reply_text' => $reply->reply_text,
                         'created_date' => $reply->created_date,
+                        'has_history' => $replyHistoryCount > 0,
                     ];
                 });
                 

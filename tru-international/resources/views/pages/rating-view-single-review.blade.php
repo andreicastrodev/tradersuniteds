@@ -357,12 +357,14 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
 
                     <div class="d-flex align-items-center ms-auto" style="gap: 12px;">
                         <div class="review-time-ago">{{ $timeAgo }}</div>
+                        @if(isset($review->has_history) && $review->has_history)
                         <button type="button" onclick="showReviewHistory('{{ $review->id }}', '{{ $company->company_directory }}')" title="View Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
                                 <circle cx="12" cy="12" r="10"></circle>
                                 <polyline points="12 6 12 12 16 14"></polyline>
                             </svg>
                         </button>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -445,12 +447,14 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                                             <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">
                                                 {{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}
                                             </h3>
+                                            @if(isset($reply['has_history']) && $reply['has_history'])
                                             <button type="button" onclick="showReplyHistory('{{ numhash($reply['id']) }}', '{{ $review->id }}', '{{ $company->company_directory }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
                                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
                                                     <circle cx="12" cy="12" r="10"></circle>
                                                     <polyline points="12 6 12 12 16 14"></polyline>
                                                 </svg>
                                             </button>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
