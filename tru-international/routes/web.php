@@ -54,13 +54,21 @@ Route::get('/rating-board/companies', [PublicPageController::class, 'ratingCompa
 Route::get('/rating-board/companies/review/{companyId}', [PublicPageController::class, 'ratingCompanyReview'])
     ->where('companyId', '.*');
 
-// ✅ Review history (public) - Must come BEFORE single review route
-Route::get('/rating-board/companies/{companyDirectory}/{reviewId}/history', [PublicPageController::class, 'getReviewHistoryPublic'])
+// ✅ Reply history (public) - Must come BEFORE review history and single review route
+Route::get('/rating-board/companies/{companyDirectory}/{reviewId}/reply/{replyId}/history', [publicPageController::class, 'getReplyHistoryPublic'])
     ->where('companyDirectory', '.*')
-    ->where('reviewId', '.*');
+    ->where('reviewId', '.*')
+    ->where('replyId', '.*')
+    ->name('reply.history.public');
+
+// ✅ Review history (public) - Must come BEFORE single review route
+Route::get('/rating-board/companies/{companyDirectory}/{reviewId}/history', [publicPageController::class, 'getReviewHistoryPublic'])
+    ->where('companyDirectory', '.*')
+    ->where('reviewId', '.*')
+    ->name('review.history.public');
 
 // ✅ Single review page: `/rating-board/companies/{company-directory}/{review-id}`
-Route::get('/rating-board/companies/{companyDirectory}/{reviewId}', [PublicPageController::class, 'ratingViewSingleReview'])
+Route::get('/rating-board/companies/{companyDirectory}/{reviewId}', [publicPageController::class, 'ratingViewSingleReview'])
     ->where('companyDirectory', '.*')
     ->where('reviewId', '.*');
 

@@ -33,6 +33,8 @@ use App\Models\rating_board_companies_reviews;
 use App\Models\rating_board_companies_reviews_likes;
 use App\Models\rating_board_companies_reviews_shares;
 use App\Models\rating_board_companies_reviews_history;
+use App\Models\rating_board_companies_reviews_replies;
+use App\Models\rating_board_companies_reviews_replies_history;
 use App\Models\rating_board_companies_regulatory_reputation;
 use App\Models\rating_board_factor;
 use App\Models\rating_board_sub_factor_comment;
@@ -569,6 +571,53 @@ class publicPageController extends Controller
                     'experience_end' => $entry->experience_end,
                     'file_dispute' => $entry->file_dispute,
                     'is_anonymous' => $entry->is_anonymous,
+                    'edited_date' => $entry->edited_date,
+                    'edited_by_user_id' => $entry->edited_by_user_id,
+                ];
+            });
+
+        return response()->json([
+            'success' => true,
+            'history' => $history
+        ]);
+    }
+
+    public function getReplyHistoryPublic($companyDirectory, $reviewId, $replyId)
+    {
+        // Convert hashed IDs back to original
+        $originalReviewId = numhash((int)$reviewId);
+        $originalReplyId = numhash((int)$replyId);
+        
+        // Find the reply
+        $reply = rating_board_companies_reviews_replies::where('id', $originalReplyId)
+            ->where('review_id', $originalReviewId)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$reply) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Reply not found'
+            ], 404);
+        }
+
+        // Verify company matches
+        $company = rating_board_companies::where('company_directory', $companyDirectory)->first();
+        if (!$company || $reply->company_id != $company->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Company or reply not found'
+            ], 404);
+        }
+
+        // Get history entries
+        $history = rating_board_companies_reviews_replies_history::where('reply_id', $originalReplyId)
+            ->orderBy('edited_date', 'desc')
+            ->get()
+            ->map(function ($entry) {
+                return [
+                    'id' => $entry->id,
+                    'reply_text' => $entry->reply_text,
                     'edited_date' => $entry->edited_date,
                     'edited_by_user_id' => $entry->edited_by_user_id,
                 ];

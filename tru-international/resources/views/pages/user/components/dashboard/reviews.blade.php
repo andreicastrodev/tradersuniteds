@@ -306,7 +306,15 @@
                             <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
                         </svg>
                     </div>
-                    <div class="review-time">{{ $timeAgo }}</div>
+                    <div class="d-flex align-items-center" style="gap: 12px;">
+                        <div class="review-time">{{ $timeAgo }}</div>
+                        <button type="button" onclick="showReviewHistory({{ numhash($review->id) }})" title="View Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </button>
+                    </div>
                 </div>
 
                 <div class="review-card-body">
@@ -328,34 +336,6 @@
                         </div>
                     @endif
                 </div>
-
-                {{-- Broker Reply Section --}}
-                @if($review->replies && count($review->replies) > 0)
-                    @foreach($review->replies as $reply)
-                        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
-                            <div class="w-100">
-                                <div style="padding:12px 16px; border-radius:8px;">
-                                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                                        <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
-                                            <img src="{{ $companyImage }}" alt="{{ $review->company['name'] }} logo" class="w-100 my-auto">
-                                        </div>
-                                        <div class="review-user-details my-auto">
-                                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
-                                                {{ $review->company['name'] }}
-                                            </h2>
-                                            <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">
-                                                {{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}
-                                            </h3>
-                                        </div>
-                                    </div>
-                                    <p style="font-size:14px; color:#333;">
-                                        {{ $reply['reply_text'] }}
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                @endif
 
                 <div class="review-footer">
                     <div class="review-status">
@@ -406,12 +386,6 @@
                             </div>
                         </div>
                         <div class="review-actions">
-                            <button type="button" class="review-action-btn history" onclick="showReviewHistory({{ numhash($review->id) }})" title="View Edit History">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
-                                </svg>
-                            </button>
                             <button type="button" class="review-action-btn edit" onclick="editReview({{ numhash($review->id) }})">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -814,6 +788,92 @@
 
     function closeHistoryModal() {
         const modal = document.getElementById('reviewHistoryModal');
+        modal.style.display = 'none';
+        modal.classList.remove('d-flex');
+    }
+
+    function showReplyHistory(replyId, reviewId, companyDirectory) {
+        const modal = document.getElementById('replyHistoryModal');
+        const historyContent = document.getElementById('replyHistoryContent');
+        
+        // Show modal
+        modal.style.display = 'flex';
+        modal.classList.add('d-flex');
+        
+        // Show loading spinner
+        historyContent.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p></div>';
+        
+        // Fetch history
+        fetch(`/rating-board/companies/${companyDirectory}/${reviewId}/reply/${replyId}/history`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                if (data.history && data.history.length > 0) {
+                    let historyHtml = '<div style="display: flex; flex-direction: column; gap: 16px;">';
+                    
+                    data.history.forEach((entry, index) => {
+                        const editDate = new Date(entry.edited_date);
+                        const formattedDate = editDate.toLocaleString('en-US', { 
+                            year: 'numeric', 
+                            month: 'short', 
+                            day: 'numeric', 
+                            hour: '2-digit', 
+                            minute: '2-digit' 
+                        });
+                        
+                        const replyText = entry.reply_text ? 
+                            (entry.reply_text.length > 300 ? entry.reply_text.substring(0, 300) + '...' : entry.reply_text) : 
+                            'No reply text';
+                        
+                        // Create card
+                        historyHtml += '<div style="border: 1px solid #E6E7E7; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); transition: box-shadow 0.2s;">';
+                        
+                        // Card Header
+                        historyHtml += '<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E6E7E7;">';
+                        historyHtml += '<div style="flex: 1;">';
+                        historyHtml += '<h3 style="font-size: 18px; font-weight: 600; color: #1681C2; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">Reply Edit History</h3>';
+                        historyHtml += '</div>';
+                        historyHtml += '<div style="text-align: right;">';
+                        historyHtml += '<div style="font-size: 12px; color: #878686; font-family: \'Schibsted Grotesk\', sans-serif;">' + formattedDate + '</div>';
+                        historyHtml += '</div>';
+                        historyHtml += '</div>';
+                        
+                        // Card Body
+                        historyHtml += '<div style="margin-bottom: 12px;">';
+                        historyHtml += '<p style="font-size: 14px; color: #131313; line-height: 1.6; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">' + replyText + '</p>';
+                        historyHtml += '</div>';
+                        
+                        historyHtml += '</div>'; // Close card
+                    });
+                    
+                    historyHtml += '</div>'; // Close container
+                    historyContent.innerHTML = historyHtml;
+                } else {
+                    historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #878686;"><p>No edit history found for this reply.</p></div>';
+                }
+            } else {
+                historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load history: ' + (data.message || 'Unknown error') + '</p></div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load reply history. Please try again.</p><p style="font-size: 12px; margin-top: 8px;">Error: ' + error.message + '</p></div>';
+        });
+    }
+
+    function closeReplyHistoryModal() {
+        const modal = document.getElementById('replyHistoryModal');
         modal.style.display = 'none';
         modal.classList.remove('d-flex');
     }
