@@ -54,6 +54,11 @@ Route::get('/rating-board/companies', [PublicPageController::class, 'ratingCompa
 Route::get('/rating-board/companies/review/{companyId}', [PublicPageController::class, 'ratingCompanyReview'])
     ->where('companyId', '.*');
 
+// ✅ Review history (public) - Must come BEFORE single review route
+Route::get('/rating-board/companies/{companyDirectory}/{reviewId}/history', [PublicPageController::class, 'getReviewHistoryPublic'])
+    ->where('companyDirectory', '.*')
+    ->where('reviewId', '.*');
+
 // ✅ Single review page: `/rating-board/companies/{company-directory}/{review-id}`
 Route::get('/rating-board/companies/{companyDirectory}/{reviewId}', [PublicPageController::class, 'ratingViewSingleReview'])
     ->where('companyDirectory', '.*')
@@ -93,6 +98,7 @@ Route::post('/search', [SearchController::class, 'search'])->name('search');
 Route::get('/user/dashboard', [privatePageController::class, 'dashboard'])->middleware(['auth'])->name('dashboard');
 Route::get('/user/reviews', [privatePageController::class, 'reviews'])->middleware(['auth'])->name('reviews');
 Route::get('/user/reviews/{reviewId}', [privatePageController::class, 'getReview'])->middleware(['auth'])->name('getReview');
+Route::get('/user/reviews/{reviewId}/history', [privatePageController::class, 'getReviewHistory'])->middleware(['auth'])->name('getReviewHistory');
 Route::post('/user/reviews/update', [privatePageController::class, 'updateReview'])->middleware(['auth'])->name('updateReview');
 Route::delete('/user/reviews/delete/{reviewId}', [privatePageController::class, 'deleteReview'])->middleware(['auth'])->name('deleteReview');
 Route::post('/user/reviews/{reviewId}/like', [privatePageController::class, 'toggleLike'])->name('toggleLike');
