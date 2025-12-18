@@ -376,6 +376,40 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                 @endif
             </div>
 
+            {{-- Broker Reply Section --}}
+            @if($review->replies && count($review->replies) > 0)
+                @foreach($review->replies as $reply)
+                    @php
+                        $companyImage = !empty($company->details['image'])
+                            ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                            : env('DEFAULT_RATING_IMG_URL');
+                    @endphp
+
+                    <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                        <div class="w-100">
+                            <div style="padding:12px 16px; border-radius:8px;">
+                                <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                    <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                        <img src="{{ $companyImage }}" alt="{{ $company->details['name'] ?? $company->company_name }} logo" class="w-100 my-auto">
+                                    </div>
+                                    <div class="review-user-details my-auto">
+                                        <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:6px;">
+                                            {{ $company->details['name'] ?? $company->company_name }}
+                                        </h2>
+                                        <h3 style="margin-bottom:12px;font-size:12px;font-weight:500;color:#878686;">
+                                            {{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}
+                                        </h3>
+                                    </div>
+                                </div>
+                                <p style="font-size:14px; color:#333;">
+                                    {{ $reply['reply_text'] }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endif
+
             {{-- Footer Section --}}
             <div class="review-footer-section">
                 <div class="d-flex" style="gap:24px;">

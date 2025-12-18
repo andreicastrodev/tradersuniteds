@@ -405,9 +405,10 @@ class PrivatePageController extends Controller
             ->limit(10)
             ->get();
 
-        // Fetch user reviews
+        // Fetch user reviews with replies
         $reviews = rating_board_companies_reviews::where('user_id', $user->id)
             ->where('delete_flg', 0)
+            ->with(['replies.createdBy'])
             ->orderBy('created_date', 'desc')
             ->get()
             ->map(function ($review) use ($user) {
@@ -440,6 +441,15 @@ class PrivatePageController extends Controller
                 $review->like_count = $likeCount;
                 $review->share_count = $shareCount;
                 $review->user_liked = $userLiked;
+                
+                // Process replies similar to company listing page
+                $review->replies = $review->replies->map(function ($reply) {
+                    return [
+                        'id' => $reply->id,
+                        'reply_text' => $reply->reply_text,
+                        'created_date' => $reply->created_date,
+                    ];
+                });
                 
                 return $review;
             });

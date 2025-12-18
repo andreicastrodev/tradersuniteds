@@ -426,9 +426,10 @@ class publicPageController extends Controller
         // Convert hashed review ID back to original
         $originalReviewId = numhash((int)$reviewId);
         
-        // Find the review
+        // Find the review with replies
         $review = rating_board_companies_reviews::where('id', $originalReviewId)
             ->where('delete_flg', 0)
+            ->with(['replies.createdBy'])
             ->first();
 
         if (!$review) {
@@ -495,6 +496,16 @@ class publicPageController extends Controller
         $review->share_count = $shareCount;
         $review->user_liked = $userLiked;
         $review->user_shared = $userShared;
+        
+        // Process replies similar to company listing page
+        $review->replies = $review->replies->map(function ($reply) {
+            return [
+                'id' => $reply->id,
+                'reply_text' => $reply->reply_text,
+                'created_date' => $reply->created_date,
+            ];
+        });
+        
         $review->id = numhash($review->id); // Hash the ID for the view
 
         // Prepare company data
