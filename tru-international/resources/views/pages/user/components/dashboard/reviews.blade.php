@@ -226,6 +226,10 @@
     .no-reviews a:hover {
         text-decoration: underline;
     }
+    @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
 </style>
 
 <div class="reviews-section">
@@ -439,8 +443,9 @@
             <button type="button" onclick="closeHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
         </div>
         <div id="historyContent">
-            <div style="text-align: center; padding: 40px; color: #878686;">
-                <p>Loading history...</p>
+            <div style="text-align: center; padding: 40px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p>
             </div>
         </div>
     </div>
@@ -711,8 +716,8 @@
         modal.style.display = 'flex';
         modal.classList.add('d-flex');
         
-        // Show loading
-        historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #878686;"><p>Loading history...</p></div>';
+        // Show loading spinner
+        historyContent.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p></div>';
         
         // Fetch history
         fetch(`/user/reviews/${reviewId}/history`, {
