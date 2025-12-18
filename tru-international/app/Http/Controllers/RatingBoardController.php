@@ -5,8 +5,6 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Facades\Log;
 
 use App\Models\rating_board_user;
 use App\Models\rating_board_companies;
@@ -22,10 +20,6 @@ use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\rating_board_company_rankings;
 use App\Models\rating_board_companies_reviews;
-use App\Models\rating_board_broker;
-use App\Models\User;
-use App\Models\userInformation;
-use App\Mail\ReviewSubmittedNotification;
 
 class RatingBoardController extends Controller
 {
@@ -255,7 +249,7 @@ class RatingBoardController extends Controller
             ], 200);
         }
 
-        $review = rating_board_companies_reviews::create([
+        rating_board_companies_reviews::create([
             'company_id' => $company_id,
             'user_id' => $user->id,
             'review_title' => $request->reviewTitle,
@@ -273,18 +267,6 @@ class RatingBoardController extends Controller
             'updated_user' => $user->id,
             'delete_flg' => 0,
         ]);
-
-        // Send email notification to broker
-        try {
-            $this->sendReviewNotificationToBroker($review, $company_id, $user);
-        } catch (\Exception $e) {
-            Log::error('Failed to send review notification email', [
-                'review_id' => $review->id,
-                'company_id' => $company_id,
-                'error' => $e->getMessage()
-            ]);
-            // Continue even if email fails
-        }
 
         return response()->json(['success' => true, 'message' => '✅ Review successfully submitted.'], 200);
     }
@@ -437,78 +419,5 @@ class RatingBoardController extends Controller
         }
 
         return $query;
-    }
-
-    /**
-     * Send email notification to broker when a review is submitted
-     *
-     * @param rating_board_companies_reviews $review
-     * @param int $company_id
-     * @param User $user
-     * @return void
-     */
-    private function sendReviewNotificationToBroker($review, $company_id, $user)
-    {
-        // Get the company details
-        $company = rating_board_companies::find($company_id);
-        if (!$company) {
-            Log::warning('Company not found for review notification', ['company_id' => $company_id]);
-            return;
-        }
-
-        // Get company name from details or use company_name
-        $companyDetails = rating_board_companies_details::where('company_id', $company_id)->first();
-        $companyName = $companyDetails->name ?? $company->company_name ?? 'Unknown Company';
-
-        // Get broker email by matching company_id
-        $broker = rating_board_broker::where('company_id', $company_id)->first();
-        if (!$broker || !$broker->broker_email) {
-            Log::info('No broker email found for company', [
-                'company_id' => $company_id,
-                'company_name' => $companyName
-            ]);
-            return;
-        }
-
-        // Get reviewer name
-        $reviewerName = 'Anonymous User';
-        if (!$review->is_anonymous) {
-            $userInfo = userInformation::where('user_id', $user->id)->first();
-            if ($userInfo) {
-                $reviewerName = trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? ''));
-                if (empty($reviewerName)) {
-                    $reviewerName = $user->email ?? 'User';
-                }
-            } else {
-                $reviewerName = $user->email ?? 'User';
-            }
-        }
-
-        // Build review URL
-        $reviewUrl = url('/rating-board/companies/' . $company->company_directory . '/' . numhash($review->id));
-
-        // Send email
-        try {
-            Mail::to($broker->broker_email)->send(new ReviewSubmittedNotification(
-                $companyName,
-                $review->review_title,
-                $review->review_body,
-                $review->rating,
-                $reviewerName,
-                $reviewUrl
-            ));
-
-            Log::info('Review notification email sent to broker', [
-                'broker_email' => $broker->broker_email,
-                'company_name' => $companyName,
-                'review_id' => $review->id
-            ]);
-        } catch (\Exception $e) {
-            Log::error('Failed to send review notification email', [
-                'broker_email' => $broker->broker_email,
-                'error' => $e->getMessage()
-            ]);
-            throw $e; // Re-throw to be caught by the calling method
-        }
     }
 }
