@@ -268,6 +268,7 @@
     background-color: #e9f4ff;
     transform: scale(1.03);
     box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
+    border: 1px solid #1681C2;
 }
 
 
@@ -421,7 +422,7 @@
         padding: 24px;
         position: sticky;
         top: 145px;
-        max-height: 407.89px;
+        max-height: 343px;
         width: 100%;
         border: 1px solid #E6E7E7;
         border-radius: 12px;

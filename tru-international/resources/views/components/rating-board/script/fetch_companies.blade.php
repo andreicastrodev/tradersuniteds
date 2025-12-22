@@ -124,17 +124,27 @@
                                     <span style="font-size:22px;font-weight:600;border-radius:8px;color:${corColor};padding:3px 10px; width:60px;">
                                         ${fmt(cor)}
                                     </span>
-                                    <div class="my-auto  ms-auto m-margin-remover" style="width: 110px;">
+                                    <div class="my-auto  ms-auto m-margin-remover" style="width: 115px;">
                                       
                                                <div class="longtext-desc">   Comprehensive Organization Rating </div>
                                     </div>
                                 </div>
                                 <div class="mx-auto d-flex rating-second-section-third-content-item-member-rating m-margin-remover gap-2"">
-                                    <span style="font-size:22px;font-weight:600;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
-                                        ${fmt(mcr)}
-                                    </span>
-                                    <div class="my-auto ms-auto m-margin-remover" style="width: 110px;">
-                                          <div class="longtext-desc">   Members Collective Rating </div>
+                                    <div class="d-flex gap-2">
+                                        <span style="font-size:22px;font-weight:600;border-radius:8px;color:${mcrColor};padding:3px 10px;width:60px;">
+                                            ${fmt(mcr)}
+                                        </span>
+                                    </div>
+                                
+                                    <div class="my-auto ms-auto m-margin-remover" style="width: 115px;">
+                                        <p class="longtext-desc info-btn" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
+                                            Members Collective <br> Rating
+                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#878686" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M12 8V13" stroke="#878686" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <path d="M11.9945 16H12.0035" stroke="#878686" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                            </svg>
+                                        </p>
                                     </div>
                                 </div>
                             </div>
@@ -155,31 +165,12 @@
                                         style="">Read&nbsp;Review</a>
                                 </div>
                                 </div>
-                        <button class=" wrap-review-btn toggleOverviewBtn" data-target="overviewText-${company.id}"
-                            style="font-size:14px;border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
-                            Show more
-                        </button>
+
                     </div>
                 </div>
             `;
 
                 companyDiv.insertAdjacentHTML('beforeend', companyHTML);
-            });
-
-            // Toggle behavior
-            document.querySelectorAll('.toggleOverviewBtn').forEach(btn => {
-                btn.addEventListener('click', function () {
-                    const target = document.getElementById(this.dataset.target);
-                    if (target.style['-webkit-line-clamp']) {
-                        target.style['-webkit-line-clamp'] = '';
-                        target.style.overflow = 'visible';
-                        this.textContent = 'Show less';
-                    } else {
-                        target.style['-webkit-line-clamp'] = '3';
-                        target.style.overflow = 'hidden';
-                        this.textContent = 'Show more';
-                    }
-                });
             });
         }
 
@@ -187,6 +178,7 @@
             const response = await fetch('/get-all-company?page=1&per_page=5');
             const data = await response.json();
             renderCompanies(data);
+            console.log(data)
         } catch (err) {
             console.error('Error fetching companies:', err);
         } finally {
@@ -274,10 +266,6 @@
                 style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;">
                 ${overviewText}
             </div>
-            <button class="toggleOverviewBtn" data-target="overviewText-${company.id}"
-                style="border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
-                Show more
-            </button>
         </div>
 
         <div class="tab-pane fade" id="countries-${company.id}">

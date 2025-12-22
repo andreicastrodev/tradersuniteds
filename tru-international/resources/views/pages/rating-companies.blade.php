@@ -151,8 +151,8 @@
 
 
 
-        <section class="d-flex featured-broker-section-con" id="featured-broker-ranking">
-            <div class="rating-second-company-section-container d-flex"  style="flex-direction:column;">
+        <section class="featured-broker-section-con" id="featured-broker-ranking">
+            <div class="rating-second-company-section-container">
                 <div class=" "
                     style="text-align:left !important;     padding-left: 11px; font-size:24px !important;     font-weight: 600; margin-bottom: 20px; ">
                    Featured Brokers
