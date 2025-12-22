@@ -94,7 +94,6 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
 
  public function blogCompanies($slug = null)
 {
- 
     $post = $this->fetchPostBySlug($slug);
     if (!$post) {
         return redirect('/blog');
@@ -102,15 +101,14 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
 
     $url = "https://blog.tradersunited.org/{$slug}/";
     $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
-    $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
     $title = html_entity_decode($title);
     $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
 
-    $originalBase = 'https://blog.tradersunited.org';
     $testBase = rtrim(request()->getSchemeAndHttpHost(), '/') . '/blog';
 
+    // Rewrite internal blog links but skip uploaded files (PDFs, images)
     $content = preg_replace_callback(
-        '#<a\s+([^>]*?)href=["\']https?://blog\.tradersunited\.org(/[^"\']*)["\']#i',
+        '#<a\s+([^>]*?)href=["\']https?://blog\.tradersunited\.org(?!/wp-content/uploads)(/[^"\']*)["\']#i',
         function ($matches) use ($testBase) {
             $attributes = $matches[1]; 
             $path = rtrim($matches[2], '/'); 
@@ -149,6 +147,7 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
             'ogType' => 'article',
         ]);
 }
+
  
     private function generateBlogBack($slug, $classList)
     {
