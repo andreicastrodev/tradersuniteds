@@ -271,30 +271,10 @@ document.addEventListener('DOMContentLoaded', async function () {
                                         style="">Read&nbsp;Review</a>
                                 </div>
                                 </div>
-                        <button class=" wrap-review-btn toggleOverviewBtn" data-target="overviewText-${company.id}"
-                            style="font-size:14px;border:none;background:none;color:#1681C2;font-weight:600;padding:4px 0;cursor:pointer;display:${showButton ? 'inline' : 'none'};">
-                            Show more
-                        </button>
                     </div>
                 </div>
             `;
             companyDiv.insertAdjacentHTML('beforeend', companyHTML);
-        });
-
-        // ✅ Toggle overview show/hide
-        document.querySelectorAll('.toggleOverviewBtn').forEach(btn => {
-            btn.addEventListener('click', function () {
-                const target = document.getElementById(this.dataset.target);
-                if (target.style['-webkit-line-clamp']) {
-                    target.style['-webkit-line-clamp'] = '';
-                    target.style.overflow = 'visible';
-                    this.textContent = 'Show less';
-                } else {
-                    target.style['-webkit-line-clamp'] = '3';
-                    target.style.overflow = 'hidden';
-                    this.textContent = 'Show more';
-                }
-            });
         });
     }
     fetchCompanies();

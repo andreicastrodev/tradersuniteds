@@ -2,6 +2,7 @@
 document.addEventListener('DOMContentLoaded', async function () {
   const companyContainer = document.querySelector('.job-list');
   const trendingList = document.getElementById('trendingList');
+  const featuredSection = document.getElementById('featured-broker-ranking');
 
   async function fetchCompanies() {
     try {
@@ -50,7 +51,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     companyContainer.innerHTML = '';
 
     if (!data.items || data.items.length === 0) {
-      companyContainer.innerHTML = '<p>No companies found.</p>';
+      featuredSection.style.display = 'none';
       return;
     }
 

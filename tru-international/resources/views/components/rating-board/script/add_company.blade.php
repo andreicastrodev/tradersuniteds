@@ -33,7 +33,7 @@
             const data = await response.json();
             const companyDirectory = data?.data?.company_directory;
             if (companyDirectory) {
-                window.location.href = `/rating/${companyDirectory}`;
+                window.location.href = `/rating-board/companies/${companyDirectory}`;
             } else {
                 alert(data.message || 'Company added, but no redirect info.');
             }

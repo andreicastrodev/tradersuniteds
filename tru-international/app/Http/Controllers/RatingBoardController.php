@@ -86,59 +86,59 @@ class RatingBoardController extends Controller
         ], 201);
     }
 
-   public function getCompany(Request $request)
-{
-    $perPage = (int) $request->query('per_page', 10);
-    $page = (int) $request->query('page', 1);
-    $sortBy = $request->query('sort_by', 'tru_rating');
-    $searchQuery = $request->query('query', null);
+    public function getCompany(Request $request)
+    {
+        $perPage = (int) $request->query('per_page', 10);
+        $page = (int) $request->query('page', 1);
+        $sortBy = $request->query('sort_by', 'tru_rating');
+        $searchQuery = $request->query('query', null);
 
-    $companyIdsWithScores = rating_board_score::distinct()->pluck('rating_board_company_id');
+        $companiesQuery = rating_board_companies::orderBy('created_date', 'desc');
 
-    $companiesQuery = rating_board_companies::whereIn('id', $companyIdsWithScores)
-        ->orderBy('created_date', 'desc');
+        $companiesQuery = $this->applyFilters($companiesQuery, $request);
 
-    $companiesQuery = $this->applyFilters($companiesQuery, $request);
+        $companies = $companiesQuery->get();
 
-    $companies = $companiesQuery->get();
+        $companies = $companies->map(function ($company) {
+            $company = $this->attachCreatorAndAssignedUsers($company);
+            $company = $this->formatCompanyDetails($company);
+            $company = $this->computeCompanyScore($company);
+            return $company;
+        });
 
-    $companies = $companies->map(function ($company) {
-        $company = $this->attachCreatorAndAssignedUsers($company);
-        $company = $this->formatCompanyDetails($company);
-        $company = $this->computeCompanyScore($company);
-        return $company;
-    });
+        if (!$searchQuery) {
+            $companies = $companies->filter(function ($company) {
+                return (
+                    $company->overall_score >= 0 ||
+                    $company->mcr_score >= 0
+                );
+            })->values();
+        }
 
-    if (!$searchQuery) {
-        $companies = $companies->filter(function ($company) {
-            return ($company->overall_score > 0 || $company->mcr_score > 0);
+
+        $sortField = match ($sortBy) {
+            'mcr_sort' => 'mcr_score',
+            'cor_sort' => 'overall_score',
+            default => 'tru_rating',
+        };
+
+        $sortedCompanies = $companies->sort(function ($a, $b) use ($sortField) {
+            $aVal = $a->$sortField ?? -INF;
+            $bVal = $b->$sortField ?? -INF;
+            return $bVal <=> $aVal;
         })->values();
+
+        $total = $sortedCompanies->count();
+        $paginatedCompanies = $sortedCompanies->slice(($page - 1) * $perPage, $perPage)->values();
+
+        return response()->json([
+            'items' => $paginatedCompanies,
+            'total' => $total,
+            'page' => $page,
+            'per_page' => $perPage,
+            'total_pages' => ceil($total / $perPage)
+        ]);
     }
-
-
-    $sortField = match ($sortBy) {
-        'mcr_sort' => 'mcr_score',
-        'cor_sort' => 'overall_score',
-        default => 'tru_rating',
-    };
-
-    $sortedCompanies = $companies->sort(function ($a, $b) use ($sortField) {
-        $aVal = $a->$sortField ?? -INF;
-        $bVal = $b->$sortField ?? -INF;
-        return $bVal <=> $aVal;
-    })->values();
-
-    $total = $sortedCompanies->count();
-    $paginatedCompanies = $sortedCompanies->slice(($page - 1) * $perPage, $perPage)->values();
-
-    return response()->json([
-        'items' => $paginatedCompanies,
-        'total' => $total,
-        'page' => $page,
-        'per_page' => $perPage,
-        'total_pages' => ceil($total / $perPage)
-    ]);
-}
 
    public function searchCompany(Request $request)
 {
@@ -315,69 +315,90 @@ class RatingBoardController extends Controller
     }
 
     private function computeCompanyScore($company, $allFactors = null)
-{
-    $allFactors = $allFactors ?? rating_board_factor::where('delete_flg', 0)->get();
-    $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+    {
+        $allFactors = $allFactors ?? rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
 
-    $scores = rating_board_score::where('rating_board_company_id', $company->id)
-        ->with(['criteria.sub_factor.factor'])
-        ->get();
+        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+            ->with(['criteria.sub_factor.factor'])
+            ->get();
 
-    $factorResults = [];
-    foreach ($scores as $score) {
-        $criteria = $score->criteria;
-        if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+        $factorResults = [];
+        foreach ($scores as $score) {
+            $criteria = $score->criteria;
+            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
 
-        $subFactor = $criteria->sub_factor;
-        $factor = $subFactor->factor;
+            $subFactor = $criteria->sub_factor;
+            $factor = $subFactor->factor;
 
-        $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
-        $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
-        $factorWeight = $factor->rating_factor_weight ?? 1;
+            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+            $factorWeight = $factor->rating_factor_weight ?? 1;
 
-        $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
 
-        if (!isset($factorResults[$factor->id])) {
-            $factorResults[$factor->id] = ['total_weighted_score' => 0, 'factor_weight' => $factorWeight];
+            if (!isset($factorResults[$factor->id])) {
+                $factorResults[$factor->id] = ['total_weighted_score' => 0, 'factor_weight' => $factorWeight];
+            }
+
+            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
         }
 
-        $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+        $overallScoreNumerator = 0;
+        foreach ($allFactors as $factor) {
+            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+            $percentage = ($factor->rating_factor_weight > 0) ? ($totalWeightedScore / $factor->rating_factor_weight) * 100 : 0;
+            $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
+        }
+
+        $overallPercentage = ($totalPossibleWeight > 0) ? ($overallScoreNumerator / $totalPossibleWeight) : 0;
+        $overallValueOutOf10 = round($overallPercentage / 10, 2);
+
+        $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
+
+
+        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+            ->where('delete_flg', 0)
+            ->where(function ($q) {
+                $q->whereNull('is_flag')
+                ->orWhere('is_flag', '!=', 1);
+            })
+            ->get();
+
+        $reviewCount = $reviews->count();
+        $defaultReviews = 10;
+        $defaultStar = 5;
+
+        if ($reviewCount === 0) {
+            // No reviews → pure default
+            $effectiveAvg = $defaultStar;
+
+        } elseif ($reviewCount < $defaultReviews) {
+            // Partial real reviews → weighted default
+            $realAvg = $reviews->avg('rating');
+
+            $effectiveAvg = (
+                ($reviewCount * $realAvg) +
+                (($defaultReviews - $reviewCount) * $defaultStar)
+            ) / $defaultReviews;
+
+        } else {
+            // 10 or more reviews → REAL REVIEWS ONLY
+            $effectiveAvg = $reviews->avg('rating');
+        }
+
+        // Convert to 0–10 scale
+        $company->mcr_score = round(($effectiveAvg / 5) * 10, 2);
+
+        // Optional helpful flags
+        $company->review_count = $reviewCount;
+        $company->mcr_is_weighted = $reviewCount < $defaultReviews;
+
+
+        $company->id = numhash($company->id);
+
+        return $company;
     }
-
-    $overallScoreNumerator = 0;
-    foreach ($allFactors as $factor) {
-        $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
-        $percentage = ($factor->rating_factor_weight > 0) ? ($totalWeightedScore / $factor->rating_factor_weight) * 100 : 0;
-        $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
-    }
-
-    $overallPercentage = ($totalPossibleWeight > 0) ? ($overallScoreNumerator / $totalPossibleWeight) : 0;
-    $overallValueOutOf10 = round($overallPercentage / 10, 2);
-
-    $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
-
-
-    $reviews = rating_board_companies_reviews::where('company_id', $company->id)
-        ->where('delete_flg', 0)
-        ->where(function ($q) {
-            $q->whereNull('is_flag')  
-              ->orWhere('is_flag', '!=', 1);
-        })
-        ->get();
-   
-    $mcrScore = ($reviews->count() > 0) ? round(($reviews->avg('rating') / 5) * 10, 2) : 0;
-    $company->mcr_score = is_numeric($mcrScore) ? (float)$mcrScore : 0.0;
-
-    if ($company->overall_score !== null || $company->mcr_score !== null) {
-        $company->tru_rating = round(($company->overall_score + $company->mcr_score) / 2, 2);
-    } else {
-        $company->tru_rating = null;
-    }
-
-    $company->id = numhash($company->id);
-
-    return $company;
-}
 
 
     private function applyFilters($query, $request)

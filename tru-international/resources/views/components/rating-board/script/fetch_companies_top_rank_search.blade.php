@@ -1,7 +1,13 @@
 <script defer>
 document.addEventListener('DOMContentLoaded', async function () {
   const trendingList = document.getElementById('trendingList');
-const section2 = document.querySelector('.section-remover');
+  const section2 = document.querySelector('.section-remover');
+
+  const search_dropbox = document.querySelector('.rating-landing-section-search-div-dropdown');
+
+
+
+
   const featuredBox = document.getElementById('featuredBox'); 
   if (!trendingList || !featuredBox) {
     console.warn('Missing trendingList or featuredBox element.');

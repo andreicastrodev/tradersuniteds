@@ -351,6 +351,12 @@
         line-height: 1;
     }
 
+    .info-icon {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+}
+
     .rating-second-section-third-content-item-read-review-btn {
         border-radius: 12px;
         border: none;
@@ -1969,6 +1975,7 @@
 
         .longtext-desc {
             text-align: left;
+            text-decoration: none;
         }
 
         .rating-second-section-third-content-item-member-rating-wrap-con {
@@ -2768,6 +2775,8 @@
         color: #1681c2;
         transform: scale(1.03);
         box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
+        border: 1px solid #1681C2;
+
     }
 
     .rating-second-section-third-content-search-item-header-wrap-2 {
@@ -2838,6 +2847,8 @@
         max-width: 1000px;
         height: 100%;
         width: 100%;
+        display: flex;
+        flex-direction:column;
     }
 
     .cbx-company-card-wrap.visible {
