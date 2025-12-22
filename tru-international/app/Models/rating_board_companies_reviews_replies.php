@@ -37,5 +37,14 @@ class rating_board_companies_reviews_replies extends Model
     {
         return $this->belongsTo(rating_board_user::class, 'created_by_user_id');
     }
+
+    /**
+     * Get the edit history for this reply
+     */
+    public function history()
+    {
+        return $this->hasMany(rating_board_companies_reviews_replies_history::class, 'reply_id', 'id')
+                    ->orderBy('edited_date', 'desc');
+    }
 }
 

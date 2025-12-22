@@ -355,7 +355,17 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                         </div>
                     </div>
 
-                    <div class="review-time-ago ms-auto">{{ $timeAgo }}</div>
+                    <div class="d-flex align-items-center ms-auto" style="gap: 12px;">
+                        <div class="review-time-ago">{{ $timeAgo }}</div>
+                        @if(isset($review->has_history) && $review->has_history)
+                        <button type="button" onclick="showReviewHistory('{{ $review->id }}', '{{ $company->company_directory }}')" title="View Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
+                                <circle cx="12" cy="12" r="10"></circle>
+                                <polyline points="12 6 12 12 16 14"></polyline>
+                            </svg>
+                        </button>
+                        @endif
+                    </div>
                 </div>
             </div>
 
@@ -378,7 +388,7 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
 
             {{-- Footer Section --}}
             <div class="review-footer-section">
-                <div class="d-flex" style="gap:24px;">
+                <div class="d-flex" style="gap:24px; flex-wrap: wrap;">
                     <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ $review->id }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
                             <mask id="mask0_like_single" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
@@ -412,12 +422,88 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                     </button>
                 </div>
             </div>
+
+            {{-- Broker Reply Section --}}
+            @if($review->replies && count($review->replies) > 0)
+                @foreach($review->replies as $reply)
+                    @php
+                        $companyImage = !empty($company->details['image'])
+                            ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                            : env('DEFAULT_RATING_IMG_URL');
+                    @endphp
+
+                    <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                        <div class="w-100">
+                            <div style="padding:12px 16px; border-radius:8px;">
+                                <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                    <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                        <img src="{{ $companyImage }}" alt="{{ $company->details['name'] ?? $company->company_name }} logo" class="w-100 my-auto">
+                                    </div>
+                                    <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
+                                        <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
+                                            {{ $company->details['name'] ?? $company->company_name }}
+                                        </h2>
+                                        <div class="d-flex align-items-center" style="gap: 12px;">
+                                            <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">
+                                                {{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}
+                                            </h3>
+                                            @if(isset($reply['has_history']) && $reply['has_history'])
+                                            <button type="button" onclick="showReplyHistory('{{ numhash($reply['id']) }}', '{{ $review->id }}', '{{ $company->company_directory }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
+                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                                    <circle cx="12" cy="12" r="10"></circle>
+                                                    <polyline points="12 6 12 12 16 14"></polyline>
+                                                </svg>
+                                            </button>
+                                            @endif
+                                        </div>
+                                    </div>
+                                </div>
+                                <p style="font-size:14px; color:#333;">
+                                    {{ $reply['reply_text'] }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endif
         </div>
     </div>
 
     {{-- Company Link Section --}}
     <div class="company-link-section">
         <a href="/rating-board/companies/{{ $company->company_directory }}">← Back to {{ $company->details['name'] ?? $company->company_name }} Reviews</a>
+    </div>
+</div>
+
+<!-- Review History Modal -->
+<div id="reviewHistoryModal" style="display: none !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: #fff; border-radius: 12px; padding: 24px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="font-size: 24px; font-weight: 700; color: #131313; margin: 0; font-family: 'Schibsted Grotesk', sans-serif;">Review Edit History</h2>
+            <button type="button" onclick="closeHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
+        </div>
+        <div id="historyContent">
+            <div style="text-align: center; padding: 40px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Reply History Modal -->
+<div id="replyHistoryModal" style="display: none !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
+    <div style="background: #fff; border-radius: 12px; padding: 24px; max-width: 800px; width: 90%; max-height: 90vh; overflow-y: auto;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 style="font-size: 24px; font-weight: 700; color: #131313; margin: 0; font-family: 'Schibsted Grotesk', sans-serif;">Reply Edit History</h2>
+            <button type="button" onclick="closeReplyHistoryModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
+        </div>
+        <div id="replyHistoryContent">
+            <div style="text-align: center; padding: 40px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -583,6 +669,207 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
             .catch(error => {
                 console.error('Error recording share:', error);
             });
+    }
+
+    function showReviewHistory(reviewId, companyDirectory) {
+        const modal = document.getElementById('reviewHistoryModal');
+        const historyContent = document.getElementById('historyContent');
+        
+        // Show modal
+        modal.style.display = 'flex';
+        modal.classList.add('d-flex');
+        
+        // Show loading spinner
+        historyContent.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p></div>';
+        
+        // Fetch history
+        fetch(`/rating-board/companies/${companyDirectory}/${reviewId}/history`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                if (data.history && data.history.length > 0) {
+                    let historyHtml = '<div style="display: flex; flex-direction: column; gap: 16px;">';
+                    
+                    data.history.forEach((entry, index) => {
+                        const editDate = new Date(entry.edited_date);
+                        const formattedDate = editDate.toLocaleString('en-US', { 
+                            year: 'numeric', 
+                            month: 'short', 
+                            day: 'numeric', 
+                            hour: '2-digit', 
+                            minute: '2-digit' 
+                        });
+                        
+                        const bodyPreview = entry.review_body ? 
+                            (entry.review_body.length > 150 ? entry.review_body.substring(0, 150) + '...' : entry.review_body) : 
+                            'No review body';
+                        
+                        const ratingColor = entry.rating >= 5 ? '#008f4c' : 
+                                           entry.rating >= 4 ? '#7fcf3f' : 
+                                           entry.rating >= 3 ? '#e6d12a' : 
+                                           entry.rating >= 2 ? '#ef8a00' : '#d34343';
+                        
+                        // Create card
+                        historyHtml += '<div style="border: 1px solid #E6E7E7; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); transition: box-shadow 0.2s;">';
+                        
+                        // Card Header
+                        historyHtml += '<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E6E7E7;">';
+                        historyHtml += '<div style="flex: 1;">';
+                        historyHtml += '<div style="display: flex; align-items: center; gap: 12px; margin-bottom: 8px;">';
+                        historyHtml += '<span style="display: inline-flex; align-items: center; gap: 4px; color: ' + ratingColor + '; font-weight: 600; font-size: 16px;">' + (entry.rating || 0) + ' <svg width="16" height="16" viewBox="0 0 24 24" fill="' + ratingColor + '"><path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/></svg></span>';
+                        
+                        let statusBadges = '';
+                        if (entry.is_ongoing) statusBadges += '<span style="padding: 4px 10px; border-radius: 6px; background: #E6F3FF; color: #1681C2; font-size: 11px; font-weight: 600; margin-right: 6px;">Ongoing</span>';
+                        if (entry.file_dispute) statusBadges += '<span style="padding: 4px 10px; border-radius: 6px; background: #FFE6E6; color: #D34343; font-size: 11px; font-weight: 600; margin-right: 6px;">Dispute</span>';
+                        if (entry.is_anonymous) statusBadges += '<span style="padding: 4px 10px; border-radius: 6px; background: #F3F3F3; color: #414141; font-size: 11px; font-weight: 600;">Anonymous</span>';
+                        
+                        historyHtml += statusBadges;
+                        historyHtml += '</div>';
+                        historyHtml += '<h3 style="font-size: 18px; font-weight: 600; color: #1681C2; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">' + (entry.review_title || 'No Title') + '</h3>';
+                        historyHtml += '</div>';
+                        historyHtml += '<div style="text-align: right;">';
+                        historyHtml += '<div style="font-size: 12px; color: #878686; font-family: \'Schibsted Grotesk\', sans-serif;">' + formattedDate + '</div>';
+                        historyHtml += '</div>';
+                        historyHtml += '</div>';
+                        
+                        // Card Body
+                        historyHtml += '<div style="margin-bottom: 12px;">';
+                        historyHtml += '<p style="font-size: 14px; color: #131313; line-height: 1.6; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">' + bodyPreview + '</p>';
+                        historyHtml += '</div>';
+                        
+                        // Card Footer - Experience Dates
+                        if (entry.experience_start || entry.experience_end) {
+                            historyHtml += '<div style="display: flex; gap: 16px; padding-top: 12px; border-top: 1px solid #E6E7E7; font-size: 12px; color: #878686; font-family: \'Schibsted Grotesk\', sans-serif;">';
+                            if (entry.experience_start) {
+                                const startDate = new Date(entry.experience_start);
+                                historyHtml += '<span><strong>Start:</strong> ' + startDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) + '</span>';
+                            }
+                            if (entry.experience_end && !entry.is_ongoing) {
+                                const endDate = new Date(entry.experience_end);
+                                historyHtml += '<span><strong>End:</strong> ' + endDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }) + '</span>';
+                            }
+                            historyHtml += '</div>';
+                        }
+                        
+                        historyHtml += '</div>'; // Close card
+                    });
+                    
+                    historyHtml += '</div>'; // Close container
+                    historyContent.innerHTML = historyHtml;
+                } else {
+                    historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #878686;"><p>No edit history found for this review.</p></div>';
+                }
+            } else {
+                historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load history: ' + (data.message || 'Unknown error') + '</p></div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load review history. Please try again.</p><p style="font-size: 12px; margin-top: 8px;">Error: ' + error.message + '</p></div>';
+        });
+    }
+
+    function closeHistoryModal() {
+        const modal = document.getElementById('reviewHistoryModal');
+        modal.style.display = 'none';
+        modal.classList.remove('d-flex');
+    }
+
+    function showReplyHistory(replyId, reviewId, companyDirectory) {
+        const modal = document.getElementById('replyHistoryModal');
+        const historyContent = document.getElementById('replyHistoryContent');
+        
+        // Show modal
+        modal.style.display = 'flex';
+        modal.classList.add('d-flex');
+        
+        // Show loading spinner
+        historyContent.innerHTML = '<div style="text-align: center; padding: 40px;"><div style="display: inline-block; width: 40px; height: 40px; border: 4px solid #f3f3f3; border-top: 4px solid #1681C2; border-radius: 50%; animation: spin 1s linear infinite;"></div><p style="margin-top: 16px; color: #878686; font-size: 14px;">Loading history...</p></div>';
+        
+        // Fetch history
+        fetch(`/rating-board/companies/${companyDirectory}/${reviewId}/reply/${replyId}/history`, {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            }
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+            return response.json();
+        })
+        .then(data => {
+            if (data.success) {
+                if (data.history && data.history.length > 0) {
+                    let historyHtml = '<div style="display: flex; flex-direction: column; gap: 16px;">';
+                    
+                    data.history.forEach((entry, index) => {
+                        const editDate = new Date(entry.edited_date);
+                        const formattedDate = editDate.toLocaleString('en-US', { 
+                            year: 'numeric', 
+                            month: 'short', 
+                            day: 'numeric', 
+                            hour: '2-digit', 
+                            minute: '2-digit' 
+                        });
+                        
+                        const replyText = entry.reply_text ? 
+                            (entry.reply_text.length > 300 ? entry.reply_text.substring(0, 300) + '...' : entry.reply_text) : 
+                            'No reply text';
+                        
+                        // Create card
+                        historyHtml += '<div style="border: 1px solid #E6E7E7; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); transition: box-shadow 0.2s;">';
+                        
+                        // Card Header
+                        historyHtml += '<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E6E7E7;">';
+                        historyHtml += '<div style="flex: 1;">';
+                        historyHtml += '<h3 style="font-size: 18px; font-weight: 600; color: #1681C2; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">Reply Edit History</h3>';
+                        historyHtml += '</div>';
+                        historyHtml += '<div style="text-align: right;">';
+                        historyHtml += '<div style="font-size: 12px; color: #878686; font-family: \'Schibsted Grotesk\', sans-serif;">' + formattedDate + '</div>';
+                        historyHtml += '</div>';
+                        historyHtml += '</div>';
+                        
+                        // Card Body
+                        historyHtml += '<div style="margin-bottom: 12px;">';
+                        historyHtml += '<p style="font-size: 14px; color: #131313; line-height: 1.6; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">' + replyText + '</p>';
+                        historyHtml += '</div>';
+                        
+                        historyHtml += '</div>'; // Close card
+                    });
+                    
+                    historyHtml += '</div>'; // Close container
+                    historyContent.innerHTML = historyHtml;
+                } else {
+                    historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #878686;"><p>No edit history found for this reply.</p></div>';
+                }
+            } else {
+                historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load history: ' + (data.message || 'Unknown error') + '</p></div>';
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load reply history. Please try again.</p><p style="font-size: 12px; margin-top: 8px;">Error: ' + error.message + '</p></div>';
+        });
+    }
+
+    function closeReplyHistoryModal() {
+        const modal = document.getElementById('replyHistoryModal');
+        modal.style.display = 'none';
+        modal.classList.remove('d-flex');
     }
 </script>
 @endsection

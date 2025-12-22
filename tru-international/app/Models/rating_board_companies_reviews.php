@@ -68,4 +68,11 @@ public function repliesWithUser()
                 ->where('delete_flg', 0)
                 ->with('createdBy');
 }
+
+// ✅ Each review has many edit history entries
+public function history()
+{
+    return $this->hasMany(rating_board_companies_reviews_history::class, 'review_id', 'id')
+                ->orderBy('edited_date', 'desc');
+}
 }

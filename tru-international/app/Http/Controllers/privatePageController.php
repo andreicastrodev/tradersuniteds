@@ -24,6 +24,8 @@ use App\Models\rating_board_companies;
 use App\Models\rating_board_companies_details;
 use App\Models\rating_board_companies_reviews_likes;
 use App\Models\rating_board_companies_reviews_shares;
+use App\Models\rating_board_companies_reviews_history;
+use App\Models\rating_board_companies_reviews_replies_history;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\Exception\FileNotFoundException;
 
@@ -102,6 +104,23 @@ class PrivatePageController extends Controller
             ], 404);
         }
 
+        // ✅ Save current state to history before updating
+        rating_board_companies_reviews_history::create([
+            'review_id' => $review->id,
+            'user_id' => $review->user_id,
+            'review_title' => $review->review_title,
+            'review_body' => $review->review_body,
+            'rating' => $review->rating,
+            'is_ongoing' => $review->is_ongoing,
+            'experience_start' => $review->experience_start,
+            'experience_end' => $review->experience_end,
+            'file_dispute' => $review->file_dispute,
+            'is_anonymous' => $review->is_anonymous,
+            'edited_date' => Carbon::now('UTC'),
+            'edited_by_user_id' => $user->id,
+        ]);
+
+        // Update the review
         $review->review_title = $request->review_title;
         $review->review_body = $request->review_body;
         $review->rating = $request->rating;
@@ -117,6 +136,57 @@ class PrivatePageController extends Controller
         return response()->json([
             'success' => true,
             'message' => 'Review updated successfully'
+        ]);
+    }
+
+    public function getReviewHistory($reviewId)
+    {
+        $user = Auth::user();
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized'
+            ], 401);
+        }
+
+        $originalReviewId = numhash($reviewId);
+        
+        // Verify the review belongs to the user
+        $review = rating_board_companies_reviews::where('id', $originalReviewId)
+            ->where('user_id', $user->id)
+            ->where('delete_flg', 0)
+            ->first();
+
+        if (!$review) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Review not found'
+            ], 404);
+        }
+
+        // Get history entries
+        $history = rating_board_companies_reviews_history::where('review_id', $originalReviewId)
+            ->orderBy('edited_date', 'desc')
+            ->get()
+            ->map(function ($entry) {
+                return [
+                    'id' => $entry->id,
+                    'review_title' => $entry->review_title,
+                    'review_body' => $entry->review_body,
+                    'rating' => $entry->rating,
+                    'is_ongoing' => $entry->is_ongoing,
+                    'experience_start' => $entry->experience_start,
+                    'experience_end' => $entry->experience_end,
+                    'file_dispute' => $entry->file_dispute,
+                    'is_anonymous' => $entry->is_anonymous,
+                    'edited_date' => $entry->edited_date,
+                    'edited_by_user_id' => $entry->edited_by_user_id,
+                ];
+            });
+
+        return response()->json([
+            'success' => true,
+            'history' => $history
         ]);
     }
 
@@ -405,9 +475,10 @@ class PrivatePageController extends Controller
             ->limit(10)
             ->get();
 
-        // Fetch user reviews
+        // Fetch user reviews with replies
         $reviews = rating_board_companies_reviews::where('user_id', $user->id)
             ->where('delete_flg', 0)
+            ->with(['replies.createdBy'])
             ->orderBy('created_date', 'desc')
             ->get()
             ->map(function ($review) use ($user) {
@@ -440,6 +511,21 @@ class PrivatePageController extends Controller
                 $review->like_count = $likeCount;
                 $review->share_count = $shareCount;
                 $review->user_liked = $userLiked;
+                
+                // Check review history count
+                $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
+                $review->has_history = $reviewHistoryCount > 0;
+                
+                // Process replies similar to company listing page
+                $review->replies = $review->replies->map(function ($reply) {
+                    $replyHistoryCount = rating_board_companies_reviews_replies_history::where('reply_id', $reply->id)->count();
+                    return [
+                        'id' => $reply->id,
+                        'reply_text' => $reply->reply_text,
+                        'created_date' => $reply->created_date,
+                        'has_history' => $replyHistoryCount > 0,
+                    ];
+                });
                 
                 return $review;
             });
