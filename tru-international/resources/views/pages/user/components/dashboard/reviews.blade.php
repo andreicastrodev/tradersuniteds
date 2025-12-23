@@ -905,10 +905,7 @@
                         historyHtml += '<div style="border: 1px solid #E6E7E7; border-radius: 12px; padding: 20px; background: #fff; box-shadow: 0px 1px 3px rgba(0, 0, 0, 0.1); transition: box-shadow 0.2s;">';
                         
                         // Card Header
-                        historyHtml += '<div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E6E7E7;">';
-                        historyHtml += '<div style="flex: 1;">';
-                        historyHtml += '<h3 style="font-size: 18px; font-weight: 600; color: #1681C2; margin: 0; font-family: \'Schibsted Grotesk\', sans-serif;">Reply Edit History</h3>';
-                        historyHtml += '</div>';
+                        historyHtml += '<div style="display: flex; justify-content: flex-end; align-items: flex-start; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid #E6E7E7;">';
                         historyHtml += '<div style="text-align: right;">';
                         historyHtml += '<div style="font-size: 12px; color: #878686; font-family: \'Schibsted Grotesk\', sans-serif;">' + formattedDate + '</div>';
                         historyHtml += '</div>';
