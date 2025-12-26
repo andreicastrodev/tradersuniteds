@@ -506,11 +506,12 @@
             <div class="rating-view-mcr-section-header row" style="padding:0;">
                 <div class="col-12 col-lg-8 order-2 order-lg-1 d-flex" style="padding:0;">
                     <div class="rating-view-mcr-section-header-details d-flex flex-column ">
+                        @if(empty($company->details['claimed']) || $company->details['claimed'] != 1)
                         <div style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: url('https://static.vecteezy.com/system/resources/previews/008/552/477/large_2x/abstract-banner-background-with-lines-pattern-illustration-vector.jpg');margin-bottom:24px;">
                             
                             <h3 style="color: #878686;font-size:14px;font-style: normal;font-weight: 500;margin-bottom:6px;">Is this your company?</h3>
                             <p style="color: var(--black, #131313);font-size:18px;font-style: normal;font-weight: 600;max-width: 500px;')">Claim this profile to manage your company information and respond to reviews.</p>
-                            <a class="d-flex gap-2" style="margin-top:20px;text-decoration:none;cursor:pointer;">
+                            <a href="https://firm-test.tradersunited.org/request-ownership/?company={{ $company->company_directory }}" target="_blank" class="d-flex gap-2" style="margin-top:20px;text-decoration:none;cursor:pointer;">
                                 <span class="my-auto" style="color: #1681C2;font-size:14px;font-style: normal;font-weight: 600;">
                                     Claim This Company
                                 </span>
@@ -520,6 +521,7 @@
                                 </svg>
                             </a>
                         </div>
+                        @endif
                         
 
                         @if ($company->reviews->isEmpty())
