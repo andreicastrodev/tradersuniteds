@@ -106,7 +106,6 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
 
     $testBase = rtrim(request()->getSchemeAndHttpHost(), '/') . '/blog';
 
-    // Rewrite internal blog links but skip uploaded files (PDFs, images)
     $content = preg_replace_callback(
         '#<a\s+([^>]*?)href=["\']https?://blog\.tradersunited\.org(?!/wp-content/uploads)(/[^"\']*)["\']#i',
         function ($matches) use ($testBase) {

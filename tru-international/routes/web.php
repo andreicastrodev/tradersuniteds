@@ -80,7 +80,7 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
 Route::get('/blog/{slug}', [BlogController::class, 'blogCompanies']);
 Route::get('/blog', [BlogController::class, 'blog']);
 Route::get('/blog-category/{slug?}', [BlogController::class, 'blogCategoryPage']);
-Route::get('/blog/category/{slug?}', [BlogController::class, 'blogCategoryPage']);
+// Route::get('/blog/category/{slug?}', [BlogController::class, 'blogCategoryPage']);
 
 
 Route::get('/alliance/offers', [publicPageController::class, 'truallianceoffers']);

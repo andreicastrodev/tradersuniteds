@@ -2,36 +2,29 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebPage",
-  "name": {!! json_encode($title) !!},
-  "url": "{{ url()->current() }}",
-  "description": {!! json_encode($meta_description) !!},
-  "inLanguage": "en",
-  "breadcrumb": {
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Blog",
-        "item": "{{ url('/blog') }}"
-      }
-      @if(!empty($blogBack))
-      ,{
-        "@type": "ListItem",
-        "position": 2,
-        "name": {!! json_encode($blogBack['categoryName']) !!},
-        "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
-      }
-      @endif
-      ,{
-        "@type": "ListItem",
-        "position": {{ !empty($blogBack) ? 3 : 2 }},
-        "name": {!! json_encode($title) !!},
-        "item": "{{ url()->current() }}"
-      }
-    ]
-  }
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Blog",
+      "item": "{{ url('/blog') }}"
+    }
+    @if(!empty($blogBack))
+    ,{
+      "@type": "ListItem",
+      "position": 2,
+      "name": {!! json_encode($blogBack['categoryName']) !!},
+      "item": "{{ url('/blog-category/' . $blogBack['categorySlug']) }}"
+    }
+    @endif
+    ,{
+      "@type": "ListItem",
+      "position": {{ !empty($blogBack) ? 3 : 2 }},
+      "name": {!! json_encode($title) !!},
+      "item": "{{ url()->current() }}"
+    }
+  ]
 }
 </script>
 
@@ -42,7 +35,9 @@
   "@type": "BlogPosting",
   "headline": {!! json_encode($title) !!},
   "description": {!! json_encode($meta_description) !!},
-  "image": ["{{ $featuredImageUrl ?? 'DEFAULT_IMAGE_URL' }}"],
+  @if(!empty($featuredImage))
+  "image": ["{{ $featuredImage }}"],
+  @endif
   "author": {
     "@type": "Person",
     "name": "{{ $authorName ?? 'Traders United' }}"
@@ -52,7 +47,7 @@
     "name": "Traders United",
     "logo": {
       "@type": "ImageObject",
-      "url": "{{ $logoUrl ?? 'DEFAULT_LOGO_URL' }}"
+      "url": "https://tradersunited.org/assets/images/logo.webp?v=1.0.3"
     }
   },
   "datePublished": "{{ $publishedAt ?? now()->toDateString() }}",

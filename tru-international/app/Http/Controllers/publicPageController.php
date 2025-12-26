@@ -135,7 +135,7 @@ class publicPageController extends Controller
     }
     public function contact()
     {
-        return $this->getView('pages/contact', '', "");
+        return $this->getView('pages/contact', 'Contact Us | TradersUnited', "");
     }
     public function rating()
     {
