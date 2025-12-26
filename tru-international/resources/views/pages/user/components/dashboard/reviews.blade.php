@@ -57,17 +57,31 @@
         height: 100%;
         object-fit: cover;
     }
+    .review-company-details {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex: 1;
+    }
     .review-company-details h3 {
         font-size: 16px;
         font-weight: 600;
         color: #131313;
-        margin: 0 0 4px 0;
+        margin: 0;
         font-family: "Schibsted Grotesk", sans-serif;
+        flex: 0 1 auto;
+    }
+    .review-company-details .review-rating {
+        flex-shrink: 0;
+        margin: 0;
     }
     .review-company-details a {
         color: #1681C2;
         text-decoration: none;
         font-size: 14px;
+        flex: 0 1 auto;
     }
     .review-company-details a:hover {
         text-decoration: underline;
@@ -79,10 +93,17 @@
         font-size: 14px;
         font-weight: 600;
         color: #131313;
+        flex-wrap: nowrap;
+        white-space: nowrap;
+    }
+    .review-rating span {
+        white-space: nowrap;
+        flex-shrink: 0;
     }
     .review-rating svg {
         width: 16px;
         height: 16px;
+        flex-shrink: 0;
     }
     .review-time {
         font-size: 12px;
@@ -230,6 +251,247 @@
         0% { transform: rotate(0deg); }
         100% { transform: rotate(360deg); }
     }
+
+    /* Responsive Styles for Mobile */
+    @media (max-width: 768px) {
+        .reviews-section {
+            padding: 12px 0;
+        }
+        .reviews-header h2 {
+            font-size: 20px;
+        }
+        .reviews-header p {
+            font-size: 13px;
+        }
+        .review-card {
+            margin-bottom: 12px;
+        }
+        .review-card-header {
+            flex-direction: column;
+            gap: 12px;
+            padding: 12px;
+        }
+        .review-company-info {
+            width: 100%;
+            gap: 10px;
+        }
+        .review-card-header > div:not(.review-company-info) {
+            width: 100%;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+
+        }
+        .review-card-header > div[style*="gap: 12px"] {
+            justify-content: flex-end !important;
+        }
+        .review-company-image {
+            width: 40px;
+            height: 40px;
+            min-width: 40px;
+        }
+        .review-company-details h3 {
+            font-size: 14px;
+        }
+        .review-company-details a {
+            font-size: 12px;
+        }
+        .review-rating {
+            font-size: 13px;
+            align-self: flex-start;
+            display: inline-flex;
+            align-items: center;
+            gap: 2px;
+            flex-wrap: nowrap;
+            white-space: nowrap;
+        }
+        .review-rating span {
+            white-space: nowrap;
+            flex-shrink: 0;
+            display: inline-block;
+        }
+        .review-rating svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        .review-time {
+            font-size: 11px;
+        }
+        .review-card-body {
+            padding: 12px;
+        }
+        .review-title {
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+        .review-body {
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .review-dates {
+            flex-direction: column;
+            gap: 8px;
+            font-size: 11px;
+        }
+        .review-footer {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 12px;
+        }
+        .review-status {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .review-actions {
+            width: 100%;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .review-action-btn {
+            width: 100%;
+            justify-content: center;
+            padding: 8px 12px;
+            font-size: 13px;
+        }
+        /* Broker Reply Section Responsive */
+        .review-card > div[style*="border-top: 1px solid"] {
+            padding: 10px !important;
+            gap: 10px !important;
+            flex-direction: column !important;
+        }
+        .review-user-images {
+            width: 40px !important;
+            height: 40px !important;
+            min-width: 40px !important;
+        }
+        .review-user-details {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+        }
+        .review-user-details h2 {
+            font-size: 14px !important;
+        }
+        .review-user-details h3 {
+            font-size: 11px !important;
+        }
+        .review-card > div[style*="border-top: 1px solid"] > div[style*="padding:12px 16px"] {
+            padding: 10px 12px !important;
+        }
+        .review-card > div[style*="border-top: 1px solid"] > div > div[style*="gap:12px"] {
+            flex-direction: column !important;
+            gap: 10px !important;
+        }
+        .review-card > div[style*="border-top: 1px solid"] > div > div > div[style*="flex: 1"] {
+            width: 100% !important;
+        }
+        .review-card > div[style*="border-top: 1px solid"] > div > div > div > p {
+            font-size: 13px !important;
+        }
+        /* Modal Responsive */
+        #reviewHistoryModal > div,
+        #replyHistoryModal > div,
+        #editReviewModal > div {
+            width: 95% !important;
+            max-width: 95% !important;
+            padding: 16px !important;
+            margin: 10px !important;
+        }
+        #reviewHistoryModal h2,
+        #replyHistoryModal h2,
+        #editReviewModal h2 {
+            font-size: 18px !important;
+        }
+        /* Edit Modal Form Responsive */
+        #editReviewForm .star-rating-edit {
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+        #editReviewForm .star-rating-edit svg {
+            width: 28px;
+        }
+        #editReviewForm > div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .reviews-header h2 {
+            font-size: 18px;
+        }
+        .review-card-header {
+            padding: 10px;
+        }
+        .review-company-image {
+            width: 35px;
+            height: 35px;
+            min-width: 35px;
+        }
+        .review-company-details h3 {
+            font-size: 13px;
+        }
+        .review-title {
+            font-size: 13px;
+        }
+        .review-body {
+            font-size: 12px;
+        }
+        .review-action-btn {
+            font-size: 12px;
+            padding: 7px 10px;
+        }
+        .review-status-badge {
+            font-size: 10px;
+            padding: 3px 6px;
+        }
+        /* Broker Reply Section - Extra Small */
+        .review-card > div[style*="border-top: 1px solid"] {
+            padding: 8px !important;
+        }
+        .review-user-images {
+            width: 35px !important;
+            height: 35px !important;
+            min-width: 35px !important;
+        }
+        .review-card > div[style*="border-top: 1px solid"] > div > div > div > p {
+            font-size: 12px !important;
+        }
+        /* Footer responsive adjustments */
+        .review-footer > div[style*="display: flex"] {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            width: 100%;
+        }
+        .review-footer > div[style*="display: flex"] > div[style*="font-size: 12px"] {
+            font-size: 11px !important;
+        }
+        .review-footer .d-flex[style*="gap: 12px"] {
+            gap: 8px !important;
+        }
+        .review-footer .d-flex[style*="gap: 4px"] svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .review-footer .d-flex[style*="gap: 4px"] span {
+            font-size: 11px !important;
+        }
+        /* Header time section responsive - keep date on right */
+        .review-card-header > div[style*="gap: 12px"] {
+            flex-direction: row !important;
+            align-items: center !important;
+            justify-content: flex-end !important;
+            gap: 8px !important;
+            width: 100%;
+        }
+        .review-card-header > div[style*="gap: 12px"] button {
+            flex-shrink: 0;
+        }
+    }
 </style>
 
 <div class="reviews-section">
@@ -292,19 +554,25 @@
                             @endif
                         </div>
                         <div class="review-company-details">
-                            <h3>{{ $review->company['name'] }}</h3>
+
+                        <div>
+                                                 <h3>{{ $review->company['name'] }}</h3>
+
                             @if(!empty($review->company['directory']))
                                 <a href="/rating-board/companies/{{ $review->company['directory'] }}" target="_blank">
                                     View Company →
                                 </a>
-                            @endif
+                            @endif       
                         </div>
-                    </div>
-                    <div class="review-rating" style="color: {{ $ratingColor }}">
-                        <span>{{ number_format($rating, 1) }}</span>
-                        <svg viewBox="0 0 24 24" fill="{{ $ratingColor }}" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
-                        </svg>
+
+
+                            <div class="review-rating" style="color: {{ $ratingColor }}">
+                                <span>{{ number_format($rating, 1) }}</span>
+                                <svg viewBox="0 0 24 24" fill="{{ $ratingColor }}" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z"/>
+                                </svg>
+                            </div>
+                        </div>
                     </div>
                     <div class="d-flex align-items-center" style="gap: 12px;">
                         <div class="review-time">{{ $timeAgo }}</div>
