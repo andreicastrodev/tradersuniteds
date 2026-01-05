@@ -78,7 +78,7 @@
     }
 
     .rating-view-landing-section-container {
-        max-width: 1000px;
+        max-width: 1200px;
         padding: 24px;
 
     }
@@ -405,7 +405,7 @@
     }
 
     .rating-view-mcr-section-container {
-        max-width: 1000px;
+        max-width: 1200px;
         padding: 24px;
 
     }

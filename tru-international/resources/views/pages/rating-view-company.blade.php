@@ -139,7 +139,7 @@
         <div class="rating-view-landing-section-container row mx-auto">
             <div class="rating-view-landing-section-header w-100" style="padding:0;">
                 <div class="row">
-                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-8" style="padding:24px;">
+                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-9" style="padding:24px;">
                             <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
                                 <div class="rating-view-landing-section-header-details-img m-auto d-flex">
                                     @php
@@ -249,7 +249,7 @@
                             </div>
 
                     </div>
-                    <div class="col-12 col-lg-4 rating-view-landing-section-header-rating d-flex" style="position: relative;     padding: 0px !important;">
+                    <div class="col-12 col-lg-3 rating-view-landing-section-header-rating d-flex" style="position: relative;     padding: 0px !important;">
                         <div class="shimmer-box" style="padding: 20px;background-color:#fafafa;position: sticky;top:75px;max-height: 200px; display:flex; width:100%;     display: flex; flex-direction: column; justify-content: center;" >
                             <div class="d-flex mx-auto flex-column">
                                 <div class="d-flex gap-2 mx-auto">
@@ -504,7 +504,7 @@
         <div class="rating-view-mcr-section-container m-auto">
             <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
             <div class="rating-view-mcr-section-header row" style="padding:0;">
-                <div class="col-12 col-lg-8 order-2 order-lg-1 d-flex" style="padding:0;">
+                <div class="col-12 col-lg-9 order-2 order-lg-1 d-flex" style="padding:0;">
                     <div class="rating-view-mcr-section-header-details d-flex flex-column ">
                         @if(empty($company->details['claimed']) || $company->details['claimed'] != 1)
                         <div style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: url('https://static.vecteezy.com/system/resources/previews/008/552/477/large_2x/abstract-banner-background-with-lines-pattern-illustration-vector.jpg');margin-bottom:24px;">
@@ -814,7 +814,7 @@
                     }
                 @endphp
                 
-                <div class="col-12 col-lg-4 order-1 order-lg-2 rating-view-mcr-section-header-rating d-flex"
+                <div class="col-12 col-lg-3 order-1 order-lg-2 rating-view-mcr-section-header-rating d-flex"
                     style="position: relative;padding: 0px;">
                     <div class="mx-auto rating-view-mcr-section-header-rating-content">
                         <div class="rating-container text-center mx-auto" style="width: 200px;">
