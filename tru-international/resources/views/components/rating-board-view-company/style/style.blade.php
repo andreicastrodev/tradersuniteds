@@ -377,6 +377,9 @@
        
             margin-top: 3rem;
   }
+  .cor-content h2:first-of-type {
+    margin-top: 0;
+}
 
   .cor-content h3 {
     font-size: 18px;
