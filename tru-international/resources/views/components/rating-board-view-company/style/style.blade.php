@@ -336,6 +336,11 @@
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
     }
 
+    .cor-ratio.active {
+        background-color: #e8f4f8 !important;
+        box-shadow: 0 4px 12px rgba(22, 129, 194, 0.2) !important;
+    }
+
     .rating-view-cor-section-header-rating {
         border-left: 1px solid #E6E7E7;
         position: relative;
@@ -380,6 +385,28 @@
   .cor-content h2:first-of-type {
     margin-top: 0;
 }
+
+  /* Remove borders from accordion buttons */
+  #corAccordion .accordion-button {
+    border: none !important;
+    outline: none !important;
+  }
+
+  #corAccordion .accordion-button:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  #corAccordion .accordion-button:not(.collapsed) {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+  }
+
+  #corAccordion .accordion-item {
+    border: none !important;
+  }
 
   .cor-content h3 {
     font-size: 18px;
