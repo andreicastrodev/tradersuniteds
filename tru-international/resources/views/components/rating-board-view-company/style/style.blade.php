@@ -233,7 +233,7 @@
 
    .write-review-btn-2 {
     height: 36px;
-    width: 100%;
+    width: fit-content;
     margin: 6px 0;
     border: none;
     border-radius: 6px;
