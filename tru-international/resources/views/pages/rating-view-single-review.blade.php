@@ -235,7 +235,7 @@
         border: none;
         background: none;
         cursor: pointer;
-        padding: 4px 8px;
+        padding: 12px;
         border-radius: 4px;
         transition: background 0.2s;
         font-size: 16px;

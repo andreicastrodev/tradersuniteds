@@ -35,7 +35,7 @@
         display: none;
         left: 50%;
         transform: translateX(-50%);
-        max-width: 1000px;
+        max-width: 1224px;
         width: 100%;
         pointer-events: none;
         /* <— allows clicks to pass through */
@@ -79,7 +79,7 @@
 
     .rating-view-landing-section-container {
         max-width: 1200px;
-        padding: 24px;
+        padding: 24px 24px 48px;
 
     }
 
@@ -175,43 +175,42 @@
         justify-content: center;
     }
 
-.visit-website-btn {
-    width: 100%;
-    margin: 6px 0;
-    border: none;
-    border-radius: 6px;
-    background: #ffffff; /* white */
-    color: #6c757d !important;
-    font-size: 14px;
-    font-weight: 600;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    cursor: pointer;
-    transition: 0.3s;
-    height: 36px;
-}
+    .visit-website-btn {
+        width: 100%;
+        margin: 6px 0;
+        border: none;
+        border-radius: 6px;
+        background: #ffffff; /* white */
+        color: #6c757d !important;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        cursor: pointer;
+        transition: 0.3s;
+        height: 36px;
+    }
 
-/* default text & icons */
-.visit-website-btn * {
-    color: #6c757d !important;
-    fill: #6c757d !important;
-}
+    /* default text & icons */
+    .visit-website-btn * {
+        color: #6c757d !important;
+        fill: #6c757d !important;
+    }
 
-/* hover text & icons */
-.visit-website-btn:hover * {
-    color: #FFF !important;
-    fill: #FFF !important;
-}
+    /* hover text & icons */
+    .visit-website-btn:hover * {
+        color: #FFF !important;
+        fill: #FFF !important;
+    }
 
-/* hover background */
-.visit-website-btn:hover {
-    background: #6c757d; /* darker gray */
-    transform: scale(1.03);
-    box-shadow: 0 .125rem .25rem rgba(177, 177, 177, 0.07);
-}
+    /* hover background */
+    .visit-website-btn:hover {
+        background: #6c757d; /* darker gray */
+        box-shadow: 0 .125rem .25rem rgba(177, 177, 177, 0.07);
+    }
 
 
     .visit-website-btn {
@@ -235,7 +234,7 @@
     height: 36px;
     width: fit-content;
     margin: 6px 0;
-    border: none;
+    border: 1px #fff solid;
     border-radius: 6px;
     background: #1681C2;
     color: #FFF !important;
@@ -266,7 +265,6 @@
 /* Hover sa mismong button */
 .write-review-btn-2:hover {
     background-color: #e9f4ff;
-    transform: scale(1.03);
     box-shadow: 0 .125rem .25rem rgba(0, 0, 0, .075) !important;
     border: 1px solid #1681C2;
 }
@@ -290,9 +288,8 @@
     }
 
     .rating-view-cor-section-container {
-        max-width: 1000px;
-        padding: 24px;
-
+        max-width: 1200px;
+        padding: 0 24px 48px;
     }
 
 
@@ -409,14 +406,14 @@
 
     .rating-view-mcr-section-container {
         max-width: 1200px;
-        padding: 24px;
+        padding: 0 24px 48px;
 
     }
 
     .rating-view-mcr-section-header-details {
         /* padding: 0px 24px; */
         padding-right: 24px;
-        overflow: hidden;
+        /* overflow: hidden; */
         position: relative;
         width: 100%;
     }

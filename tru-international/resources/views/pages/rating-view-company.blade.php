@@ -7,6 +7,10 @@
             100% { transform: rotate(360deg); }
         }
     </style>
+
+    <meta property="og:title" content="{{ $company->company_name }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
+    <meta property="og:description" content="MCR Score: {{ number_format($company->mcr_score, 1) }} — {{ Str::limit(strip_tags($company->details['overview'] ?? ''), 140) }}">
+
 @endsection
 @section('content')
     {{-- ✅ Overall COR Score --}}
@@ -108,17 +112,25 @@
 
             <div class="my-auto">
                 <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank"
-                    class="d-flex gap-2 write-review-btn" style="">
+                    class="d-flex gap-2 write-review-btn-2">
                     <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z" fill="white"/>
-                        <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z" fill="white"/>
+                            d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z"
+                            fill="white" />
+                        <mask id="mask0_6122_3846" style="mask-type:luminance"
+                            maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z"
+                                fill="white" />
                         </mask>
                         <g mask="url(#mask0_6122_3846)">
-                            <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z" fill="white" />
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z"
+                                fill="white" />
                         </g>
-                        <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z" fill="white" />
+                        <path fill-rule="evenodd" clip-rule="evenodd"
+                            d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z"
+                            fill="white" />
                     </svg>
                     <span class="my-auto">Write&nbsp;Review</span>
                 </a>
@@ -137,9 +149,9 @@
 
     <section id="overview" class="rating-view-landing-section">
         <div class="rating-view-landing-section-container row mx-auto">
-            <div class="rating-view-landing-section-header w-100" style="padding:0;">
+            <div class="rating-view-landing-section-header w-100" style="padding:0;overflow:hidden;">
                 <div class="row">
-                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-9" style="padding:24px;">
+                    <div class="rating-view-landing-section-header-details d-flex col-12 col-lg-9" style="padding:24px;overflow:hideen;position: relative;">
                             <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
                                 <div class="rating-view-landing-section-header-details-img m-auto d-flex">
                                     @php
@@ -191,7 +203,7 @@
 
                                     <div class="d-flex gap-3 d-flx-m">
                                         <a href="/rating-board/companies/review/{{$company->company_directory}}"
-                                            target="__blank" class="d-flex gap-2 write-review-btn-2" style="">
+                                            target="__blank" class="d-flex gap-2 write-review-btn-2">
                                             <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                 xmlns="http://www.w3.org/2000/svg">
                                                 <path fill-rule="evenodd" clip-rule="evenodd"
@@ -273,7 +285,7 @@
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2"
                                         style="">
                                         <span
-                                            style="min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $corColor }};padding:3px 10px;">
+                                            style="min-width: 67px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $corColor }};padding:3px 10px;text-align: center;">
                                             {{ ($cor ?? 0) != 0 ? number_format($cor, 2) : '0.0' }}
                                         </span>
                                         <a href="#cor_section" class="my-auto ms-auto"
@@ -283,11 +295,11 @@
                                     </div>
                                     <div class="mx-auto d-flex rating-view-landing-section-header-rating-content gap-2">
                                         <span
-                                            style="    min-width: 57px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $mcrColor }};padding:3px 10px;">
+                                            style="min-width: 67px;font-size:18px;font-weight:700;border-radius:8px;color:{{ $mcrColor }};padding:3px 10px;text-align: center;">
                                             {{ ($mcr ?? 0) != 0 ? number_format($mcr, 2) : '0.0' }}
                                         </span>
-                                        <div class="my-auto ms-auto" style="width: 110px;">
-                                            Members Collective Ratings
+                                        <div type="button" class="my-auto ms-auto" style="width: 110px;cursor:pointer;" data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
+                                            Members Collective Ratings ⓘ
                                         </div>
                                     </div>
                             </div>
@@ -295,14 +307,9 @@
                     </div>
                 </div>
                 @php
-                    $hasContent =
-                        !empty($company->details['overview']) ||
-                        (!empty($company->details['countries']) && count($company->details['countries']) > 0) ||
-                        (!empty($company->details['regulatory_reputation']) && count($company->details['regulatory_reputation']) > 0) ||
-                        (!empty($company->details['support']) && collect($company->details['support'])->pluck('email')->filter()->count() > 0) ||
-                        !empty($company->details['registered_address']);
+                    $isPublished = ($company->details['publish_status'] ?? 0) == 1
                 @endphp
-                @if($hasContent)
+                @if($isPublished)
                     <div class="col-12 rating-view-landing-section-header-details company-information"
                         style="overflow:hidden;position: relative;border-top: 1px solid #E6E7E7;">
                         <div class="gap-2 show-more-overlay">
@@ -355,7 +362,7 @@
                                      <a style="text-decoration: none;" href="/rating-board/companies?regulatory_body={{ $regulator['acronym']}}">
                                         <button class="d-flex align-items-center gap-2"
                                             style="padding: 6px 12px; background:none; border-radius:8px;border:1px solid #E6E7E7; font-size: 14px; font-weight:500;">
-                                            <span>{{ $regulator['name'] }}</span>
+                                            <span>{{ $regulator['acronym'] }}</span>
                                             @if (!empty($regulator['acronym']))
                                             @endif
                                         </button>
@@ -500,15 +507,14 @@
                         </div>
                     </div>
             </div> --}}
-<section id="mcr_section" class="rating-view-mcr-section">
+    <section id="mcr_section" class="rating-view-mcr-section">
         <div class="rating-view-mcr-section-container m-auto">
             <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
             <div class="rating-view-mcr-section-header row" style="padding:0;">
                 <div class="col-12 col-lg-9 order-2 order-lg-1 d-flex" style="padding:0;">
                     <div class="rating-view-mcr-section-header-details d-flex flex-column ">
                         @if(empty($company->details['claimed']) || $company->details['claimed'] != 1)
-                        <div style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: url('https://static.vecteezy.com/system/resources/previews/008/552/477/large_2x/abstract-banner-background-with-lines-pattern-illustration-vector.jpg');margin-bottom:24px;">
-                            
+                        <div class="shimmer-box" style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: #fafafa;margin-bottom:12px;">
                             <h3 style="color: #878686;font-size:14px;font-style: normal;font-weight: 500;margin-bottom:6px;">Is this your company?</h3>
                             <p style="color: var(--black, #131313);font-size:18px;font-style: normal;font-weight: 600;max-width: 500px;')">Claim this profile to manage your company information and respond to reviews.</p>
                             <a href="https://firm-test.tradersunited.org/request-ownership/?company={{ $company->company_directory }}" target="_blank" class="d-flex gap-2" style="margin-top:20px;text-decoration:none;cursor:pointer;">
@@ -516,8 +522,8 @@
                                     Claim This Company
                                 </span>
                                 <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M3.5 12H20.33" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M3.5 12H20.33" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                             </a>
                         </div>
@@ -525,12 +531,7 @@
                         
 
                         @if ($company->reviews->isEmpty())
-                            {{-- <div class="empty-div m-auto d-flex flex-column justify-content-center align-items-center" style="height:100%; text-align:center;padding:24px;">
-                                <svg width="75" height="75" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" fill="none"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <g fill="#1681C2" fill-rule="evenodd" clip-rule="evenodd"> <path d="M8.302 3.288A3.633 3.633 0 002.756 7.76c.124.237.112.49.102.61a2.984 2.984 0 01-.084.468 7.853 7.853 0 01-.2.655c.26-.09.52-.17.75-.223a.7.7 0 11.312 1.365c-.34.078-.837.258-1.278.434a23.211 23.211 0 00-.701.295l-.042.018-.01.005-.003.001a.7.7 0 01-.925-.927v-.001l.002-.004.008-.018.03-.07a21.252 21.252 0 00.43-1.047c.113-.3.211-.592.27-.822.021-.09.034-.157.041-.205a5.033 5.033 0 017.74-6.082.7.7 0 01-.896 1.076zM1.463 8.226v0z"></path> <path d="M4.75 9.333a5.083 5.083 0 119.657 2.221c.006.033.015.077.029.133.05.197.14.453.248.734.087.223.178.443.262.646l.06.146c.049.118.094.23.131.326.03.082.074.2.097.306a.75.75 0 01-.734.905c-.169 0-.332-.04-.447-.072a4.867 4.867 0 01-.394-.134c-.188-.072-.402-.162-.606-.248l-.216-.09a7.634 7.634 0 00-.705-.265 1.739 1.739 0 00-.095-.026A5.083 5.083 0 014.75 9.333zm1.5 0a3.583 3.583 0 116.763 1.654c-.124.239-.12.485-.11.614.01.155.043.313.08.456.054.214.132.448.216.676a7.37 7.37 0 00-.643-.231 2.456 2.456 0 00-.443-.093 1.113 1.113 0 00-.626.104 3.583 3.583 0 01-5.237-3.18zm8.15 2.16l-.001-.012v.013z"></path> </g> </g></svg>
-                                <p style="font-size:14px; font-weight:400; color:#131313; margin-top:12px;max-width:300px;">
-                                    It looks like there are no reviews yet. <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank">Be the first to share your experience and help others!</a>
-                                </p>
-                            </div> --}}
+                            
                         @else
 
                         @foreach ($company->reviews as $review)
@@ -640,7 +641,7 @@
                                     </div>
                                 </div>
                                 
-                        <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
+                                <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
                                     <div class="d-flex" style="gap:24px;">
                                         <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
                                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
@@ -652,78 +653,59 @@
                                                 </g>
                                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
                                             </svg>
-                                            <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
+                                            <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span style="color:{{ $review->user_liked ? '#1681C2' : '#131313' }}; class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
                                         </button>
 
                                         <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
-                                            <!-- <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="share-icon">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M11.3192 22H6.43324C3.98924 22 2.00024 20.011 2.00024 17.565V6.436C2.00024 3.99 3.98924 2 6.43324 2H11.3082C13.7542 2 15.7442 3.99 15.7442 6.436V7.368C15.7442 7.782 15.4082 8.118 14.9942 8.118C14.5802 8.118 14.2442 7.782 14.2442 7.368V6.436C14.2442 4.816 12.9272 3.5 11.3082 3.5H6.43324C4.81624 3.5 3.50024 4.816 3.50024 6.436V17.565C3.50024 19.184 4.81624 20.5 6.43324 20.5H11.3192C12.9312 20.5 14.2442 19.188 14.2442 17.576V16.633C14.2442 16.219 14.5802 15.883 14.9942 15.883C15.4082 15.883 15.7442 16.219 15.7442 16.633V17.576C15.7442 20.016 13.7582 22 11.3192 22Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
-                                                <mask id="mask0_share_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="11" width="15" height="2">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.99609 11.25H22.537V12.75H8.99609V11.25Z" fill="white"></path>
-                                                </mask>
-                                                <g mask="url(#mask0_share_{{ $review->id }})">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M21.7871 12.75H9.74609C9.33209 12.75 8.99609 12.414 8.99609 12C8.99609 11.586 9.33209 11.25 9.74609 11.25H21.7871C22.2011 11.25 22.5371 11.586 22.5371 12C22.5371 12.414 22.2011 12.75 21.7871 12.75Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
-                                                </g>
-                                                <mask id="mask1_share_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="18" y="8" width="5" height="8">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1096 8.33545H22.537V15.6662H18.1096V8.33545Z" fill="white"></path>
-                                                </mask>
-                                                <g mask="url(#mask1_share_{{ $review->id }})">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M18.8594 15.6662C18.6674 15.6662 18.4744 15.5932 18.3284 15.4452C18.0364 15.1512 18.0374 14.6772 18.3304 14.3852L20.7244 12.0002L18.3304 9.6162C18.0374 9.3242 18.0354 8.8502 18.3284 8.5562C18.6204 8.2622 19.0944 8.2622 19.3884 8.5542L22.3164 11.4692C22.4584 11.6092 22.5374 11.8012 22.5374 12.0002C22.5374 12.1992 22.4584 12.3912 22.3164 12.5312L19.3884 15.4472C19.2424 15.5932 19.0504 15.6662 18.8594 15.6662Z" fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"></path>
-                                                </g>
-                                            </svg> -->
-                                            <svg width="22" height="22" viewBox="-1 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" class="share-icon"  fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>share</title> <desc>Created with Sketch Beta.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"> <g id="Icon-Set" sketch:type="MSLayerGroup" transform="translate(-312.000000, -726.000000)"  fill="{{ $review->user_shared ? '#1681C2' : '#AFB1B6' }}"> <path d="M331,750 C329.343,750 328,748.657 328,747 C328,745.343 329.343,744 331,744 C332.657,744 334,745.343 334,747 C334,748.657 332.657,750 331,750 L331,750 Z M317,742 C315.343,742 314,740.657 314,739 C314,737.344 315.343,736 317,736 C318.657,736 320,737.344 320,739 C320,740.657 318.657,742 317,742 L317,742 Z M331,728 C332.657,728 334,729.343 334,731 C334,732.657 332.657,734 331,734 C329.343,734 328,732.657 328,731 C328,729.343 329.343,728 331,728 L331,728 Z M331,742 C329.23,742 327.685,742.925 326.796,744.312 L321.441,741.252 C321.787,740.572 322,739.814 322,739 C322,738.497 321.903,738.021 321.765,737.563 L327.336,734.38 C328.249,735.37 329.547,736 331,736 C333.762,736 336,733.762 336,731 C336,728.238 333.762,726 331,726 C328.238,726 326,728.238 326,731 C326,731.503 326.097,731.979 326.235,732.438 L320.664,735.62 C319.751,734.631 318.453,734 317,734 C314.238,734 312,736.238 312,739 C312,741.762 314.238,744 317,744 C318.14,744 319.179,743.604 320.02,742.962 L320,743 L326.055,746.46 C326.035,746.64 326,746.814 326,747 C326,749.762 328.238,752 331,752 C333.762,752 336,749.762 336,747 C336,744.238 333.762,742 331,742 L331,742 Z" id="share" sketch:type="MSShapeGroup"> </path> </g> </g> </g></svg>
-                                            <span class="my-auto share-text" style="font-size:16px;color:{{ $review->user_shared ? '#1681C2' : '#131313' }};">Share (<span class="share-count-number">{{ $review->share_count ?? 0 }}</span>)</span>
+                                            <svg class="my-auto" width="22" height="22" viewBox="-1 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" class="share-icon" fill="#AFB1B6"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>share</title> <desc>Created with Sketch Beta.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"> <g id="Icon-Set" sketch:type="MSLayerGroup" transform="translate(-312.000000, -726.000000)"  fill="#AFB1B6"> <path d="M331,750 C329.343,750 328,748.657 328,747 C328,745.343 329.343,744 331,744 C332.657,744 334,745.343 334,747 C334,748.657 332.657,750 331,750 L331,750 Z M317,742 C315.343,742 314,740.657 314,739 C314,737.344 315.343,736 317,736 C318.657,736 320,737.344 320,739 C320,740.657 318.657,742 317,742 L317,742 Z M331,728 C332.657,728 334,729.343 334,731 C334,732.657 332.657,734 331,734 C329.343,734 328,732.657 328,731 C328,729.343 329.343,728 331,728 L331,728 Z M331,742 C329.23,742 327.685,742.925 326.796,744.312 L321.441,741.252 C321.787,740.572 322,739.814 322,739 C322,738.497 321.903,738.021 321.765,737.563 L327.336,734.38 C328.249,735.37 329.547,736 331,736 C333.762,736 336,733.762 336,731 C336,728.238 333.762,726 331,726 C328.238,726 326,728.238 326,731 C326,731.503 326.097,731.979 326.235,732.438 L320.664,735.62 C319.751,734.631 318.453,734 317,734 C314.238,734 312,736.238 312,739 C312,741.762 314.238,744 317,744 C318.14,744 319.179,743.604 320.02,742.962 L320,743 L326.055,746.46 C326.035,746.64 326,746.814 326,747 C326,749.762 328.238,752 331,752 C333.762,752 336,749.762 336,747 C336,744.238 333.762,742 331,742 L331,742 Z" id="share" sketch:type="MSShapeGroup"> </path> </g> </g> </g></svg>
+                                            <span class="my-auto share-text" style="font-size:16px;color:#13131">Share </span>
                                         </button>
                                     </div>
                                     
                                 </div>
                                 
                                 @if($review->replies && count($review->replies) > 0)
-                        @foreach($review->replies as $reply)
-                        @php
-                            $companyImage = !empty($company->details['image'])
-                                ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
-                                : env('DEFAULT_RATING_IMG_URL');
-                        @endphp
+                                @foreach($review->replies as $reply)
+                                @php
+                                    $companyImage = !empty($company->details['image'])
+                                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
+                                        : env('DEFAULT_RATING_IMG_URL');
+                                @endphp
 
-                        <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
-                            <div class="w-100">
-                                <div style="padding:12px 16px;   border-radius:8px;">
-                                    <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                                        <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
-                                            <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
-                                        </div>
-                                        <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
-                                            <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
-                                            {{ $company->company_name }}
-                                            </h2>
-                                            <div class="d-flex align-items-center" style="gap: 12px;">
-                                                <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
-                                                @if(isset($reply['has_history']) && $reply['has_history'])
-                                                <span style="padding: 2px 8px; border-radius: 4px; background: #E6F3FF; color: #1681C2; font-size: 11px; font-weight: 600; font-family: 'Schibsted Grotesk', sans-serif;">Edited</span>
-                                                <button type="button" onclick="event.stopPropagation(); event.preventDefault(); showReplyHistory('{{ numhash($reply['id']) }}', '{{ numhash($review->id) }}', '{{ $company->company_directory }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
-                                                        <circle cx="12" cy="12" r="10"></circle>
-                                                        <polyline points="12 6 12 12 16 14"></polyline>
-                                                    </svg>
-                                                </button>
-                                                @endif
+                                <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                                    <div class="w-100">
+                                        <div style="padding:12px 16px;   border-radius:8px;">
+                                            <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                                <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                                    <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                                </div>
+                                                <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
+                                                    <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
+                                                    {{ $company->company_name }}
+                                                    </h2>
+                                                    <div class="d-flex align-items-center" style="gap: 12px;">
+                                                        <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
+                                                        @if(isset($reply['has_history']) && $reply['has_history'])
+                                                        <span style="padding: 2px 8px; border-radius: 4px; background: #E6F3FF; color: #1681C2; font-size: 11px; font-weight: 600; font-family: 'Schibsted Grotesk', sans-serif;">Edited</span>
+                                                        <button type="button" onclick="event.stopPropagation(); event.preventDefault(); showReplyHistory('{{ numhash($reply['id']) }}', '{{ numhash($review->id) }}', '{{ $company->company_directory }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
+                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
+                                                                <circle cx="12" cy="12" r="10"></circle>
+                                                                <polyline points="12 6 12 12 16 14"></polyline>
+                                                            </svg>
+                                                        </button>
+                                                        @endif
+                                                    </div>
+                                                </div>
                                             </div>
+                                            <p style="font-size:14px; color:#333;">
+                                            {{ $reply['reply_text'] }}
+                                            </p>
                                         </div>
                                     </div>
-                                    <p style="font-size:14px; color:#333;">
-                                    {{ $reply['reply_text'] }}
-                                    </p>
                                 </div>
-                            </div>
-                        </div>
-                        @endforeach
-                        @endif
+                                @endforeach
+                                @endif
                             </a>
-
-  
-            
- 
                         @endforeach
                         @endif
 
@@ -778,6 +760,22 @@
                                     </svg>
 
                                    <p>We encourage clear, constructive reviews that help traders make better decisions.</p>
+                                </div>
+
+                                <div class="gap-3 d-flex" style="margin-top: 12px;">
+                                    <a href="/rating-board/companies/review/gmail_com" target="__blank" class="d-flex gap-2 write-review-btn-2 w-100" style="height:auto;padding:12px;marign:0px;">
+                                        <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z" fill="white"></path>
+                                            <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M2.00024 3.00016H19.1808V21.9397H2.00024V3.00016Z" fill="white"></path>
+                                            </mask>
+                                            <g mask="url(#mask0_6122_3846)">
+                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M13.1105 5.0168L3.69552 16.7918C3.52452 17.0058 3.46152 17.2818 3.52452 17.5468L4.20552 20.4318L7.24452 20.3938C7.53352 20.3908 7.80052 20.2618 7.97752 20.0418C11.1945 16.0168 17.3275 8.3428 17.5015 8.1178C17.6655 7.8518 17.7295 7.4758 17.6435 7.1138C17.5555 6.7428 17.3245 6.4278 16.9915 6.2268C16.9205 6.1778 15.2355 4.8698 15.1835 4.8288C14.5495 4.3208 13.6245 4.4088 13.1105 5.0168ZM3.61352 21.9398C3.26652 21.9398 2.96452 21.7018 2.88352 21.3628L2.06452 17.8918C1.89552 17.1728 2.06352 16.4308 2.52452 15.8548L11.9445 4.0728C11.9485 4.0688 11.9515 4.0638 11.9555 4.0598C12.9885 2.8248 14.8565 2.6428 16.1165 3.6538C16.1665 3.6928 17.8395 4.9928 17.8395 4.9928C18.4475 5.3548 18.9225 6.0018 19.1025 6.7678C19.2815 7.5258 19.1515 8.3078 18.7345 8.9688C18.7035 9.0178 18.6765 9.0598 9.14852 20.9798C8.68952 21.5518 8.00152 21.8848 7.26252 21.8938L3.62352 21.9398H3.61352Z" fill="white"></path>
+                                            </g>
+                                            <path fill-rule="evenodd" clip-rule="evenodd" d="M16.2234 11.6848C16.0634 11.6848 15.9034 11.6338 15.7664 11.5298L10.3144 7.34181C9.98642 7.08981 9.92442 6.61981 10.1764 6.28981C10.4294 5.96181 10.8994 5.90081 11.2284 6.15281L16.6814 10.3398C17.0094 10.5918 17.0714 11.0628 16.8184 11.3918C16.6714 11.5838 16.4484 11.6848 16.2234 11.6848Z" fill="white"></path>
+                                        </svg>
+                                        <span>Write&nbsp;Review</span>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -895,7 +893,6 @@
                                                 fill="{{ $color }}"></path>
                                         </svg>
                                     </div>
-
                                     <div class="progress rating-progress w-100 my-auto"
                                         style="background:#eee;height:10px;border-radius:6px;overflow:hidden;">
                                         <div class="progress-bar" role="progressbar"
@@ -923,13 +920,13 @@
     </section>
 
     {{-- COR Section with loading state - loaded asynchronously --}}
-    @if(!empty($cor) && $cor > 0)
+        @if($isPublished)
         <section id="cor_section" class="rating-view-cor-section" style="scroll-margin-top:120px;">
             <div class="rating-view-cor-section-container row mx-auto">
                 <h3 class="cor-title">Comprehensive Organization Rating</h3>
                 <div class="dis2 rating-view-landing-section-header w-100 row col-12" style="padding:0;">
-                    <div class="col-12 col-lg-8 order-2 order-lg-1" style="padding:0;">
-                        <div class="rating-view-landing-section-header-details cor-section" id="cor_content_area" style="min-height: 400px; display: flex; align-items: center; justify-content: center; background-color: #ffffff;">
+                    <div class="col-12 col-lg-9 order-2 order-lg-1" style="padding:0;">
+                        <div class="rating-view-landing-section-header-details cor-section" id="cor_content_area" style="min-height: 400px; display: flex; align-items: center; justify-content: center;">
                             <div class="text-center" style="padding: 40px;">
                                 <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; border-color: #1681C2; border-right-color: transparent;">
                                     <span class="visually-hidden">Loading...</span>
@@ -938,7 +935,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="col-12 col-lg-4 order-1 order-lg-2 mx-auto rating-view-cor-section-header-rating d-flex">
+                    <div class="col-12 col-lg-3 order-1 order-lg-2 mx-auto rating-view-cor-section-header-rating d-flex">
                         <div class="mx-auto rating-view-cor-section-header-rating-content" id="cor_rating_area" style="min-height: 200px; display: flex; align-items: center; justify-content: center;">
                             <div class="spinner-border" role="status" style="width: 2rem; height: 2rem; border-color: #1681C2; border-right-color: transparent;">
                                 <span class="visually-hidden">Loading...</span>
@@ -948,7 +945,8 @@
                 </div>
             </div>
         </section>
-    @endif
+        @endif
+
 
     
     <script>
@@ -1611,4 +1609,6 @@
             </div>
         </div>
     </div>
+
+    @include('components.rating-board-modal.views.mcr-content-modal')
 @endsection
