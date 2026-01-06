@@ -396,6 +396,159 @@ class publicPageController extends Controller
             $company->details['overview'] ?? ''
         )->with('company', $company);
     }
+
+    /**
+     * API endpoint to fetch COR section HTML asynchronously
+     */
+    public function getCorSection($companyId)
+    {
+        $company = rating_board_companies::where('company_directory', $companyId)->first();
+
+        if (!$company) {
+            return response()->json(['error' => 'Company not found'], 404);
+        }
+
+        // ✅ Get all factors
+        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+
+        // ✅ Details and related data
+        $details = rating_board_companies_details::where('company_id', $company->id)->first();
+
+        if (!$details) {
+            return response()->json(['error' => 'Company details not found'], 404);
+        }
+
+        $publishStatus = (int) $details->publish_status;
+
+        $company->details = [
+            'id'        => $details->id,
+            'company_id'=> $details->company_id,
+            'name'      => $details->name ?? null,
+            'address'   => $details->registered_address ?? null,
+            'overview'  => $details->overview ?? null,
+            'registered_address' => $details->registered_address ?? null,
+            'claimed'   => $details->claimed ?? 0,
+            'image'     => $details->image_url ?? null,
+            'publish_status' => $publishStatus,
+            'rich_text' => $publishStatus === 1
+                ? $details->rich_text
+                : null,
+        ];
+
+        // ✅ Fetch all scores with relationships
+        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+            ->with(['criteria.sub_factor.factor'])
+            ->get();
+
+        // ✅ Initialize data structure
+        $factorResults = [];
+        $company->factors = collect();
+
+        foreach ($scores as $score) {
+            $criteria = $score->criteria;
+            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+
+            $subFactor = $criteria->sub_factor;
+            $factor = $subFactor->factor;
+
+            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
+            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
+            $factorWeight = $factor->rating_factor_weight ?? 1;
+
+            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+
+            if (!isset($factorResults[$factor->id])) {
+                $factorResults[$factor->id] = [
+                    'total_weighted_score' => 0,
+                    'factor_weight' => $factorWeight,
+                ];
+            }
+
+            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+
+            if (!$company->factors->has($factor->id)) {
+                $company->factors->put($factor->id, [
+                    'name' => $factor->rating_factor_name,
+                    'weight' => $factor->rating_factor_weight,
+                    'sub_factors' => collect(),
+                ]);
+            }
+
+            $factorData = $company->factors->get($factor->id);
+            if (!$factorData['sub_factors']->has($subFactor->id)) {
+                $factorData['sub_factors']->put($subFactor->id, [
+                    'name' => $subFactor->rating_sub_factor_name,
+                    'weight' => $subFactor->rating_sub_factor_weight,
+                    'criteria_scores' => collect(),
+                ]);
+            }
+
+            $subFactorData = $factorData['sub_factors']->get($subFactor->id);
+            $subFactorData['criteria_scores']->push([
+                'criteria_name' => $criteria->rating_board_criteria_name,
+                'score' => $criteriaScore,
+            ]);
+
+            $factorData['sub_factors']->put($subFactor->id, $subFactorData);
+            $company->factors->put($factor->id, $factorData);
+        }
+
+        // ✅ Compute per-factor and overall score (on 10 scale)
+        $overallScoreNumerator = 0;
+
+        foreach ($allFactors as $factor) {
+            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
+            $factorWeight = $factor->rating_factor_weight;
+
+            $factorScoreOutOf10 = ($factorWeight > 0)
+                ? ($totalWeightedScore / $factorWeight) * 10
+                : 0;
+
+            if ($company->factors->has($factor->id)) {
+                $factorData = $company->factors->get($factor->id);
+                $factorData['score'] = round($factorScoreOutOf10, 2);
+                $company->factors->put($factor->id, $factorData);
+            }
+
+            $overallScoreNumerator += $factorScoreOutOf10 * $factorWeight;
+        }
+
+        $overallValueOutOf10 = ($totalPossibleWeight > 0)
+            ? ($overallScoreNumerator / $totalPossibleWeight)
+            : 0;
+
+        $company->cor_score = round($overallValueOutOf10, 2);
+        $company->id = numhash($company->id);
+
+        // Check if COR section should be displayed
+        $cor = $company->cor_score ?? 0;
+        if (empty($cor) || $cor <= 0 || empty($company->details['rich_text'])) {
+            return response()->json(['html' => '', 'available' => false]);
+        }
+
+        // Prepare factor names and scores for the view
+        $factorNames = [
+            'Legal and Compliance',
+            'Security & Risk Management',
+            'Product Range & Offering',
+            'Company Stability, Integrity and Transparency',
+            'Fees & Pricing',
+            'Trading Platform & Technology',
+            'Customer Experience & Support'
+        ];
+        $factorScores = $company->factors->pluck('score')->toArray() ?? [];
+
+        // Render COR section partial
+        $html = view('components.rating-board.cor-section', [
+            'company' => $company,
+            'cor' => $cor,
+            'factorNames' => $factorNames,
+            'factorScores' => $factorScores
+        ])->render();
+
+        return response()->json(['html' => $html, 'available' => true]);
+    }
     public function replies()
 {
     return $this->hasMany(rating_board_companies_reviews_replies::class, 'review_id', 'id')
