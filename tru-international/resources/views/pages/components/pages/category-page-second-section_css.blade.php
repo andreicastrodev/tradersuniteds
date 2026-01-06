@@ -359,7 +359,9 @@
         justify-content: center;
         display: flex;
         flex-direction: row-reverse;
-        padding: 20px;
+       padding-bottom:20px;
+       padding-left:20px; 
+       padding-right:20px;
     }
 
     /* --- Skeleton Loader Styles --- */

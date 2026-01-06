@@ -96,10 +96,10 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
 {
     $post = $this->fetchPostBySlug($slug);
     if (!$post) {
-        return redirect('/blog');
-    }
+    abort(404); 
+}
 
-    $url = "https://blog.tradersunited.org/{$slug}/";
+    $url = "https://blog.tradersunited.org/{$slug}";
     $title = str_replace('[TRU_current_year]', now()->year, $post['title']['rendered']);
     $title = html_entity_decode($title);
     $content = str_replace('[TRU_current_year]', now()->year, $post['content']['rendered']);
@@ -148,20 +148,31 @@ return getCustomView('pages/blog-v3', $title, $meta_description)
 }
 
  
-    private function generateBlogBack($slug, $classList)
-    {
-        $displayTitle = implode(' ', array_map(function ($w) {
-            return ucfirst($w);
-        }, explode('-', $slug)));
-        $firstCategory = $classList[7] ?? '';
-        $firstCategory = str_replace('category-', '', $firstCategory);
-        $displayCategory = ucwords(str_replace('-', ' ', $firstCategory));
-        return [
-            'categorySlug' => $firstCategory,
-            'categoryName' => $displayCategory,
-            'title' => $displayTitle
-        ];
+  private function generateBlogBack($slug, $classList)
+{
+   
+    $displayTitle = implode(' ', array_map(function ($w) {
+        return ucfirst($w);
+    }, explode('-', $slug)));
+
+
+    $firstCategory = '';
+    foreach ($classList as $class) {
+        if (str_starts_with($class, 'category-')) {
+            $firstCategory = str_replace('category-', '', $class);
+            break;
+        }
     }
+
+    $displayCategory = ucwords(str_replace('-', ' ', $firstCategory));
+
+    return [
+        'categorySlug' => $firstCategory,
+        'categoryName' => $displayCategory,
+        'title' => $displayTitle
+    ];
+}
+
     private function continuestocontent($html)
     {
         if (!$html)

@@ -7,8 +7,23 @@
     
     <div class="main">
         <section id="blog-category-first-section" class="blog-category-first-section">
-            <div class="text-center mb-5 pt-4">
+             <div class="" style="padding-left:1rem;">
+                 <h1>
+                  <?php
+      
+    
+        $path = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+        $parts = explode('/', trim($path, '/'));
+        $categorySlug = end($parts);
+        $categoryName = ucwords(str_replace('-', ' ', $categorySlug));
+        echo $categoryName;
+        ?>
+        </h1>
+            </div>    
+        <div class="text-center mb-5 pt-4">
+         
             </div>
+       
             <div class="m-blog-category-header-wrap">
                 <div class="m-select-category">
                     <select class="form-select " id="categorySelect2" width="40">
@@ -66,7 +81,7 @@
                     </div>
                 </div>
             </div>
-            <div class="category-article-container mx-auto mt-4">
+            <div class="category-article-container mx-auto">
                 <div class="blog-category-first-section-container row ">
                     <div class="spinner-container text-center " style="">
                         <div class="blog-category-first-section-first-content  mb-4">
