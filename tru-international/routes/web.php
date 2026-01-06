@@ -76,6 +76,10 @@ Route::get('/rating-board/companies/{companyDirectory}/{reviewId}', [publicPageC
 Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 'ratingViewCompany'])
     ->where('companyId', '.*');
 
+// ✅ API endpoint for async COR section loading
+Route::get('/api/rating-board/companies/{companyId}/cor-section', [PublicPageController::class, 'getCorSection'])
+    ->where('companyId', '.*');
+
 
 Route::get('/blog/{slug}', [BlogController::class, 'blogCompanies']);
 Route::get('/blog', [BlogController::class, 'blog']);
