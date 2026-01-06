@@ -966,8 +966,10 @@
             const maxScore = 10;
             const percent = Math.min(score / maxScore, 1);
             const arc = document.getElementById("ratingArc");
-            const totalLength = 283; // full semicircle length
-            arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+            if (arc && arc.style) {
+                const totalLength = 283; // full semicircle length
+                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+            }
         });
     </script>
     <script>
@@ -976,8 +978,10 @@
             const maxScore = 10;
             const percent = Math.min(score / maxScore, 1);
             const arc = document.getElementById("mcrArc");
-            const totalLength = 283; // full semicircle length
-            arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+            if (arc && arc.style) {
+                const totalLength = 283; // full semicircle length
+                arc.style.strokeDashoffset = totalLength - (totalLength * percent);
+            }
         });
     </script>
     <script>
@@ -1106,6 +1110,321 @@
             });
         });
 
+        // Define accordion initialization function globally before async load
+        window.initializeCorAccordion = function() {
+            console.log('initializeCorAccordion called');
+            
+            const accordion = document.getElementById('corAccordion');
+            if (!accordion) {
+                console.log('Accordion not found, retrying...');
+                setTimeout(() => {
+                    if (document.getElementById('corAccordion')) {
+                        window.initializeCorAccordion();
+                    }
+                }, 100);
+                return;
+            }
+
+            if (typeof bootstrap === 'undefined') {
+                console.warn('Bootstrap is not loaded. Accordion functionality may not work properly.');
+                return;
+            }
+
+            const accordionButtons = accordion.querySelectorAll('.accordion-button');
+            const ratioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
+            
+            console.log('Initializing COR accordion...');
+            console.log('Accordion buttons found:', accordionButtons.length);
+            console.log('Ratio items found:', ratioItems.length);
+            
+            function normalizeText(text) {
+                if (!text) return '';
+                const tempDiv = document.createElement('div');
+                tempDiv.innerHTML = text;
+                const decoded = tempDiv.textContent || tempDiv.innerText || '';
+                return decoded.toLowerCase()
+                    .replace(/&amp;/g, 'and')
+                    .replace(/&/g, 'and')
+                    .replace(/[^a-z0-9\s]/g, '')
+                    .replace(/\s+/g, ' ')
+                    .trim();
+            }
+
+            let corRatioDiv = document.querySelector('.cor-ratio-div');
+            console.log('corRatioDiv found:', !!corRatioDiv);
+            
+            if (corRatioDiv) {
+                const newDiv = corRatioDiv.cloneNode(true);
+                corRatioDiv.parentNode.replaceChild(newDiv, corRatioDiv);
+                corRatioDiv = newDiv;
+                console.log('Cloned corRatioDiv');
+            }
+            
+            if (corRatioDiv) {
+                console.log('Attaching click listener to corRatioDiv');
+                corRatioDiv.addEventListener('click', function(e) {
+                    console.log('Click event fired on corRatioDiv', e.target);
+                    
+                    const ratioItem = e.target.closest('.cor-ratio[data-ratio-name]');
+                    console.log('ratioItem found:', !!ratioItem);
+                    
+                    if (!ratioItem) {
+                        console.log('No ratio item found, target was:', e.target);
+                        return;
+                    }
+                    
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const ratioName = ratioItem.getAttribute('data-ratio-name');
+                    if (!ratioName) {
+                        console.warn('No data-ratio-name attribute found');
+                        return;
+                    }
+                    
+                    console.log('Clicked ratio item:', ratioName);
+                    
+                    const accordion = document.getElementById('corAccordion');
+                    if (!accordion) {
+                        console.error('Accordion not found!');
+                        return;
+                    }
+                    const currentAccordionButtons = accordion.querySelectorAll('.accordion-button');
+                    console.log('Found accordion buttons:', currentAccordionButtons.length);
+                    
+                    let targetButton = null;
+                    currentAccordionButtons.forEach(button => {
+                        const sectionTitle = button.getAttribute('data-section-title');
+                        if (!sectionTitle) {
+                            console.warn('Button missing data-section-title:', button);
+                            return;
+                        }
+                        const normalizedRatio = normalizeText(ratioName);
+                        const normalizedTitle = normalizeText(sectionTitle);
+                        
+                        console.log('Comparing:', normalizedRatio, '===', normalizedTitle, '?', normalizedRatio === normalizedTitle);
+                        
+                        if (normalizedRatio === normalizedTitle) {
+                            targetButton = button;
+                            console.log('Match found!', sectionTitle);
+                        }
+                    });
+
+                    if (targetButton) {
+                        const targetId = targetButton.getAttribute('data-bs-target');
+                        console.log('Target ID:', targetId);
+                        const targetCollapse = document.querySelector(targetId);
+                        console.log('Target collapse element:', targetCollapse);
+                        
+                        if (targetCollapse) {
+                            const isOpen = targetCollapse.classList.contains('show');
+                            console.log('Is already open:', isOpen);
+                            
+                            // Get all ratio items for immediate highlight update
+                            const allRatioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
+                            
+                            if (isOpen) {
+                                // Closing - remove highlight immediately
+                                allRatioItems.forEach(item => {
+                                    item.classList.remove('active');
+                                    item.style.removeProperty('background-color');
+                                    item.style.removeProperty('border');
+                                    item.style.removeProperty('box-shadow');
+                                });
+                                
+                                const bsCollapse = bootstrap.Collapse.getInstance(targetCollapse);
+                                if (bsCollapse) {
+                                    bsCollapse.hide();
+                                }
+                            } else {
+                                // Opening - highlight immediately
+                                allRatioItems.forEach(item => {
+                                    item.classList.remove('active');
+                                    item.style.removeProperty('background-color');
+                                    item.style.removeProperty('border');
+                                    item.style.removeProperty('box-shadow');
+                                });
+                                
+                                // Highlight clicked ratio immediately
+                                ratioItem.classList.add('active');
+                                
+                                // Close other sections
+                                currentAccordionButtons.forEach(btn => {
+                                    const btnTargetId = btn.getAttribute('data-bs-target');
+                                    const btnTarget = document.querySelector(btnTargetId);
+                                    if (btnTarget && btnTarget !== targetCollapse) {
+                                        const bsCollapse = bootstrap.Collapse.getInstance(btnTarget);
+                                        if (bsCollapse && btnTarget.classList.contains('show')) {
+                                            bsCollapse.hide();
+                                        }
+                                    }
+                                });
+
+                                console.log('Opening section...');
+                                const bsCollapse = bootstrap.Collapse.getOrCreateInstance(targetCollapse, { toggle: false });
+                                bsCollapse.show();
+                                console.log('Section opened');
+                                
+                                // Final sync after animation completes
+                                setTimeout(() => {
+                                    updateActiveRatio();
+                                }, 350);
+                                
+                                setTimeout(() => {
+                                    targetCollapse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                                }, 300);
+                            }
+                        } else {
+                            console.error('Target collapse element not found for ID:', targetId);
+                        }
+                    } else {
+                        console.warn('No matching accordion button found for:', ratioName);
+                        console.log('Available accordion titles:', Array.from(currentAccordionButtons).map(btn => ({
+                            title: btn.getAttribute('data-section-title'),
+                            normalized: normalizeText(btn.getAttribute('data-section-title'))
+                        })));
+                        console.log('Clicked ratio normalized:', normalizeText(ratioName));
+                    }
+                });
+            }
+
+            // Function to update active state of ratio items
+            function updateActiveRatio() {
+                // Remove active class from all ratio items
+                const allRatioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
+                allRatioItems.forEach(item => {
+                    item.classList.remove('active');
+                    // Clear all inline styles
+                    item.style.removeProperty('background-color');
+                    item.style.removeProperty('border');
+                    item.style.removeProperty('box-shadow');
+                });
+
+                // Find the open accordion section
+                const openCollapse = accordion.querySelector('.accordion-collapse.show');
+                if (openCollapse) {
+                    const openButton = accordion.querySelector(`[data-bs-target="#${openCollapse.id}"]`);
+                    if (openButton) {
+                        const sectionTitle = openButton.getAttribute('data-section-title');
+                        if (sectionTitle) {
+                            // Find matching ratio item
+                            allRatioItems.forEach(ratioItem => {
+                                const ratioName = ratioItem.getAttribute('data-ratio-name');
+                                if (normalizeText(ratioName) === normalizeText(sectionTitle)) {
+                                    ratioItem.classList.add('active');
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+            
+            // Function to clear all highlights
+            function clearAllHighlights() {
+                const allRatioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
+                allRatioItems.forEach(item => {
+                    item.classList.remove('active');
+                    item.style.removeProperty('background-color');
+                    item.style.removeProperty('border');
+                    item.style.removeProperty('box-shadow');
+                });
+            }
+
+            // Listen to Bootstrap collapse events to update highlights
+            accordion.addEventListener('shown.bs.collapse', function(e) {
+                updateActiveRatio();
+            });
+
+            accordion.addEventListener('hidden.bs.collapse', function(e) {
+                updateActiveRatio();
+            });
+
+            // Update highlights immediately when accordion buttons are clicked
+            accordionButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-bs-target');
+                    const targetCollapse = document.querySelector(targetId);
+                    const sectionTitle = this.getAttribute('data-section-title');
+                    
+                    // Update highlight immediately based on which button was clicked
+                    const allRatioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
+                    
+                    // Check if this section will be open or closed
+                    const willBeOpen = targetCollapse && !targetCollapse.classList.contains('show');
+                    
+                    if (willBeOpen && sectionTitle) {
+                        // Immediately highlight the corresponding ratio item
+                        allRatioItems.forEach(item => {
+                            item.classList.remove('active');
+                            item.style.removeProperty('background-color');
+                            item.style.removeProperty('border');
+                            item.style.removeProperty('box-shadow');
+                            
+                            const ratioName = item.getAttribute('data-ratio-name');
+                            if (normalizeText(ratioName) === normalizeText(sectionTitle)) {
+                                item.classList.add('active');
+                            }
+                        });
+                    } else {
+                        // Section is closing, remove all highlights immediately
+                        allRatioItems.forEach(item => {
+                            item.classList.remove('active');
+                            item.style.removeProperty('background-color');
+                            item.style.removeProperty('border');
+                            item.style.removeProperty('box-shadow');
+                        });
+                    }
+                    
+                    if (targetCollapse) {
+                        accordionButtons.forEach(btn => {
+                            if (btn !== this) {
+                                const btnTargetId = btn.getAttribute('data-bs-target');
+                                const btnTarget = document.querySelector(btnTargetId);
+                                if (btnTarget && btnTarget !== targetCollapse) {
+                                    const bsCollapse = bootstrap.Collapse.getInstance(btnTarget);
+                                    if (bsCollapse && btnTarget.classList.contains('show')) {
+                                        bsCollapse.hide();
+                                    }
+                                }
+                            }
+                        });
+                    }
+                    
+                    // Update active state again after collapse animation completes
+                    setTimeout(updateActiveRatio, 350);
+                });
+            });
+
+            // Update active state initially if any section is open
+            updateActiveRatio();
+
+            // Remove highlight when clicking outside accordion or ratio items
+            document.addEventListener('click', function(e) {
+                const clickedAccordion = e.target.closest('#corAccordion');
+                const clickedRatio = e.target.closest('.cor-ratio[data-ratio-name]');
+                const clickedCorSection = e.target.closest('#cor_section');
+                const clickedAccordionButton = e.target.closest('.accordion-button');
+                
+                // If click is outside the COR section, remove all highlights
+                if (!clickedCorSection) {
+                    clearAllHighlights();
+                    return;
+                }
+                
+                // If clicking on accordion button, update after collapse animation
+                if (clickedAccordionButton) {
+                    setTimeout(updateActiveRatio, 350);
+                    return;
+                }
+                
+                // If click is on ratio item, it will be handled by the ratio click handler
+                // Otherwise, if clicking elsewhere in COR section, check if any section is open
+                if (!clickedRatio && !clickedAccordion) {
+                    setTimeout(updateActiveRatio, 50);
+                }
+            });
+        };
+
         // Async load COR section
         function loadCorSection() {
             const contentArea = document.getElementById('cor_content_area');
@@ -1160,20 +1479,41 @@
                             // Trigger animation for rating arc after content is loaded
                             setTimeout(() => {
                                 const ratingArc = ratingArea.querySelector('[id^="ratingArc-"]');
-                                if (ratingArc) {
+                                if (ratingArc && ratingArc.style) {
                                     const ratingValue = ratingArea.querySelector('[id^="ratingValue-"]');
                                     if (ratingValue) {
                                         const cor = parseFloat(ratingValue.textContent.trim());
-                                        const cutoff = Math.min((cor / 10) * 100, 100);
-                                        const dashOffset = 283 - (283 * cutoff / 100);
-                                        ratingArc.style.strokeDashoffset = dashOffset;
+                                        if (!isNaN(cor)) {
+                                            const cutoff = Math.min((cor / 10) * 100, 100);
+                                            const dashOffset = 283 - (283 * cutoff / 100);
+                                            ratingArc.style.strokeDashoffset = dashOffset;
+                                        }
                                     }
                                 }
                             }, 100);
+                            
+                            // Re-initialize accordion after rating area is loaded (ratio div is now in DOM)
+                            setTimeout(() => {
+                                console.log('Rating area loaded, re-initializing accordion...');
+                                if (typeof window.initializeCorAccordion === 'function') {
+                                    window.initializeCorAccordion();
+                                }
+                            }, 150);
                         }
                         
                         // Re-initialize any scripts that need to run after COR section loads
                         initializeCorSection();
+                        
+                        // Initialize accordion after a short delay to ensure DOM is ready
+                        setTimeout(() => {
+                            console.log('Attempting to initialize accordion...');
+                            console.log('initializeCorAccordion function exists:', typeof window.initializeCorAccordion === 'function');
+                            if (typeof window.initializeCorAccordion === 'function') {
+                                window.initializeCorAccordion();
+                            } else {
+                                console.error('initializeCorAccordion function not found!');
+                            }
+                        }, 500);
                     } else {
                         // COR section not available, show error message
                         contentArea.innerHTML = '<div class="text-center p-4"><p style="color: #999;">Comprehensive Organization Rating is not available</p></div>';
@@ -1188,47 +1528,8 @@
         }
 
         function initializeCorSection() {
-            // Initialize show more functionality for COR section
-            const corContainers = document.querySelectorAll('#cor_section .rating-view-landing-section-header-details.cor-section');
-            corContainers.forEach(container => {
-                const button = container.querySelector('.show-button');
-                const overlay = container.querySelector('.show-more-overlay');
-                const spanText = container.querySelector('.show-text');
-                
-                if (!button || !overlay || !spanText) return;
-                
-                // Check if content is tall enough to need show more
-                const fullHeight = container.scrollHeight;
-                if (fullHeight > 350) {
-                    // Ensure it starts collapsed
-                    container.classList.add('collapsed');
-                    container.classList.remove('expanded');
-                    overlay.style.display = 'flex';
-                    spanText.textContent = 'Show more';
-                    button.classList.remove('rotate');
-                    
-                    // Set up click handler
-                    button.addEventListener('click', function(e) {
-                        e.preventDefault();
-                        const isCollapsed = container.classList.contains('collapsed');
-                        if (isCollapsed) {
-                            container.classList.remove('collapsed');
-                            container.classList.add('expanded');
-                            button.classList.add('rotate');
-                            spanText.textContent = 'Show less';
-                        } else {
-                            container.classList.remove('expanded');
-                            container.classList.add('collapsed');
-                            button.classList.remove('rotate');
-                            spanText.textContent = 'Show more';
-                        }
-                    });
-                } else {
-                    // Content is short, hide show more button
-                    overlay.style.display = 'none';
-                    container.classList.remove('collapsed');
-                }
-            });
+            // Show more functionality removed - accordion handles content display
+            // This function is kept for compatibility but does nothing
         }
 
         function toggleLike(reviewId, buttonElement) {
