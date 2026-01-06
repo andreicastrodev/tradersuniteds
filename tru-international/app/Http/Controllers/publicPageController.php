@@ -539,15 +539,92 @@ class publicPageController extends Controller
         ];
         $factorScores = $company->factors->pluck('score')->toArray() ?? [];
 
+        // Parse rich_text to extract h2 sections for accordion
+        $accordionSections = $this->parseH2Sections($company->details['rich_text']);
+
         // Render COR section partial
         $html = view('components.rating-board.cor-section', [
             'company' => $company,
             'cor' => $cor,
             'factorNames' => $factorNames,
-            'factorScores' => $factorScores
+            'factorScores' => $factorScores,
+            'accordionSections' => $accordionSections
         ])->render();
 
         return response()->json(['html' => $html, 'available' => true]);
+    }
+
+    /**
+     * Parse HTML content to extract sections based on h2 tags
+     */
+    private function parseH2Sections($html)
+    {
+        if (empty($html)) {
+            return [];
+        }
+
+        // Use regex to find h2 tags and split content
+        $sections = [];
+        $pattern = '/<h2[^>]*>(.*?)<\/h2>/is';
+        
+        // Find all h2 tags
+        preg_match_all($pattern, $html, $matches, PREG_OFFSET_CAPTURE);
+        
+        if (empty($matches[0])) {
+            // No h2 tags found, return original content as single section
+            return [[
+                'title' => 'Content',
+                'id' => 'cor-accordion-content',
+                'content' => $html
+            ]];
+        }
+
+        // Process each section
+        $lastPosition = 0;
+        foreach ($matches[0] as $index => $match) {
+            $h2Tag = $match[0];
+            $h2Position = $match[1];
+            $h2Title = strip_tags($matches[1][$index][0]);
+            $h2Title = trim($h2Title);
+            
+            // Get content before this h2 (if any)
+            if ($h2Position > $lastPosition && $index === 0) {
+                $beforeContent = substr($html, $lastPosition, $h2Position - $lastPosition);
+                if (trim(strip_tags($beforeContent))) {
+                    $sections[] = [
+                        'title' => 'Legal and Compliance',
+                        'id' => 'cor-accordion-legal-and-compliance',
+                        'content' => trim($beforeContent)
+                    ];
+                }
+            }
+            
+            // Determine end position (next h2 or end of string)
+            $nextH2Position = isset($matches[0][$index + 1]) 
+                ? $matches[0][$index + 1][1] 
+                : strlen($html);
+            
+            // Extract content for this section
+            $sectionContent = substr($html, $h2Position + strlen($h2Tag), $nextH2Position - $h2Position - strlen($h2Tag));
+            $sectionContent = trim($sectionContent);
+            
+            // Decode HTML entities in title for display
+            $h2TitleDecoded = html_entity_decode($h2Title, ENT_QUOTES | ENT_HTML5, 'UTF-8');
+            
+            // Create section
+            $sectionId = 'cor-accordion-' . preg_replace('/[^a-z0-9]+/i', '-', strtolower($h2TitleDecoded));
+            $sectionId = trim($sectionId, '-');
+            
+            $sections[] = [
+                'title' => $h2TitleDecoded,
+                'id' => $sectionId,
+                'content' => $sectionContent
+            ];
+            
+            $lastPosition = $nextH2Position;
+        }
+
+        return $sections;
     }
     public function replies()
 {
