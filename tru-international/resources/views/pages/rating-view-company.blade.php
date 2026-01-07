@@ -521,7 +521,7 @@
                                 <span class="my-auto" style="color: #1681C2;font-size:14px;font-style: normal;font-weight: 600;">
                                     Claim This Company
                                 </span>
-                                <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <svg class="my-auto move-right-svg" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                                     <path d="M3.5 12H20.33" stroke="#1681C2" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
