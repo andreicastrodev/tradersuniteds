@@ -546,6 +546,20 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                     const likeCountSpan = buttonElement.querySelector('.like-count-number');
                     const likeText = buttonElement.querySelector('.like-count');
 
+                    // Update like count FIRST, before any other changes
+                    if (likeCountSpan) {
+                        const newCount = data.like_count || 0;
+                        likeCountSpan.textContent = newCount;
+                        likeCountSpan.innerText = newCount; // Also update innerText as fallback
+                    } else {
+                        // Try alternative selector
+                        const altCountSpan = buttonElement.querySelector('span.like-count span');
+                        if (altCountSpan) {
+                            altCountSpan.textContent = data.like_count || 0;
+                            altCountSpan.innerText = data.like_count || 0;
+                        }
+                    }
+
                     if (data.liked) {
                         likeIcons.forEach(icon => {
                             icon.setAttribute('fill', '#1681C2');
@@ -561,10 +575,6 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                             likeText.style.color = '#131313';
                         }
                     }
-
-                    if (likeCountSpan) {
-                        likeCountSpan.textContent = data.like_count || 0;
-                    }
                 } else {
                     if (data.message && data.message.includes('log in')) {
                         alert('Please log in to like reviews');
@@ -574,7 +584,6 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                 }
             })
             .catch(error => {
-                console.error('Error:', error);
                 alert('Failed to like review. Please log in first.');
             });
     }
@@ -669,7 +678,6 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
                 }
             })
             .catch(error => {
-                console.error('Error recording share:', error);
             });
     }
 
@@ -777,7 +785,6 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
             }
         })
         .catch(error => {
-            console.error('Error:', error);
             historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load review history. Please try again.</p><p style="font-size: 12px; margin-top: 8px;">Error: ' + error.message + '</p></div>';
         });
     }
@@ -860,7 +867,6 @@ $firstLetter = strtoupper(substr($review->user ? ($review->user['first_name'] ??
             }
         })
         .catch(error => {
-            console.error('Error:', error);
             historyContent.innerHTML = '<div style="text-align: center; padding: 40px; color: #D34343;"><p>Failed to load reply history. Please try again.</p><p style="font-size: 12px; margin-top: 8px;">Error: ' + error.message + '</p></div>';
         });
     }

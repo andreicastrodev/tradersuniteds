@@ -1545,6 +1545,20 @@
                     const likeCountSpan = buttonElement.querySelector('.like-count-number');
                     const likeText = buttonElement.querySelector('.like-count');
                     
+                    // Update like count FIRST, before any other changes
+                    if (likeCountSpan) {
+                        const newCount = data.like_count || 0;
+                        likeCountSpan.textContent = newCount;
+                        likeCountSpan.innerText = newCount; // Also update innerText as fallback
+                    } else {
+                        // Try alternative selector
+                        const altCountSpan = buttonElement.querySelector('span.like-count span');
+                        if (altCountSpan) {
+                            altCountSpan.textContent = data.like_count || 0;
+                            altCountSpan.innerText = data.like_count || 0;
+                        }
+                    }
+                    
                     if (data.liked) {
                         // User liked the review
                         likeIcons.forEach(icon => {
@@ -1561,10 +1575,6 @@
                         if (likeText) {
                             likeText.style.color = '#131313';
                         }
-                    }
-                    
-                    if (likeCountSpan) {
-                        likeCountSpan.textContent = data.like_count || 0;
                     }
                 } else {
                     if (data.message && data.message.includes('log in')) {
