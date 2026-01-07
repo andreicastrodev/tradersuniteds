@@ -33,7 +33,9 @@
                             @else
                             <div class="mb-3 px-2 d-flex">
                                 <a class="btn-content" href="/register">
-                                    <span class="btn-title my-auto">Hi {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}, Explore your TRU Dashboard</span>
+                                    <span class="btn-title my-auto">
+                                        Hi {{ isset($communityInfo) && $communityInfo['first_name'] && $communityInfo['last_name'] ? $communityInfo['first_name'] . ' ' . $communityInfo['last_name'] : 'User' }}, Explore your TRU Dashboard
+                                    </span>
                                 </a>
                             </div>
                             @endguest

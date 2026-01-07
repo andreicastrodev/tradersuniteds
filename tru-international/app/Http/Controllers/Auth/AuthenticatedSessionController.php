@@ -40,55 +40,10 @@ class AuthenticatedSessionController extends Controller
      * @param  \App\Http\Requests\Auth\LoginRequest  $request
      * @return \Illuminate\Http\RedirectResponse
      */
-    
-    //  public function store(LoginRequest $request)
-    //  {
-    //     // Retrieve the email and password from the request
-    //     $credentials = $request->only('email', 'password');
-    
-    //     $ticket = Str::random(20);
-    //     $user = User::where('email', $credentials['email'])->first();
-    
-    //     if (!$user) {
-    //         return 2;
-    //     }
-    
-    //     if (Auth::attempt($credentials)) {
-    
-    //         // Regenerate session
-    //         $request->session()->regenerate();
-    //         $authenticatedUser = Auth::user();
-    //         $userInformation = UserInformation::where('user_id', $authenticatedUser->id)->first();
-    
-    //         if (!$userInformation) {
-    //             $userInformation = new UserInformation();
-    //             $userInformation->user_id = $authenticatedUser->id;
-    //             $userInformation->save();
-    //         }
-    
-    //         // Send the POST request to the external API
-    //         $response = Http::withHeaders([
-    //             'Authorization' => 'Bearer A2uam2ZASAjQxhaMjH7ajVohDE7fWUmy',
-    //             'Content-Type' => 'application/json'
-    //         ])->post('https://communitrade.tradersunited.org/api/v1/headless/auth_token', [
-    //             'email' => $credentials['email']
-    //         ]);
-    
-    //         // You can handle the API response here if necessary
-    //         if ($response->successful()) {
-    //             // API call was successful, process the response if needed
-    //             return $response;
-    //         } else {
-    //             return 0;
-    //         }
-    //     }
-    
-    //     return 1;
-
-    // }
 
     public function store(LoginRequest $request)
     {
+        $isCommuniTradeEnabled = config('services.communitrade.enabled', false);
         $credentials = $request->only('email', 'password');
         $ticket = Str::random(20);
         $user = User::where('email', $credentials['email'])->first();
@@ -152,18 +107,30 @@ class AuthenticatedSessionController extends Controller
                 \Log::error('Failed to fetch IP or geolocation data: ' . $e->getMessage());
             }
 
+            if (!$isCommuniTradeEnabled) {
+                \Log::info('CommuniTrade disabled (TEST ENV). Skipping Circle login.', [
+                    'email' => $credentials['email']
+                ]);
+
+                return response()->json([
+                    'test_env' => true,
+                    'redirect' => '/'
+                ], 200);
+            }
+
             $response = Http::withHeaders([
                 'Authorization' => 'Bearer qsFMhNuuMiPWnYBnPPZUj17BnKpokJ4V',
                 'Content-Type' => 'application/json'
-            ])->post('https://communitrade.tradersunited.org/api/v1/headless/auth_token', [
-                'email' => $credentials['email']
-            ]);
+            ])->post(
+                'https://communitrade.tradersunited.org/api/v1/headless/auth_token',
+                ['email' => $credentials['email']]
+            );
 
             if ($response->successful()) {
                 return $response;
-            } else {
-                return 0;
             }
+
+            return 0;
         }
 
         return 1;

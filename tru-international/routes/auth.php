@@ -63,7 +63,6 @@ Route::middleware('guest')->group(function () {
     Route::get('/send_circle_invitation', function () {
         return redirect('/');
     });
-
 });
 
 Route::middleware('auth')->group(function () {

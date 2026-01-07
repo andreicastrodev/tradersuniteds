@@ -39,7 +39,7 @@
                                         </span>
                                     @else
                                         <span class="btn-title text-center my-auto">
-                                            Hi Guest, Explore your TRU Dashboard
+                                            Hi {{ $userInfo['displayed_name'] }}, Explore your TRU Dashboard
                                         </span>
                                     @endif
                                 </a>
