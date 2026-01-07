@@ -296,12 +296,14 @@ class RatingBoardController extends Controller
         $countries = $countriesCollection ? $countriesCollection->get($company->id) ?? collect() : rating_board_companies_countries::where('company_id', $company->id)->get();
 
         if ($details) {
+            $publishStatus = (int) $details->publish_status;
             $company->details = [
                 'name' => $details->name ?? null,
                 'address' => $details->registered_address ?? null,
                 'overview' => $details->overview ?? null,
                 'claimed' => $details->claimed == 1,
                 'image' => $details->image_url ?? null,
+                'ispublished' => $publishStatus ?? null,
                 'regulatory_reputation' => $reputation->map(fn($rep) => ['name' => $rep->name, 'acronym' => $rep->acronym ?? null])->values(),
                 'countries' => $countries->map(fn($c) => [
                     'name' => $c->name,
@@ -317,6 +319,9 @@ class RatingBoardController extends Controller
     private function computeCompanyScore($company, $allFactors = null)
     {
         $allFactors = $allFactors ?? rating_board_factor::where('delete_flg', 0)->get();
+        // Kung hindi published, i-zero lahat
+$details = rating_board_companies_details::where('company_id', $company->id)->first();
+
         $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
 
         $scores = rating_board_score::where('rating_board_company_id', $company->id)
@@ -354,8 +359,15 @@ class RatingBoardController extends Controller
         $overallPercentage = ($totalPossibleWeight > 0) ? ($overallScoreNumerator / $totalPossibleWeight) : 0;
         $overallValueOutOf10 = round($overallPercentage / 10, 2);
 
-        $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
+            
+        $publishStatus = $details ? (int) $details->publish_status : 1;
 
+        if ($publishStatus === 0) {
+            $company->overall_score = 0.0;
+        }
+        else{
+            $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
+        }
 
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
             ->where('delete_flg', 0)
