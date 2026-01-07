@@ -116,7 +116,11 @@ document.addEventListener('DOMContentLoaded', async function () {
 
     data.items.slice(0, 5).forEach(company => {
       const details = company.details || {};
-      const rating = parseFloat(company.tru_rating) || 0;
+      const mcr = parseFloat(company.mcr_score) || 0;
+      const cor = parseFloat(company.overall_score) || 0;
+
+      const rating = Math.round(((mcr + cor) / 2) * 100) / 100;
+
       const color = getRatingColor(rating);
 
       const li = document.createElement('li');
