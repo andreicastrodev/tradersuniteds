@@ -979,7 +979,7 @@
     transform: translateX(0);
   }
   40% {
-    transform: translateX(10px); /* slide right */
+    transform: translateX(5px); /* slide right */
   }
   100% {
     transform: translateX(0); /* balik sa original */
