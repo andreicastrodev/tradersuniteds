@@ -152,22 +152,6 @@
             document.getElementById('password').addEventListener('input', checkForm);
             document.addEventListener('keydown', triggerButtonOnEnter);
         });
-
-        // Regular expression for email validation
-        // const emailPattern = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        // // Validate email
-        // if (!emailPattern.test(emailValue)) {
-        //     // Show SweetAlert with validation message for email
-        //     Swal.fire({
-        //         title: "Invalid Email",
-        //         text: "Please provide a valid email address.",
-        //         confirmButtonText: "Okay",
-        //         imageUrl: "{{ asset ('assets/images/auth/register/alert_1.webp') }}"
-        //     });
-        //     return; // Stop further execution if the email does not match the criteria
-        // }
-
-        // Function to get a cookie value by name
         function getCookie(name) {
             const cookieArr = document.cookie.split(';');
             for (let cookie of cookieArr) {
@@ -178,22 +162,16 @@
             }
             return null;
         }
-
         function request() {
-
             const afsrcCookie = getCookie('afsrc');
             let referer_id = null;
             if (afsrcCookie) {
-
                 referer_id = afsrcCookie; 
             } else {
                 console.log('afsrc cookie not found.');
-
                 referer_id = "none"
             }
-
             const tracking_link = window.location.search ? window.location.search : "none";
-
             const firstNameInput = document.getElementById("first-name");
             const lastNameInput = document.getElementById("last-name");
             const passwordInput = document.getElementById("password");
@@ -203,7 +181,6 @@
             const lastName = document.getElementById("last-name").value;
             const password = document.getElementById("password").value;
             const emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-
             if (!emailPattern.test(emailValue)) {
                 Swal.fire({
                     title: "Invalid Email",
@@ -213,11 +190,9 @@
                 });
                 return;
             }
-
             document.querySelector('.spinner').style.display = 'block';
             document.querySelector('.btn-text').style.display = 'none';
             document.querySelector('.btn-verify-email').disabled = true;
-
             fetch('/send_circle_invitation', {
                 method: 'POST',
                 headers: {
@@ -228,12 +203,10 @@
             })
             .then(response => response.json().then(data => ({ status: response.status, body: data })))
             .then(response => {
-
+                console.log('Response body:', response.body);
                 if (response.status === 200) {
                     if (response.body.data.message === 'This user has been invited to the community.') {
-
                         document.cookie = "afsrc=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-
                         Swal.fire({
                             title: "Congratulations!",
                             text: `You're now part of CommuniTrade! Ask questions and access trading signals, market insights, and broker reviews from our verified members.`,
@@ -242,7 +215,7 @@
                             imageUrl: "{{ asset ('assets/images/auth/register/alert_1.webp') }}"
                         }).then(() => {
                             localStorage.removeItem('signupEmail');
-                            window.location.href = "https://communitrade.tradersunited.org/sign_in?request_host=communitrade.tradersunited.org";
+                            window.location.href = "/login";
                         });
                     } else if(response.body.message === 'This email is disposable.') {
                         Swal.fire({
@@ -255,14 +228,14 @@
                         Swal.fire({
                             title: "Welcome Back!",
                             text: "You've already registered with TradersUnited. Please proceed to log in to get started with TRU.",
-                            footer: 'Forgot your password? <a href="https://communitrade.tradersunited.org/users/password/new">Reset it here.</a>',
+                            footer: 'Forgot your password? <a href="/forgot-password">Reset it here.</a>',
                             confirmButtonText: 'Proceed to Log-In',
                             imageUrl: "{{ asset ('assets/images/auth/register/alert_1.webp') }}",
                             showCloseButton: true
                         }).then((result) => {
                             if (result.isConfirmed) {
                                 localStorage.removeItem('signupEmail');
-                                window.location.href = "https://communitrade.tradersunited.org/sign_in?request_host=communitrade.tradersunited.org";
+                                window.location.href = "/login";
                             } else if (result.dismiss === Swal.DismissReason.close) {
                                 localStorage.removeItem('signupEmail');
                             }
@@ -291,7 +264,7 @@
                     imageUrl: "{{ asset ('assets/images/auth/error.webp') }}",
                     imageAlt: "Custom image"
                 }).then(() => {
-                    window.location.reload();
+                    // window.location.reload();
                 });
             })
             .finally(() => {

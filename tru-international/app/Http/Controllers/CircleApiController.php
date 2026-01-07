@@ -26,8 +26,10 @@ class CircleApiController extends Controller
         return view('auth/communitrade_registration', ['title' => 'TradersUnited - Registration', 'meta_description' => 'Sign up to TradersUnited and enjoy unparallel trading resources, benefits, and support. Registration only takes a minute!']);
     }
 
+    
     public function send_invitation(Request $request)
     {
+        $isCommuniTradeEnabled = config('services.communitytrade.enabled');
 
         // Validate the email input
         $request->validate([
@@ -35,7 +37,7 @@ class CircleApiController extends Controller
         ]);
 
         try {
-            // Extract the email and other inputs from the request
+            // Extract inputs
             $email = $request->input('email');
             $first_name = $request->input('first_name');
             $last_name = $request->input('last_name');
@@ -49,10 +51,9 @@ class CircleApiController extends Controller
                 return response()->json(['error' => 'Invalid email address.'], 400);
             }
 
-            // Check if the email domain is in the disposable email list
+            // Check disposable email domain
             $domain = substr(strrchr($email, "@"), 1);
 
-            // Cache the disposable email domains list
             $disposableDomains = Cache::remember('disposable_email_domains', 3600, function () {
                 $response = Http::get('https://raw.githubusercontent.com/ivolo/disposable-email-domains/master/index.json');
                 return $response->json();
@@ -65,7 +66,68 @@ class CircleApiController extends Controller
                 ], 200);
             }
 
-            // Send invitation to Circle API
+            // =====================================================
+            // 🚨 EARLY RETURN — COMMUNITRADE DISABLED (TEST MODE)
+            // =====================================================
+            if (!$isCommuniTradeEnabled) {
+
+                \Log::info('CommuniTrade disabled. Skipping Circle API.', [
+                    'email' => $email
+                ]);
+
+                // 🚫 Prevent duplicate email
+                if (User::where('email', $email)->exists()) {
+                    if (User::where('email', $email)->exists()) {
+                        return response()->json([
+                            'data' => [
+                                'message' => 'This user is already a member of this community.'
+                            ]
+                        ], 200);
+                    }
+                }
+
+                $referredBy = $referer_id === 'none' ? null : $referer_id;
+
+                $user = User::create([
+                    'email' => $email,
+                    'password' => bcrypt($password),
+                    'email_verified' => 0,
+                    'user_flg' => 0,
+                    'ad_subchannel' => 0,
+                    'tracking_link' => $tracking_link,
+                    'block_flg' => 0,
+                    'delete_flg' => 0,
+                    'created_user' => 0,
+                    'updated_user' => 0,
+                    'membership_type' => 1,
+                    'referred_by' => $referredBy,
+                    'updated_date' => Carbon::now(),
+                    'created_date' => Carbon::now(),
+                ]);
+
+                UserInformation::create([
+                    'user_id' => $user->id,
+                    'first_name' => $first_name,
+                    'last_name' => $last_name,
+                    'displayed_name' => $first_name . ' ' . $last_name,
+                    'verification_status' => 0
+                ]);
+
+                $this->activatePendingUsers($email);
+
+                return response()->json([
+                    'data' => [
+                        'message' => 'This user has been invited to the community.'
+                    ],
+                    'redirect' => '/'
+                ], 200);
+            }
+
+
+            // =====================================================
+            // ✅ COMMUNITRADE ENABLED (PRODUCTION MODE)
+            // =====================================================
+
             $response = Http::withHeaders([
                 'Authorization' => 'Token KMn36NzW8CcdThmcdkv5YCeLRyN2WFDX'
             ])->post('https://app.circle.so/api/v1/community_members', [
@@ -78,37 +140,24 @@ class CircleApiController extends Controller
 
             if ($response->successful()) {
                 $responseData = $response->json();
-
-                // Set `referred_by` to null if $referer_id is "none"
                 $referredBy = $referer_id === 'none' ? null : $referer_id;
 
-                // Handle if the user has already been invited
+                // User invited
                 if ($responseData['message'] === 'This user has been invited to the community.') {
-                    // Create or update the user in the database
+
                     $circle_id = $responseData['community_member']['id'];
                     $circle_name = $responseData['community_member']['name'];
                     $circle_profile = $responseData['community_member']['profile_url'];
 
-                    // Making the API request with cookies
                     $apiUrl = "https://communitrade.tradersunited.org/internal_api/community_members/$circle_id?";
-                    \Log::info('API URL: ' . $apiUrl); // Log the API URL
-
                     $cookies = config('services.communitytrade.cookies');
 
-                    // Prepare the body for the API request
-                    $body = [
-                        "community_member" => [
-                            "is_flagged" => null
-                        ],
-                        "member_tag_ids" => [
-                            96508
-                        ]
-                    ];
-
-                    // Make the PUT request with the body
-                    $response = Http::withHeaders([
+                    Http::withHeaders([
                         'Cookie' => $cookies
-                    ])->put($apiUrl, $body); // Use put method to send the body
+                    ])->put($apiUrl, [
+                        "community_member" => ["is_flagged" => null],
+                        "member_tag_ids" => [96508]
+                    ]);
 
                     $user = User::updateOrCreate(
                         ['email' => $email],
@@ -133,7 +182,7 @@ class CircleApiController extends Controller
                         ]
                     );
 
-                    $userInfo = UserInformation::updateOrCreate(
+                    UserInformation::updateOrCreate(
                         ['user_id' => $user->id],
                         [
                             'first_name' => $first_name,
@@ -143,7 +192,6 @@ class CircleApiController extends Controller
                         ]
                     );
 
-                    // Activate pending users on the firm server if this is a new user
                     if ($user->wasRecentlyCreated) {
                         $this->activatePendingUsers($email);
                     }
@@ -153,16 +201,14 @@ class CircleApiController extends Controller
                         'data' => $responseData
                     ], 200);
                 }
-                // Handle if the user is already a member
-                else if ($responseData['message'] === 'This user is already a member of this community.') {
-                    // Check if the user exists in the local database
+
+                // Already a member
+                if ($responseData['message'] === 'This user is already a member of this community.') {
+
                     $user = User::where('email', $email)->first();
 
                     if (!$user) {
-                        // If user not found, create a new user
-                        $circle_id = $responseData['community_member']['id'];
-                        $circle_name = $responseData['community_member']['name'];
-                        $circle_profile = $responseData['community_member']['profile_url'];
+                        $circle = $responseData['community_member'];
 
                         $user = User::create([
                             'email' => $email,
@@ -177,13 +223,12 @@ class CircleApiController extends Controller
                             'updated_user' => 0,
                             'referred_by' => $referredBy,
                             'membership_type' => 1,
-                            'CommuniTrade_ID' => $circle_id,
+                            'CommuniTrade_ID' => $circle['id'],
                             'CommuniTrade_Email' => $email,
-                            'CommuniTrade_Name' => $circle_name,
-                            'CommuniTrade_Profile' => $circle_profile,
+                            'CommuniTrade_Name' => $circle['name'],
+                            'CommuniTrade_Profile' => $circle['profile_url'],
                             'updated_date' => Carbon::now(),
                             'created_date' => Carbon::now()
-                            
                         ]);
 
                         UserInformation::create([
@@ -194,10 +239,8 @@ class CircleApiController extends Controller
                             'verification_status' => 0
                         ]);
 
-                        // Activate pending users on the firm server for new user
                         $this->activatePendingUsers($email);
-                    }else {
-                        // If user exists, increment the no_attempt column
+                    } else {
                         $user->increment('no_attempt');
                     }
 
@@ -207,14 +250,19 @@ class CircleApiController extends Controller
                     ], 200);
                 }
             }
-            // Handle failed response
-            $errorMessage = $response->json() ?? 'Unknown error occurred';
-            return response()->json(['message' => 'Failed to send invitation.', 'error' => $errorMessage], 400);
+
+            return response()->json([
+                'message' => 'Failed to send invitation.',
+                'error' => $response->json() ?? 'Unknown error'
+            ], 400);
 
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Internal Server Error', 'error' => $e->getMessage()], 500);
+            return response()->json([
+                'message' => 'Internal Server Error',
+                'error' => $e->getMessage()
+            ], 500);
         }
-    }
+    } 
 
     /**
      * Activate pending users on the firm server after successful registration

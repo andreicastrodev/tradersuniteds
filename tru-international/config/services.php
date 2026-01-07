@@ -37,6 +37,7 @@ return [
     ],
 
     'communitytrade' => [
+        'enabled' => env('COMMUNITRADE_ENABLED', false),
         'cookies' => env('COMMUNITRADE_COOKIES'),
     ],
 

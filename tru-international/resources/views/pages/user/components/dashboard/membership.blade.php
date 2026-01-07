@@ -180,24 +180,28 @@
     </div>
 </div>
 @endif
-<div class="user-info-title">Gamification</div>
-<div class="d-flex mb-2">
-    <a href="https://communitrade.tradersunited.org/leaderboard/" class="d-flex gamification-button px-3 py-1" style="text-decoration: none;">
-        <div class="my-auto me-2">
-            🏆
+@if(!empty($comunitradeGamification) && isset($comunitradeGamification[0]))
+    <div class="user-info-title">Gamification</div>
+    <div class="d-flex mb-2">
+        <a href="https://communitrade.tradersunited.org/leaderboard/" class="d-flex gamification-button px-3 py-1" style="text-decoration: none;">
+            <div class="my-auto me-2">
+                🏆
+            </div>
+            <div class="my-auto gamification-button-text">
+                {{ $comunitradeGamification[0]['current_level'] }} 
+            </div> 
+            <div class="my-auto gamification-button-border mx-3"></div>
+            <div class="my-auto gamification-button-text">
+                {{ $comunitradeGamification[0]['current_level_name'] }}
+            </div>
+        </a>
+    </div>
+    <div class="d-flex">
+        <div class="gamification-next-level-text me-1">
+            {{ $comunitradeGamification[0]['points_to_next_level'] }} points to level up
         </div>
-       <div class="my-auto gamification-button-text">
-            {{ $comunitradeGamification[0]['current_level'] }}
-       </div> 
-       <div class="my-auto gamification-button-border mx-3"></div>
-       <div class="my-auto gamification-button-text">
-            {{ $comunitradeGamification[0]['current_level_name'] }}
-       </div>
-    </a>
-</div>
-<div class="d-flex">
-    <div class="gamification-next-level-text me-1">{{ $comunitradeGamification[0]['points_to_next_level'] }} points to level up</div>
-</div>
+    </div>
+@endif
 <hr>
 @if (!empty($communityInfo['profile_fields']['visible']))
     @php

@@ -152,70 +152,63 @@
             .then(response => response.json())
             .then(data => {
 
-                const token = data.access_token;
-
-                if (token) {
-                    const containerAlert = document.querySelector('.container-alert');
-                    containerAlert.innerHTML = `
-                        <div class="input-form-alert w-100" data-aos="fade-left" data-aos-duration="1000">
-                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
-                                <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
-                                <g id="SVGRepo_iconCarrier">
-                                    <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
-                                    <path d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
-                                </g>
-                            </svg>
-                            <div class="input-form-alert-txt my-auto ms-2">Successfully Login</div>
-                            <div class="bottom-process-line"></div>
-                        </div>
-                    `;
-                    setTimeout(() => {
-                        const loginUrl = `https://login.circle.so/sign_in?request_host=communitrade.tradersunited.org&token=${token}`;
-                        window.location.href = loginUrl;
-                    }, 1000);
-                } 
-                else if(data == 1) {
-                    Swal.fire({
-                        title: "Wrong email or password",
-                        text: "Oops.. We don’t recognize that email or password. Please try again.",
-                        footer: 'Forgot your password? <a href="/forgot-password">Reset it here.</a>',
-                        confirmButtonText: 'Confirm',
-                        imageUrl: "{{ asset ('assets/images/auth/login/alert-1.webp') }}"
-                    })
-                    document.querySelector('.btn-login').disabled = false;
-                    document.getElementById("email").disabled = false;
-                    document.getElementById("password").disabled = false;
-                    document.querySelector('.spinner').style.display = 'none';
-                    document.querySelector('.btn-text').style.display = 'block';
-                    document.getElementById("password").value = "";
-                } else if(data == 2) {
-                    Swal.fire({
-                        title: "Email doesn’t exist",
-                        text: "We can’t find an account with that email address. Please log in with your verified email.",
-                        footer: 'Don’t have a TRU account yet? <a href="/register">Register here.</a>',
-                        confirmButtonText: 'Confirm',
-                        imageUrl: "{{ asset ('assets/images/auth/login/alert-2.webp') }}"
-                    })
-                    document.querySelector('.btn-login').disabled = false;
-                    document.getElementById("email").disabled = false;
-                    document.getElementById("password").disabled = false;
-                    document.querySelector('.spinner').style.display = 'none';
-                    document.querySelector('.btn-text').style.display = 'block';
-                    // document.getElementById("email").value = "";
-                    // document.getElementById("password").value = "";
-
-                } else if(data == 3) {
-                    Swal.fire({
-                        title: "Verify your Email",
-                        text: `Please confirm your email address to log into TradersUnited. We've sent the verification link to ${email}.`,
-                        footer: 'Can’t find us? We might be in your email spam.',
-                        confirmButtonText: 'Okay',
-                        imageUrl: "{{ asset ('assets/images/auth/login/alert-3.webp') }}"
-                    }).then(() => {
-                        window.location.reload();
-                    });
+                if (data.test_env && data.redirect) {
+                    window.location.href = data.redirect;
                 }
+                else if (data.access_token) {
+                    const token = data.access_token;
+
+                    if (token) {
+                        const containerAlert = document.querySelector('.container-alert');
+                        containerAlert.innerHTML = `
+                            <div class="input-form-alert w-100" data-aos="fade-left" data-aos-duration="1000">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
+                                    <g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g>
+                                    <g id="SVGRepo_iconCarrier">
+                                        <path d="M8.5 12.5L10.5 14.5L15.5 9.5" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"></path>
+                                        <path d="M7 3.33782C8.47087 2.48697 10.1786 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12C2 10.1786 2.48697 8.47087 3.33782 7" stroke="#fff" stroke-width="1.5" stroke-linecap="round"></path>
+                                    </g>
+                                </svg>
+                                <div class="input-form-alert-txt my-auto ms-2">Successfully Login</div>
+                                <div class="bottom-process-line"></div>
+                            </div>
+                        `;
+                        setTimeout(() => {
+                            const loginUrl = `https://login.circle.so/sign_in?request_host=communitrade.tradersunited.org&token=${token}`;
+                            window.location.href = loginUrl;
+                        }, 1000);
+                    } 
+                    else if(data == 1) {
+                        Swal.fire({
+                            title: "Wrong email or password",
+                            text: "Oops.. We don’t recognize that email or password. Please try again.",
+                            footer: 'Forgot your password? <a href="/forgot-password">Reset it here.</a>',
+                            confirmButtonText: 'Confirm',
+                            imageUrl: "{{ asset ('assets/images/auth/login/alert-1.webp') }}"
+                        })
+                        document.querySelector('.btn-login').disabled = false;
+                        document.getElementById("email").disabled = false;
+                        document.getElementById("password").disabled = false;
+                        document.querySelector('.spinner').style.display = 'none';
+                        document.querySelector('.btn-text').style.display = 'block';
+                        document.getElementById("password").value = "";
+                    } else if(data == 2) {
+                        Swal.fire({
+                            title: "Email doesn’t exist",
+                            text: "We can’t find an account with that email address. Please log in with your verified email.",
+                            footer: 'Don’t have a TRU account yet? <a href="/register">Register here.</a>',
+                            confirmButtonText: 'Confirm',
+                            imageUrl: "{{ asset ('assets/images/auth/login/alert-2.webp') }}"
+                        })
+                        document.querySelector('.btn-login').disabled = false;
+                        document.getElementById("email").disabled = false;
+                        document.getElementById("password").disabled = false;
+                        document.querySelector('.spinner').style.display = 'none';
+                        document.querySelector('.btn-text').style.display = 'block';
+                    } 
+                }
+
             })
             .catch(error => {
                 document.querySelector('.btn-login').disabled = false;

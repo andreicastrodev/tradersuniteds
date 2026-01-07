@@ -835,7 +835,7 @@ class publicPageController extends Controller
     private function HomepageContent($view, $title, $meta_description)
     {
         // Fetch page contents, move logic out of the closure
-        $pageContents = $this->getPageContent();
+        // $pageContents = $this->getPageContent();
 
         if (Auth::check()) {
             $user = Auth::user();
@@ -864,7 +864,6 @@ class publicPageController extends Controller
 
             return view($view, [
                 'title' => $title,
-                'PageContent' => $pageContents,
                 'meta_description' => $meta_description,
                 'user_id' => $numhashed_id,
                 'user' => $user_auth,
@@ -878,7 +877,6 @@ class publicPageController extends Controller
         } else {
             return view($view, [
                 'title' => $title,
-                'PageContent' => $pageContents,
                 'meta_description' => $meta_description
             ]);
         }
