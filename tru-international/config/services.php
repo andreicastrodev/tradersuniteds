@@ -37,7 +37,7 @@ return [
     ],
 
     'communitytrade' => [
-        'enabled' => env('COMMUNITRADE_ENABLED', false),
+        'enabled' => filter_var(env('COMMUNITRADE_ENABLED', false), FILTER_VALIDATE_BOOLEAN),
         'cookies' => env('COMMUNITRADE_COOKIES'),
     ],
 

@@ -158,7 +158,7 @@
                             </div>
 
                             <div class="d-flex">
-                                <button type="button" onclick="handleLogin()" class="login-btn d-flex gap-2 m-auto" style="border-radius:6px;border:none;background:#1681C2;color:#FFF;font-size:18px;padding:12px 48px;width:100%;">
+                                <button type="button" onclick="handleLogin()" class="login-btn d-flex gap-2 m-auto" style="border-radius:6px;border:none;background:#1681C2;color:#FFF;font-size:18px;padding:12px 48px;width:100%;justify-content: center;">
                                     <span class="m-auto">Login</span>
                                 </button>
                             </div>
