@@ -21,7 +21,9 @@
                 const details = company.details || {};
                 const cor = parseFloat(company.overall_score) || 0;
                 const mcr = parseFloat(company.mcr_score) || 0;
-                const truRating = ((cor + mcr) / 2).toFixed(2);
+                 const truRating = cor !== null && mcr !== null
+                ? (Math.round((mcr + cor) / 2 * 100) / 100).toFixed(2)
+                : null;
                 const truColor = getRatingColor(truRating);
                 const corColor = getRatingColor(cor);
                 const mcrColor = getRatingColor(mcr);
