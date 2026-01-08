@@ -66,7 +66,10 @@ async function fetchTrending() {
     // 🔹 Limit to top 5
     data.items.slice(0, 5).forEach((company) => {
       const details = company.details || {};
-      const rating = parseFloat(company.tru_rating) || 0;
+      const mcr = parseFloat(company.mcr_score) || 0;
+      const cor = parseFloat(company.overall_score) || 0;
+      const rating = Math.round(((mcr + cor) / 2) * 100) / 100;
+
       const color = getRatingColor(rating);
 
       const li = document.createElement('li');
@@ -97,7 +100,6 @@ async function fetchTrending() {
               }
             </h5>
           </div>
-          
           <div class="ms-auto my-auto d-flex align-items-center gap-1"
                style="padding:6px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
@@ -171,7 +173,9 @@ async function fetchTrending() {
   // ✅ Helper: Create Featured Item HTML
   function createItemHtml(company) {
     const details = company.details || {};
-    const rating = parseFloat(company.tru_rating) || 0;
+   const mcr = parseFloat(company.mcr_score) || 0;
+      const cor = parseFloat(company.overall_score) || 0;
+      const rating = Math.round(((mcr + cor) / 2) * 100) / 100;
     const color = getRatingColor(rating);
     return `
       <a href="/rating-board/companies/${company.company_directory || '#'}"

@@ -21,7 +21,9 @@
                 const details = company.details || {};
                 const cor = parseFloat(company.overall_score) || 0;
                 const mcr = parseFloat(company.mcr_score) || 0;
-                const truRating = ((cor + mcr) / 2).toFixed(2);
+                 const truRating = cor !== null && mcr !== null
+                ? (Math.round((mcr + cor) / 2 * 100) / 100).toFixed(2)
+                : null;
                 const truColor = getRatingColor(truRating);
                 const corColor = getRatingColor(cor);
                 const mcrColor = getRatingColor(mcr);
@@ -138,12 +140,7 @@
                                 
                                     <div class="my-auto ms-auto m-margin-remover" style="width: 115px;">
                                         <p class="longtext-desc info-btn" style="cursor: pointer;" data-bs-toggle="modal" data-bs-target="#exampleModalToggle">
-                                            Members Collective <br> Rating
-                                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke="#878686" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                <path d="M12 8V13" stroke="#878686" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                                <path d="M11.9945 16H12.0035" stroke="#878686" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                            </svg>
+                                            Members Collective <br> Rating ⓘ
                                         </p>
                                     </div>
                                 </div>

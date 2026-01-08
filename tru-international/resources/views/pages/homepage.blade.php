@@ -31,6 +31,14 @@
             height: 100%;
         }
     </style>
+
+    @if(isset($user))
+<script>
+    const user = @json($userInfo);
+    console.log('Authenticated User:', user);
+</script>
+@endif
+
 @endsection 
 @section('content') 
     <div class="main">
@@ -110,7 +118,7 @@
                                 </span>
                             @else
                                 <span class="btn-title text-center my-auto">
-                                    Hi Guest, Explore your TRU Dashboard
+                                    Hi {{ $userInfo['displayed_name'] }}, Explore your TRU Dashboard
                                 </span>
                             @endif
 

@@ -108,7 +108,15 @@
                   <img src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" alt="" class="user-dropdown-img d-flex">
                   @if(!empty($communityInfo))
                      <h3 class="User-dropdown-name">
-                        {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}
+                        @if(!empty($communityInfo))
+                           <span class="btn-title text-center my-auto">
+                              Hi {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}, Explore your TRU Dashboard
+                           </span>
+                        @else
+                           <span class="btn-title text-center my-auto">
+                              Hi {{ $userInfo['displayed_name'] }}, Explore your TRU Dashboard
+                           </span>
+                        @endif
                      </h3>
                   @else
                      <h3 class="User-dropdown-name">Guest</h3>

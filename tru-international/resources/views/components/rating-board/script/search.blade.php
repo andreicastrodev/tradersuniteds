@@ -128,9 +128,11 @@ console.log(companiesToShow);
         const imageUrl = details.image ? details.image : '/default-company-logo.png';
         const name = details.name || 'Unnamed Company';
         const website = normalizeWebsite(details.website || company.company_website);
-        const cor = isNaN(parseFloat(company.overall_score)) ? null : parseFloat(company.overall_score);
-        const mcr = isNaN(parseFloat(details.company_mcr_rating)) ? null : parseFloat(details.company_mcr_rating);
-        const truRating =  isNaN(parseFloat(company.tru_rating)) ? null : parseFloat(company.tru_rating);
+    const cor = isNaN(parseFloat(company.overall_score)) ? null : parseFloat(company.overall_score);
+        const mcr = isNaN(parseFloat(company.mcr_score)) ? null : parseFloat(company.mcr_score);
+        const truRating = cor !== null && mcr !== null
+                ? (Math.round((mcr + cor) / 2 * 100) / 100).toFixed(2)
+                : null;
         const truColor = getRatingColor(truRating);
         const companyHTML = `
             <a href="/rating-board/companies/${company.company_directory}" 
@@ -144,8 +146,6 @@ console.log(companiesToShow);
                     alt="${name}" 
                     onerror="this.onerror=null;this.src='{{ env('DEFAULT_RATING_IMG_URL') }}';"
                 />
-
-
 
                 </div>
 

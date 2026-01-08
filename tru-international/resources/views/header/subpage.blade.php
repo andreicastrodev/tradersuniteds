@@ -121,7 +121,15 @@
                 </a>
                 <ul class="dropdown-menu user-dropdown-menu">
                     <img src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" alt="" class="user-dropdown-img d-flex">
-                    <h3 class="User-dropdown-name">{{ !empty($communityInfo['first_name']) ? $communityInfo['first_name'] : 'User' }} {{ !empty($communityInfo['last_name']) ? $communityInfo['last_name'] : '' }}</h3>
+                    <h3 class="User-dropdown-name">@if(!empty($communityInfo))
+                                <span class="btn-title text-center my-auto">
+                                    {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}
+                                </span>
+                            @else
+                                <span class="btn-title text-center my-auto">
+                                    {{ $userInfo['displayed_name'] }}
+                                </span>
+                            @endif</h3>
                     <div class="dropdown-item text-decoration-none-divider"></div>
                     <li class="dropdown-item text-decoration-none user-link">
                         <a class="d-flex user-dropdown-item text-decoration-none s" href="/user/dashboard">
