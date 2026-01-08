@@ -107,17 +107,15 @@
                <ul class="dropdown-menu user-dropdown-menu">
                   <img src="{{ !empty($communityInfo['avatar_url']) ? 'https://communitrade.tradersunited.org/' . $communityInfo['avatar_url'] : asset('assets/images/user/user/default_person.webp') }}" alt="" class="user-dropdown-img d-flex">
                   @if(!empty($communityInfo))
-                     <h3 class="User-dropdown-name">
-                        @if(!empty($communityInfo))
-                           <span class="btn-title text-center my-auto">
-                              Hi {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}, Explore your TRU Dashboard
-                           </span>
-                        @else
-                           <span class="btn-title text-center my-auto">
-                              Hi {{ $userInfo['displayed_name'] }}, Explore your TRU Dashboard
-                           </span>
-                        @endif
-                     </h3>
+                     <h3 class="User-dropdown-name">@if(!empty($communityInfo))
+                        <span class="btn-title text-center my-auto">
+                           Hi, {{ $communityInfo['first_name'] }} {{ $communityInfo['last_name'] }}
+                        </span>
+                     @else
+                        <span class="btn-title text-center my-auto">
+                           {{ $userInfo['displayed_name'] }}
+                        </span>
+                     @endif</h3>
                   @else
                      <h3 class="User-dropdown-name">Guest</h3>
                   @endif
@@ -139,10 +137,22 @@
                      </a>
                   </li>
                   <li class="dropdown-item user-link d-flex">
-                     <a class="d-flex user-dropdown-items" href="https://login.circle.so/destroy?clear_session_only=true&redirect_back_url=https%3A%2F%2Fcommunitrade.tradersunited.org%2Fusers%2Fsign_in%23email">
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" class="side-nav-svg my-auto" fill="#131313">
-                           <path d="M1.77778 16C1.28889 16 0.870519 15.8261 0.522667 15.4782C0.174815 15.1304 0.000592593 14.7117 0 14.2222V1.77778C0 1.28889 0.174222 0.870519 0.522667 0.522667C0.871111 0.174815 1.28948 0.000592593 1.77778 0H8V1.77778H1.77778V14.2222H8V16H1.77778ZM11.5556 12.4444L10.3333 11.1556L12.6 8.88889H5.33333V7.11111H12.6L10.3333 4.84444L11.5556 3.55556L16 8L11.5556 12.4444Z" fill="#131313" />
+                     @if (config('services.communitytrade.enabled'))
+                        {{-- CommuniTrade ENABLED → Circle logout --}}
+                        <a class="d-flex user-dropdown-items"
+                           href="https://login.circle.so/destroy?clear_session_only=true&redirect_back_url={{ urlencode('https://communitrade.tradersunited.org/users/sign_in#email') }}">
+                     @else
+                        {{-- CommuniTrade DISABLED → Local logout --}}
+                        <a class="d-flex user-dropdown-items"
+                           href="{{ url('/user/logout') }}">
+                     @endif
+
+                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"
+                              xmlns="http://www.w3.org/2000/svg" class="side-nav-svg my-auto">
+                              <path d="M1.77778 16C1.28889 16 0.870519 15.8261 0.522667 15.4782C0.174815 15.1304 0.000592593 14.7117 0 14.2222V1.77778C0 1.28889 0.174222 0.870519 0.522667 0.522667C0.871111 0.174815 1.28948 0.000592593 1.77778 0H8V1.77778H1.77778V14.2222H8V16H1.77778ZM11.5556 12.4444L10.3333 11.1556L12.6 8.88889H5.33333V7.11111H12.6L10.3333 4.84444L11.5556 3.55556L16 8L11.5556 12.4444Z"
+                                    fill="#131313"/>
                         </svg>
+
                         <h3 class="user-dropdown-item">Sign out</h3>
                      </a>
                   </li>
