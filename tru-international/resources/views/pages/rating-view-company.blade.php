@@ -8,7 +8,7 @@
         }
     </style>
 
-    <meta property="og:title" content="{{ $company->company_name }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
+    <meta property="og:title" content="{{ $company->details['name'] }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
     <meta property="og:description" content="MCR Score: {{ number_format($company->mcr_score, 1) }} — {{ Str::limit(strip_tags($company->details['overview'] ?? ''), 140) }}">
 
 @endsection
@@ -93,7 +93,7 @@
                             : env('DEFAULT_RATING_IMG_URL');
                     @endphp
 
-                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
+                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
                 </div>
                 <div class="my-auto">
                     <div class="d-flex gap-2">
@@ -158,7 +158,7 @@
                                         $companyImage = !empty($company->details['image'])
                                             ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}" : env('DEFAULT_RATING_IMG_URL');
                                     @endphp
-                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
+                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
                                 </div>
                                 <div class="rating-view-landing-section-header-details-information my-auto">
                                     <div class="claimed-wrap d-flex">
@@ -199,7 +199,7 @@
                                         </div>
                                     </div>
                                     <h1 class="rating-view-landing-section-header-details-information-Name">
-                                        {{ $company->company_name }}</h1>
+                                        {{ $company->details['name'] }}</h1>
 
                                     <div class="d-flex gap-3 d-flx-m">
                                         <a href="/rating-board/companies/review/{{$company->company_directory}}"
@@ -328,7 +328,7 @@
                         @if (!empty($company->details['overview']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">
-                                    About {{ $company->company_name }}
+                                    About {{ $company->details['name'] }}
                                 </h4>
                                 <p class="overview-content" style="font-size:14px;margin-top: 12px;">
                                     {{ $company->details['overview'] }}
@@ -516,7 +516,7 @@
                 <div class="shimmer-box" style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: #fafafa;margin-bottom:24px;">
                     <h3 style="color: #878686;font-size:14px;font-style: normal;font-weight: 500;margin-bottom:6px;">Is this your company?</h3>
                     <p style="color: var(--black, #131313);font-size:18px;font-style: normal;font-weight: 600;max-width: 500px;')">Claim this profile to manage your company information and respond to reviews.</p>
-                    <a href="https://firm-test.tradersunited.org/request-ownership/?company={{ $company->company_directory }}" target="_blank" class="d-flex gap-2" style="margin-top:20px;text-decoration:none;cursor:pointer;">
+                    <a href="#" class="d-flex gap-2 claim-company-btn" data-company-id="{{ $company->company_directory }}" data-company-url="{{ $company->company_website ?? '' }}" style="margin-top:20px;text-decoration:none;cursor:pointer;">
                         <span class="my-auto" style="color: #1681C2;font-size:14px;font-style: normal;font-weight: 600;">
                             Claim This Company
                         </span>
@@ -678,11 +678,11 @@
                                         <div style="padding:12px 16px;   border-radius:8px;">
                                             <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                                                 <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
-                                                    <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                                    <img src="{{ $companyImage }}" alt="{{ $company->details['name'] }} logo" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo">
                                                 </div>
                                                 <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
                                                     <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
-                                                    {{ $company->company_name }}
+                                                    {{ $company->details['name'] }}
                                                     </h2>
                                                     <div class="d-flex align-items-center" style="gap: 12px;">
                                                         <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
@@ -1181,31 +1181,23 @@
                         return;
                     }
                     
-                    console.log('Clicked ratio item:', ratioName);
-                    
                     const accordion = document.getElementById('corAccordion');
                     if (!accordion) {
-                        console.error('Accordion not found!');
                         return;
                     }
                     const currentAccordionButtons = accordion.querySelectorAll('.accordion-button');
-                    console.log('Found accordion buttons:', currentAccordionButtons.length);
                     
                     let targetButton = null;
                     currentAccordionButtons.forEach(button => {
                         const sectionTitle = button.getAttribute('data-section-title');
                         if (!sectionTitle) {
-                            console.warn('Button missing data-section-title:', button);
                             return;
                         }
                         const normalizedRatio = normalizeText(ratioName);
                         const normalizedTitle = normalizeText(sectionTitle);
                         
-                        console.log('Comparing:', normalizedRatio, '===', normalizedTitle, '?', normalizedRatio === normalizedTitle);
-                        
                         if (normalizedRatio === normalizedTitle) {
                             targetButton = button;
-                            console.log('Match found!', sectionTitle);
                         }
                     });
 
@@ -1259,30 +1251,35 @@
                                     }
                                 });
 
-                                console.log('Opening section...');
                                 const bsCollapse = bootstrap.Collapse.getOrCreateInstance(targetCollapse, { toggle: false });
                                 bsCollapse.show();
-                                console.log('Section opened');
                                 
                                 // Final sync after animation completes
                                 setTimeout(() => {
                                     updateActiveRatio();
                                 }, 350);
                                 
+                                // Scroll to the h2 heading (accordion-header)
                                 setTimeout(() => {
-                                    targetCollapse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                                }, 300);
+                                    const accordionButton = accordion.querySelector(`[data-bs-target="#${targetCollapse.id}"]`);
+                                    if (accordionButton) {
+                                        // Find the parent h2 (accordion-header)
+                                        const accordionHeader = accordionButton.closest('h2.accordion-header');
+                                        if (accordionHeader) {
+                                            // Get the position and account for sticky header
+                                            const headerRect = accordionHeader.getBoundingClientRect();
+                                            const scrollOffset = window.pageYOffset + headerRect.top - 120; // 120px for sticky header
+                                            window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                                        } else {
+                                            // Fallback to button if h2 not found
+                                            const buttonRect = accordionButton.getBoundingClientRect();
+                                            const scrollOffset = window.pageYOffset + buttonRect.top - 120;
+                                            window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                                        }
+                                    }
+                                }, 350);
                             }
-                        } else {
-                            console.error('Target collapse element not found for ID:', targetId);
                         }
-                    } else {
-                        console.warn('No matching accordion button found for:', ratioName);
-                        console.log('Available accordion titles:', Array.from(currentAccordionButtons).map(btn => ({
-                            title: btn.getAttribute('data-section-title'),
-                            normalized: normalizeText(btn.getAttribute('data-section-title'))
-                        })));
-                        console.log('Clicked ratio normalized:', normalizeText(ratioName));
                     }
                 });
             }
@@ -1391,6 +1388,25 @@
                     
                     // Update active state again after collapse animation completes
                     setTimeout(updateActiveRatio, 350);
+                    
+                    // Scroll to the h2 heading (accordion-header)
+                    if (targetCollapse) {
+                        setTimeout(() => {
+                            // Find the parent h2 (accordion-header)
+                            const accordionHeader = this.closest('h2.accordion-header');
+                            if (accordionHeader) {
+                                // Get the position and account for sticky header
+                                const headerRect = accordionHeader.getBoundingClientRect();
+                                const scrollOffset = window.pageYOffset + headerRect.top - 120; // 120px for sticky header
+                                window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                            } else {
+                                // Fallback to button if h2 not found
+                                const buttonRect = this.getBoundingClientRect();
+                                const scrollOffset = window.pageYOffset + buttonRect.top - 120;
+                                window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                            }
+                        }, 350);
+                    }
                 });
             });
 
@@ -1923,4 +1939,227 @@
     </div>
 
     @include('components.rating-board-modal.views.mcr-content-modal')
+
+    <!-- Claim Company Modal -->
+    <div id="claimCompanyModal" style="display: none !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
+        <div style="background: #fff; border-radius: 12px; padding: 24px; max-width: 500px; width: 90%;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h2 style="font-size: 24px; font-weight: 700; color: #131313; margin: 0; font-family: 'Schibsted Grotesk', sans-serif;">Claim This Company</h2>
+                <button type="button" onclick="closeClaimModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
+            </div>
+            
+            <!-- Not Logged In Message -->
+            <div id="claimNotLoggedIn" style="display: none;">
+                <div style="margin-bottom: 20px;">
+                    <p style="font-size: 16px; color: #131313; margin-bottom: 16px;">You need to be logged in to claim this company.</p>
+                    <p style="font-size: 14px; color: #878686; margin-bottom: 24px;">Please log in to continue with your claim request.</p>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="button" onclick="closeClaimModal()" style="padding: 12px 24px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button type="button" onclick="openLoginPage()" style="padding: 12px 24px; border: none; border-radius: 8px; background: #1681C2; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;">Login</button>
+                </div>
+            </div>
+            
+            <!-- Logged In Form -->
+            <form id="claimCompanyForm" style="display: none;">
+                <div style="margin-bottom: 20px;">
+                    <label for="user_email" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #131313;">Email Address <span style="color: #D34343;">*</span></label>
+                    <input type="email" id="user_email" name="user_email" required style="width: 100%; padding: 12px; border: 1px solid #E6E7E7; border-radius: 8px; font-size: 14px; color: #131313;" placeholder="Enter your email address">
+                    <div id="email_error" style="color: #D34343; font-size: 12px; margin-top: 4px; display: none;"></div>
+                </div>
+                <div style="display: flex; gap: 12px; justify-content: flex-end;">
+                    <button type="button" onclick="closeClaimModal()" style="padding: 12px 24px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 600; cursor: pointer;">Cancel</button>
+                    <button type="submit" id="claimSubmitBtn" style="padding: 12px 24px; border: none; border-radius: 8px; background: #1681C2; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;">Submit</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Claim Company Modal Functions
+        document.addEventListener('DOMContentLoaded', function() {
+            const claimButtons = document.querySelectorAll('.claim-company-btn');
+            claimButtons.forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    openClaimModal(this);
+                });
+            });
+        });
+
+        function openClaimModal(button) {
+            const modal = document.getElementById('claimCompanyModal');
+            if (!modal) {
+                console.error('Claim modal not found');
+                return;
+            }
+            
+            const companyId = button.getAttribute('data-company-id');
+            const companyUrl = button.getAttribute('data-company-url');
+            
+            if (!companyId) {
+                console.error('Company ID not found');
+                return;
+            }
+            
+            modal.setAttribute('data-company-id', companyId);
+            modal.setAttribute('data-company-url', companyUrl || '');
+            modal.style.display = 'flex';
+            modal.classList.add('d-flex');
+            
+            // Check if user is logged in
+            // TEMPORARILY DISABLED FOR TESTING
+            // const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
+            const isLoggedIn = true; // Always show form for testing
+            
+            if (!isLoggedIn) {
+                // Show not logged in message
+                const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
+                const formDiv = document.getElementById('claimCompanyForm');
+                if (notLoggedInDiv) notLoggedInDiv.style.display = 'block';
+                if (formDiv) formDiv.style.display = 'none';
+            } else {
+                // Show form
+                const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
+                const formDiv = document.getElementById('claimCompanyForm');
+                if (notLoggedInDiv) notLoggedInDiv.style.display = 'none';
+                if (formDiv) {
+                    formDiv.style.display = 'block';
+                    // Reset form
+                    formDiv.reset();
+                    const errorDiv = document.getElementById('email_error');
+                    if (errorDiv) {
+                        errorDiv.style.display = 'none';
+                        errorDiv.textContent = '';
+                    }
+                }
+            }
+        }
+        
+        function openLoginPage() {
+            window.open('/login', '_blank');
+        }
+
+        function closeClaimModal() {
+            const modal = document.getElementById('claimCompanyModal');
+            if (!modal) return;
+            
+            modal.style.display = 'none';
+            modal.classList.remove('d-flex');
+            
+            // Reset form
+            const form = document.getElementById('claimCompanyForm');
+            if (form) {
+                form.reset();
+            }
+            const errorDiv = document.getElementById('email_error');
+            if (errorDiv) {
+                errorDiv.style.display = 'none';
+                errorDiv.textContent = '';
+            }
+            
+            // Reset modal display states
+            const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
+            const formDiv = document.getElementById('claimCompanyForm');
+            if (notLoggedInDiv) notLoggedInDiv.style.display = 'none';
+            if (formDiv) formDiv.style.display = 'none';
+        }
+
+        // Handle form submission
+        const claimForm = document.getElementById('claimCompanyForm');
+        if (claimForm) {
+            claimForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const modal = document.getElementById('claimCompanyModal');
+                if (!modal) return;
+                
+                const companyId = modal.getAttribute('data-company-id');
+                const companyUrl = modal.getAttribute('data-company-url');
+                const emailInput = document.getElementById('user_email');
+                const errorDiv = document.getElementById('email_error');
+                const submitBtn = document.getElementById('claimSubmitBtn');
+                
+                if (!emailInput || !errorDiv || !submitBtn) return;
+                
+                const email = emailInput.value.trim();
+                
+                // Reset error
+                errorDiv.style.display = 'none';
+                errorDiv.textContent = '';
+                
+                // Validate email
+                if (!email) {
+                    errorDiv.textContent = 'Email is required';
+                    errorDiv.style.display = 'block';
+                    emailInput.focus();
+                    return;
+                }
+                
+                // Basic email validation
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(email)) {
+                    errorDiv.textContent = 'Please enter a valid email address';
+                    errorDiv.style.display = 'block';
+                    emailInput.focus();
+                    return;
+                }
+                
+                if (!companyId) {
+                    errorDiv.textContent = 'Company information is missing';
+                    errorDiv.style.display = 'block';
+                    return;
+                }
+                
+                // Disable submit button and show spinner
+                submitBtn.disabled = true;
+                const originalText = submitBtn.textContent;
+                submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true" style="width: 1rem; height: 1rem; border-width: 2px;"></span>';
+                
+                // Submit form
+                fetch('/api/rating-board/claim-request', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]')?.getAttribute('content') || ''
+                    },
+                    body: JSON.stringify({
+                        user_email: email,
+                        company_id: companyId,
+                        company_url: companyUrl || ''
+                    })
+                })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        alert('Claim request submitted successfully!');
+                        closeClaimModal();
+                    } else {
+                        errorDiv.textContent = data.message || 'Failed to submit claim request';
+                        errorDiv.style.display = 'block';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error:', error);
+                    errorDiv.textContent = 'An error occurred. Please try again.';
+                    errorDiv.style.display = 'block';
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = originalText;
+                });
+            });
+        }
+
+        // Close modal when clicking outside
+        const claimModal = document.getElementById('claimCompanyModal');
+        if (claimModal) {
+            claimModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeClaimModal();
+                }
+            });
+        }
+    </script>
 @endsection

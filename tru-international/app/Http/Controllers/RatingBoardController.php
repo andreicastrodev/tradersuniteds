@@ -298,7 +298,9 @@ class RatingBoardController extends Controller
         if ($details) {
             $publishStatus = (int) $details->publish_status;
             $company->details = [
-                'name' => $details->name ?? null,
+                'name' => ($publishStatus === 0 || empty($details->name)) 
+                                    ? $company->company_name 
+                                    : $details->name,       
                 'address' => $details->registered_address ?? null,
                 'overview' => $details->overview ?? null,
                 'claimed' => $details->claimed == 1,
