@@ -256,7 +256,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 </div>
                     <div class="col-12 rating-second-section-third-content-search-item-description m-pd-15" style="padding:24px;border-top: 1px solid #E6E7E7;">
                         
-                        <h3 style="font-size: 18px;font-weight: 600;">About ${company.company_name || details.company_name}</h3>
+                        <h3 style="font-size: 18px;font-weight: 600;">About ${details.name || company.company_name}</h3>
 
                         <div class="overview-content" id="overviewText-${company.id}" 
                             style="display:-webkit-box; -webkit-box-orient: vertical; overflow:hidden; -webkit-line-clamp: 3;font-size:14px;margin-top: 6px;">
