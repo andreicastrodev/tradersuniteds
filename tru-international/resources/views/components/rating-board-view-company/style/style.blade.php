@@ -970,7 +970,7 @@
     transition: box-shadow 0.3s ease; 
 }
 .move-right-svg {
-  display: inline-block; /* para ma-apply ang transform */
+  display: inline-block;
   animation: moveRight 1s infinite;
 }
 
@@ -979,10 +979,10 @@
     transform: translateX(0);
   }
   40% {
-    transform: translateX(5px); /* slide right */
+    transform: translateX(3px); 
   }
   100% {
-    transform: translateX(0); /* balik sa original */
+    transform: translateX(0); 
   }
 }
 </style>

@@ -129,17 +129,10 @@ console.log(companiesToShow);
         const name = details.name || 'Unnamed Company';
         const website = normalizeWebsite(details.website || company.company_website);
     const cor = isNaN(parseFloat(company.overall_score)) ? null : parseFloat(company.overall_score);
-const mcr = isNaN(parseFloat(company.mcr_score)) ? null : parseFloat(company.mcr_score);
-
-const truRating =
-  cor !== null && mcr !== null
-    ? ((mcr + cor) / 2).toFixed(2) 
-    : null;
-
-console.log(truRating);
-
-
-
+        const mcr = isNaN(parseFloat(company.mcr_score)) ? null : parseFloat(company.mcr_score);
+        const truRating = cor !== null && mcr !== null
+                ? (Math.round((mcr + cor) / 2 * 100) / 100).toFixed(2)
+                : null;
         const truColor = getRatingColor(truRating);
         const companyHTML = `
             <a href="/rating-board/companies/${company.company_directory}" 
