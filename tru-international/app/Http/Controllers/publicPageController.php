@@ -41,6 +41,7 @@ use App\Models\rating_board_sub_factor_comment;
 use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
+use App\Models\RatingBoardClaimRequest;
 
 
 
@@ -1870,10 +1871,46 @@ class publicPageController extends Controller
         }
     }
 
+    public function submitClaimRequest(Request $request)
+    {
+        try {
+            $request->validate([
+                'user_email' => 'required|email',
+                'company_id' => 'required|string',
+                'company_url' => 'required|string'
+            ]);
 
+            // Check if this email has already claimed this company
+            $existingClaim = RatingBoardClaimRequest::where('user_email', $request->user_email)
+                ->where('company_id', $request->company_id)
+                ->first();
 
-    
+            if ($existingClaim) {
+                return response()->json([
+                    'success' => false,
+                    'message' => 'You have already submitted a claim request for this company with this email address.'
+                ], 400);
+            }
 
+            RatingBoardClaimRequest::create([
+                'user_email' => $request->user_email,
+                'company_id' => $request->company_id,
+                'company_url' => $request->company_url,
+                'created_date' => Carbon::now('UTC')
+            ]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'Claim request submitted successfully'
+            ]);
+        } catch (\Exception $e) {
+            Log::error('Error in submitClaimRequest: ' . $e->getMessage());
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred: ' . $e->getMessage()
+            ], 500);
+        }
+    }
 }
 
 
