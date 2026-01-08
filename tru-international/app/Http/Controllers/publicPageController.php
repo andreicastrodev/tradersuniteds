@@ -42,6 +42,8 @@ use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\RatingBoardClaimRequest;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\ClaimRequestConfirmation;
 
 
 
@@ -1908,12 +1910,24 @@ class publicPageController extends Controller
                 ], 400);
             }
 
-            RatingBoardClaimRequest::create([
+            $claimRequest = RatingBoardClaimRequest::create([
                 'user_email' => $request->user_email,
                 'company_id' => $request->company_id,
                 'company_url' => $request->company_url,
                 'created_date' => Carbon::now('UTC')
             ]);
+
+            // Send confirmation email
+            try {
+                Mail::to($request->user_email)->send(new ClaimRequestConfirmation([
+                    'user_email' => $request->user_email,
+                    'company_id' => $request->company_id,
+                    'company_url' => $request->company_url
+                ]));
+            } catch (\Exception $emailError) {
+                // Log email error but don't fail the request
+                Log::error('Error sending claim request confirmation email: ' . $emailError->getMessage());
+            }
 
             return response()->json([
                 'success' => true,
