@@ -54,10 +54,7 @@ class CircleApiController extends Controller
             // Check disposable email domain
             $domain = substr(strrchr($email, "@"), 1);
 
-            $disposableDomains = Cache::remember('disposable_email_domains', 3600, function () {
-                $response = Http::get('https://raw.githubusercontent.com/ivolo/disposable-email-domains/master/index.json');
-                return $response->json();
-            });
+            $disposableDomains = config('disposable_emails.domains');
 
             if (in_array($domain, $disposableDomains)) {
                 return response()->json([

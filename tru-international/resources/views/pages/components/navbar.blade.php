@@ -172,7 +172,8 @@
         display:none!important
     }
     .user-link{
-        border-radius:8px
+        border-radius:8px;
+        padding: 6px 12px;
     }
     .preview-4,.user-dropdown-img{
         border-radius:50%;
@@ -195,12 +196,12 @@
     }
     .user-dropdown-menu{
         border-radius:14px;
-        max-width:225px;
-        left:-145px!important;
+        width:200px!important;
+        left: -145px !important;
         margin-top:25px!important;
         background-color:#fff;
         border:none!important;
-        padding:20px!important;
+        padding: 20px 12px !important;
         box-shadow:rgb(14 30 37/.12)0 2px 4px 0,rgb(14 30 37/.32)0 2px 16px 0
     }
     .dropdown-item-divider{
@@ -219,7 +220,7 @@
         font-weight:400
     }
     .user-dropdown-item{
-        margin-left:20px;
+        margin-left:12px;
         font-weight:400
     }
     .search-div-2{

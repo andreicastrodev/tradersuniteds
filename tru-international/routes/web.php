@@ -80,6 +80,8 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
 Route::get('/api/rating-board/companies/{companyId}/cor-section', [PublicPageController::class, 'getCorSection'])
     ->where('companyId', '.*');
 
+Route::post('/api/rating-board/claim-request', [PublicPageController::class, 'submitClaimRequest']);
+
 
 Route::get('/blog/{slug}', [BlogController::class, 'blogCompanies']);
 Route::get('/blog', [BlogController::class, 'blog']);
