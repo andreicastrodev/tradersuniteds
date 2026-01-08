@@ -517,7 +517,7 @@
                         <div class="shimmer-box" style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:24px;background: #fafafa;margin-bottom:12px;">
                             <h3 style="color: #878686;font-size:14px;font-style: normal;font-weight: 500;margin-bottom:6px;">Is this your company?</h3>
                             <p style="color: var(--black, #131313);font-size:18px;font-style: normal;font-weight: 600;max-width: 500px;')">Claim this profile to manage your company information and respond to reviews.</p>
-                            <a href="https://firm-test.tradersunited.org/request-ownership/?company={{ $company->company_directory }}" target="_blank" class="d-flex gap-2" style="margin-top:20px;text-decoration:none;cursor:pointer;">
+                            <a href="#" class="d-flex gap-2 claim-company-btn" data-company-id="{{ $company->company_directory }}" data-company-url="{{ $company->company_website ?? '' }}" style="margin-top:20px;text-decoration:none;cursor:pointer;">
                                 <span class="my-auto" style="color: #1681C2;font-size:14px;font-style: normal;font-weight: 600;">
                                     Claim This Company
                                 </span>
@@ -1180,31 +1180,23 @@
                         return;
                     }
                     
-                    console.log('Clicked ratio item:', ratioName);
-                    
                     const accordion = document.getElementById('corAccordion');
                     if (!accordion) {
-                        console.error('Accordion not found!');
                         return;
                     }
                     const currentAccordionButtons = accordion.querySelectorAll('.accordion-button');
-                    console.log('Found accordion buttons:', currentAccordionButtons.length);
                     
                     let targetButton = null;
                     currentAccordionButtons.forEach(button => {
                         const sectionTitle = button.getAttribute('data-section-title');
                         if (!sectionTitle) {
-                            console.warn('Button missing data-section-title:', button);
                             return;
                         }
                         const normalizedRatio = normalizeText(ratioName);
                         const normalizedTitle = normalizeText(sectionTitle);
                         
-                        console.log('Comparing:', normalizedRatio, '===', normalizedTitle, '?', normalizedRatio === normalizedTitle);
-                        
                         if (normalizedRatio === normalizedTitle) {
                             targetButton = button;
-                            console.log('Match found!', sectionTitle);
                         }
                     });
 
@@ -1258,30 +1250,35 @@
                                     }
                                 });
 
-                                console.log('Opening section...');
                                 const bsCollapse = bootstrap.Collapse.getOrCreateInstance(targetCollapse, { toggle: false });
                                 bsCollapse.show();
-                                console.log('Section opened');
                                 
                                 // Final sync after animation completes
                                 setTimeout(() => {
                                     updateActiveRatio();
                                 }, 350);
                                 
+                                // Scroll to the h2 heading (accordion-header)
                                 setTimeout(() => {
-                                    targetCollapse.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                                }, 300);
+                                    const accordionButton = accordion.querySelector(`[data-bs-target="#${targetCollapse.id}"]`);
+                                    if (accordionButton) {
+                                        // Find the parent h2 (accordion-header)
+                                        const accordionHeader = accordionButton.closest('h2.accordion-header');
+                                        if (accordionHeader) {
+                                            // Get the position and account for sticky header
+                                            const headerRect = accordionHeader.getBoundingClientRect();
+                                            const scrollOffset = window.pageYOffset + headerRect.top - 120; // 120px for sticky header
+                                            window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                                        } else {
+                                            // Fallback to button if h2 not found
+                                            const buttonRect = accordionButton.getBoundingClientRect();
+                                            const scrollOffset = window.pageYOffset + buttonRect.top - 120;
+                                            window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                                        }
+                                    }
+                                }, 350);
                             }
-                        } else {
-                            console.error('Target collapse element not found for ID:', targetId);
                         }
-                    } else {
-                        console.warn('No matching accordion button found for:', ratioName);
-                        console.log('Available accordion titles:', Array.from(currentAccordionButtons).map(btn => ({
-                            title: btn.getAttribute('data-section-title'),
-                            normalized: normalizeText(btn.getAttribute('data-section-title'))
-                        })));
-                        console.log('Clicked ratio normalized:', normalizeText(ratioName));
                     }
                 });
             }
@@ -1390,6 +1387,25 @@
                     
                     // Update active state again after collapse animation completes
                     setTimeout(updateActiveRatio, 350);
+                    
+                    // Scroll to the h2 heading (accordion-header)
+                    if (targetCollapse) {
+                        setTimeout(() => {
+                            // Find the parent h2 (accordion-header)
+                            const accordionHeader = this.closest('h2.accordion-header');
+                            if (accordionHeader) {
+                                // Get the position and account for sticky header
+                                const headerRect = accordionHeader.getBoundingClientRect();
+                                const scrollOffset = window.pageYOffset + headerRect.top - 120; // 120px for sticky header
+                                window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                            } else {
+                                // Fallback to button if h2 not found
+                                const buttonRect = this.getBoundingClientRect();
+                                const scrollOffset = window.pageYOffset + buttonRect.top - 120;
+                                window.scrollTo({ top: scrollOffset, behavior: 'smooth' });
+                            }
+                        }, 350);
+                    }
                 });
             });
 
