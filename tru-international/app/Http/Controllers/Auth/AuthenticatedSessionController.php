@@ -43,7 +43,7 @@ class AuthenticatedSessionController extends Controller
 
     public function store(LoginRequest $request)
     {
-        $isCommuniTradeEnabled = config('services.communitrade.enabled', false);
+        $isCommuniTradeEnabled = config('services.communitytrade.enabled');
         $credentials = $request->only('email', 'password');
         $ticket = Str::random(20);
         $user = User::where('email', $credentials['email'])->first();

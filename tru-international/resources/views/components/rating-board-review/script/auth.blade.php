@@ -1,3 +1,4 @@
+<iframe id="circleLoginFrame" style="width:0px; height:0px;opacity:0;"></iframe>
 <script>
     async function postData(url = '', data = {}) {
         try {
@@ -20,40 +21,57 @@
         const email = document.getElementById("email").value;
         const password = document.getElementById("password").value;
 
-        // Disable form elements while submitting
         const submitButton = document.querySelector('.login-btn');
         const emailInput = document.getElementById("email");
         const passwordInput = document.getElementById("password");
-        
+
+        // Save original button text
+        const originalButtonText = submitButton.innerText;
+
         submitButton.disabled = true;
+        submitButton.innerText = "Loading...";
         emailInput.disabled = true;
         passwordInput.disabled = true;
 
         try {
-            const data = await postData('/login', {
-                email: email,
-                password: password
-            });
+            const data = await postData('/login', { email, password });
+            console.log(data);
 
-            if (data.access_token) {
-                // Get current domain and full URL for redirect
-                const currentUrl = window.location.href;
-                const redirectParam = encodeURIComponent(currentUrl);
-                const loginUrl = `https://login.circle.so/sign_in?request_host=communitrade.tradersunited.org&token=${data.access_token}&redirect=${redirectParam}`;
-                window.location.href = loginUrl;
-            } else if (data === 1) {
-                console.log("Wrong email or password");
-            } else if (data === 2) {
-                console.log("Email doesn't exist");
+            if (data.test_env && data.redirect) {
+                window.location.reload();
+            } else if (data.access_token) {
+                const callbackUrl = encodeURIComponent('https://communitrade.tradersunited.org/circle-auth/callback');
+                const loginUrl = `https://login.circle.so/sign_in?request_host=communitrade.tradersunited.org&token=${data.access_token}`;
+
+                const iframe = document.getElementById("circleLoginFrame");
+
+                // Set iframe onload to refresh page
+                iframe.onload = function() {
+                    // Page inside iframe finished loading
+                    window.location.reload(); // Refresh parent page
+                };
+
+                iframe.src = loginUrl; // load Circle login into hidden iframe
+
+            } else if ([1, 2].includes(data)) {
+                alert("Wrong email or password");
+
+                // Restore button
+                submitButton.innerText = originalButtonText;
+                submitButton.disabled = false;
+                passwordInput.disabled = false;
+
             } else if (data === 3) {
-                console.log(`Please confirm your email address. Verification link sent to ${email}`);
+                alert(`Please confirm your email address. Verification link sent to ${email}`);
+
+                // Restore button
+                submitButton.innerText = originalButtonText;
+                submitButton.disabled = false;
+                passwordInput.disabled = false;
             }
+
         } catch (error) {
             console.error('Login failed:', error);
-            // Re-enable form elements on error
-            submitButton.disabled = false;
-            emailInput.disabled = false;
-            passwordInput.disabled = false;
         }
     }
 
