@@ -191,7 +191,9 @@ class publicPageController extends Controller
                 $company->details = [
                     'id'        => $details->id,
                     'company_id'=> $details->company_id,
-                    'name'      => $details->name ?? null,
+                    'name' => ($publishStatus === 0 || empty($details->name)) 
+                                    ? $company->company_name 
+                                    : $details->name,       
                     'address'   => $details->registered_address ?? null,
                     'overview'  => $details->overview ?? null,
                     'registered_address' => $details->registered_address ?? null,
@@ -655,11 +657,14 @@ class publicPageController extends Controller
         $details = rating_board_companies_details::where('company_id', $company->id)->first();
 
         // ✅ Prepare minimal structure
+         $publishStatus = (int) $details->publish_status;
         $companyData = [
             'id' => numhash($company->id),
             'company_website' => $company->company_website,
             'details' => $details ? [
-                'name'     => $details->name ?? null,
+                       'name' => ($publishStatus === 0 || empty($details->name)) 
+                                    ? $company->company_name 
+                                    : $details->name,    
                 'overview' => $details->overview ?? null,
                 'image'    => $details->image_url ?? null,
             ] : null,
