@@ -8,7 +8,7 @@
         }
     </style>
 
-    <meta property="og:title" content="{{ $company->company_name }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
+    <meta property="og:title" content="{{ $company->details['name'] }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
     <meta property="og:description" content="MCR Score: {{ number_format($company->mcr_score, 1) }} — {{ Str::limit(strip_tags($company->details['overview'] ?? ''), 140) }}">
 
 @endsection
@@ -93,7 +93,7 @@
                             : env('DEFAULT_RATING_IMG_URL');
                     @endphp
 
-                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
+                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
                 </div>
                 <div class="my-auto">
                     <div class="d-flex gap-2">
@@ -158,7 +158,7 @@
                                         $companyImage = !empty($company->details['image'])
                                             ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}" : env('DEFAULT_RATING_IMG_URL');
                                     @endphp
-                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->company_name }} logo"/>
+                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
                                 </div>
                                 <div class="rating-view-landing-section-header-details-information my-auto">
                                     <div class="claimed-wrap d-flex">
@@ -199,7 +199,7 @@
                                         </div>
                                     </div>
                                     <h1 class="rating-view-landing-section-header-details-information-Name">
-                                        {{ $company->company_name }}</h1>
+                                        {{ $company->details['name'] }}</h1>
 
                                     <div class="d-flex gap-3 d-flx-m">
                                         <a href="/rating-board/companies/review/{{$company->company_directory}}"
@@ -328,7 +328,7 @@
                         @if (!empty($company->details['overview']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">
-                                    About {{ $company->company_name }}
+                                    About {{ $company->details['name'] }}
                                 </h4>
                                 <p class="overview-content" style="font-size:14px;margin-top: 12px;">
                                     {{ $company->details['overview'] }}
@@ -678,11 +678,11 @@
                                         <div style="padding:12px 16px;   border-radius:8px;">
                                             <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
                                                 <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
-                                                    <img src="{{ $companyImage }}" alt="{{ $company->company_name }} logo" class="w-100 my-auto" alt="{{ $company->company_name }} logo">
+                                                    <img src="{{ $companyImage }}" alt="{{ $company->details['name'] }} logo" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo">
                                                 </div>
                                                 <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
                                                     <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
-                                                    {{ $company->company_name }}
+                                                    {{ $company->details['name'] }}
                                                     </h2>
                                                     <div class="d-flex align-items-center" style="gap: 12px;">
                                                         <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
