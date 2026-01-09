@@ -775,7 +775,7 @@
                                 </div>
 
                                 <div class="gap-3 d-flex" style="margin-top: 12px;">
-                                    <a href="/rating-board/companies/review/gmail_com" target="__blank" class="d-flex gap-2 write-review-btn-2 w-100" style="height:auto;padding:12px;marign:0px;">
+                                    <a href="/rating-board/companies/review/{{ $company->company_directory}}" target="__blank" class="d-flex gap-2 write-review-btn-2 w-100" style="height:auto;padding:12px;marign:0px;">
                                         <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path fill-rule="evenodd" clip-rule="evenodd" d="M20.7508 21.9397H13.4978C13.0838 21.9397 12.7478 21.6037 12.7478 21.1897C12.7478 20.7757 13.0838 20.4397 13.4978 20.4397H20.7508C21.1648 20.4397 21.5008 20.7757 21.5008 21.1897C21.5008 21.6037 21.1648 21.9397 20.7508 21.9397Z" fill="white"></path>
                                             <mask id="mask0_6122_3846" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="18" height="19">
