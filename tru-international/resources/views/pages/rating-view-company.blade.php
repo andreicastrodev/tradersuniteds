@@ -1950,6 +1950,7 @@
     </div>
 
     @include('components.rating-board-modal.views.mcr-content-modal')
+    @include('components.rating-board-modal.login-modal')
 
     <!-- Claim Company Modal -->
     <div id="claimCompanyModal" style="display: none !important; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); z-index: 9999; align-items: center; justify-content: center;">
@@ -1959,20 +1960,22 @@
                 <button type="button" onclick="closeClaimModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; color: #878686;">&times;</button>
             </div>
             
-            <!-- Not Logged In Message -->
-            <div id="claimNotLoggedIn" style="display: none;">
+            <!-- Success Message -->
+            <div id="claimSuccessMessage" style="display: none; text-align: center; padding: 40px 20px;">
                 <div style="margin-bottom: 20px;">
-                    <p style="font-size: 16px; color: #131313; margin-bottom: 16px;">You need to be logged in to claim this company.</p>
-                    <p style="font-size: 14px; color: #878686; margin-bottom: 24px;">Please log in to continue with your claim request.</p>
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="margin: 0 auto;">
+                        <circle cx="12" cy="12" r="10" fill="#569E4C" opacity="0.1"/>
+                        <path d="M9 12L11 14L15 10" stroke="#569E4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="12" r="10" stroke="#569E4C" stroke-width="2"/>
+                    </svg>
                 </div>
-                <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                    <button type="button" onclick="closeClaimModal()" style="padding: 12px 24px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 600; cursor: pointer;">Cancel</button>
-                    <button type="button" onclick="openLoginPage()" style="padding: 12px 24px; border: none; border-radius: 8px; background: #1681C2; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;">Login</button>
-                </div>
+                <h3 style="font-size: 20px; font-weight: 700; color: #131313; margin-bottom: 12px; font-family: 'Schibsted Grotesk', sans-serif;">Claim Request Successfully Submitted</h3>
+                <p style="font-size: 14px; color: #878686; margin-bottom: 24px;">Thank you for your request. We will process it and get back to you soon.</p>
+                <button type="button" onclick="closeClaimModal()" style="padding: 12px 24px; border: none; border-radius: 8px; background: #1681C2; color: #fff; font-size: 14px; font-weight: 600; cursor: pointer;">Close</button>
             </div>
             
             <!-- Logged In Form -->
-            <form id="claimCompanyForm" style="display: none;">
+            <form id="claimCompanyForm">
                 <div style="margin-bottom: 20px;">
                     <label for="user_email" style="display: block; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: #131313;">Email Address <span style="color: #D34343;">*</span></label>
                     <input type="email" id="user_email" name="user_email" required style="width: 100%; padding: 12px; border: 1px solid #E6E7E7; border-radius: 8px; font-size: 14px; color: #131313;" placeholder="Enter your email address">
@@ -2000,12 +2003,6 @@
         });
 
         function openClaimModal(button) {
-            const modal = document.getElementById('claimCompanyModal');
-            if (!modal) {
-                console.error('Claim modal not found');
-                return;
-            }
-            
             const companyId = button.getAttribute('data-company-id');
             const companyUrl = button.getAttribute('data-company-url');
             
@@ -2014,27 +2011,32 @@
                 return;
             }
             
-            modal.setAttribute('data-company-id', companyId);
-            modal.setAttribute('data-company-url', companyUrl || '');
-            modal.style.display = 'flex';
-            modal.classList.add('d-flex');
-            
             // Check if user is logged in
-            // TEMPORARILY DISABLED FOR TESTING
-            // const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
-            const isLoggedIn = true; // Always show form for testing
+            const isLoggedIn = {{ auth()->check() ? 'true' : 'false' }};
             
             if (!isLoggedIn) {
-                // Show not logged in message
-                const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
-                const formDiv = document.getElementById('claimCompanyForm');
-                if (notLoggedInDiv) notLoggedInDiv.style.display = 'block';
-                if (formDiv) formDiv.style.display = 'none';
+                // Show login modal first, with callback to open claim modal after login
+                openLoginModal(function() {
+                    // This callback will be executed after successful login
+                    // The page will reload, so we need to store the claim intent
+                    sessionStorage.setItem('pendingClaimCompanyId', companyId);
+                    sessionStorage.setItem('pendingClaimCompanyUrl', companyUrl || '');
+                });
             } else {
-                // Show form
-                const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
+                // User is logged in, open claim modal directly
+                const modal = document.getElementById('claimCompanyModal');
+                if (!modal) {
+                    console.error('Claim modal not found');
+                    return;
+                }
+                
+                modal.setAttribute('data-company-id', companyId);
+                modal.setAttribute('data-company-url', companyUrl || '');
+                modal.style.display = 'flex';
+                modal.classList.add('d-flex');
+                
+                // Show form (user is logged in)
                 const formDiv = document.getElementById('claimCompanyForm');
-                if (notLoggedInDiv) notLoggedInDiv.style.display = 'none';
                 if (formDiv) {
                     formDiv.style.display = 'block';
                     // Reset form
@@ -2048,9 +2050,26 @@
             }
         }
         
-        function openLoginPage() {
-            window.open('/login', '_blank');
-        }
+        // Check for pending claim request after page load (after login)
+        document.addEventListener('DOMContentLoaded', function() {
+            const pendingCompanyId = sessionStorage.getItem('pendingClaimCompanyId');
+            const pendingCompanyUrl = sessionStorage.getItem('pendingClaimCompanyUrl');
+            
+            if (pendingCompanyId) {
+                // Clear the stored values
+                sessionStorage.removeItem('pendingClaimCompanyId');
+                sessionStorage.removeItem('pendingClaimCompanyUrl');
+                
+                // Find the claim button and trigger it
+                const claimButton = document.querySelector(`.claim-company-btn[data-company-id="${pendingCompanyId}"]`);
+                if (claimButton) {
+                    // Small delay to ensure page is fully loaded
+                    setTimeout(function() {
+                        openClaimModal(claimButton);
+                    }, 500);
+                }
+            }
+        });
 
         function closeClaimModal() {
             const modal = document.getElementById('claimCompanyModal');
@@ -2063,6 +2082,7 @@
             const form = document.getElementById('claimCompanyForm');
             if (form) {
                 form.reset();
+                form.style.display = 'block';
             }
             const errorDiv = document.getElementById('email_error');
             if (errorDiv) {
@@ -2070,11 +2090,9 @@
                 errorDiv.textContent = '';
             }
             
-            // Reset modal display states
-            const notLoggedInDiv = document.getElementById('claimNotLoggedIn');
-            const formDiv = document.getElementById('claimCompanyForm');
-            if (notLoggedInDiv) notLoggedInDiv.style.display = 'none';
-            if (formDiv) formDiv.style.display = 'none';
+            // Hide success message
+            const successMessage = document.getElementById('claimSuccessMessage');
+            if (successMessage) successMessage.style.display = 'none';
         }
 
         // Handle form submission
@@ -2144,8 +2162,11 @@
                 .then(response => response.json())
                 .then(data => {
                     if (data.success) {
-                        alert('Claim request submitted successfully!');
-                        closeClaimModal();
+                        // Hide form and show success message
+                        const form = document.getElementById('claimCompanyForm');
+                        const successMessage = document.getElementById('claimSuccessMessage');
+                        if (form) form.style.display = 'none';
+                        if (successMessage) successMessage.style.display = 'block';
                     } else {
                         errorDiv.textContent = data.message || 'Failed to submit claim request';
                         errorDiv.style.display = 'block';
