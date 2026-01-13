@@ -14,12 +14,14 @@ use App\Models\rating_board_companies_contact;
 use App\Models\rating_board_companies_countries;
 use App\Models\rating_board_companies_regulatory_reputation;
 use App\Models\rating_board_factor;
+use App\Models\rating_board_sub_factor;
 use App\Models\rating_board_sub_factor_comment;
 use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\rating_board_company_rankings;
 use App\Models\rating_board_companies_reviews;
+use App\Helpers\CorCalculationHelper;
 
 class RatingBoardController extends Controller
 {
@@ -319,100 +321,94 @@ class RatingBoardController extends Controller
     }
 
     private function computeCompanyScore($company, $allFactors = null)
-    {
-        $allFactors = $allFactors ?? rating_board_factor::where('delete_flg', 0)->get();
-        // Kung hindi published, i-zero lahat
-$details = rating_board_companies_details::where('company_id', $company->id)->first();
+{
+    // =========================
+    // LOAD BASE DATA
+    // =========================
+    $allFactors = $allFactors
+        ?? rating_board_factor::where('delete_flg', 0)->get();
 
-        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+    $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
 
-        $scores = rating_board_score::where('rating_board_company_id', $company->id)
-            ->with(['criteria.sub_factor.factor'])
-            ->get();
+    $details = rating_board_companies_details::where(
+        'company_id',
+        $company->id
+    )->first();
 
-        $factorResults = [];
-        foreach ($scores as $score) {
-            $criteria = $score->criteria;
-            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+    // =========================
+    // LOAD SCORES (CRITERIA)
+    // =========================
+    $scores = rating_board_score::where(
+            'rating_board_company_id',
+            $company->id
+        )
+        ->where('delete_flg', 0)
+        ->get();
 
-            $subFactor = $criteria->sub_factor;
-            $factor = $subFactor->factor;
+    // =========================
+    // COMPUTE COR (NA-AWARE)
+    // =========================
+    $corResult = CorCalculationHelper::calculateCOR(
+        $scores,
+        $allFactors,
+        $allSubFactors
+    );
 
-            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
-            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
-            $factorWeight = $factor->rating_factor_weight ?? 1;
+    $publishStatus = $details ? (int) $details->publish_status : 1;
 
-            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
+    // If unpublished → force zero
+    $company->overall_score = ($publishStatus === 0)
+        ? 0.0
+        : (float) ($corResult['cor'] ?? 0.0);
 
-            if (!isset($factorResults[$factor->id])) {
-                $factorResults[$factor->id] = ['total_weighted_score' => 0, 'factor_weight' => $factorWeight];
-            }
+    // =========================
+    // REVIEW (MCR) SCORE LOGIC
+    // =========================
+    $reviews = rating_board_companies_reviews::where(
+            'company_id',
+            $company->id
+        )
+        ->where('delete_flg', 0)
+        ->where(function ($q) {
+            $q->whereNull('is_flag')
+              ->orWhere('is_flag', '!=', 1);
+        })
+        ->get();
 
-            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
-        }
+    $reviewCount = $reviews->count();
+    $defaultReviews = 10;
+    $defaultStar = 5;
 
-        $overallScoreNumerator = 0;
-        foreach ($allFactors as $factor) {
-            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
-            $percentage = ($factor->rating_factor_weight > 0) ? ($totalWeightedScore / $factor->rating_factor_weight) * 100 : 0;
-            $overallScoreNumerator += $percentage * $factor->rating_factor_weight;
-        }
+    if ($reviewCount === 0) {
+        // No reviews → pure default
+        $effectiveAvg = $defaultStar;
 
-        $overallPercentage = ($totalPossibleWeight > 0) ? ($overallScoreNumerator / $totalPossibleWeight) : 0;
-        $overallValueOutOf10 = round($overallPercentage / 10, 2);
+    } elseif ($reviewCount < $defaultReviews) {
+        // Weighted default + real reviews
+        $realAvg = $reviews->avg('rating');
 
-            
-        $publishStatus = $details ? (int) $details->publish_status : 1;
+        $effectiveAvg = (
+            ($reviewCount * $realAvg) +
+            (($defaultReviews - $reviewCount) * $defaultStar)
+        ) / $defaultReviews;
 
-        if ($publishStatus === 0) {
-            $company->overall_score = 0.0;
-        }
-        else{
-            $company->overall_score = is_numeric($overallValueOutOf10) ? (float)$overallValueOutOf10 : 0.0;
-        }
-
-        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
-            ->where('delete_flg', 0)
-            ->where(function ($q) {
-                $q->whereNull('is_flag')
-                ->orWhere('is_flag', '!=', 1);
-            })
-            ->get();
-
-        $reviewCount = $reviews->count();
-        $defaultReviews = 10;
-        $defaultStar = 5;
-
-        if ($reviewCount === 0) {
-            // No reviews → pure default
-            $effectiveAvg = $defaultStar;
-
-        } elseif ($reviewCount < $defaultReviews) {
-            // Partial real reviews → weighted default
-            $realAvg = $reviews->avg('rating');
-
-            $effectiveAvg = (
-                ($reviewCount * $realAvg) +
-                (($defaultReviews - $reviewCount) * $defaultStar)
-            ) / $defaultReviews;
-
-        } else {
-            // 10 or more reviews → REAL REVIEWS ONLY
-            $effectiveAvg = $reviews->avg('rating');
-        }
-
-        // Convert to 0–10 scale
-        $company->mcr_score = round(($effectiveAvg / 5) * 10, 2);
-
-        // Optional helpful flags
-        $company->review_count = $reviewCount;
-        $company->mcr_is_weighted = $reviewCount < $defaultReviews;
-
-
-        $company->id = numhash($company->id);
-
-        return $company;
+    } else {
+        // 10+ reviews → real only
+        $effectiveAvg = $reviews->avg('rating');
     }
+
+    // Convert to 0–10 scale
+    $company->mcr_score = round(($effectiveAvg / 5) * 10, 2);
+
+    // Helpful metadata
+    $company->review_count = $reviewCount;
+    $company->mcr_is_weighted = $reviewCount < $defaultReviews;
+
+    // Hash ID (existing behavior)
+    $company->id = numhash($company->id);
+
+    return $company;
+}
 
 
     private function applyFilters($query, $request)
