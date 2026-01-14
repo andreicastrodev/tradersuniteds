@@ -518,7 +518,7 @@
     @include('components.rating-board.script.rating_color')
     @include('components.rating-board.script.search')
     @include('components.rating-board.script.fetch_companies')
-     @include('components.rating-board.script.fetch_companies_top_rank_search')
+    @include('components.rating-board.script.fetch_companies_top_rank_search')
     @include('components.rating-board.script.faq')
     @include('components.rating-board.script.add_company')
 

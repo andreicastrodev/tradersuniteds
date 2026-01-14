@@ -527,13 +527,13 @@
   );;margin-bottom:48px;">
                     <h3 style="color: rgb(255 255 255 / .7);font-size:14px;font-style: normal;font-weight: 500;margin-bottom:6px;">Is this your company?</h3>
                     <p style="color: #fff;font-size:24px;font-style: normal;font-weight: 600;max-width: 500px;')">Claim this profile to manage your company information and respond to reviews.</p>
-                    <a href="#" class="d-flex gap-2 claim-company-btn" data-company-id="{{ $company->company_directory }}" data-company-url="{{ $company->company_website ?? '' }}" style="margin-top:20px;text-decoration:none;cursor:pointer;">
-                        <span class="my-auto" style="color: #45A0D8;font-size:14px;font-style: normal;font-weight: 600;">
+                    <a href="#" class="d-flex gap-2 claim-company-btn" data-company-id="{{ $company->company_directory }}" data-company-url="{{ $company->company_website ?? '' }}" style="margin-top:12px;text-decoration:none;cursor:pointer;">
+                        <span class="my-auto" style="color: #EDB84F;font-size:14px;font-style: normal;font-weight: 600;">
                             Claim This Company
                         </span>
                         <svg class="my-auto" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="#45A0D8" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M3.5 12H20.33" stroke="#45A0D8" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M14.4301 5.92993L20.5001 11.9999L14.4301 18.0699" stroke="#EDB84F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M3.5 12H20.33" stroke="#EDB84F" stroke-width="1.5" stroke-miterlimit="10" stroke-linecap="round" stroke-linejoin="round"/>
                         </svg>
                     </a>
                 </div>
@@ -572,6 +572,12 @@
                                 } else {
                                     $ratingColor = '#d34343';
                                 }
+                                $verificationColors = [
+                                    'Unverified' => '#d34343',
+                                    'Partially Verified' => '#e7aa2d',
+                                    'Fully Verified' => '#008f4c',
+                                ];
+                                $badgeColor = $verificationColors[$review->verification_status] ?? '#d34343';
                             @endphp
 
                             <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"  href="/rating-board/companies/{{ $company->company_directory }}/{{ numhash($review->id) }}"
@@ -610,9 +616,10 @@
                                                 alt="{{ $reviewerName }}"/>
                                         </div>
                                     @endif
-                                    <div class="review-user-details my-auto">
-                                        <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313">
-                                            {{ $reviewerName }}
+                                        <div class="review-user-details my-auto">
+                                            <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313;display:flex; align-items:center; gap:6px;">
+                                            {{ $reviewerName }} 
+                                            <span class="badge" style="font-size:10px;line-height:normal;background:{{ $badgeColor }};color:#fff;font-weight:500;">{{ $review->verification_status }}</span>
                                         </h3>
                                         <div style="font-size:14px; color:#878686; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
                                             @if(!empty($country))
@@ -865,7 +872,7 @@
                                     font-weight="700"
                                     fill="#131313"
                                 >
-                                    {{ number_format($mcr, 1) }}
+                                    {{ number_format($mcr, 2) }}
                                 </text>
                                 <text
                                     x="100"
@@ -1510,8 +1517,15 @@
                                     if (ratingValue) {
                                         const cor = parseFloat(ratingValue.textContent.trim());
                                         if (!isNaN(cor)) {
-                                            const cutoff = Math.min((cor / 10) * 100, 100);
+                                            // Convert to 0-100 scale
+                                            let cutoff = (cor / 10) * 100;
+
+                                            // Round to 2 decimals as a number
+                                            cutoff = Math.round(cutoff * 100) / 100;
+
+                                            // Calculate dash offset
                                             const dashOffset = 283 - (283 * cutoff / 100);
+
                                             ratingArc.style.strokeDashoffset = dashOffset;
                                         }
                                     }

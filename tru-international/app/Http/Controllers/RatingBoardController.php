@@ -87,58 +87,61 @@ class RatingBoardController extends Controller
     }
 
     public function getCompany(Request $request)
-    {
-        $perPage = (int) $request->query('per_page', 10);
-        $page = (int) $request->query('page', 1);
-        $sortBy = $request->query('sort_by', 'tru_rating');
-        $searchQuery = $request->query('query', null);
+{
+    $perPage = (int) $request->query('per_page', 10);
+    $page = (int) $request->query('page', 1);
+    $sortBy = $request->query('sort_by', 'tru_rating');
+    $searchQuery = $request->query('query', null);
 
-        $companiesQuery = rating_board_companies::orderBy('created_date', 'desc');
+    $companiesQuery = rating_board_companies::orderBy('created_date', 'desc');
+    $companiesQuery = $this->applyFilters($companiesQuery, $request);
 
-        $companiesQuery = $this->applyFilters($companiesQuery, $request);
+    $companies = $companiesQuery->get()->map(function ($company) {
+        $company = $this->attachCreatorAndAssignedUsers($company);
+        $company = $this->formatCompanyDetails($company);
+        $company = $this->computeCompanyScore($company);
 
-        $companies = $companiesQuery->get();
+        return [
+            'id' => $company->id,
+            'company_name' => $company->company_name,
+            'company_directory' => $company->company_directory,
+            'company_website' => $company->company_website,
+            'overall_score' => $company->overall_score,
+            'mcr_score' => $company->mcr_score,
+            'review_count' => $company->review_count,
+            'mcr_is_weighted' => $company->mcr_is_weighted,
+            'details' => [
+                'name' => $company->details->name ?? $company->company_name,
+                'claimed' => $company->details->claimed ?? false,
+                'image' => $company->details->image ?? null
+            ],
+        ];
+    });
 
-        $companies = $companies->map(function ($company) {
-            $company = $this->attachCreatorAndAssignedUsers($company);
-            $company = $this->formatCompanyDetails($company);
-            $company = $this->computeCompanyScore($company);
-            return $company;
-        });
-
-        if (!$searchQuery) {
-            $companies = $companies->filter(function ($company) {
-                return (
-                    $company->overall_score >= 0 ||
-                    $company->mcr_score >= 0
-                );
-            })->values();
-        }
-
-
-        $sortField = match ($sortBy) {
-            'mcr_sort' => 'mcr_score',
-            'cor_sort' => 'overall_score',
-            default => 'tru_rating',
-        };
-
-        $sortedCompanies = $companies->sort(function ($a, $b) use ($sortField) {
-            $aVal = $a->$sortField ?? -INF;
-            $bVal = $b->$sortField ?? -INF;
-            return $bVal <=> $aVal;
-        })->values();
-
-        $total = $sortedCompanies->count();
-        $paginatedCompanies = $sortedCompanies->slice(($page - 1) * $perPage, $perPage)->values();
-
-        return response()->json([
-            'items' => $paginatedCompanies,
-            'total' => $total,
-            'page' => $page,
-            'per_page' => $perPage,
-            'total_pages' => ceil($total / $perPage)
-        ]);
+    if (!$searchQuery) {
+        $companies = $companies->filter(fn($company) => $company['overall_score'] >= 0 || $company['mcr_score'] >= 0)->values();
     }
+
+    $sortField = match ($sortBy) {
+        'mcr_sort' => 'mcr_score',
+        'cor_sort' => 'overall_score',
+        default => 'tru_rating',
+    };
+
+    $sortedCompanies = $companies->sortByDesc($sortField)->values();
+
+    $total = $sortedCompanies->count();
+    $paginatedCompanies = $sortedCompanies->slice(($page - 1) * $perPage, $perPage)->values();
+
+    return response()->json([
+        'items' => $paginatedCompanies,
+        'total' => $total,
+        'page' => $page,
+        'per_page' => $perPage,
+        'total_pages' => ceil($total / $perPage),
+    ]);
+}
+
 
    public function searchCompany(Request $request)
 {
