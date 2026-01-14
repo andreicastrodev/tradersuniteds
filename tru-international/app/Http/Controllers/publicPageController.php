@@ -44,6 +44,7 @@ use App\Models\rating_board_sub_factor_comment_file;
 use App\Models\rating_board_score;
 use App\Models\rating_board_score_notification;
 use App\Models\RatingBoardClaimRequest;
+use App\Models\rating_board_company_details_seo;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ClaimRequestConfirmation;
 
@@ -185,6 +186,16 @@ public function ratingViewCompany($companyId)
 
     // ✅ Details and related data
     $details = rating_board_companies_details::where('company_id', $company->id)->first();
+
+    // 🔥 SEO DATA (ADDED – SAFE)
+    $seo = null;
+    if ($details) {
+        $seo = rating_board_company_details_seo::where(
+            'company_details_id',
+            $details->id
+        )->first();
+    }
+
     $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)->where('delete_flg', 0)->get();
     $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
     $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
@@ -222,6 +233,16 @@ public function ratingViewCompany($companyId)
             })->values(),
 
             'support' => $support->map(fn ($s) => ['email' => $s->email])->values(),
+            'seo' => [
+                'meta_title'       => $seo->meta_title       ?? null,
+                'meta_description' => $seo->meta_description ?? null,
+                'meta_keywords'    => $seo->meta_keywords    ?? null,
+                'canonical_url'    => $seo->canonical_url    ?? null,
+                'meta_robots'      => $seo->meta_robots      ?? null,
+                'og_title'         => $seo->og_title         ?? null,
+                'og_description'   => $seo->og_description   ?? null,
+                'og_image'         => $seo->og_image         ?? null,
+            ],
         ];
     }
 
@@ -287,7 +308,6 @@ public function ratingViewCompany($companyId)
         $allSubFactors
     );
 
-    // Keep this variable because UI expects it
     $overallValueOutOf10 = $corResult['cor'];
 
     /*
@@ -377,12 +397,22 @@ public function ratingViewCompany($companyId)
         $company->mcr_score = 10.00;
     }
 
-    // ✅ Pass to view
-    return $this->getCompanyDetails(
-        'pages/rating-view-company',
-        "Company Rating - {$company->company_name}",
-        $company->details['overview'] ?? ''
-    )->with('company', $company);
+$seo = $company->details['seo'] ?? [];
+
+$title = !empty($seo['meta_title'])
+    ? $seo['meta_title']
+    : "Company Rating - {$company->company_name}";
+
+$metaDescription = !empty($seo['meta_description'])
+    ? $seo['meta_description']
+    : ($company->details['overview']
+        ?? "Read reviews, ratings, and detailed information about {$company->company_name}.");
+
+return $this->getCompanyDetails(
+    'pages/rating-view-company',
+    $title,
+    $metaDescription
+)->with('company', $company);
 }
 
     /**
