@@ -166,7 +166,8 @@ class publicPageController extends Controller
             abort(404, 'Company not found');
         }
         $allFactors = rating_board_factor::where('delete_flg', 0)->get();
-        $totalPossibleWeight = $allFactors->sum('rating_factor_weight');
+       $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
+
         $creator = rating_board_user::find($company->created_user);
         $company->created_user_name = $creator ? trim($creator->first_name . ' ' . $creator->last_name) : null;
         if (!empty($company->assigned_users)) {
@@ -178,6 +179,7 @@ class publicPageController extends Controller
         $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
         $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
         if ($details) {
+
             $publishStatus = (int) $details->publish_status;
             $company->details = [
                 'name' => ($publishStatus === 0 || empty($details->name)) ? $company->company_name : $details->name,     
@@ -207,24 +209,16 @@ class publicPageController extends Controller
         $scores = rating_board_score::where('rating_board_company_id', $company->id)
         ->with(['criteria.sub_factor.factor'])
         ->get();
-        $factorResults = [];
+       
         $company->factors = collect();
         foreach ($scores as $score) {
             $criteria = $score->criteria;
-            if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) continue;
+           if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
+            continue;
+        }
             $subFactor = $criteria->sub_factor;
             $factor = $subFactor->factor;
-            $criteriaScore = $criteria->rating_board_criteria_score ?? 0;
-            $subFactorWeight = $subFactor->rating_sub_factor_weight ?? 0;
-            $factorWeight = $factor->rating_factor_weight ?? 1;
-            $weightedScore = ($criteriaScore / 5) * $subFactorWeight;
-            if (!isset($factorResults[$factor->id])) {
-                $factorResults[$factor->id] = [
-                    'total_weighted_score' => 0,
-                    'factor_weight' => $factorWeight
-                ];
-            }
-            $factorResults[$factor->id]['total_weighted_score'] += $weightedScore;
+            
             if (!$company->factors->has($factor->id)) {
                 $company->factors->put($factor->id, [
                     'name' => $factor->rating_factor_name,
@@ -241,26 +235,20 @@ class publicPageController extends Controller
                 ]);
             }
             $subFactorData = $factorData['sub_factors']->get($subFactor->id);
-            $subFactorData['criteria_scores']->push([
-                'criteria_name' => $criteria->rating_board_criteria_name,
-                'score' => $criteriaScore
-            ]);
+             $subFactorData['criteria_scores']->push([
+            'criteria_name' => $criteria->rating_board_criteria_name,
+            'score' => $criteria->rating_board_criteria_score,
+            'is_na' => \App\Helpers\CorCalculationHelper::isNA($criteria),
+        ]);
             $factorData['sub_factors']->put($subFactor->id, $subFactorData);
             $company->factors->put($factor->id, $factorData);
         }
-        $overallScoreNumerator = 0;
-        foreach ($allFactors as $factor) {
-            $totalWeightedScore = $factorResults[$factor->id]['total_weighted_score'] ?? 0;
-            $factorWeight = $factor->rating_factor_weight;
-            $factorScoreOutOf10 = ($factorWeight > 0) ? ($totalWeightedScore / $factorWeight) * 10 : 0;
-            if ($company->factors->has($factor->id)) {
-                $factorData = $company->factors->get($factor->id);
-                $factorData['score'] = round($factorScoreOutOf10, 2);
-                $company->factors->put($factor->id, $factorData);
-            }
-            $overallScoreNumerator += $factorScoreOutOf10 * $factorWeight;
-        }
-        $overallValueOutOf10 = ($totalPossibleWeight > 0) ? ($overallScoreNumerator / $totalPossibleWeight) : 0;
+         $corResult = CorCalculationHelper::calculateCOR(
+        $scores,
+        $allFactors,
+        $allSubFactors
+    );
+            $overallValueOutOf10 = $corResult['cor'];
         $currentUser = Auth::user();
         $reviews = rating_board_companies_reviews::where('company_id', $company->id)
         ->where('delete_flg', 0)
@@ -335,8 +323,10 @@ class publicPageController extends Controller
             );
             return $review;
         });
-        $company->cor_score = (($company->details['publish_status'] ?? 0) == 0)? 0: round($overallValueOutOf10, 2);
-        $company->id = numhash($company->id);
+         $company->cor_score =
+        (($company->details['publish_status'] ?? 0) == 0)
+            ? 0
+            : round($overallValueOutOf10, 2);
         $company->reviews =  $reviews;
         $BASELINE_COUNT = 20;
         $BASELINE_MEAN  = 7.5;
