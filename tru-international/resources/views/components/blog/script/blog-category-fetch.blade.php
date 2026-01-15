@@ -50,7 +50,6 @@
                             currentCategory = matchedCat.id;
 
                             categorySelects.forEach(select => select.value = matchedCat.id);
-                            console.log(`Matched category: ${matchedCat.name} (${matchedCat.id})`);
                             fetchPosts(1, '', matchedCat.id);
                         } else {
                             console.warn(`Category slug "${initialSlug}" not found in categories.`);
@@ -62,7 +61,6 @@
                     categorySelects.forEach(select => {
                         select.addEventListener('change', function () {
                             currentCategory = this.value;
-                            console.log('Selected category:', currentCategory);
                             fetchPosts(1, '', currentCategory);
 
                             const modalEl = document.getElementById('filterModal');
@@ -269,7 +267,6 @@
                 if (e.target.classList.contains('btn-search')) {
                     const buttons = Array.from(document.querySelectorAll('.btn-search'));
                     const index = buttons.indexOf(e.target);
-                    console.log('Search button index:', index + 1);
 
                     if (index + 1 === 1) {
                         fromDate = fromDateInput.value;
@@ -286,14 +283,12 @@
                     }
 
                     if (e.target.dataset.type) {
-                        console.log("Button type:", e.target.dataset.type);
                     }
                 }
 
                 if (e.target.classList.contains('btn-clear')) {
                     const clearButtons = Array.from(document.querySelectorAll('.btn-clear'));
                     const index = clearButtons.indexOf(e.target);
-                    console.log('Clear button index:', index + 1);
 
                     if (index + 1 === 1) {
                         categorySelect.value = '';

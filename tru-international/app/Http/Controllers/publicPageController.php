@@ -388,6 +388,137 @@ class publicPageController extends Controller
     }
     
     /**
+     * API endpoint to fetch company reviews with email_verified
+     */
+    public function fetchCompanyReviews($companyIdOrUrl)
+    {
+        // Try to find company by directory (ID) first
+        $company = rating_board_companies::where('company_directory', $companyIdOrUrl)->first();
+        
+        // If not found, try by company_website (URL)
+        if (!$company) {
+            $company = rating_board_companies::where('company_website', $companyIdOrUrl)->first();
+        }
+        
+        if (!$company) {
+            return response()->json(['error' => 'Company not found'], 404);
+        }
+        
+        $currentUser = Auth::user();
+        
+        // Fetch reviews first, then attach email_verified separately to avoid join conflicts
+        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+            ->where('delete_flg', 0)
+            ->whereIn('is_flag', [0, 2])
+            ->orderBy('created_date', 'desc')
+            ->get()
+            ->map(function ($review) use ($currentUser) {
+                // Get email_verified from users table separately
+                $emailVerified = 0;
+                if ($review->user_id) {
+                    $userForEmail = User::find($review->user_id);
+                    $emailVerified = $userForEmail ? (int) $userForEmail->email_verified : 0;
+                }
+                
+                // Load replies separately
+                $review->replies = rating_board_companies_reviews_replies::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->orderBy('created_date', 'desc')
+                    ->get()
+                    ->map(function ($reply) {
+                        return [
+                            'id' => $reply->id,
+                            'reply_text' => $reply->reply_text,
+                            'created_date' => $reply->created_date,
+                            'has_history' => rating_board_companies_reviews_replies_history::where('reply_id', $reply->id)->count() > 0,
+                        ];
+                    });
+                
+                $user = User::find($review->user_id);
+                if (!$user) {
+                    // If user not found, set defaults
+                    $review->email_verified = (int) $emailVerified;
+                    $review->is_anonymouse = (int) $review->is_anonymous;
+                    $review->user = null;
+                    $review->verification_status = 'Unverified';
+                    return $review;
+                }
+                
+                $userInfo = userInformation::where('user_id', $user->id)->first();
+                $rawStatus = $userInfo->verification_status ?? null;
+                $verificationLabel = match (true) {
+                    $rawStatus === 3 => 'Fully Verified',
+                    in_array($rawStatus, [1, 2], true) => 'Partially Verified',
+                    $rawStatus === 0 || $rawStatus === null => 'Unverified',
+                    default => 'Partially Verified',
+                };
+                
+                if ((int) $review->is_anonymous === 1) {
+                    $review->user = null;
+                } else {
+                    if ($user) {
+                        $communitradeMember = communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
+                        $review->user = [
+                            'id' => numhash($user->id),
+                            'user_id' => $user->CommuniTrade_ID,
+                            'first_name' => $userInfo->first_name ?? '',
+                            'last_name' => $userInfo->last_name ?? '',
+                            'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                            'country' => $userInfo->country ?? null,
+                            'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+                        ];
+                    } else {
+                        $review->user = null;
+                    }
+                }
+                
+                // Add required fields
+                $review->verification_status = $verificationLabel;
+                $review->email_verified = (int) $emailVerified; // Use the joined email_verified value
+                $review->is_anonymouse = (int) $review->is_anonymous; // Map is_anonymous to is_anonymouse for frontend
+                
+                $review->like_count = rating_board_companies_reviews_likes::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                $review->share_count = rating_board_companies_reviews_shares::where('review_id', $review->id)
+                    ->where('delete_flg', 0)
+                    ->count();
+                $review->user_liked = $currentUser
+                    ? rating_board_companies_reviews_likes::where('review_id', $review->id)
+                        ->where('user_id', $currentUser->id)
+                        ->where('delete_flg', 0)
+                        ->exists()
+                    : false;
+                $review->user_shared = $currentUser
+                    ? rating_board_companies_reviews_shares::where('review_id', $review->id)
+                        ->where('user_id', $currentUser->id)
+                        ->where('delete_flg', 0)
+                        ->exists()
+                    : false;
+                $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
+                $review->has_history = $reviewHistoryCount > 0;
+                
+                // Hash the review ID for frontend
+                $review->id = numhash($review->id);
+                
+                unset(
+                    $review->company_id,
+                    $review->created_user,
+                    $review->updated_date,
+                    $review->updated_user,
+                    $review->user_id
+                );
+                
+                return $review;
+            });
+        
+        return response()->json([
+            'success' => true,
+            'reviews' => $reviews
+        ]);
+    }
+    
+    /**
      * API endpoint to fetch COR section HTML asynchronously
      */
     public function getCorSection($companyId)

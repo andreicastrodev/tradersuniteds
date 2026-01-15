@@ -100,7 +100,6 @@
         
         // Pure JavaScript modal close function - no Bootstrap dependency
         function closeModal() {
-            console.log('closeModal function called - using pure JavaScript');
             const modalElement = document.getElementById('toggleMyModal');
             
             // Hide the modal
@@ -120,8 +119,6 @@
             if (backdrop) {
                 backdrop.remove();
             }
-            
-            console.log('Modal closed successfully with pure JavaScript');
         }
         
         // Approach 1: Direct event listener on the button
@@ -132,7 +129,6 @@
                     e.preventDefault();
                     e.stopPropagation();
                     closeModal();
-                    console.log('X button clicked - closing modal');
                 };
             }
         }, 100);
@@ -143,7 +139,6 @@
                 e.preventDefault();
                 e.stopPropagation();
                 closeModal();
-                console.log('X button clicked via delegation - closing modal');
             }
         });
     });

@@ -76,8 +76,6 @@
                 return response.json();
             })
             .then(data => {
-                console.log(data);
-
                 if (data == 0) {
                     // Hide line-1 and email-div
                     document.querySelector('.line-1').style.display = 'none';

@@ -122,7 +122,6 @@ function renderCompanies(companies) {
     // Show only the first 3 companies in the dropdown
     const maxDisplay = 3;
     const companiesToShow = companies.slice(0, maxDisplay);
-console.log(companiesToShow);
     companiesToShow.forEach(company => {
         const details = company.details || {};
         const imageUrl = details.image ? details.image : '/default-company-logo.png';

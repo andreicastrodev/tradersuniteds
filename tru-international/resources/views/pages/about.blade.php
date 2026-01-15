@@ -455,7 +455,6 @@
                 pagination: { el: ".swiper-pagination", clickable: !0 },
                 on: {
                     click(event) {
-                        console.log("event.target", this.clickedIndex);
                         mySwiper.slideTo(this.clickedIndex);
                     },
                 },

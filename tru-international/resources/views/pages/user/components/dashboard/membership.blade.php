@@ -1,6 +1,5 @@
 <script>
     const communityInfo = @json($communityInfo);
-    console.log(communityInfo);
 </script>
 
 

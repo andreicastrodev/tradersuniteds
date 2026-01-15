@@ -30,7 +30,7 @@
                 return response.json();
             })
             .then(data => {
-                console.log(data); // Log the response data to the console
+                // Response data processed
             })
             .catch(error => {
                 console.error('There was a problem with the fetch operation:', error);
@@ -92,10 +92,9 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
 
     // Perform domain validation
     if (!isValidDomain()) {
-        console.log('Invalid domain. This script only runs on login.circle.so');
+        // Invalid domain - script only runs on login.circle.so
     } else if (!isValidJwtToken(jwtToken)) {
         // Perform JWT token validation
-        console.log('Invalid or missing JWT token.');
         // Redirect to login page if the token is invalid or missing
         window.location.href = "https://test.tradersunited.org/user/logout";
     } else {
@@ -119,7 +118,6 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
                 return response.json();  // Parse the JSON from the response
             })
             .then(function(data) {
-                console.log(data.message);  // "Cookies generated"
                 refreshWebsite();
             })
             .catch(function(error) {
@@ -173,7 +171,9 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
         credentials: 'include' // Ensure cookies are sent with the request
         })
         .then(response => response.json())
-        .then(data => console.log(data))
+        .then(data => {
+            // Response processed
+        })
         .catch(error => console.error('Error:', error));
     </script>
      -->
@@ -199,8 +199,6 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
                 return response.json();  // Parse the JSON from the response
             })
             .then(function(data) {
-                console.log(data.message);  // "Cookies generated"
-                
                 // Try to get Set-Cookie header, but note that access to Set-Cookie headers is restricted in JavaScript
                 const setCookieHeader = response.headers ? response.headers.get('Set-Cookie') : null;
                 if (setCookieHeader) {
@@ -303,8 +301,6 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
                     return response.json();  // Parse the JSON from the response
                 })
                 .then(function(data) {
-                    console.log(data.message);  // "Cookies generated"
-
                     refreshWebsite();
 
                 })
@@ -319,8 +315,6 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
 
             // Call the function to inject cookies
             injectCookies(jwtToken);
-        } else {
-            console.log("No token");
         }
     </script> -->
 <!-- 
@@ -418,14 +412,13 @@ div[data-testid='top_section_container'] img,  .center-layout .center-container 
 
     // Perform domain validation
     if (!isValidDomain()) {
-        console.log('Invalid domain. This script only runs on login.circle.so');
+        // Invalid domain - script only runs on login.circle.so
     } else if (!isValidJwtToken(jwtToken)) {
         // Check for the specific URL to skip the redirect
         if (currentURL === 'https://login.circle.so/auth/otp_confirmations/new?request_host=communitrade.tradersunited.org') {
-            console.log('Staying on the OTP confirmation page, no redirect.');
+            // Staying on the OTP confirmation page, no redirect
         } else {
             // Perform JWT token validation
-            console.log('Invalid or missing JWT token.');
             // Redirect to login page if the token is invalid or missing
             window.location.href = "https://tradersunited.org/user/logout";
         }
@@ -448,7 +441,6 @@ document.addEventListener("DOMContentLoaded", function() {
             })
             .then(function(response) {
                 const setCookieHeader = response.headers['set-cookie'];
-                console.log(setCookieHeader); // Log the Set-Cookie header value
                 if (!response.ok) {
                     console.error('Failed to inject cookies', response.status);
                     return Promise.reject('Failed request');
@@ -456,7 +448,6 @@ document.addEventListener("DOMContentLoaded", function() {
                 return response.json();  // Parse the JSON from the response
             })
             .then(function(data) {
-                console.log(data.message);  // "Cookies generated"
                 refreshWebsite();
             })
             .catch(function(error) {

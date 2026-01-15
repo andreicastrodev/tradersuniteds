@@ -168,7 +168,6 @@
             if (afsrcCookie) {
                 referer_id = afsrcCookie; 
             } else {
-                console.log('afsrc cookie not found.');
                 referer_id = "none"
             }
             const tracking_link = window.location.search ? window.location.search : "none";
@@ -203,7 +202,6 @@
             })
             .then(response => response.json().then(data => ({ status: response.status, body: data })))
             .then(response => {
-                console.log('Response body:', response.body);
                 if (response.status === 200) {
                     if (response.body.data.message === 'This user has been invited to the community.') {
                         document.cookie = "afsrc=; path=/; expires=Thu, 01 Jan 1970 00:00:00 UTC;";

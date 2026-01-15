@@ -448,7 +448,7 @@
 @endsection
 @section('additional-about-script')
     <script async defer>
-        window.addEventListener("load",function(){var swiper;var swiper=new Swiper(".swiper-container",{slidesPerView:'auto',spaceBetween:20,loop:!0,navigation:{nextEl:".swiper-button-next",prevEl:".swiper-button-prev",},pagination:{el:".swiper-pagination",clickable:!0,},on:{click(event){console.log('event.target',this.clickedIndex);mySwiper.slideTo(this.clickedIndex)},},})});
+        window.addEventListener("load",function(){var swiper;var swiper=new Swiper(".swiper-container",{slidesPerView:'auto',spaceBetween:20,loop:!0,navigation:{nextEl:".swiper-button-next",prevEl:".swiper-button-prev",},pagination:{el:".swiper-pagination",clickable:!0,},on:{click(event){mySwiper.slideTo(this.clickedIndex)},},})});
         function toggleFAQ() {
             var hiddenElements = document.querySelectorAll('.faq-hidden');
             var showMoreButton = document.querySelector('.ct-sixth-section-show-more');

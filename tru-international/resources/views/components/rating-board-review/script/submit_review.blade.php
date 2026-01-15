@@ -232,7 +232,6 @@
                 if (res.ok && data.success) {
                     safeRemove(LS_KEY);
                     showSuccess(`✅ Review successfully submitted for "${companySlug}"`);
-                    console.log('Server Response:', data);
 
                     // Make the submit button act as a link back to the company directory
                     const submitBtn = form.querySelector('button[type="submit"]');

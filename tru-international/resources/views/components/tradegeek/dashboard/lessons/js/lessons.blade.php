@@ -40,9 +40,6 @@
         const courseHeader = document.querySelector('.course-header');
         if (courseHeader) {
             courseHeader.style.background = gradient;
-            console.log('Applied gradient:', gradient, 'for course ID:', courseId);
-        } else {
-            console.log('Course header not found');
         }
     });
 

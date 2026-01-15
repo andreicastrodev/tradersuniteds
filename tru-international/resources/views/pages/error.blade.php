@@ -281,7 +281,6 @@
             fetch(`/search?query=${encodeURIComponent(query)}`)
             .then(response => response.json())
             .then(data => {
-                console.log('Search Results:', data.results);
                 resultsList.innerHTML = '';
                 if (data.results.length === 0) {
                     resultsList.innerHTML = '<li>No results found.</li>';

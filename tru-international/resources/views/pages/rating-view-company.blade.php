@@ -6,9 +6,33 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+        .how-reviews-work-section {
+            width: 97%;
+        }
+        @media (max-width: 991.98px) {
+            .how-reviews-work-section {
+                width: 100%;
+            }
+        }
+        .reviews-filter-pagination-section {
+            width: 97%;
+        }
+        @media (max-width: 991.98px) {
+            .reviews-filter-pagination-section {
+                width: 100%;
+            }
+        }
+        .reviews-id {
+            width: 103%;
+        }
+        @media (max-width: 991.98px) {
+            .reviews-id {
+                width: 100%;
+            }
+        }
     </style>
 
-    <meta property="og:title" content="{{ $company->details['name'] }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
+    <meta property="og:title" content="{{ ($company->details['name'] ?? $company->company_name) }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
     <meta property="og:description" content="MCR Score: {{ number_format($company->mcr_score, 1) }} — {{ Str::limit(strip_tags($company->details['overview'] ?? ''), 140) }}">
 
 @endsection
@@ -88,12 +112,12 @@
             <div class="fixed-banner-content d-flex gap-2">
                 <div class="rating-view-landing-section-header-details-img-fixed my-auto d-flex">
                     @php
-                        $companyImage = !empty($company->details['image'])
+                        $companyImage = (!empty($company->details) && !empty($company->details['image']))
                             ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
                             : env('DEFAULT_RATING_IMG_URL');
                     @endphp
 
-                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
+                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ ($company->details['name'] ?? $company->company_name) }} logo"/>
                 </div>
                 <div class="my-auto">
                     <div class="d-flex gap-2">
@@ -155,16 +179,16 @@
                             <div class="rating-view-landing-section-header-details-content d-flex gap-3 my-auto">
                                 <div class="rating-view-landing-section-header-details-img m-auto d-flex">
                                     @php
-                                        $companyImage = !empty($company->details['image'])
+                                        $companyImage = (!empty($company->details) && !empty($company->details['image']))
                                             ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}" : env('DEFAULT_RATING_IMG_URL');
                                     @endphp
-                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo"/>
+                                    <img src="{{ $companyImage }}" class="w-100 my-auto" alt="{{ ($company->details['name'] ?? $company->company_name) }} logo"/>
                                 </div>
                                 <div class="rating-view-landing-section-header-details-information my-auto">
                                     <div class="claimed-wrap d-flex">
                                         <div class="d-flex gap-1 align-content-center"
                                             style="border: 1px solid #E6E7E7; padding: 3px 6px; border-radius: 6px;">
-                                            @if(!empty($company->details['claimed']) && $company->details['claimed'] == 1)
+                                            @if(!empty($company->details) && !empty($company->details['claimed']) && $company->details['claimed'] == 1)
                                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
                                                     xmlns="http://www.w3.org/2000/svg">
                                                     <mask id="mask0_claimed" style="mask-type:luminance"
@@ -199,7 +223,7 @@
                                         </div>
                                     </div>
                                     <h1 class="rating-view-landing-section-header-details-information-Name">
-                                        {{ $company->details['name'] }}</h1>
+                                        {{ $company->details['name'] ?? $company->company_name }}</h1>
 
                                     <div class="d-flex gap-3 d-flx-m">
                                         <a href="/rating-board/companies/review/{{$company->company_directory}}"
@@ -307,7 +331,7 @@
                     </div>
                 </div>
                 @php
-                    $isPublished = ($company->details['publish_status'] ?? 0) == 1
+                    $isPublished = (!empty($company->details) && ($company->details['publish_status'] ?? 0) == 1)
                 @endphp
                 @if($isPublished)
                     <div class="col-12 rating-view-landing-section-header-details company-information"
@@ -325,17 +349,17 @@
                             </button>
                         </div>
                         {{-- <h3 style="font-size: 24px;font-weight: 700;margin-bottom:12px;">Overview</h3> --}}
-                        @if (!empty($company->details['overview']))
+                        @if (!empty($company->details) && !empty($company->details['overview']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">
-                                    About {{ $company->details['name'] }}
+                                    About {{ $company->details['name'] ?? $company->company_name }}
                                 </h4>
                                 <p class="overview-content" style="font-size:14px;margin-top: 12px;">
                                     {{ $company->details['overview'] }}
                                 </p>
                             </div>
                         @endif
-                        @if (!empty($company->details['countries']) && count($company->details['countries']) > 0)
+                        @if (!empty($company->details) && !empty($company->details['countries']) && count($company->details['countries']) > 0)
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Country Availability
                                 </h4>
@@ -353,7 +377,7 @@
                                 </div>
                             </div>
                         @endif
-                        @if (!empty($company->details['regulatory_reputation']) && count($company->details['regulatory_reputation']) > 0)
+                        @if (!empty($company->details) && !empty($company->details['regulatory_reputation']) && count($company->details['regulatory_reputation']) > 0)
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Regulatory Reputation
                                 </h4>
@@ -371,7 +395,7 @@
                                 </div>
                             </div>
                         @endif
-                        @if (!empty($company->details['support']) && count($company->details['support']) > 0)
+                        @if (!empty($company->details) && !empty($company->details['support']) && count($company->details['support']) > 0)
                             @php
                                 $emails = collect($company->details['support'])
                                     ->pluck('email')
@@ -392,7 +416,7 @@
                                 </div>
                             @endif
                         @endif
-                        @if (!empty($company->details['registered_address']))
+                        @if (!empty($company->details) && !empty($company->details['registered_address']))
                             <div class="px-2" style="margin-bottom:12px;">
                                 <h4 style="font-size: 18px;font-weight: 600;color:#1681C2;margin-top: 12px;">Registered Address</h4>
                                 <p class="overview-content" style="font-size:14px;margin-top: 12px;">
@@ -512,7 +536,7 @@
     <section id="mcr_section" class="rating-view-mcr-section">
         
         <div class="rating-view-mcr-section-container m-auto">
-            @if(empty($company->details['claimed']) || $company->details['claimed'] != 1)
+            @if(empty($company->details) || empty($company->details['claimed']) || $company->details['claimed'] != 1)
                 <div class="container" style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);padding:48px;background:
   linear-gradient(
     135deg,
@@ -539,200 +563,57 @@
                 </div>
             @endif
             <h3 style="font-size:24px;font-weight:700;margin-bottom:12px;">Member Collective Rating</h3>
+            
             <div class="rating-view-mcr-section-header row" style="padding:0;">
-                <div class="col-12 col-lg-9 order-2 order-lg-1 d-flex" style="padding:0;">
-                    <div class="rating-view-mcr-section-header-details d-flex flex-column ">
-                        @if ($company->reviews->isEmpty())
-                            
-                        @else
-
-                        @foreach ($company->reviews as $review)
-                            @php
-                                if ($review->is_anonymous) {
-                                    $reviewerName = 'TRU Member';
-                                } elseif (!empty($review->user['full_name'])) {
-                                    $reviewerName = $review->user['full_name'];
-                                } else {
-                                    $reviewerName = 'Anonymous';
-                                }
-                                $avatarPath = $review->user['communiTrade_avatar'] ?? 'default-avatar.png';
-                                $userImage = "https://communitrade.tradersunited.org/{$avatarPath}";
-                                $country = $review->user['country'] ?? '';
-                                $timeAgo = \Carbon\Carbon::parse($review->created_date)->diffForHumans();
-                                $rating = $review->rating ?? 0;
-
-                                if ($rating >= 5) {
-                                    $ratingColor = '#008f4c';
-                                } elseif ($rating >= 4) {
-                                    $ratingColor = '#7fcf3f';
-                                } elseif ($rating >= 3) {
-                                    $ratingColor = '#e6d12a';
-                                } elseif ($rating >= 2) {
-                                    $ratingColor = '#ef8a00';
-                                } else {
-                                    $ratingColor = '#d34343';
-                                }
-                                $verificationColors = [
-                                    'Unverified' => '#d34343',
-                                    'Partially Verified' => '#e7aa2d',
-                                    'Fully Verified' => '#008f4c',
-                                ];
-                                $badgeColor = $verificationColors[$review->verification_status] ?? '#d34343';
-                            @endphp
-
-                            <a class="reviews-id" data-rating="{{ $review->rating ?? 0 }}"  href="/rating-board/companies/{{ $company->company_directory }}/{{ numhash($review->id) }}"
-                                style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:12px; display:block; text-decoration:none;">
-                                {{-- Header --}}
-                                <div class="d-flex" style="gap:12px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
-                                    @php
-                                        // Random soft background colors (contrasts white)
-                                        $bgColors = ['#1681C2', '#EF8A00', '#008F4C', '#7FCF3F', '#D34343', '#5C5CE7'];
-                                        $randomBg = $bgColors[array_rand($bgColors)];
-
-                                        $firstLetter = strtoupper(substr($review->user['first_name'] ?? 'T', 0, 1));
-                                    @endphp
-
-                                    @if ($review->is_anonymous)
-                                        {{-- 🟢 Anonymous user avatar --}}
-                                        <div class="review-user-images d-flex"
-                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:{{ $randomBg }};">
-                                            <svg class="m-auto" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                                    d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z"
-                                                    fill="#fff" />
-                                            </svg>
+                <div class="col-12 col-lg-9 order-2 order-lg-1 d-flex flex-column" style="padding:0;">
+                    {{-- Review Filter and Pagination Controls --}}
+                    <div id="reviews-filter-container" class="reviews-filter-pagination-section" style="margin-bottom: 24px; display: none;">
+                        <div class="d-flex flex-wrap align-items-center gap-3" style="margin-bottom: 16px;">
+                            <label style="font-size: 14px; font-weight: 600; color: #131313; margin: 0;">Filter Reviews:</label>
+                            <select id="review-filter-dropdown" class="review-filter-dropdown" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; min-width: 200px;">
+                                <option value="all">All</option>
+                                <option value="verified">Verified</option>
+                                <option value="partially-verified">Partially Verified</option>
+                                <option value="unverified">Unverified</option>
+                                <option value="anonymous">Anonymous</option>
+                                <option value="non-anonymous">Non-anonymous</option>
+                            </select>
                                         </div>
-                                    @elseif(empty($review->user['communiTrade_avatar']))
-                                        <div class="review-user-images d-flex"
-                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:{{ $randomBg }}; justify-content:center; align-items:center;">
-                                            <span style="font-size:24px; font-weight:700; color:#fff;">{{ $firstLetter }}</span>
+                        <div id="reviews-pagination" style="display: none; margin-top: 16px;">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <div style="font-size: 14px; color: #878686;">
+                                    Showing <span id="reviews-showing-start">0</span> - <span id="reviews-showing-end">0</span> of <span id="reviews-total">0</span> reviews
                                         </div>
-                                    @else
-                                        <div class="review-user-images d-flex"
-                                            style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:#131313; border: 1px solid var(--subtle-light, #AFB1B6);">
-                                            <img class="w-100 m-auto"
-                                                src="{{ $userImage }}"
-                                                alt="{{ $reviewerName }}"/>
-                                        </div>
-                                    @endif
-                                        <div class="review-user-details my-auto">
-                                            <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313;display:flex; align-items:center; gap:6px;">
-                                            {{ $reviewerName }} 
-                                            <span class="badge" style="font-size:10px;line-height:normal;background:{{ $badgeColor }};color:#fff;font-weight:500;">{{ $review->verification_status }}</span>
-                                        </h3>
-                                        <div style="font-size:14px; color:#878686; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
-                                            @if(!empty($country))
-                                                <span>{{ $country }}</span>
-                                                <span>·</span>
-                                            @endif
-                                            <span style="display:flex; align-items:center; gap:3px;">
-                                                {{ number_format($rating, 1) }}
-                                                <svg width="14" viewBox="0 0 24 24" fill="{{ $ratingColor }}" stroke="{{ $ratingColor }}"
-                                                    stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
-                                                    <path
-                                                        d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
-                                                </svg>
-                                            </span>
-                                        </div>
-                                    </div>
-                                    <div class="d-flex align-items-center ms-auto" style="gap: 12px;">
-                                        <div class="review-time-ago" style="font-size:14px; color:#878686;">
-                                            {{ $timeAgo }}  
-                                        </div>
-                                        @if(isset($review->has_history) && $review->has_history)
-                                        <span style="padding: 2px 8px; border-radius: 4px; background: #E6F3FF; color: #1681C2; font-size: 11px; font-weight: 600; font-family: 'Schibsted Grotesk', sans-serif;">Edited</span>
-                                        <button type="button" onclick="event.stopPropagation(); event.preventDefault(); showReviewHistory('{{ numhash($review->id) }}', '{{ $company->company_directory }}')" title="View Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
-                                                <circle cx="12" cy="12" r="10"></circle>
-                                                <polyline points="12 6 12 12 16 14"></polyline>
-                                            </svg>
+                                <div class="d-flex gap-2">
+                                    <button type="button" id="reviews-prev-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s;" disabled>
+                                        Previous
                                         </button>
-                                        @endif
-                                    </div>
-                                </div>
-                                <div class="d-flex" style="padding: 12px; gap: 24px;">
-                                    <div>
-                                        <h2 style="font-size:16px; font-weight:500; color:#1681C2; margin-bottom:6px;">
-                                            {{ $review->review_title }}
-                                        </h2>
-                                        <p style="font-size:14px;">{{ $review->review_body }}</p>
-                                    </div>
-                                </div>
-                                
-                                <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
-                                    <div class="d-flex" style="gap:24px;">
-                                        <button type="button" class="d-flex gap-2 like-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="like-icon">
-                                                <mask id="mask0_like_{{ $review->id }}" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="2" y="3" width="21" height="20">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M2 3H22.4725V22.501H2V3Z" fill="white"></path>
-                                                </mask>
-                                                <g mask="url(#mask0_like_{{ $review->id }})">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
-                                                </g>
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M18.1537 10.6248C17.7667 10.6248 17.4387 10.3278 17.4067 9.93578C17.3407 9.11378 16.7907 8.41978 16.0077 8.16678C15.6127 8.03878 15.3967 7.61578 15.5237 7.22278C15.6527 6.82878 16.0717 6.61478 16.4677 6.73878C17.8307 7.17978 18.7857 8.38678 18.9027 9.81378C18.9357 10.2268 18.6287 10.5888 18.2157 10.6218C18.1947 10.6238 18.1747 10.6248 18.1537 10.6248Z" fill="{{ $review->user_liked ? '#1681C2' : '#B6AFAF' }}"></path>
-                                            </svg>
-                                            <span class="my-auto like-count" style="font-size:16px;color:{{ $review->user_liked ? '#1681C2' : '#131313' }};">Helpful (<span style="color:{{ $review->user_liked ? '#1681C2' : '#131313' }}; class="like-count-number">{{ $review->like_count ?? 0 }}</span>)</span>
-                                        </button>
-
-                                        <button type="button" class="d-flex gap-2 share-btn" data-review-id="{{ numhash($review->id) }}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
-                                            <svg class="my-auto" width="22" height="22" viewBox="-1 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:sketch="http://www.bohemiancoding.com/sketch/ns" class="share-icon" fill="#AFB1B6"><g id="SVGRepo_bgCarrier" stroke-width="0"></g><g id="SVGRepo_tracerCarrier" stroke-linecap="round" stroke-linejoin="round"></g><g id="SVGRepo_iconCarrier"> <title>share</title> <desc>Created with Sketch Beta.</desc> <defs> </defs> <g id="Page-1" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" sketch:type="MSPage"> <g id="Icon-Set" sketch:type="MSLayerGroup" transform="translate(-312.000000, -726.000000)"  fill="#AFB1B6"> <path d="M331,750 C329.343,750 328,748.657 328,747 C328,745.343 329.343,744 331,744 C332.657,744 334,745.343 334,747 C334,748.657 332.657,750 331,750 L331,750 Z M317,742 C315.343,742 314,740.657 314,739 C314,737.344 315.343,736 317,736 C318.657,736 320,737.344 320,739 C320,740.657 318.657,742 317,742 L317,742 Z M331,728 C332.657,728 334,729.343 334,731 C334,732.657 332.657,734 331,734 C329.343,734 328,732.657 328,731 C328,729.343 329.343,728 331,728 L331,728 Z M331,742 C329.23,742 327.685,742.925 326.796,744.312 L321.441,741.252 C321.787,740.572 322,739.814 322,739 C322,738.497 321.903,738.021 321.765,737.563 L327.336,734.38 C328.249,735.37 329.547,736 331,736 C333.762,736 336,733.762 336,731 C336,728.238 333.762,726 331,726 C328.238,726 326,728.238 326,731 C326,731.503 326.097,731.979 326.235,732.438 L320.664,735.62 C319.751,734.631 318.453,734 317,734 C314.238,734 312,736.238 312,739 C312,741.762 314.238,744 317,744 C318.14,744 319.179,743.604 320.02,742.962 L320,743 L326.055,746.46 C326.035,746.64 326,746.814 326,747 C326,749.762 328.238,752 331,752 C333.762,752 336,749.762 336,747 C336,744.238 333.762,742 331,742 L331,742 Z" id="share" sketch:type="MSShapeGroup"> </path> </g> </g> </g></svg>
-                                            <span class="my-auto share-text" style="font-size:16px;color:#13131">Share </span>
+                                    <button type="button" id="reviews-next-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s;" disabled>
+                                        Next
                                         </button>
                                     </div>
-                                    
                                 </div>
-                                
-                                @if($review->replies && count($review->replies) > 0)
-                                @foreach($review->replies as $reply)
-                                @php
-                                    $companyImage = !empty($company->details['image'])
-                                        ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}"
-                                        : env('DEFAULT_RATING_IMG_URL');
-                                @endphp
-
-                                <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
-                                    <div class="w-100">
-                                        <div style="padding:12px 16px;   border-radius:8px;">
-                                            <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
-                                                <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
-                                                    <img src="{{ $companyImage }}" alt="{{ $company->details['name'] }} logo" class="w-100 my-auto" alt="{{ $company->details['name'] }} logo">
                                                 </div>
-                                                <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
-                                                    <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
-                                                    {{ $company->details['name'] }}
-                                                    </h2>
-                                                    <div class="d-flex align-items-center" style="gap: 12px;">
-                                                        <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">{{ \Carbon\Carbon::parse($reply['created_date'])->diffForHumans() }}</h3>
-                                                        @if(isset($reply['has_history']) && $reply['has_history'])
-                                                        <span style="padding: 2px 8px; border-radius: 4px; background: #E6F3FF; color: #1681C2; font-size: 11px; font-weight: 600; font-family: 'Schibsted Grotesk', sans-serif;">Edited</span>
-                                                        <button type="button" onclick="event.stopPropagation(); event.preventDefault(); showReplyHistory('{{ numhash($reply['id']) }}', '{{ numhash($review->id) }}', '{{ $company->company_directory }}')" title="View Reply Edit History" style="border:none;background:transparent;color:#6c757d;cursor:pointer;padding:4px;border-radius:4px;transition:all 0.2s;display:flex;align-items:center;justify-content:center;" onmouseover="this.style.background='rgba(108, 117, 125, 0.1)'; this.style.color='#5a6268'" onmouseout="this.style.background='transparent'; this.style.color='#6c757d'">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;">
-                                                                <circle cx="12" cy="12" r="10"></circle>
-                                                                <polyline points="12 6 12 12 16 14"></polyline>
-                                                            </svg>
-                                                        </button>
-                                                        @endif
                                                     </div>
+                    <div class="rating-view-mcr-section-header-details d-flex flex-column reviews-filter-pagination-section" id="reviews-container">
+                        {{-- Loading Spinner --}}
+                        <div id="reviews-loading" style="padding: 48px; text-align: center; border: 1px solid #E6E7E7; border-radius: 12px; background: #fafafa;">
+                            <div class="spinner-border" role="status" style="width: 3rem; height: 3rem; border-color: #1681C2; border-right-color: transparent;">
+                                <span class="visually-hidden">Loading...</span>
                                                 </div>
+                            <p style="font-size: 16px; color: #878686; margin: 12px 0 0 0;">Loading reviews...</p>
                                             </div>
-                                            <p style="font-size:14px; color:#333;">
-                                            {{ $reply['reply_text'] }}
-                                            </p>
+                        {{-- Reviews will be loaded here via JavaScript --}}
+                        <div class="empty-reviews" style="display: none; padding: 48px; text-align: center; border: 1px solid #E6E7E7; border-radius: 12px; background: #fafafa;">
+                            <p style="font-size: 16px; color: #878686; margin: 0;">No reviews found for this company.</p>
                                         </div>
                                     </div>
-                                </div>
-                                @endforeach
-                                @endif
-                            </a>
-                        @endforeach
-                        @endif
 
-                        <div style="border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);overflow:hidden;">
+                    {{-- How Reviews Work on TradersUnited Section --}}
+                    <div class="how-reviews-work-section" style="margin-top: 24px; border: 1px solid #E6E7E7;border-radius: 12px;--tw-shadow: 0px 0px 1px 0px #201f2352, 0px 4px 4px 0px #201f230a;--tw-shadow-colored: 0px 0px 1px 0px var(--tw-shadow-color), 0px 4px 4px 0px var(--tw-shadow-color);box-shadow: var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow);overflow:hidden;">
                             <div style="padding:24px;background:#fafafa;width:100%;display:flex;justify-content: center;">
                                 <h2 style="color: var(--black, #131313);font-size:18px;font-style: normal;font-weight: 600;">How Reviews Work on TradersUnited</h2>
                             </div>
-
                             
                             <div style="padding: 24px;border-top: 1px solid #E6E7E7;">
                                 <div class="gap-3 d-flex" style="margin-bottom: 20px;">
@@ -767,7 +648,6 @@
                                         <path d="M12.64 8.53003L17.49 9.76003" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M11.66 12.4L14.56 13.14" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
-
                                    <p>TradersUnited always surfaces the newest and most relevant reviews first.</p>
                                 </div>
                                 <div class="gap-3 d-flex">
@@ -777,7 +657,6 @@
                                         <path d="M12.7999 5.18994H11.2C10.65 5.18994 10.2 5.63994 10.2 6.18994V17.9999C10.2 18.5499 10.65 18.9999 11.2 18.9999H12.7999C13.3499 18.9999 13.7999 18.5499 13.7999 17.9999V6.18994C13.7999 5.63994 13.3499 5.18994 12.7999 5.18994Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                         <path d="M19.9999 2H18.3999C17.8499 2 17.3999 2.45 17.3999 3V18C17.3999 18.55 17.8499 19 18.3999 19H19.9999C20.5499 19 20.9999 18.55 20.9999 18V3C20.9999 2.45 20.5499 2 19.9999 2Z" stroke="#292D32" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                                     </svg>
-
                                    <p>We encourage clear, constructive reviews that help traders make better decisions.</p>
                                 </div>
 
@@ -795,7 +674,6 @@
                                         </svg>
                                         <span>Write&nbsp;Review</span>
                                     </a>
-                                </div>
                             </div>
                         </div>
                     </div>
@@ -846,29 +724,19 @@
                                     </linearGradient>
                                 </defs>
                                 <path
-                                    d="M 10 100 A 90 90 0 0 1 190 100"
-                                    stroke="#e5e5e5"
-                                    stroke-width="10"
-                                    fill="none"
-                                    stroke-linecap="round"
-                                />
-                                <path
                                     id="mcrArc"
-                                    d="M 10 100 A 90 90 0 0 1 190 100"
-                                    stroke="url(#mcrGradient)"
-                                    stroke-width="10"
+                                    d="M 20 100 A 80 80 0 0 1 180 100"
                                     fill="none"
+                                    stroke="url(#mcrGradient)"
+                                    stroke-width="20"
                                     stroke-linecap="round"
-                                    stroke-dasharray="283"
-                                    stroke-dashoffset="283"
-                                    style="transition: stroke-dashoffset 1s ease;"
                                 />
                                 <text
                                     id="mcrValue"
                                     x="100"
-                                    y="75"
+                                    y="85"
                                     text-anchor="middle"
-                                    font-size="36"
+                                    font-size="32"
                                     font-weight="700"
                                     fill="#131313"
                                 >
@@ -876,10 +744,10 @@
                                 </text>
                                 <text
                                     x="100"
-                                    y="100"
+                                    y="105"
                                     text-anchor="middle"
                                     font-size="12"
-                                    font-weight="500"
+                                    font-weight="600"
                                     fill="#878686"
                                 >
                                     MCR SCORE
@@ -924,6 +792,10 @@
                                 </button>
                             @endforeach
                         </div>
+                    </div>
+                </div>
+            </div>
+
                     </div>
                 </div>
             </div>
@@ -1067,7 +939,6 @@
     </script>
     <script>
         const company = @json($company);
-        console.log(company);
     </script>
     <script>
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -1129,11 +1000,8 @@
 
         // Define accordion initialization function globally before async load
         window.initializeCorAccordion = function() {
-            console.log('initializeCorAccordion called');
-            
             const accordion = document.getElementById('corAccordion');
             if (!accordion) {
-                console.log('Accordion not found, retrying...');
                 setTimeout(() => {
                     if (document.getElementById('corAccordion')) {
                         window.initializeCorAccordion();
@@ -1150,10 +1018,6 @@
             const accordionButtons = accordion.querySelectorAll('.accordion-button');
             const ratioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
             
-            console.log('Initializing COR accordion...');
-            console.log('Accordion buttons found:', accordionButtons.length);
-            console.log('Ratio items found:', ratioItems.length);
-            
             function normalizeText(text) {
                 if (!text) return '';
                 const tempDiv = document.createElement('div');
@@ -1168,25 +1032,18 @@
             }
 
             let corRatioDiv = document.querySelector('.cor-ratio-div');
-            console.log('corRatioDiv found:', !!corRatioDiv);
             
             if (corRatioDiv) {
                 const newDiv = corRatioDiv.cloneNode(true);
                 corRatioDiv.parentNode.replaceChild(newDiv, corRatioDiv);
                 corRatioDiv = newDiv;
-                console.log('Cloned corRatioDiv');
             }
             
             if (corRatioDiv) {
-                console.log('Attaching click listener to corRatioDiv');
                 corRatioDiv.addEventListener('click', function(e) {
-                    console.log('Click event fired on corRatioDiv', e.target);
-                    
                     const ratioItem = e.target.closest('.cor-ratio[data-ratio-name]');
-                    console.log('ratioItem found:', !!ratioItem);
                     
                     if (!ratioItem) {
-                        console.log('No ratio item found, target was:', e.target);
                         return;
                     }
                     
@@ -1221,13 +1078,10 @@
 
                     if (targetButton) {
                         const targetId = targetButton.getAttribute('data-bs-target');
-                        console.log('Target ID:', targetId);
                         const targetCollapse = document.querySelector(targetId);
-                        console.log('Target collapse element:', targetCollapse);
                         
                         if (targetCollapse) {
                             const isOpen = targetCollapse.classList.contains('show');
-                            console.log('Is already open:', isOpen);
                             
                             // Get all ratio items for immediate highlight update
                             const allRatioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
@@ -1534,7 +1388,6 @@
                             
                             // Re-initialize accordion after rating area is loaded (ratio div is now in DOM)
                             setTimeout(() => {
-                                console.log('Rating area loaded, re-initializing accordion...');
                                 if (typeof window.initializeCorAccordion === 'function') {
                                     window.initializeCorAccordion();
                                 }
@@ -1546,8 +1399,6 @@
                         
                         // Initialize accordion after a short delay to ensure DOM is ready
                         setTimeout(() => {
-                            console.log('Attempting to initialize accordion...');
-                            console.log('initializeCorAccordion function exists:', typeof window.initializeCorAccordion === 'function');
                             if (typeof window.initializeCorAccordion === 'function') {
                                 window.initializeCorAccordion();
                             } else {
@@ -2207,5 +2058,420 @@
                 }
             });
         }
+    </script>
+
+    {{-- Reviews Filtering and Pagination JavaScript --}}
+    <script>
+        const PER_PAGE = 3;
+        let allReviews = [];
+        let filteredReviews = [];
+        let currentPage = 1;
+        let currentFilter = 'all';
+        const companyId = '{{ $company->company_directory }}';
+
+        // Show loading spinner
+        function showLoadingSpinner() {
+            const container = document.getElementById('reviews-container');
+            const loadingSpinner = document.getElementById('reviews-loading');
+            const emptyReviews = container?.querySelector('.empty-reviews');
+            if (container && loadingSpinner) {
+                // Hide empty state if visible
+                if (emptyReviews) {
+                    emptyReviews.style.display = 'none';
+                }
+                // Clear any existing reviews
+                const existingReviews = container.querySelectorAll('.reviews-id');
+                existingReviews.forEach(review => review.remove());
+                // Show loading spinner
+                loadingSpinner.style.display = 'block';
+            }
+        }
+
+        // Hide loading spinner
+        function hideLoadingSpinner() {
+            const loadingSpinner = document.getElementById('reviews-loading');
+            if (loadingSpinner) {
+                loadingSpinner.style.display = 'none';
+            }
+        }
+
+        // Fetch reviews on page load
+        async function fetchCompanyReviews(companyIdOrUrl) {
+            try {
+                showLoadingSpinner();
+                const response = await fetch(`/api/rating-board/companies/${companyIdOrUrl}/reviews`);
+                const data = await response.json();
+                
+                hideLoadingSpinner();
+                
+                if (data.success && data.reviews) {
+                    allReviews = data.reviews;
+                    // Show filter container if there are reviews
+                    const filterContainer = document.getElementById('reviews-filter-container');
+                    if (filterContainer && allReviews.length > 0) {
+                        filterContainer.style.display = 'block';
+                    }
+                    applyFilter();
+                } else {
+                    showEmptyState(currentFilter);
+                }
+            } catch (error) {
+                console.error('Error fetching reviews:', error);
+                hideLoadingSpinner();
+                showEmptyState(currentFilter);
+            }
+        }
+
+        // Filter reviews based on selected filter
+        function applyFilter() {
+            filteredReviews = allReviews.filter(review => {
+                if (currentFilter === "verified") return review.email_verified === 1;
+                if (currentFilter === "partially-verified") return review.verification_status === "Partially Verified";
+                if (currentFilter === "unverified") return review.email_verified === 0;
+                if (currentFilter === "anonymous") return review.is_anonymouse === 1;
+                if (currentFilter === "non-anonymous") return review.is_anonymouse === 0;
+                return true; // "all"
+            });
+
+            currentPage = 1; // Reset to page 1 when filter changes
+            renderReviews();
+            updatePagination();
+        }
+
+        // Render reviews for current page
+        function renderReviews() {
+            const container = document.getElementById('reviews-container');
+            if (!container) return;
+
+            hideLoadingSpinner();
+
+            const startIndex = (currentPage - 1) * PER_PAGE;
+            const endIndex = startIndex + PER_PAGE;
+            const paginatedReviews = filteredReviews.slice(startIndex, endIndex);
+
+            if (paginatedReviews.length === 0) {
+                showEmptyState(currentFilter);
+                return;
+            }
+
+            // Hide empty state if visible
+            const emptyDiv = container.querySelector('.empty-reviews');
+            if (emptyDiv) {
+                emptyDiv.style.display = 'none';
+            }
+
+            // Remove existing review elements
+            const existingReviews = container.querySelectorAll('.reviews-id');
+            existingReviews.forEach(review => review.remove());
+
+            // Create a temporary div to parse HTML
+            const tempDiv = document.createElement('div');
+            tempDiv.innerHTML = paginatedReviews.map(review => renderReview(review)).join('');
+            
+            // Append each review to container
+            while (tempDiv.firstChild) {
+                container.appendChild(tempDiv.firstChild);
+            }
+            
+            // Re-attach event listeners for like/share buttons
+            attachReviewEventListeners();
+        }
+
+        // Render a single review
+        function renderReview(review) {
+            const isAnonymous = review.is_anonymouse === 1;
+            const reviewerName = isAnonymous ? 'TRU Member' : (review.user?.full_name || 'Anonymous');
+            const avatarPath = review.user?.communiTrade_avatar || 'default-avatar.png';
+            const userImage = `https://communitrade.tradersunited.org/${avatarPath}`;
+            const country = review.user?.country || '';
+            const timeAgo = formatTimeAgo(review.created_date);
+            const rating = review.rating || 0;
+            const ratingColor = getRatingColor(rating);
+            const badgeColor = getBadgeColor(review.verification_status);
+            const bgColors = ['#1681C2', '#EF8A00', '#008F4C', '#7FCF3F', '#D34343', '#5C5CE7'];
+            const randomBg = bgColors[Math.floor(Math.random() * bgColors.length)];
+            const firstLetter = isAnonymous ? 'T' : (review.user?.first_name?.[0]?.toUpperCase() || 'T');
+
+            let avatarHtml = '';
+            if (isAnonymous) {
+                avatarHtml = `
+                    <div class="review-user-images d-flex" style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:${randomBg};">
+                        <svg class="m-auto" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M4.6138 8.54479L4.1875 10.25H2C1.58579 10.25 1.25 10.5858 1.25 11C1.25 11.4142 1.58579 11.75 2 11.75H22C22.4142 11.75 22.75 11.4142 22.75 11C22.75 10.5858 22.4142 10.25 22 10.25H19.8125L19.3862 8.54479C18.8405 6.36211 18.5677 5.27077 17.7539 4.63538C16.9401 4 15.8152 4 13.5653 4H10.4347C8.1848 4 7.05988 4 6.24609 4.63538C5.43231 5.27077 5.15947 6.36211 4.6138 8.54479ZM6.5 21C8.12316 21 9.48826 19.8951 9.88417 18.3963L10.9938 17.8415C11.6272 17.5248 12.3728 17.5248 13.0062 17.8415L14.1158 18.3963C14.5117 19.8951 15.8768 21 17.5 21C19.433 21 21 19.433 21 17.5C21 15.567 19.433 14 17.5 14C15.8399 14 14.4498 15.1558 14.0903 16.7065L13.6771 16.4999C12.6213 15.972 11.3787 15.972 10.3229 16.4999L9.90967 16.7065C9.55023 15.1558 8.16009 14 6.5 14C4.567 14 3 15.567 3 17.5C3 19.433 4.567 21 6.5 21Z" fill="#fff" />
+                        </svg>
+                    </div>
+                `;
+            } else if (!review.user?.communiTrade_avatar) {
+                avatarHtml = `
+                    <div class="review-user-images d-flex" style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:${randomBg}; justify-content:center; align-items:center;">
+                        <span style="font-size:24px; font-weight:700; color:#fff;">${firstLetter}</span>
+                    </div>
+                `;
+            } else {
+                avatarHtml = `
+                    <div class="review-user-images d-flex" style="width:50px; height:50px; border-radius:50px; overflow:hidden; background:#131313; border: 1px solid var(--subtle-light, #AFB1B6);">
+                        <img class="w-100 m-auto" src="${userImage}" alt="${reviewerName}"/>
+                    </div>
+                `;
+            }
+
+            const repliesHtml = review.replies && review.replies.length > 0 
+                ? review.replies.map(reply => `
+                    <div class="d-flex" style="padding: 12px; gap: 12px;border-top: 1px solid #E6E7E7;border-left:3px solid #1681C2;background:#F8F9FA;">
+                        <div class="w-100">
+                            <div style="padding:12px 16px; border-radius:8px;">
+                                <div class="w-100 d-flex" style="gap:12px;margin-bottom:12px;">
+                                    <div class="review-user-images d-flex" style="width: 50px;height: 50px;border-radius: 7px;overflow: hidden;box-shadow: 0 0px 5px rgba(0, 0, 0, 0.16);">
+                                        <img src="{{ (!empty($company->details) && !empty($company->details['image'])) ? "https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/{$company->details['image']}" : env('DEFAULT_RATING_IMG_URL') }}" alt="{{ ($company->details['name'] ?? $company->company_name) }} logo" class="w-100 my-auto">
+                                    </div>
+                                    <div class="review-user-details my-auto" style="flex: 1; display: flex; align-items: center; justify-content: space-between;">
+                                        <h2 style="font-size:16px; font-weight:600; color:#1681C2; margin-bottom:0;">
+                                            {{ $company->details['name'] ?? $company->company_name }}
+                                        </h2>
+                                        <div class="d-flex align-items-center" style="gap: 12px;">
+                                            <h3 style="margin-bottom:0;font-size:12px;font-weight:500;color:#878686;">${formatTimeAgo(reply.created_date)}</h3>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p style="font-size:14px; color:#333;">${escapeHtml(reply.reply_text)}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('')
+                : '';
+
+            return `
+                <a class="reviews-id" data-rating="${rating}" href="/rating-board/companies/${companyId}/${review.id}" style="border: 1px solid #E6E7E7; border-radius: 12px; overflow:hidden; margin-bottom:12px; display:block; text-decoration:none;">
+                    <div class="d-flex" style="gap:12px; padding: 12px; border-bottom: 1px solid #E6E7E7;">
+                        ${avatarHtml}
+                        <div class="review-user-details my-auto">
+                            <h3 style="font-size:18px; font-weight:600; margin-bottom:3px;color:#131313;display:flex; align-items:center; gap:6px;">
+                                ${escapeHtml(reviewerName)}
+                                <span class="badge" style="font-size:10px;line-height:normal;background:${badgeColor};color:#fff;font-weight:500;">${review.verification_status}</span>
+                            </h3>
+                            <div style="font-size:14px; color:#878686; margin-bottom:3px; display:flex; align-items:center; gap:6px;">
+                                ${country ? `<span>${country}</span><span>·</span>` : ''}
+                                <span style="display:flex; align-items:center; gap:3px;">
+                                    ${rating.toFixed(1)}
+                                    <svg width="14" viewBox="0 0 24 24" fill="${ratingColor}" stroke="${ratingColor}" stroke-width="1.5" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M9.15316 5.40838C10.4198 3.13613 11.0531 2 12 2C12.9469 2 13.5802 3.13612 14.8468 5.40837L15.1745 5.99623C15.5345 6.64193 15.7144 6.96479 15.9951 7.17781C16.2757 7.39083 16.6251 7.4699 17.3241 7.62805L17.9605 7.77203C20.4201 8.32856 21.65 8.60682 21.9426 9.54773C22.2352 10.4886 21.3968 11.4691 19.7199 13.4299L19.2861 13.9372C18.8096 14.4944 18.5713 14.773 18.4641 15.1177C18.357 15.4624 18.393 15.8341 18.465 16.5776L18.5306 17.2544C18.7841 19.8706 18.9109 21.1787 18.1449 21.7602C17.3788 22.3417 16.2273 21.8115 13.9243 20.7512L13.3285 20.4768C12.6741 20.1755 12.3469 20.0248 12 20.0248C11.6531 20.0248 11.3259 20.1755 10.6715 20.4768L10.0757 20.7512C7.77268 21.8115 6.62118 22.3417 5.85515 21.7602C5.08912 21.1787 5.21588 19.8706 5.4694 17.2544L5.53498 16.5776C5.60703 15.8341 5.64305 15.4624 5.53586 15.1177C5.42868 14.773 5.19043 14.4944 4.71392 13.9372L4.2801 13.4299C2.60325 11.4691 1.76482 10.4886 2.05742 9.54773C2.35002 8.60682 3.57986 8.32856 6.03954 7.77203L6.67589 7.62805C7.37485 7.4699 7.72433 7.39083 8.00494 7.17781C8.28555 6.96479 8.46553 6.64194 8.82547 5.99623L9.15316 5.40838Z" />
+                                    </svg>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center ms-auto" style="gap: 12px;">
+                            <div class="review-time-ago" style="font-size:14px; color:#878686;">${timeAgo}</div>
+                        </div>
+                    </div>
+                    <div class="d-flex" style="padding: 12px; gap: 24px;">
+                        <div>
+                            <h2 style="font-size:16px; font-weight:500; color:#1681C2; margin-bottom:6px;">${escapeHtml(review.review_title)}</h2>
+                            <p style="font-size:14px;">${escapeHtml(review.review_body)}</p>
+                        </div>
+                    </div>
+                    <div class="d-flex" style="padding: 12px; gap: 24px; border-top: 1px solid #E6E7E7;">
+                        <div class="d-flex" style="gap:24px;">
+                            <button type="button" class="d-flex gap-2 like-btn" data-review-id="${review.id}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M3.82371 12.1231C5.22571 16.4851 10.7647 20.0121 12.2367 20.8851C13.7137 20.0031 19.2927 16.4371 20.6497 12.1271C21.5407 9.34112 20.7137 5.81212 17.4277 4.75312C15.8357 4.24212 13.9787 4.55312 12.6967 5.54512C12.4287 5.75112 12.0567 5.75512 11.7867 5.55112C10.4287 4.53012 8.65471 4.23112 7.03771 4.75312C3.75671 5.81112 2.93271 9.34012 3.82371 12.1231ZM12.2377 22.5011C12.1137 22.5011 11.9907 22.4711 11.8787 22.4101C11.5657 22.2391 4.19271 18.1751 2.39571 12.5811C2.39471 12.5811 2.39471 12.5801 2.39471 12.5801C1.26671 9.05812 2.52271 4.63212 6.57771 3.32512C8.48171 2.70912 10.5567 2.98012 12.2347 4.03912C13.8607 3.01112 16.0207 2.72712 17.8867 3.32512C21.9457 4.63412 23.2057 9.05912 22.0787 12.5801C20.3397 18.1101 12.9127 22.2351 12.5977 22.4081C12.4857 22.4701 12.3617 22.5011 12.2377 22.5011Z" fill="${review.user_liked ? '#1681C2' : '#B6AFAF'}" />
+                                </svg>
+                                <span class="my-auto like-count" style="font-size:16px;color:${review.user_liked ? '#1681C2' : '#131313'};">
+                                    Helpful (<span class="like-count-number">${review.like_count || 0}</span>)
+                                </span>
+                            </button>
+                            <button type="button" class="d-flex gap-2 share-btn" data-review-id="${review.id}" style="border:none;background:none;cursor:pointer;padding:4px 8px;border-radius:4px;transition:background 0.2s;" onmouseover="this.style.background='rgba(0,0,0,0.05)'" onmouseout="this.style.background='none'">
+                                <svg class="my-auto" width="22" height="22" viewBox="-1 0 26 26" fill="#AFB1B6">
+                                    <path d="M331,750 C329.343,750 328,748.657 328,747 C328,745.343 329.343,744 331,744 C332.657,744 334,745.343 334,747 C334,748.657 332.657,750 331,750 L331,750 Z M317,742 C315.343,742 314,740.657 314,739 C314,737.344 315.343,736 317,736 C318.657,736 320,737.344 320,739 C320,740.657 318.657,742 317,742 L317,742 Z M331,728 C332.657,728 334,729.343 334,731 C334,732.657 332.657,734 331,734 C329.343,734 328,732.657 328,731 C328,729.343 329.343,728 331,728 L331,728 Z M331,742 C329.23,742 327.685,742.925 326.796,744.312 L321.441,741.252 C321.787,740.572 322,739.814 322,739 C322,738.497 321.903,738.021 321.765,737.563 L327.336,734.38 C328.249,735.37 329.547,736 331,736 C333.762,736 336,733.762 336,731 C336,728.238 333.762,726 331,726 C328.238,726 326,728.238 326,731 C326,731.503 326.097,731.979 326.235,732.438 L320.664,735.62 C319.751,734.631 318.453,734 317,734 C314.238,734 312,736.238 312,739 C312,741.762 314.238,744 317,744 C318.14,744 319.179,743.604 320.02,742.962 L320,743 L326.055,746.46 C326.035,746.64 326,746.814 326,747 C326,749.762 328.238,752 331,752 C333.762,752 336,749.762 336,747 C336,744.238 333.762,742 331,742 L331,742 Z" />
+                                </svg>
+                                <span class="my-auto share-text" style="font-size:16px;color:#131313;">Share</span>
+                            </button>
+                        </div>
+                    </div>
+                    ${repliesHtml}
+                </a>
+            `;
+        }
+
+        // Helper functions
+        function formatTimeAgo(dateString) {
+            const date = new Date(dateString);
+            const now = new Date();
+            const diffInSeconds = Math.floor((now - date) / 1000);
+            
+            if (diffInSeconds < 60) return 'just now';
+            if (diffInSeconds < 3600) return `${Math.floor(diffInSeconds / 60)} minutes ago`;
+            if (diffInSeconds < 86400) return `${Math.floor(diffInSeconds / 3600)} hours ago`;
+            if (diffInSeconds < 2592000) return `${Math.floor(diffInSeconds / 86400)} days ago`;
+            return `${Math.floor(diffInSeconds / 2592000)} months ago`;
+        }
+
+        function getRatingColor(rating) {
+            if (rating >= 5) return '#008f4c';
+            if (rating >= 4) return '#7fcf3f';
+            if (rating >= 3) return '#e6d12a';
+            if (rating >= 2) return '#ef8a00';
+            return '#d34343';
+        }
+
+        function getBadgeColor(status) {
+            const colors = {
+                'Unverified': '#d34343',
+                'Partially Verified': '#e7aa2d',
+                'Fully Verified': '#008f4c'
+            };
+            return colors[status] || '#d34343';
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function showEmptyState(filter = 'all') {
+            const container = document.getElementById('reviews-container');
+            if (container) {
+                hideLoadingSpinner();
+                
+                let message = 'No reviews found for this company.';
+                
+                switch(filter) {
+                    case 'verified':
+                        message = 'No verified reviews found for this company.';
+                        break;
+                    case 'partially-verified':
+                        message = 'No partially verified reviews found for this company.';
+                        break;
+                    case 'unverified':
+                        message = 'No unverified reviews found for this company.';
+                        break;
+                    case 'anonymous':
+                        message = 'No anonymous reviews found for this company.';
+                        break;
+                    case 'non-anonymous':
+                        message = 'No non-anonymous reviews found for this company.';
+                        break;
+                    default:
+                        message = 'No reviews found for this company.';
+                }
+                
+                // Find or create empty state div
+                let emptyDiv = container.querySelector('.empty-reviews');
+                if (!emptyDiv) {
+                    emptyDiv = document.createElement('div');
+                    emptyDiv.className = 'empty-reviews';
+                    emptyDiv.style.cssText = 'padding: 48px; text-align: center; border: 1px solid #E6E7E7; border-radius: 12px; background: #fafafa;';
+                    container.appendChild(emptyDiv);
+                }
+                emptyDiv.innerHTML = `<p style="font-size: 16px; color: #878686; margin: 0;">${message}</p>`;
+                emptyDiv.style.display = 'block';
+            }
+        }
+
+        function updatePagination() {
+            const totalPages = Math.ceil(filteredReviews.length / PER_PAGE);
+            const startIndex = (currentPage - 1) * PER_PAGE;
+            const endIndex = Math.min(startIndex + PER_PAGE, filteredReviews.length);
+
+            // Update pagination info
+            document.getElementById('reviews-showing-start').textContent = filteredReviews.length > 0 ? startIndex + 1 : 0;
+            document.getElementById('reviews-showing-end').textContent = endIndex;
+            document.getElementById('reviews-total').textContent = filteredReviews.length;
+
+            // Show/hide pagination
+            const paginationEl = document.getElementById('reviews-pagination');
+            if (paginationEl) {
+                paginationEl.style.display = totalPages > 1 ? 'block' : 'none';
+            }
+
+            // Update buttons with disabled state styling
+            const prevBtn = document.getElementById('reviews-prev-btn');
+            const nextBtn = document.getElementById('reviews-next-btn');
+            
+            const isPrevDisabled = currentPage === 1;
+            const isNextDisabled = currentPage >= totalPages;
+            
+            if (prevBtn) {
+                prevBtn.disabled = isPrevDisabled;
+                if (isPrevDisabled) {
+                    prevBtn.style.opacity = '0.5';
+                    prevBtn.style.cursor = 'not-allowed';
+                    prevBtn.style.pointerEvents = 'none';
+                } else {
+                    prevBtn.style.opacity = '1';
+                    prevBtn.style.cursor = 'pointer';
+                    prevBtn.style.pointerEvents = 'auto';
+                }
+            }
+            
+            if (nextBtn) {
+                nextBtn.disabled = isNextDisabled;
+                if (isNextDisabled) {
+                    nextBtn.style.opacity = '0.5';
+                    nextBtn.style.cursor = 'not-allowed';
+                    nextBtn.style.pointerEvents = 'none';
+                } else {
+                    nextBtn.style.opacity = '1';
+                    nextBtn.style.cursor = 'pointer';
+                    nextBtn.style.pointerEvents = 'auto';
+                }
+            }
+        }
+
+        function attachReviewEventListeners() {
+            // Like button handlers
+            document.querySelectorAll('.like-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    // Add your like functionality here
+                });
+            });
+
+            // Share button handlers
+            document.querySelectorAll('.share-btn').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    // Add your share functionality here
+                });
+            });
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Filter dropdown handler
+            const filterDropdown = document.getElementById('review-filter-dropdown');
+            if (filterDropdown) {
+                filterDropdown.addEventListener('change', function() {
+                    // Update filter and apply
+                    currentFilter = this.value;
+                    applyFilter();
+                });
+            }
+
+            // Pagination button handlers
+            document.getElementById('reviews-prev-btn')?.addEventListener('click', function() {
+                if (currentPage > 1) {
+                    currentPage--;
+                    renderReviews();
+                    updatePagination();
+                }
+            });
+
+            document.getElementById('reviews-next-btn')?.addEventListener('click', function() {
+                const totalPages = Math.ceil(filteredReviews.length / PER_PAGE);
+                if (currentPage < totalPages) {
+                    currentPage++;
+                    renderReviews();
+                    updatePagination();
+                }
+            });
+
+            // Fetch reviews
+            if (companyId) {
+                fetchCompanyReviews(companyId);
+            }
+        });
     </script>
 @endsection

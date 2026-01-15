@@ -94,8 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
     
     // Function to load courses via AJAX
     function loadCourses() {
-        console.log('Loading courses with filter:', currentFilter, 'page:', currentPage);
-        
         // Show loading state
         courseContainer.classList.add('loading');
         
@@ -104,8 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
         url.searchParams.set('filter', currentFilter);
         url.searchParams.set('page', currentPage);
         url.searchParams.set('ajax', '1');
-        
-        console.log('AJAX URL:', url.toString());
         
         // Update browser URL without page reload
         updateBrowserURL(currentFilter, currentPage);
@@ -119,11 +115,9 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         })
         .then(response => {
-            console.log('Response status:', response.status);
             return response.json();
         })
         .then(data => {
-            console.log('AJAX response:', data);
             
             // Update course list
             courseContainer.innerHTML = data.courses_html;

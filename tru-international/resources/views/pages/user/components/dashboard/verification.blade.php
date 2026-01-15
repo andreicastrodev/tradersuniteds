@@ -1348,11 +1348,7 @@
                 // console.log("Server response data:", data);
                 if (data.error) {
                     if (data.details && typeof data.details === 'object') {
-                        // Log each validation error clearly
-                        console.log("Validation errors:");
-                        Object.entries(data.details).forEach(([field, messages]) => {
-                            console.log(`${field}: ${messages.join(', ')}`);
-                        });
+                        // Validation errors are handled by the error display below
                     }
                     Swal.fire({
                         icon: 'error',

@@ -328,9 +328,6 @@ document.addEventListener('DOMContentLoaded', function() {
             selected_ids: selectedIds,
             selected_texts: selectedTexts
         };
-        
-        // Debug log
-        console.log('Saved answer for question', index, ':', answers[index]);
     }
 
     if (prevBtn) {

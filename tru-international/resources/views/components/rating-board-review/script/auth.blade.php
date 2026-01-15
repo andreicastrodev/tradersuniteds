@@ -35,7 +35,6 @@
 
         try {
             const data = await postData('/login', { email, password });
-            console.log(data);
 
             if (data.test_env && data.redirect) {
                 window.location.reload();

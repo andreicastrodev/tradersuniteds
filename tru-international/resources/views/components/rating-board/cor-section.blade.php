@@ -213,8 +213,6 @@
         }
 
         // Initialize COR accordion behavior
-        console.log('DOMContentLoaded - checking for initializeCorAccordion');
-        console.log('Function exists:', typeof window.initializeCorAccordion === 'function');
         if (typeof window.initializeCorAccordion === 'function') {
             window.initializeCorAccordion();
         } else {
@@ -224,11 +222,8 @@
 
     // Make function globally accessible for async loading
     window.initializeCorAccordion = function() {
-        console.log('initializeCorAccordion called');
-        
         const accordion = document.getElementById('corAccordion');
         if (!accordion) {
-            console.log('Accordion not found, retrying...');
             // Try again after a short delay if accordion isn't ready yet
             setTimeout(() => {
                 if (document.getElementById('corAccordion')) {
@@ -248,10 +243,6 @@
         const accordionButtons = accordion.querySelectorAll('.accordion-button');
         const ratioItems = document.querySelectorAll('.cor-ratio[data-ratio-name]');
         
-        console.log('Initializing COR accordion...');
-        console.log('Accordion buttons found:', accordionButtons.length);
-        console.log('Ratio items found:', ratioItems.length);
-        
         // Helper function to normalize text for comparison
         function normalizeText(text) {
             if (!text) return '';
@@ -270,27 +261,20 @@
         // Map ratio items to accordion sections
         // Use event delegation to handle clicks (works even if elements are added dynamically)
         let corRatioDiv = document.querySelector('.cor-ratio-div');
-        console.log('corRatioDiv found:', !!corRatioDiv);
         
         if (corRatioDiv) {
             // Remove any existing listeners by cloning the container
             const newDiv = corRatioDiv.cloneNode(true);
             corRatioDiv.parentNode.replaceChild(newDiv, corRatioDiv);
             corRatioDiv = newDiv; // Update reference to the new element
-            console.log('Cloned corRatioDiv');
         }
         
         if (corRatioDiv) {
-            console.log('Attaching click listener to corRatioDiv');
             corRatioDiv.addEventListener('click', function(e) {
-                console.log('Click event fired on corRatioDiv', e.target);
-                
                 // Find the clicked ratio item
                 const ratioItem = e.target.closest('.cor-ratio[data-ratio-name]');
-                console.log('ratioItem found:', !!ratioItem);
                 
                 if (!ratioItem) {
-                    console.log('No ratio item found, target was:', e.target);
                     return;
                 }
                 
@@ -303,8 +287,6 @@
                     return;
                 }
                 
-                console.log('Clicked ratio item:', ratioName);
-                
                 // Re-query accordion buttons in case they were loaded asynchronously
                 const accordion = document.getElementById('corAccordion');
                 if (!accordion) {
@@ -312,7 +294,6 @@
                     return;
                 }
                 const currentAccordionButtons = accordion.querySelectorAll('.accordion-button');
-                console.log('Found accordion buttons:', currentAccordionButtons.length);
                 
                 // Find matching accordion section by title
                 let targetButton = null;
@@ -325,24 +306,18 @@
                     const normalizedRatio = normalizeText(ratioName);
                     const normalizedTitle = normalizeText(sectionTitle);
                     
-                    console.log('Comparing:', normalizedRatio, '===', normalizedTitle, '?', normalizedRatio === normalizedTitle);
-                    
                     if (normalizedRatio === normalizedTitle) {
                         targetButton = button;
-                        console.log('Match found!', sectionTitle);
                     }
                 });
 
                 if (targetButton) {
                     const targetId = targetButton.getAttribute('data-bs-target');
-                    console.log('Target ID:', targetId);
                     const targetCollapse = document.querySelector(targetId);
-                    console.log('Target collapse element:', targetCollapse);
                     
                     if (targetCollapse) {
                         // Check if already open
                         const isOpen = targetCollapse.classList.contains('show');
-                        console.log('Is already open:', isOpen);
                         
                         if (isOpen) {
                             // Close if already open
@@ -364,10 +339,8 @@
                             });
 
                             // Open target section
-                            console.log('Opening section...');
                             const bsCollapse = bootstrap.Collapse.getOrCreateInstance(targetCollapse, { toggle: false });
                             bsCollapse.show();
-                            console.log('Section opened');
                             
                             // Scroll to accordion if needed
                             setTimeout(() => {
@@ -379,11 +352,6 @@
                     }
                 } else {
                     console.warn('No matching accordion button found for:', ratioName);
-                    console.log('Available accordion titles:', Array.from(accordionButtons).map(btn => ({
-                        title: btn.getAttribute('data-section-title'),
-                        normalized: normalizeText(btn.getAttribute('data-section-title'))
-                    })));
-                    console.log('Clicked ratio normalized:', normalizeText(ratioName));
                 }
             });
         }

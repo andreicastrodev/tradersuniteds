@@ -35,7 +35,6 @@
     @if(isset($user))
 <script>
     const user = @json($userInfo);
-    console.log('Authenticated User:', user);
 </script>
 @endif
 

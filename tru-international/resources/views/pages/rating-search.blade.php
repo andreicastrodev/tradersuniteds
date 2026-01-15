@@ -686,8 +686,6 @@
         }
         document.querySelectorAll('.collapseSearchButton').forEach(function(button) {
     button.addEventListener('click', function() {
-        console.log("Hello");
-
             this.style.display = 'none';
 
     });

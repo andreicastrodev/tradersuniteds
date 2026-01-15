@@ -80,6 +80,10 @@ Route::get('/rating-board/companies/{companyId}', [PublicPageController::class, 
 Route::get('/api/rating-board/companies/{companyId}/cor-section', [PublicPageController::class, 'getCorSection'])
     ->where('companyId', '.*');
 
+// ✅ API endpoint for fetching company reviews
+Route::get('/api/rating-board/companies/{companyIdOrUrl}/reviews', [PublicPageController::class, 'fetchCompanyReviews'])
+    ->where('companyIdOrUrl', '.*');
+
 Route::post('/api/rating-board/claim-request', [PublicPageController::class, 'submitClaimRequest']);
 
 
