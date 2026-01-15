@@ -369,16 +369,29 @@ class publicPageController extends Controller
         );
 
 
-        $seo = $company->details['seo'] ?? [];
+       $seo = $company->details['seo'] ?? [];
 
-        $title = !empty($seo['meta_title'])
-            ? $seo['meta_title']
-            : "Company Rating - {$company->company_name}";
+$truRating = number_format(
+    (
+        ($company->cor_score ?? 0) +
+        ($company->mcr_score ?? 0)
+    ) / 2,
+    1
+);
 
-        $metaDescription = !empty($seo['meta_description'])
-            ? $seo['meta_description']
-            : ($company->details['overview']
-                ?? "Read reviews, ratings, and detailed information about {$company->company_name}.");
+$defaultTitle = "{$company->company_name} Broker Review {$truRating}/10: Is it Worthy and Reliable?";
+
+$defaultMetaDescription =
+    "TRU’s first-hand testing of {$company->company_name} covers trading conditions, deposits, withdrawals, and platforms. See the full review of expert analysis.";
+
+$title = !empty($seo['meta_title'])
+    ? $seo['meta_title']
+    : $defaultTitle;
+
+$metaDescription = !empty($seo['meta_description'])
+    ? $seo['meta_description']
+    : $defaultMetaDescription;
+
                 
         return $this->getCompanyDetails(
             'pages/rating-view-company',
