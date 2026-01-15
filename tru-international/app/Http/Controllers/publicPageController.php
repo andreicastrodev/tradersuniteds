@@ -47,6 +47,7 @@ use App\Models\RatingBoardClaimRequest;
 use App\Models\rating_board_company_details_seo;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ClaimRequestConfirmation;
+use App\Helpers\McrCalculationHelper;
 
 
 
@@ -341,24 +342,18 @@ class publicPageController extends Controller
             return $review;
         });
          $company->cor_score =
-        (($company->details['publish_status'] ?? 0) == 0)
-            ? 0
-            : round($overallValueOutOf10, 2);
-        $company->reviews =  $reviews;
-        $BASELINE_COUNT = 20;
-        $BASELINE_MEAN  = 7.5;
-        $validReviews = $reviews->filter(fn($review) => isset($review->rating) && $review->rating <= 5);
-        $V = $validReviews->count();
-        if ($V === 0) {
-            $company->mcr_score = 0.00;
-            $company->mcr_raw_value = 0.0000;
-        } else {
-            $convertedScores = $validReviews->map(fn($review) => min($review->rating, 5) / 5 * 10);
-            $R = $convertedScores->sum() / $V;
-            $mcrRaw = (($BASELINE_COUNT * $BASELINE_MEAN) + ($V * $R)) / ($BASELINE_COUNT + $V);
-            $company->mcr_raw_value = round($mcrRaw, 4);
-            $company->mcr_score = round($mcrRaw, 2);
-        }
+
+$company->cor_score =
+    (($company->details['publish_status'] ?? 0) == 0)
+        ? 0
+        : round($overallValueOutOf10, 2);
+
+$mcrResult = McrCalculationHelper::calculateMCR($reviews);
+
+$company->mcr_score     = $mcrResult['mcr_score'];
+$company->mcr_raw_value = $mcrResult['mcr_raw_value'];
+
+$company->reviews = $reviews;
         unset(
             $company->assigned_users,
             $company->created_date,

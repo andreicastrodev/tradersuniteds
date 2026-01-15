@@ -323,11 +323,9 @@ class RatingBoardController extends Controller
         return $company;
     }
 
-    private function computeCompanyScore($company, $allFactors = null)
+  private function computeCompanyScore($company, $allFactors = null)
 {
-    // =========================
-    // LOAD BASE DATA
-    // =========================
+
     $allFactors = $allFactors
         ?? rating_board_factor::where('delete_flg', 0)->get();
 
@@ -338,9 +336,6 @@ class RatingBoardController extends Controller
         $company->id
     )->first();
 
-    // =========================
-    // LOAD SCORES (CRITERIA)
-    // =========================
     $scores = rating_board_score::where(
             'rating_board_company_id',
             $company->id
@@ -348,9 +343,6 @@ class RatingBoardController extends Controller
         ->where('delete_flg', 0)
         ->get();
 
-    // =========================
-    // COMPUTE COR (NA-AWARE)
-    // =========================
     $corResult = CorCalculationHelper::calculateCOR(
         $scores,
         $allFactors,
@@ -358,15 +350,10 @@ class RatingBoardController extends Controller
     );
 
     $publishStatus = $details ? (int) $details->publish_status : 1;
-
-    // If unpublished → force zero
     $company->overall_score = ($publishStatus === 0)
         ? 0.0
         : (float) ($corResult['cor'] ?? 0.0);
 
-    // =========================
-    // REVIEW (MCR) SCORE LOGIC
-    // =========================
     $reviews = rating_board_companies_reviews::where(
             'company_id',
             $company->id
@@ -378,36 +365,11 @@ class RatingBoardController extends Controller
         })
         ->get();
 
-    $reviewCount = $reviews->count();
-    $defaultReviews = 10;
-    $defaultStar = 5;
+    $mcrResult = \App\Helpers\McrCalculationHelper::calculateMCR($reviews);
 
-    if ($reviewCount === 0) {
-        // No reviews → pure default
-        $effectiveAvg = $defaultStar;
-
-    } elseif ($reviewCount < $defaultReviews) {
-        // Weighted default + real reviews
-        $realAvg = $reviews->avg('rating');
-
-        $effectiveAvg = (
-            ($reviewCount * $realAvg) +
-            (($defaultReviews - $reviewCount) * $defaultStar)
-        ) / $defaultReviews;
-
-    } else {
-        // 10+ reviews → real only
-        $effectiveAvg = $reviews->avg('rating');
-    }
-
-    // Convert to 0–10 scale
-    $company->mcr_score = round(($effectiveAvg / 5) * 10, 2);
-
-    // Helpful metadata
-    $company->review_count = $reviewCount;
-    $company->mcr_is_weighted = $reviewCount < $defaultReviews;
-
-    // Hash ID (existing behavior)
+    $company->mcr_score     = $mcrResult['mcr_score'];
+    $company->mcr_raw_value = $mcrResult['mcr_raw_value'];
+    $company->review_count  = $mcrResult['review_count'] ?? $reviews->count();
     $company->id = numhash($company->id);
 
     return $company;
