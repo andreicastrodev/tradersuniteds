@@ -141,7 +141,7 @@
                                 font-weight="700"
                                 fill="#131313"
                             >
-                                {{ number_format($cor, 1) }}
+                                {{ number_format($cor, 2) }}
                             </text>
                             <text
                                 x="100"
