@@ -119,8 +119,8 @@ class CorCalculationHelper
 
         if ($ratedWeight == 0) {
             return [
-                'factorScore' => 0,
-                'effectiveFactorWeight' => $totalWeight,
+                'factorScore' => null,
+                'effectiveFactorWeight' => 0, 
                 'naCount' => $naSubFactors->count()
             ];
         }
@@ -186,6 +186,9 @@ class CorCalculationHelper
 
         $total = 0.0;
 
+        $total = 0.0;
+        $totalActiveWeight = 0.0;
+
         foreach ($allFactors as $factor) {
             $result = self::calculateFactorScoreWithNA(
                 $scores,
@@ -193,14 +196,22 @@ class CorCalculationHelper
                 $allSubFactors
             );
 
-            $factorScore = $result['factorScore']; // 0–1
+            if ($result['factorScore'] === null) {
+                continue;
+            }
+
+            $factorScore = $result['factorScore'];
             $factorWeight =
                 (float) ($factor->rating_factor_weight ?? 0) / 100;
 
             $total += $factorScore * $factorWeight;
+            $totalActiveWeight += $factorWeight;
         }
 
-        $finalCOR = $total * 10;
+
+        $finalCOR = $totalActiveWeight > 0
+        ? ($total / $totalActiveWeight) * 10
+        : 0;
 
         \Log::info('COR Calculation with NA Redistribution', [
             'raw_total' => $total,
