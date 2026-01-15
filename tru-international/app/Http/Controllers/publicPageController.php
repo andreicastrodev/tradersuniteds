@@ -175,6 +175,13 @@ class publicPageController extends Controller
             $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
         }
         $details = rating_board_companies_details::where('company_id', $company->id)->first();
+            $seo = null;
+        if ($details) {
+            $seo = rating_board_company_details_seo::where(
+                'company_details_id',
+                $details->id
+            )->first();
+        }
         $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)->where('delete_flg', 0)->get();
         $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
         $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
@@ -203,7 +210,17 @@ class publicPageController extends Controller
                         'flag' => "https://flagcdn.com/w40/{$code}.png"
                     ];
                 })->values(),
-                'support' => $support->map(fn ($s) => ['email' => $s->email])->values()
+                'support' => $support->map(fn ($s) => ['email' => $s->email])->values(),
+                 'seo' => [
+                'meta_title'       => $seo->meta_title       ?? null,
+                'meta_description' => $seo->meta_description ?? null,
+                'meta_keywords'    => $seo->meta_keywords    ?? null,
+                'canonical_url'    => $seo->canonical_url    ?? null,
+                'meta_robots'      => $seo->meta_robots      ?? null,
+                'og_title'         => $seo->og_title         ?? null,
+                'og_description'   => $seo->og_description   ?? null,
+                'og_image'         => $seo->og_image         ?? null,
+            ],
             ];
         }
         $scores = rating_board_score::where('rating_board_company_id', $company->id)
