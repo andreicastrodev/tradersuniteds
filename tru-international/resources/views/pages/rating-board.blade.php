@@ -11,12 +11,12 @@
                 <div class="rating-landing-section-first-div row">
                     <div class="rating-landing-section-first-content d-flex col-12">
                         <div class="my-auto w-100">
-                            <h1 class="rating-landing-section-first-content-title my-3 text-center">
+                            <h1 class="rating-landing-section-first-content-title text-center">
                                 Discover Brokers Worth Trading With
+                                <span class="rating-landing-section-first-content-description d-block">
+                                    Authentic ratings. Verified reviews. Better choices.
+                                </span>
                             </h1>
-                            <div class="rating-landing-section-first-content-description my-3 text-center">
-                                Authentic ratings. Verified reviews. Better choices.
-                            </div>
                             <div class="dropdown w-100 rating-landing-section-search-div mx-auto">
                                 <div class="d-flex align-items-center position-relative"
                                     style="height:56px; width:100%; padding-left:18px; padding-right:6px; border-radius:28px;z-index: 999;">
@@ -76,8 +76,7 @@
                                         </div>
 
 
-                                        <h5
-                                            style="padding: 12px 24px 12px 24px;font-size: 16px;color: rgb(10, 10, 10);opacity: 0.5;">
+                                        <h5 style="padding: 12px 24px 12px 24px;font-size: 16px;color: rgb(10, 10, 10);opacity: 0.5;">
                                             Trending Search</h5>
                                             
                                            <div id="trendingList"></div>
@@ -103,8 +102,8 @@
             </div>
         </section>
 
-        <section id="rating-fourth-section" class="rating-fourth-section section-remover">
-            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="    max-width: 1300px !important;">
+        {{-- <section id="rating-fourth-section" class="rating-fourth-section section-remover">
+            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="max-width: 1300px !important;">
                 <div class="rating-fourth-section-first-div top-brokers-con " style="justify-content: space-between;">
                     <div class="rating-fourth-section-first-content d-flex top-brokers-wrap"  >
                         <div class="my-auto">
@@ -122,8 +121,191 @@
                         
                         </div>
                     </div>
-
                 </div>
+            </div>
+        </section> --}}
+
+        <section id="rating-fourth-section" class="rating-fourth-section">
+            <div class="rating-fourth-section-container row mx-auto m-pad-3 " style="max-width: 1255px !important;">
+                <div class="rating-fourth-section-first-div">
+                    <h2 class="rating-fourth-section-first-content-title">Our Top Recommended Brokers</h2>
+                    <p class="rating-fourth-section-content-description">
+                        Discover our carefully selected list of trusted and regulated brokers. Each platform has been reviewed for reliability, transparency, and performance — helping you trade with confidence.
+                    </p>
+                    <div class="d-flex justify-content-center" style="flex-wrap: wrap;gap:12px;margin: 24px 0px;">
+                        <a href="" class="featuredWrapper mr-lg">
+                            <img src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1767617049_695bb21909d0f.png" alt="Company Logo" class="featuredLogo" />
+
+                            <div class="ratingScore ms-auto d-flex align-items-center gap-1"
+                                style="padding:12px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                    <path d="M12 2.25l2.769 5.608 6.192.901-4.48 4.364 
+                                            1.058 6.171L12 16.875l-5.539 2.819 
+                                            1.058-6.171-4.48-4.364 6.192-.901L12 2.25z"
+                                        fill="#F3A600"></path>
+                                </svg>
+                                <strong style="font-size:14px;">3.47</strong>
+                            </div>
+
+                            <!-- Company info -->
+                            <div class="companyInfo">
+                                <div class="companyName">Fxclearing</div>
+                                <div class="companyUrl">fxclearing.com</div>
+                            </div>
+                        </a>
+
+                        <a href="" class="featuredWrapper mr-lg">
+                            <img src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1767614294_695ba756a469a.jpg" alt="Company Logo" class="featuredLogo" />
+
+                            <div class="ratingScore ms-auto d-flex align-items-center gap-1" style="padding:12px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.25l2.769 5.608 6.192.901-4.48 4.364 
+                                        1.058 6.171L12 16.875l-5.539 2.819 
+                                        1.058-6.171-4.48-4.364 6.192-.901L12 2.25z" fill="#D12020"></path>
+                            </svg>
+                            <strong style="font-size:14px;">2.78</strong>
+                            </div>
+
+                            <!-- Company info -->
+                            <div class="companyInfo">
+                                <div class="companyName">Fundora</div>
+                                <div class="companyUrl">international.fundora-trading.com</div>
+                            </div>
+                        </a>
+
+                        <a href="" class="featuredWrapper mr-lg">
+                            <img src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1767602520_695b79583d712.jfif" alt="Company Logo" class="featuredLogo" />
+
+                            <div class="ratingScore ms-auto d-flex align-items-center gap-1" style="padding:12px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.25l2.769 5.608 6.192.901-4.48 4.364 
+                                        1.058 6.171L12 16.875l-5.539 2.819 
+                                        1.058-6.171-4.48-4.364 6.192-.901L12 2.25z" fill="#D12020"></path>
+                            </svg>
+                            <strong style="font-size:14px;">2.78</strong>
+                            </div>
+
+                            <!-- Company info -->
+                            <div class="companyInfo">
+                                <div class="companyName">Exclusivemarkets</div>
+                                <div class="companyUrl">exclusivemarkets.com</div>
+                            </div>
+                        </a>
+
+                        <a href="" class="featuredWrapper mr-lg">
+                            <img src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1767613848_695ba598be0e7.jfif" alt="Company Logo" class="featuredLogo" />
+
+                            <div class="ratingScore ms-auto d-flex align-items-center gap-1" style="padding:12px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.25l2.769 5.608 6.192.901-4.48 4.364 
+                                        1.058 6.171L12 16.875l-5.539 2.819 
+                                        1.058-6.171-4.48-4.364 6.192-.901L12 2.25z" fill="#D12020"></path>
+                            </svg>
+                            <strong style="font-size:14px;">2.78</strong>
+                            </div>
+
+                            <!-- Company info -->
+                            <div class="companyInfo">
+                                <div class="companyName">Finveo</div>
+                                <div class="companyUrl">finveo.com</div>
+                            </div>
+                        </a>
+
+                        <a href="" class="featuredWrapper mr-lg">
+                            <img src="https://tradersunited.s3.af-south-1.amazonaws.com/company_images/test/1767011367_695274273c4a1.png" alt="Company Logo" class="featuredLogo" />
+
+                            <div class="ratingScore ms-auto d-flex align-items-center gap-1" style="padding:12px;height:35px;border-radius:6px;border:1px solid #adb5bd;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2.25l2.769 5.608 6.192.901-4.48 4.364 
+                                        1.058 6.171L12 16.875l-5.539 2.819 
+                                        1.058-6.171-4.48-4.364 6.192-.901L12 2.25z" fill="#D12020"></path>
+                            </svg>
+                            <strong style="font-size:14px;">2.78</strong>
+                            </div>
+
+                            <!-- Company info -->
+                            <div class="companyInfo">
+                                <div class="companyName">Pocket option</div>
+                                <div class="companyUrl">pocketoption.com</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <style>
+                        .featuredWrapper {
+                            max-width: 236px;
+                            width: 100%;
+                            background-color: white;
+                            min-height: fit-content;
+                            padding: 24px;
+                            position: relative;
+                            overflow: hidden;
+                            box-shadow: 0px 0px 1px #201f2352, 0px 4px 4px #201f230a;
+                            text-decoration: none;
+                            display: block;
+                            min-height: 236px
+                        }
+                        .featuredLogo {
+                            position: absolute;
+                            top: 50%;
+                            left: 50%;
+                            width:100px;
+                            height:100px;
+                            transform: translate(-50%, -50%);
+                            opacity: 0.8;
+                            transition: transform 0.3s, opacity 0.3s;
+                        }
+                        .ratingScore {
+                            position: absolute;
+                            bottom: 10px;
+                            left: 10px;
+                            opacity: 0.8;
+                            transition: transform 0.3s, opacity 0.3s;
+                        }
+                        .companyInfo {
+                            position: absolute;
+                            top: 15px;
+                            left: 50%;
+                            transform: translateX(-50%) translateY(10px);
+                            text-align: center;
+                            opacity: 0.8;
+                            transition: opacity 0.3s, transform 0.3s;
+                            width:100%;
+                        }
+
+                        .companyName {
+                            font-size: 18px;
+                            font-weight: 600;
+                            color: #1681c2;
+                            line-height: 1.2;
+                        }
+
+                        .companyUrl {
+                            font-size: 12px;
+                            color: #6c757d;
+                            margin-top: 2px;
+                        }
+
+                        /* Hover effect */
+                        .featuredWrapper:hover .companyInfo {
+                            opacity: 1;
+                            transform: translateX(-50%) translateY(0);
+                        }
+                        .featuredWrapper:hover {
+                            opacity: 1;
+                        }
+
+                        .featuredWrapper:hover .featuredLogo {
+                            opacity: 1;
+                            transform: translate(-50%, -50%);
+                        }
+
+                        .featuredWrapper:hover .ratingScore {
+                            opacity: 1;
+                        }
+                        </style>
+                
             </div>
         </section>
 

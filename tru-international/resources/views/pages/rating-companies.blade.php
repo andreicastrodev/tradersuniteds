@@ -13,12 +13,12 @@
                 <div class="rating-landing-section-first-div row">
                     <div class="rating-landing-section-first-content d-flex col-12">
                         <div class="my-auto w-100">
-                            <h1 class="rating-landing-section-first-content-title my-3 text-center">
+                            <h1 class="rating-landing-section-first-content-title text-center">
                                 Discover Brokers Worth Trading With
+                                <span class="rating-landing-section-first-content-description d-block">
+                                    Authentic ratings. Verified reviews. Better choices.
+                                </span>
                             </h1>
-                            <div class="rating-landing-section-first-content-description my-3 text-center">
-                                Authentic ratings. Verified reviews. Better choices.
-                            </div>
                             <div class="dropdown w-100 rating-landing-section-search-div mx-auto">
                                 <div class="d-flex align-items-center position-relative"
                                     style="height:56px; width:100%; padding-left:18px; padding-right:6px; border-radius:28px;z-index: 999;">

@@ -8,9 +8,6 @@
         }
     </style>
 
-    <meta property="og:title" content="{{ $company->details['name'] }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
-    <meta property="og:description" content="MCR Score: {{ number_format($company->mcr_score, 1) }} — {{ Str::limit(strip_tags($company->details['overview'] ?? ''), 140) }}">
-
 @endsection
 @section('content')
     {{-- ✅ Overall COR Score --}}

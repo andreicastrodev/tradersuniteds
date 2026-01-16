@@ -385,10 +385,7 @@ $finalOverview =
 
     $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
 
-    $details = rating_board_companies_details::where(
-        'company_id',
-        $company->id
-    )->first();
+    $details = rating_board_companies_details::where('company_id', $company->id)->first();
 
     $scores = rating_board_score::where(
             'rating_board_company_id',
@@ -406,7 +403,7 @@ $finalOverview =
     $publishStatus = $details ? (int) $details->publish_status : 1;
     $company->overall_score = ($publishStatus === 0)
         ? 0.0
-        : (float) ($corResult['cor'] ?? 0.0);
+        : (float)($corResult['cor'] ?? 0.0);
 
     $reviews = rating_board_companies_reviews::where(
             'company_id',
@@ -428,6 +425,7 @@ $finalOverview =
 
     return $company;
 }
+
 
 
     private function applyFilters($query, $request)
