@@ -30,6 +30,20 @@
                 width: 100%;
             }
         }
+        .empty-reviews {
+            width: 103%;
+        }
+        @media (max-width: 991.98px) {
+            .empty-reviews {
+                width: 100%;
+            }
+        }
+        #rating-filter-group .rating-row.selected {
+            opacity: 1;
+        }
+        #rating-filter-group .rating-row.dimmed {
+            opacity: 0.4;
+        }
     </style>
 
     <meta property="og:title" content="{{ ($company->details['name'] ?? $company->company_name) }} | MCR Score {{ number_format($company->mcr_score, 1) }}">
@@ -568,33 +582,37 @@
                 <div class="col-12 col-lg-9 order-2 order-lg-1 d-flex flex-column" style="padding:0;">
                     {{-- Review Filter and Pagination Controls --}}
                     <div id="reviews-filter-container" class="reviews-filter-pagination-section" style="margin-bottom: 24px; display: none;">
-                        <div class="d-flex flex-wrap align-items-center gap-3" style="margin-bottom: 16px;">
-                            <label style="font-size: 14px; font-weight: 600; color: #131313; margin: 0;">Filter Reviews:</label>
-                            <select id="review-filter-dropdown" class="review-filter-dropdown" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; min-width: 200px;">
-                                <option value="all">All</option>
-                                <option value="verified">Verified</option>
-                                <option value="partially-verified">Partially Verified</option>
-                                <option value="unverified">Unverified</option>
-                                <option value="anonymous">Anonymous</option>
-                                <option value="non-anonymous">Non-anonymous</option>
-                            </select>
-                                        </div>
-                        <div id="reviews-pagination" style="display: none; margin-top: 16px;">
-                            <div class="d-flex align-items-center justify-content-between">
-                                <div style="font-size: 14px; color: #878686;">
-                                    Showing <span id="reviews-showing-start">0</span> - <span id="reviews-showing-end">0</span> of <span id="reviews-total">0</span> reviews
-                                        </div>
-                                <div class="d-flex gap-2">
-                                    <button type="button" id="reviews-prev-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s;" disabled>
-                                        Previous
-                                        </button>
-                                    <button type="button" id="reviews-next-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s;" disabled>
-                                        Next
-                                        </button>
-                                    </div>
+                        <div id="reviews-pagination" style="display: none;">
+                            <div class="d-flex align-items-center justify-content-between" style="margin-bottom: 12px;">
+                                <div class="d-flex flex-wrap align-items-center gap-3">
+                                    <label style="font-size: 14px; font-weight: 600; color: #131313; margin: 0;">Filter Reviews:</label>
+                                    <select id="review-filter-dropdown" class="review-filter-dropdown" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.2s; min-width: 200px;">
+                                        <option value="all">All</option>
+                                        <option value="verified">Verified</option>
+                                        <option value="partially-verified">Partially Verified</option>
+                                        <option value="unverified">Unverified</option>
+                                        <option value="anonymous">Anonymous</option>
+                                        <option value="non-anonymous">Non-anonymous</option>
+                                    </select>
                                 </div>
-                                                </div>
-                                                    </div>
+                                <div class="d-flex gap-2">
+                                    <button type="button" id="reviews-prev-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center;" disabled>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M15 18L9 12L15 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                    <button type="button" id="reviews-next-btn" style="padding: 8px 16px; border: 1px solid #E6E7E7; border-radius: 8px; background: #fff; color: #131313; font-size: 14px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; justify-content: center;" disabled>
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M9 18L15 12L9 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                            <div style="font-size: 14px; color: #878686; text-align: right;">
+                                Showing <span id="reviews-showing-start">0</span> - <span id="reviews-showing-end">0</span> of <span id="reviews-total">0</span> reviews
+                            </div>
+                        </div>
+                    </div>
                     <div class="rating-view-mcr-section-header-details d-flex flex-column reviews-filter-pagination-section" id="reviews-container">
                         {{-- Loading Spinner --}}
                         <div id="reviews-loading" style="padding: 48px; text-align: center; border: 1px solid #E6E7E7; border-radius: 12px; background: #fafafa;">
@@ -723,20 +741,24 @@
                                         @endforeach
                                     </linearGradient>
                                 </defs>
+                                <path d="M 10 100 A 90 90 0 0 1 190 100" stroke="#e5e5e5" stroke-width="10" fill="none" stroke-linecap="round"></path>
                                 <path
                                     id="mcrArc"
-                                    d="M 20 100 A 80 80 0 0 1 180 100"
+                                    d="M 10 100 A 90 90 0 0 1 190 100"
                                     fill="none"
                                     stroke="url(#mcrGradient)"
-                                    stroke-width="20"
+                                    stroke-width="10"
                                     stroke-linecap="round"
+                                    stroke-dasharray="283"
+                                    stroke-dashoffset="283"
+                                    style="transition: stroke-dashoffset 1s;"
                                 />
                                 <text
                                     id="mcrValue"
                                     x="100"
-                                    y="85"
+                                    y="75"
                                     text-anchor="middle"
-                                    font-size="32"
+                                    font-size="36"
                                     font-weight="700"
                                     fill="#131313"
                                 >
@@ -744,10 +766,10 @@
                                 </text>
                                 <text
                                     x="100"
-                                    y="105"
+                                    y="100"
                                     text-anchor="middle"
                                     font-size="12"
-                                    font-weight="600"
+                                    font-weight="500"
                                     fill="#878686"
                                 >
                                     MCR SCORE
@@ -874,33 +896,20 @@
         });
     </script>
     <script>
+        // Rating filter functionality - integrated with review filtering
         document.addEventListener('DOMContentLoaded', () => {
             const buttons = document.querySelectorAll('#rating-filter-group .rating-row');
-            const reviews = document.querySelectorAll('.reviews-id');
-            let activeStar = null;
             buttons.forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const star = btn.dataset.star;
-                    if (activeStar === star) {
-                        activeStar = null;
-                        buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
-                        reviews.forEach(r => r.style.display = 'block');
-                        return;
+                    const star = parseInt(btn.dataset.star);
+                    // Toggle: if same rating is clicked, clear the filter
+                    if (currentRatingFilter === star) {
+                        currentRatingFilter = null;
+                    } else {
+                        currentRatingFilter = star;
                     }
-                    activeStar = star;
-                    buttons.forEach(b => b.classList.remove('selected', 'dimmed'));
-                    btn.classList.add('selected');
-                    buttons.forEach(b => {
-                        if (b !== btn) b.classList.add('dimmed');
-                    });
-                    reviews.forEach(review => {
-                        const rating = parseInt(review.dataset.rating);
-                        if (rating === parseInt(star)) {
-                            review.style.display = 'block';
-                        } else {
-                            review.style.display = 'none';
-                        }
-                    });
+                    // Apply filters (both category and rating)
+                    applyFilter();
                 });
             });
         });
@@ -2067,6 +2076,7 @@
         let filteredReviews = [];
         let currentPage = 1;
         let currentFilter = 'all';
+        let currentRatingFilter = null; // null means no rating filter, or a number 1-5
         const companyId = '{{ $company->company_directory }}';
 
         // Show loading spinner
@@ -2125,17 +2135,54 @@
         // Filter reviews based on selected filter
         function applyFilter() {
             filteredReviews = allReviews.filter(review => {
-                if (currentFilter === "verified") return review.email_verified === 1;
-                if (currentFilter === "partially-verified") return review.verification_status === "Partially Verified";
-                if (currentFilter === "unverified") return review.email_verified === 0;
-                if (currentFilter === "anonymous") return review.is_anonymouse === 1;
-                if (currentFilter === "non-anonymous") return review.is_anonymouse === 0;
-                return true; // "all"
+                // Apply category filter (verified, unverified, etc.)
+                let passesCategoryFilter = true;
+                if (currentFilter === "verified") passesCategoryFilter = review.email_verified === 1;
+                else if (currentFilter === "partially-verified") passesCategoryFilter = review.verification_status === "Partially Verified";
+                else if (currentFilter === "unverified") passesCategoryFilter = review.email_verified === 0;
+                else if (currentFilter === "anonymous") passesCategoryFilter = review.is_anonymouse === 1;
+                else if (currentFilter === "non-anonymous") passesCategoryFilter = review.is_anonymouse === 0;
+                
+                if (!passesCategoryFilter) return false;
+                
+                // Apply rating filter if set
+                if (currentRatingFilter !== null) {
+                    const reviewRating = Math.round(review.rating || 0);
+                    return reviewRating === currentRatingFilter;
+                }
+                
+                return true;
             });
 
             currentPage = 1; // Reset to page 1 when filter changes
             renderReviews();
             updatePagination();
+            updateRatingFilterUI();
+        }
+        
+        // Update rating filter button UI
+        function updateRatingFilterUI() {
+            const buttons = document.querySelectorAll('#rating-filter-group .rating-row');
+            if (buttons.length === 0) return;
+            
+            buttons.forEach(btn => {
+                const star = parseInt(btn.dataset.star);
+                if (currentRatingFilter === star) {
+                    btn.classList.add('selected');
+                    btn.classList.remove('dimmed');
+                    // Dim other buttons
+                    buttons.forEach(b => {
+                        if (b !== btn) b.classList.add('dimmed');
+                    });
+                } else {
+                    btn.classList.remove('selected');
+                    if (currentRatingFilter !== null) {
+                        btn.classList.add('dimmed');
+                    } else {
+                        btn.classList.remove('dimmed');
+                    }
+                }
+            });
         }
 
         // Render reviews for current page
@@ -2144,6 +2191,10 @@
             if (!container) return;
 
             hideLoadingSpinner();
+
+            // Remove existing review elements first (before checking if we have reviews)
+            const existingReviews = container.querySelectorAll('.reviews-id');
+            existingReviews.forEach(review => review.remove());
 
             const startIndex = (currentPage - 1) * PER_PAGE;
             const endIndex = startIndex + PER_PAGE;
@@ -2159,10 +2210,6 @@
             if (emptyDiv) {
                 emptyDiv.style.display = 'none';
             }
-
-            // Remove existing review elements
-            const existingReviews = container.querySelectorAll('.reviews-id');
-            existingReviews.forEach(review => review.remove());
 
             // Create a temporary div to parse HTML
             const tempDiv = document.createElement('div');
@@ -2335,24 +2382,38 @@
                 
                 let message = 'No reviews found for this company.';
                 
+                // Build message based on active filters
+                let filterParts = [];
+                
+                // Add rating filter if active
+                if (currentRatingFilter !== null) {
+                    filterParts.push(`${currentRatingFilter}-star`);
+                }
+                
+                // Add category filter
                 switch(filter) {
                     case 'verified':
-                        message = 'No verified reviews found for this company.';
+                        filterParts.push('verified');
                         break;
                     case 'partially-verified':
-                        message = 'No partially verified reviews found for this company.';
+                        filterParts.push('partially verified');
                         break;
                     case 'unverified':
-                        message = 'No unverified reviews found for this company.';
+                        filterParts.push('unverified');
                         break;
                     case 'anonymous':
-                        message = 'No anonymous reviews found for this company.';
+                        filterParts.push('anonymous');
                         break;
                     case 'non-anonymous':
-                        message = 'No non-anonymous reviews found for this company.';
+                        filterParts.push('non-anonymous');
                         break;
-                    default:
-                        message = 'No reviews found for this company.';
+                }
+                
+                if (filterParts.length > 0) {
+                    const filterText = filterParts.join(' ');
+                    message = `No ${filterText} reviews found for this company.`;
+                } else {
+                    message = 'No reviews found for this company.';
                 }
                 
                 // Find or create empty state div
@@ -2468,6 +2529,9 @@
                 }
             });
 
+            // Initialize rating filter UI
+            updateRatingFilterUI();
+            
             // Fetch reviews
             if (companyId) {
                 fetchCompanyReviews(companyId);
