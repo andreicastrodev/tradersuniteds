@@ -22,6 +22,8 @@ use App\Models\rating_board_score_notification;
 use App\Models\rating_board_company_rankings;
 use App\Models\rating_board_companies_reviews;
 use App\Helpers\CorCalculationHelper;
+use App\Models\rating_board_companies_details_broker;
+use App\Models\rating_board_companies_broker;
 
 class RatingBoardController extends Controller
 {
@@ -88,22 +90,41 @@ class RatingBoardController extends Controller
         ], 201);
     }
 
-    public function getCompany(Request $request)
+   public function getCompany(Request $request)
 {
     $perPage = (int) $request->query('per_page', 10);
     $page = (int) $request->query('page', 1);
     $sortBy = $request->query('sort_by', 'tru_rating');
-    $searchQuery = $request->query('query', null);
+    $searchQuery = $request->query('query');
 
     $companiesQuery = rating_board_companies::orderBy('created_date', 'desc');
     $companiesQuery = $this->applyFilters($companiesQuery, $request);
-
     $companies = $companiesQuery->get()->map(function ($company) {
-        $company = $this->attachCreatorAndAssignedUsers($company);
-        $company = $this->formatCompanyDetails($company);
-        $company = $this->computeCompanyScore($company);
+        $this->attachCreatorAndAssignedUsers($company);
+        $this->formatCompanyDetails($company);
+        $this->computeCompanyScore($company);
 
-        return [
+        return $company;
+    });
+
+    if (!$searchQuery) {
+        $companies = $companies->filter(fn ($company) =>
+            $company->overall_score >= 0 || $company->mcr_score >= 0
+        )->values();
+    }
+
+    $sortField = match ($sortBy) {
+        'mcr_sort' => 'mcr_score',
+        'cor_sort' => 'overall_score',
+        default => 'tru_rating',
+    };
+
+    $companies = $companies->sortByDesc($sortField)->values();
+    $total = $companies->count();
+    $items = $companies
+        ->slice(($page - 1) * $perPage, $perPage)
+        ->values()
+        ->map(fn ($company) => [
             'id' => $company->id,
             'company_name' => $company->company_name,
             'company_directory' => $company->company_directory,
@@ -113,30 +134,15 @@ class RatingBoardController extends Controller
             'review_count' => $company->review_count,
             'mcr_is_weighted' => $company->mcr_is_weighted,
             'details' => [
-                'name' => $company->details->name ?? $company->company_name,
-                'claimed' => $company->details->claimed ?? false,
-                'image' => $company->details->image ?? null
+                'name' => $company->details['name'] ?? $company->company_name,
+                'claimed' => $company->details['claimed'] ?? false,
+                'image' => $company->details['image'] ?? null,
+                'overview' => $company->details['overview'] ?? null, 
             ],
-        ];
-    });
-
-    if (!$searchQuery) {
-        $companies = $companies->filter(fn($company) => $company['overall_score'] >= 0 || $company['mcr_score'] >= 0)->values();
-    }
-
-    $sortField = match ($sortBy) {
-        'mcr_sort' => 'mcr_score',
-        'cor_sort' => 'overall_score',
-        default => 'tru_rating',
-    };
-
-    $sortedCompanies = $companies->sortByDesc($sortField)->values();
-
-    $total = $sortedCompanies->count();
-    $paginatedCompanies = $sortedCompanies->slice(($page - 1) * $perPage, $perPage)->values();
+        ]);
 
     return response()->json([
-        'items' => $paginatedCompanies,
+        'items' => $items,
         'total' => $total,
         'page' => $page,
         'per_page' => $perPage,
@@ -145,15 +151,24 @@ class RatingBoardController extends Controller
 }
 
 
-   public function searchCompany(Request $request)
+
+ public function searchCompany(Request $request)
 {
     $query = trim($request->query('query', ''));
 
     $companiesQuery = rating_board_companies::query()
         ->when($query, function ($q) use ($query) {
-            $q->join('rating_board_companies_details as d', 'd.company_id', '=', 'rating_board_companies.id')
-              ->where('d.name', 'like', "%{$query}%")
-              ->select('rating_board_companies.*');
+            $q->leftJoin('rating_board_companies_details as cd', 'cd.company_id', '=', 'rating_board_companies.id')
+              ->leftJoin('rating_board_companies_broker as cb', 'cb.company_id', '=', 'rating_board_companies.id')
+              ->leftJoin('rating_board_companies_details_broker as cbd', 'cbd.company_broker_id', '=', 'cb.id')
+              ->where(function ($w) use ($query) {
+                  $w->where('rating_board_companies.company_name', 'like', "%{$query}%")
+                    ->orWhere('cd.name', 'like', "%{$query}%")
+                    ->orWhere('cb.company_name', 'like', "%{$query}%")
+                    ->orWhere('cbd.name', 'like', "%{$query}%");
+              })
+              ->select('rating_board_companies.*')
+              ->distinct();
         })
         ->orderBy('rating_board_companies.created_date', 'desc')
         ->take(5);
@@ -164,21 +179,19 @@ class RatingBoardController extends Controller
         return response()->json(['items' => [], 'total' => 0]);
     }
 
-    // Attach details, compute scores
     $companies = $companies->map(function ($company) {
-        $company = $this->attachCreatorAndAssignedUsers($company);
-        $company = $this->formatCompanyDetails($company);
-        $company = $this->computeCompanyScore($company);
+        $this->attachCreatorAndAssignedUsers($company);
+        $this->formatCompanyDetails($company);
+        $this->computeCompanyScore($company);
         return $company;
     });
 
-    $sortedCompanies = $companies->sortByDesc('overall_score')->values();
-
     return response()->json([
-        'items' => $sortedCompanies,
+        'items' => $companies->sortByDesc('overall_score')->values(),
         'total' => $companies->count()
     ]);
 }
+
 
     public function getCompanyWithRanking(Request $request)
     {
@@ -294,34 +307,75 @@ class RatingBoardController extends Controller
         return $company;
     }
 
-    private function formatCompanyDetails($company, $detailsCollection = null, $reputationsCollection = null, $countriesCollection = null)
-    {
-        $details = $detailsCollection ? $detailsCollection->get($company->id) : rating_board_companies_details::where('company_id', $company->id)->first();
-        $reputation = $reputationsCollection ? $reputationsCollection->get($company->id) ?? collect() : rating_board_companies_regulatory_reputation::where('company_id', $company->id)->get();
-        $countries = $countriesCollection ? $countriesCollection->get($company->id) ?? collect() : rating_board_companies_countries::where('company_id', $company->id)->get();
+private function formatCompanyDetails(
+    $company,
+    $detailsCollection = null,
+    $reputationsCollection = null,
+    $countriesCollection = null,
+    $brokerCollection = null,
+    $brokerDetailsCollection = null
+) {
 
-        if ($details) {
-            $publishStatus = (int) $details->publish_status;
-            $company->details = [
-                'name' => ($publishStatus === 0 || empty($details->name)) 
-                                    ? $company->company_name 
-                                    : $details->name,       
-                'address' => $details->registered_address ?? null,
-                'overview' => $details->overview ?? null,
-                'claimed' => $details->claimed == 1,
-                'image' => $details->image_url ?? null,
-                'ispublished' => $publishStatus ?? null,
-                'regulatory_reputation' => $reputation->map(fn($rep) => ['name' => $rep->name, 'acronym' => $rep->acronym ?? null])->values(),
-                'countries' => $countries->map(fn($c) => [
-                    'name' => $c->name,
-                    'country_code' => $c->country_code,
-                    'flag' => "https://flagcdn.com/w40/".strtolower($c->country_code).".png"
-                ])->values()
-            ];
-        }
+    $details = $detailsCollection
+        ? $detailsCollection->get($company->id)
+        : rating_board_companies_details::where('company_id', $company->id)->first();
 
-        return $company;
+    $publishStatus = $details ? (int) $details->publish_status : 0;
+    $broker = $brokerCollection
+        ? $brokerCollection->get($company->id)
+        : rating_board_companies_broker::where('company_id', $company->id)->first();
+    $brokerDetails = null;
+    if ($broker) {
+        $brokerDetails = $brokerDetailsCollection
+            ? $brokerDetailsCollection->get($broker->id)
+            : rating_board_companies_details_broker::where('company_broker_id', $broker->id)->first();
     }
+    $reputation = $reputationsCollection
+        ? $reputationsCollection->get($company->id) ?? collect()
+        : rating_board_companies_regulatory_reputation::where('company_id', $company->id)->get();
+
+    $countries = $countriesCollection
+        ? $countriesCollection->get($company->id) ?? collect()
+        : rating_board_companies_countries::where('company_id', $company->id)->get();
+
+    $finalName =
+        !empty($brokerDetails?->name)
+            ? $brokerDetails->name
+            : (
+                $publishStatus === 0 || empty($details?->name)
+                    ? $company->company_name
+                    : $details->name
+            );
+$finalOverview =
+    $brokerDetails && trim((string) $brokerDetails->overview) !== ''
+        ? $brokerDetails->overview
+        : ($details->overview ?? null);
+
+
+    $finalImage =
+        !empty($brokerDetails?->image_url)
+            ? $brokerDetails->image_url
+            : ($details->image_url ?? null);
+    $company->details = [
+        'name' => $finalName,
+        'address' => $details->registered_address ?? null,
+        'overview' => $finalOverview,
+        'claimed' => ($brokerDetails?->claimed ?? $details?->claimed) == 1,
+        'image' => $finalImage,
+        'ispublished' => $publishStatus,
+        'regulatory_reputation' => $reputation->map(fn ($rep) => [
+            'name' => $rep->name,
+            'acronym' => $rep->acronym ?? null
+        ])->values(),
+        'countries' => $countries->map(fn ($c) => [
+            'name' => $c->name,
+            'country_code' => $c->country_code,
+            'flag' => 'https://flagcdn.com/w40/' . strtolower($c->country_code) . '.png'
+        ])->values(),
+    ];
+
+    return $company;
+}
 
   private function computeCompanyScore($company, $allFactors = null)
 {
