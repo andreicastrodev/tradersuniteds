@@ -48,6 +48,8 @@ use App\Models\rating_board_company_details_seo;
 use Illuminate\Support\Facades\Mail;
 use App\Mail\ClaimRequestConfirmation;
 use App\Helpers\McrCalculationHelper;
+use App\Models\rating_board_companies_details_broker;
+use App\Models\rating_board_companies_broker;
 
 
 
@@ -160,59 +162,105 @@ class publicPageController extends Controller
     {
         return $this->ratingBoard('pages/review-companies', 'Review - TradersUnited', "");
     }
+public function ratingViewCompany($companyId)
+{
+    $company = rating_board_companies::where('company_directory', $companyId)->first();
+    if (!$company) {
+        abort(404, 'Company not found');
+    }
 
-    public function ratingViewCompany($companyId) {
-        $company = rating_board_companies::where('company_directory', $companyId)->first();
-        if (!$company) {
-            abort(404, 'Company not found');
-        }
-        $allFactors = rating_board_factor::where('delete_flg', 0)->get();
-       $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
+    $allFactors = rating_board_factor::where('delete_flg', 0)->get();
+    $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
 
-        $creator = rating_board_user::find($company->created_user);
-        $company->created_user_name = $creator ? trim($creator->first_name . ' ' . $creator->last_name) : null;
-        if (!empty($company->assigned_users)) {
-            $assignedUserIds = explode(',', $company->assigned_users);
-            $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
-        }
-        $details = rating_board_companies_details::where('company_id', $company->id)->first();
-            $seo = null;
-        if ($details) {
-            $seo = rating_board_company_details_seo::where(
-                'company_details_id',
-                $details->id
-            )->first();
-        }
-        $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)->where('delete_flg', 0)->get();
-        $countries = rating_board_companies_countries::where('company_id', $company->id)->where('delete_flg', 0)->get();
-        $support = rating_board_companies_support::where('company_id', $company->id)->where('delete_flg', 0)->get();
-        if ($details) {
+    $creator = rating_board_user::find($company->created_user);
+    $company->created_user_name = $creator ? trim($creator->first_name . ' ' . $creator->last_name) : null;
 
-            $publishStatus = (int) $details->publish_status;
-            $company->details = [
-                'name' => ($publishStatus === 0 || empty($details->name)) ? $company->company_name : $details->name,     
-                'address'   => $details->registered_address ?? null,
-                'overview'  => $details->overview ?? null,
-                'registered_address' => $details->registered_address ?? null,
-                'claimed'   => $details->claimed ?? 0,
-                'image'     => $details->image_url ?? null,
-                'publish_status' => $publishStatus,
-                'regulatory_reputation' => $reputation->map(function ($rep) {
-                    return [
-                        'name'    => trim($rep->name ?? ''),
-                        'acronym' => trim($rep->acronym ?? '')
-                    ];
-                })->values(),
-                'countries' => $countries->map(function ($country) {
-                    $code = strtolower($country->country_code);
-                    return [
-                        'name' => $country->name,
-                        'country_code' => $country->country_code,
-                        'flag' => "https://flagcdn.com/w40/{$code}.png"
-                    ];
-                })->values(),
-                'support' => $support->map(fn ($s) => ['email' => $s->email])->values(),
-                 'seo' => [
+    if (!empty($company->assigned_users)) {
+        $assignedUserIds = explode(',', $company->assigned_users);
+        $company->assigned_users = implode(',', array_map('numhash', $assignedUserIds));
+    }
+
+    /** =========================
+     * DETAILS + BROKER DETAILS
+     * ========================= */
+    $details = rating_board_companies_details::where('company_id', $company->id)->first();
+
+    $broker = \App\Models\rating_board_companies_broker::where('company_directory', $companyId)
+        ->with('details')
+        ->first();
+
+    $brokerDetails = $broker ? $broker->details : null;
+
+    $seo = null;
+    if ($details) {
+        $seo = rating_board_company_details_seo::where(
+            'company_details_id',
+            $details->id
+        )->first();
+    }
+
+    $reputation = rating_board_companies_regulatory_reputation::where('company_id', $company->id)
+        ->where('delete_flg', 0)->get();
+
+    $countries = rating_board_companies_countries::where('company_id', $company->id)
+        ->where('delete_flg', 0)->get();
+
+    $support = rating_board_companies_support::where('company_id', $company->id)
+        ->where('delete_flg', 0)->get();
+
+    /** =========================
+     * BROKER → DETAILS → DEFAULT
+     * ========================= */
+    if ($details || $brokerDetails) {
+
+        $publishStatus = (int) ($details->publish_status ?? 0);
+
+        $finalName = $brokerDetails->name
+            ?? (
+                ($publishStatus === 0 || empty($details->name))
+                    ? $company->company_name
+                    : $details->name
+            );
+
+        $finalOverview = $brokerDetails->overview
+            ?? $details->overview
+            ?? null;
+
+        $finalImage = $brokerDetails->image_url
+            ?? $details->image_url
+            ?? null;
+
+        $company->details = [
+            'name' => $finalName,
+            'overview' => $finalOverview,
+            'image' => $finalImage,
+            'registered_address' =>
+                $brokerDetails->registered_address
+                ?? $details->registered_address
+                ?? null,
+
+            'claimed' => $details->claimed ?? 0,
+            'publish_status' => $publishStatus,
+
+            'regulatory_reputation' => $reputation->map(function ($rep) {
+                return [
+                    'name'    => trim($rep->name ?? ''),
+                    'acronym' => trim($rep->acronym ?? '')
+                ];
+            })->values(),
+
+            'countries' => $countries->map(function ($country) {
+                $code = strtolower($country->country_code);
+                return [
+                    'name' => $country->name,
+                    'country_code' => $country->country_code,
+                    'flag' => "https://flagcdn.com/w40/{$code}.png"
+                ];
+            })->values(),
+
+            'support' => $support->map(fn ($s) => ['email' => $s->email])->values(),
+
+            'seo' => [
                 'meta_title'       => $seo->meta_title       ?? null,
                 'meta_description' => $seo->meta_description ?? null,
                 'meta_keywords'    => $seo->meta_keywords    ?? null,
@@ -222,106 +270,123 @@ class publicPageController extends Controller
                 'og_description'   => $seo->og_description   ?? null,
                 'og_image'         => $seo->og_image         ?? null,
             ],
-            ];
-        }
-        $scores = rating_board_score::where('rating_board_company_id', $company->id)
+        ];
+    }
+
+    /** =========================
+     * SCORES / FACTORS
+     * ========================= */
+    $scores = rating_board_score::where('rating_board_company_id', $company->id)
         ->with(['criteria.sub_factor.factor'])
         ->get();
-       
-        $company->factors = collect();
-        foreach ($scores as $score) {
-            $criteria = $score->criteria;
-           if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
+
+    $company->factors = collect();
+
+    foreach ($scores as $score) {
+        $criteria = $score->criteria;
+        if (!$criteria || !$criteria->sub_factor || !$criteria->sub_factor->factor) {
             continue;
         }
-            $subFactor = $criteria->sub_factor;
-            $factor = $subFactor->factor;
-            
-            if (!$company->factors->has($factor->id)) {
-                $company->factors->put($factor->id, [
-                    'name' => $factor->rating_factor_name,
-                    'weight' => $factor->rating_factor_weight,
-                    'sub_factors' => collect()
-                ]);
-            }
-            $factorData = $company->factors->get($factor->id);
-            if (!$factorData['sub_factors']->has($subFactor->id)) {
-                $factorData['sub_factors']->put($subFactor->id, [
-                    'name' => $subFactor->rating_sub_factor_name,
-                    'weight' => $subFactor->rating_sub_factor_weight,
-                    'criteria_scores' => collect()
-                ]);
-            }
-            $subFactorData = $factorData['sub_factors']->get($subFactor->id);
-             $subFactorData['criteria_scores']->push([
+
+        $subFactor = $criteria->sub_factor;
+        $factor = $subFactor->factor;
+
+        if (!$company->factors->has($factor->id)) {
+            $company->factors->put($factor->id, [
+                'name' => $factor->rating_factor_name,
+                'weight' => $factor->rating_factor_weight,
+                'sub_factors' => collect()
+            ]);
+        }
+
+        $factorData = $company->factors->get($factor->id);
+
+        if (!$factorData['sub_factors']->has($subFactor->id)) {
+            $factorData['sub_factors']->put($subFactor->id, [
+                'name' => $subFactor->rating_sub_factor_name,
+                'weight' => $subFactor->rating_sub_factor_weight,
+                'criteria_scores' => collect()
+            ]);
+        }
+
+        $subFactorData = $factorData['sub_factors']->get($subFactor->id);
+        $subFactorData['criteria_scores']->push([
             'criteria_name' => $criteria->rating_board_criteria_name,
             'score' => $criteria->rating_board_criteria_score,
             'is_na' => \App\Helpers\CorCalculationHelper::isNA($criteria),
         ]);
-            $factorData['sub_factors']->put($subFactor->id, $subFactorData);
-            $company->factors->put($factor->id, $factorData);
-        }
-         $corResult = CorCalculationHelper::calculateCOR(
+
+        $factorData['sub_factors']->put($subFactor->id, $subFactorData);
+        $company->factors->put($factor->id, $factorData);
+    }
+
+    $corResult = CorCalculationHelper::calculateCOR(
         $scores,
         $allFactors,
         $allSubFactors
     );
-            $overallValueOutOf10 = $corResult['cor'];
-        $currentUser = Auth::user();
-        $reviews = rating_board_companies_reviews::where('company_id', $company->id)
+
+    $overallValueOutOf10 = $corResult['cor'];
+
+    /** =========================
+     * REVIEWS / MCR
+     * ========================= */
+    $currentUser = Auth::user();
+
+    $reviews = rating_board_companies_reviews::where('company_id', $company->id)
         ->where('delete_flg', 0)
         ->whereIn('is_flag', [0, 2])
         ->with(['replies.createdBy'])
         ->get()
         ->map(function ($review) use ($currentUser) {
+
             $user = User::find($review->created_user);
-            $userInfo =  userInformation::where('user_id', $user->id)->first();
+            $userInfo = userInformation::where('user_id', $user->id)->first();
+
             $rawStatus = $userInfo->verification_status ?? null;
             $verificationLabel = match (true) {
                 $rawStatus === 3 => 'Fully Verified',
                 in_array($rawStatus, [1, 2], true) => 'Partially Verified',
-                $rawStatus === 0 || $rawStatus === null => 'Unverified',
-                default => 'Partially Verified',
+                default => 'Unverified',
             };
+
             if ((int) $review->is_anonymous === 1) {
                 $review->user = null;
-            } else {
-                if ($user) {
-                    $communitradeMember =  communitrade_members::where('communitrade_id', $user->CommuniTrade_ID)->first();
-                    $review->user = [
-                        'id' => numhash($user->id),
-                        'user_id' => $user->CommuniTrade_ID,
-                        'first_name' => $userInfo->first_name ?? '',
-                        'last_name' => $userInfo->last_name ?? '',
-                        'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
-                        'country' => $userInfo->country ?? null,
-                        'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
-                    ];
-                } else {
-                    $review->user = null;
-                }
+            } elseif ($user) {
+                $communitradeMember = communitrade_members::where(
+                    'communitrade_id',
+                    $user->CommuniTrade_ID
+                )->first();
+
+                $review->user = [
+                    'id' => numhash($user->id),
+                    'user_id' => $user->CommuniTrade_ID,
+                    'full_name' => trim(($userInfo->first_name ?? '') . ' ' . ($userInfo->last_name ?? '')),
+                    'country' => $userInfo->country ?? null,
+                    'communiTrade_avatar' => $communitradeMember->avatar_url ?? null,
+                ];
             }
-            // ✅ ALWAYS AVAILABLE
+
             $review->verification_status = $verificationLabel;
+
             $review->like_count = rating_board_companies_reviews_likes::where('review_id', $review->id)
-            ->where('delete_flg', 0)
-            ->count();
+                ->where('delete_flg', 0)->count();
+
             $review->share_count = rating_board_companies_reviews_shares::where('review_id', $review->id)
-            ->where('delete_flg', 0)
-            ->count();
+                ->where('delete_flg', 0)->count();
+
             $review->user_liked = $currentUser
-            ? rating_board_companies_reviews_likes::where('review_id', $review->id)
-                ->where('user_id', $currentUser->id)
-                ->where('delete_flg', 0)
-                ->exists()
-            : false;
+                ? rating_board_companies_reviews_likes::where('review_id', $review->id)
+                    ->where('user_id', $currentUser->id)
+                    ->where('delete_flg', 0)->exists()
+                : false;
+
             $review->user_shared = $currentUser
-            ? rating_board_companies_reviews_shares::where('review_id', $review->id)
-                ->where('user_id', $currentUser->id)
-                ->where('delete_flg', 0)
-                ->exists()
-            : false;
-            $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
+                ? rating_board_companies_reviews_shares::where('review_id', $review->id)
+                    ->where('user_id', $currentUser->id)
+                    ->where('delete_flg', 0)->exists()
+                : false;
+  $reviewHistoryCount = rating_board_companies_reviews_history::where('review_id', $review->id)->count();
             $review->has_history = $reviewHistoryCount > 0;
             $review->replies = $review->replies->map(function ($reply) {
                 return [
@@ -341,60 +406,55 @@ class publicPageController extends Controller
             );
             return $review;
         });
-         $company->cor_score =
 
-$company->cor_score =
-    (($company->details['publish_status'] ?? 0) == 0)
-        ? 0
-        : round($overallValueOutOf10, 2);
+    $company->cor_score =
+        (($company->details['publish_status'] ?? 0) == 0)
+            ? 0
+            : round($overallValueOutOf10, 2);
 
-$mcrResult = McrCalculationHelper::calculateMCR($reviews);
+    $mcrResult = McrCalculationHelper::calculateMCR($reviews);
 
-$company->mcr_score     = $mcrResult['mcr_score'];
-$company->mcr_raw_value = $mcrResult['mcr_raw_value'];
+    $company->mcr_score = $mcrResult['mcr_score'];
+    $company->mcr_raw_value = $mcrResult['mcr_raw_value'];
+    $company->reviews = $reviews;
 
-$company->reviews = $reviews;
-        unset(
-            $company->assigned_users,
-            $company->created_date,
-            $company->created_user,
-            $company->created_user_name,
-            $company->updated_user,
-            $company->updated_date
-        );
+    unset(
+        $company->assigned_users,
+        $company->created_date,
+        $company->created_user,
+        $company->created_user_name,
+        $company->updated_user,
+        $company->updated_date
+    );
 
+    /** =========================
+     * SEO TITLE / META
+     * ========================= */
+    $seo = $company->details['seo'] ?? [];
 
-       $seo = $company->details['seo'] ?? [];
+    $truRating = number_format(
+        (
+            ($company->cor_score ?? 0) +
+            ($company->mcr_score ?? 0)
+        ) / 2,
+        1
+    );
 
-$truRating = number_format(
-    (
-        ($company->cor_score ?? 0) +
-        ($company->mcr_score ?? 0)
-    ) / 2,
-    1
-);
+    $defaultTitle = "{$company->company_name} Broker Review {$truRating}/10: Is it Worthy and Reliable?";
 
-$defaultTitle = "{$company->company_name} Broker Review {$truRating}/10: Is it Worthy and Reliable?";
+    $defaultMetaDescription =
+        "TRU’s first-hand testing of {$company->company_name} covers trading conditions, deposits, withdrawals, and platforms. See the full review of expert analysis.";
 
-$defaultMetaDescription =
-    "TRU’s first-hand testing of {$company->company_name} covers trading conditions, deposits, withdrawals, and platforms. See the full review of expert analysis.";
+    $title = !empty($seo['meta_title']) ? $seo['meta_title'] : $defaultTitle;
+    $metaDescription = !empty($seo['meta_description']) ? $seo['meta_description'] : $defaultMetaDescription;
 
-$title = !empty($seo['meta_title'])
-    ? $seo['meta_title']
-    : $defaultTitle;
+    return $this->getCompanyDetails(
+        'pages/rating-view-company',
+        $title,
+        $metaDescription
+    )->with('company', $company);
+}
 
-$metaDescription = !empty($seo['meta_description'])
-    ? $seo['meta_description']
-    : $defaultMetaDescription;
-
-                
-        return $this->getCompanyDetails(
-            'pages/rating-view-company',
-            $title,
-            $metaDescription
-        )->with('company', $company);
-    }
-    
     /**
      * API endpoint to fetch COR section HTML asynchronously
      */
