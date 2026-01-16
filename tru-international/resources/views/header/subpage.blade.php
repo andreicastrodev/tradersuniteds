@@ -365,7 +365,7 @@
             function onMouseUp(){isDragging=!1;document.body.classList.remove('no-select');document.removeEventListener('mousemove',onMouseMove);document.removeEventListener('mouseup',onMouseUp)}
             document.querySelector('.scroll-indicator-bar').addEventListener('mousedown',onMouseDown);requestAnimationFrame(raf);
         </script>
-        <script async src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script>
+        {{-- <script async src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js" defer></script> --}}
 
         @yield('additional-alliance-script')
         @yield('additional-alliance-offers-script')

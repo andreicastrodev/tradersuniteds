@@ -333,44 +333,31 @@ class RatingBoardController extends Controller
 
     $allSubFactors = rating_board_sub_factor::where('delete_flg', 0)->get();
 
-    $details = rating_board_companies_details::where(
-        'company_id',
-        $company->id
-    )->first();
+    $details = rating_board_companies_details::where('company_id', $company->id)->first();
 
     // =========================
     // LOAD SCORES (CRITERIA)
     // =========================
-    $scores = rating_board_score::where(
-            'rating_board_company_id',
-            $company->id
-        )
+    $scores = rating_board_score::where('rating_board_company_id', $company->id)
         ->where('delete_flg', 0)
         ->get();
 
     // =========================
     // COMPUTE COR (NA-AWARE)
     // =========================
-    $corResult = CorCalculationHelper::calculateCOR(
-        $scores,
-        $allFactors,
-        $allSubFactors
-    );
+    $corResult = CorCalculationHelper::calculateCOR($scores, $allFactors, $allSubFactors);
 
-    $publishStatus = $details ? (int) $details->publish_status : 1;
+    $publishStatus = $details ? (int)$details->publish_status : 1;
 
     // If unpublished → force zero
     $company->overall_score = ($publishStatus === 0)
         ? 0.0
-        : (float) ($corResult['cor'] ?? 0.0);
+        : (float)($corResult['cor'] ?? 0.0);
 
     // =========================
     // REVIEW (MCR) SCORE LOGIC
     // =========================
-    $reviews = rating_board_companies_reviews::where(
-            'company_id',
-            $company->id
-        )
+    $reviews = rating_board_companies_reviews::where('company_id', $company->id)
         ->where('delete_flg', 0)
         ->where(function ($q) {
             $q->whereNull('is_flag')
@@ -378,40 +365,42 @@ class RatingBoardController extends Controller
         })
         ->get();
 
-    $reviewCount = $reviews->count();
-    $defaultReviews = 10;
-    $defaultStar = 5;
+    // Baseline smoothing parameters
+    $BASELINE_COUNT = 20;  // number of default "virtual" reviews
+    $BASELINE_MEAN  = 7.5; // baseline mean on 0-10 scale
 
-    if ($reviewCount === 0) {
-        // No reviews → pure default
-        $effectiveAvg = $defaultStar;
+    // Filter valid ratings
+    $validReviews = $reviews->filter(fn($review) => isset($review->rating));
+    $V = $validReviews->count();
 
-    } elseif ($reviewCount < $defaultReviews) {
-        // Weighted default + real reviews
-        $realAvg = $reviews->avg('rating');
-
-        $effectiveAvg = (
-            ($reviewCount * $realAvg) +
-            (($defaultReviews - $reviewCount) * $defaultStar)
-        ) / $defaultReviews;
-
+    if ($V === 0) {
+        // No valid reviews → zero score
+        $company->mcr_score = 0.00;
+        $company->mcr_raw_value = 0.0000;
     } else {
-        // 10+ reviews → real only
-        $effectiveAvg = $reviews->avg('rating');
+        // Convert 0-5 star rating to 0-10 scale
+        $convertedScores = $validReviews->map(fn($review) => min($review->rating, 5) / 5 * 10);
+        $R = $convertedScores->sum() / $V;
+
+        // Weighted average with baseline
+        $mcrRaw = (($BASELINE_COUNT * $BASELINE_MEAN) + ($V * $R)) / ($BASELINE_COUNT + $V);
+
+        $company->mcr_raw_value = round($mcrRaw, 4);
+        $company->mcr_score = round($mcrRaw, 2);
     }
 
-    // Convert to 0–10 scale
-    $company->mcr_score = round(($effectiveAvg / 5) * 10, 2);
-
     // Helpful metadata
-    $company->review_count = $reviewCount;
-    $company->mcr_is_weighted = $reviewCount < $defaultReviews;
+    $company->review_count = $V;
+    $company->mcr_is_weighted = $V < $BASELINE_COUNT;
 
-    // Hash ID (existing behavior)
+    // =========================
+    // HASH ID (existing behavior)
+    // =========================
     $company->id = numhash($company->id);
 
     return $company;
 }
+
 
 
     private function applyFilters($query, $request)

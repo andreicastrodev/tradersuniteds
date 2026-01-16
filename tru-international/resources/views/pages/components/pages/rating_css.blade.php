@@ -36,10 +36,14 @@
     }
     .rating-landing-section-first-content-title {
         color: #534949;
-        font-size: 48px;
+        /* font-size: 48px;
         font-style: normal;
         font-weight: 700;
-        line-height: normal;
+        line-height: 1.5; */
+        letter-spacing: -.02em;
+        font-size: 50px;
+        font-weight: 600;
+        line-height: 1.30em;
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
     }
@@ -50,11 +54,15 @@
         margin-right: 40px !important;
     }
     .rating-landing-section-first-content-description {
-        color: #534949;
-        font-size: 24px;
+        color: #0006;
+        /* font-size: 24px;
         font-style: normal;
         font-weight: 400;
-        line-height: normal;
+        line-height: 1.5; */
+        letter-spacing: -.02em;
+        font-size: 27px;
+        font-weight: 400;
+        line-height: 1.30em;
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
     }
@@ -72,7 +80,7 @@
     }
     .rating-landing-section-first-content-sub-description a {
         color: #0881C1;
-        font-weight: 600;
+        font-weight: 400;
         text-decoration: none;
     }
     .rating-landing-section-first-content {
@@ -577,7 +585,6 @@
     .rating-fourth-section-container {
         max-width: 1000px;
         height: 100%;
-        padding: 20px;
     }
 
     .rating-fourth-section-first-div {
@@ -588,13 +595,13 @@
 
     .rating-fourth-section-first-content-title {
         color: #131313;
-        font-size: 42px;
-        font-style: normal;
-        font-weight: 700;
-        line-height: normal;
+        letter-spacing: -.02em;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.30em;
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
-        margin-bottom: 24px;
+        margin-bottom: 12px;
     }
 
     .rating-fourth-section-first-content {
@@ -603,14 +610,12 @@
     }
 
     .rating-fourth-section-content-description {
-        color: #131313;
+        color: #0009;
         font-size: 16px;
-        font-style: normal;
         font-weight: 400;
-        line-height: normal;
+        line-height: 1.3em;
         font-family: "Schibsted Grotesk", sans-serif;
         font-optical-sizing: auto;
-        margin-bottom: 24px;
     }
 
     /* FIFTH SECTION */

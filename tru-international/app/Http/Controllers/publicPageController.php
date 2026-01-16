@@ -145,7 +145,7 @@ class publicPageController extends Controller
     }
     public function rating()
     {
-        return $this->ratingBoard('pages/rating-board', 'Rating Board - TradersUnited', "");
+        return $this->ratingBoard('pages/rating-board', 'Trusted Broker Ratings & Reviews – TradersUnited', "Explore trusted broker ratings and reviews based on real trader experiences to help you choose the right broker.");
     }
     public function ratingSearch()
     {
@@ -153,7 +153,7 @@ class publicPageController extends Controller
     }
     public function ratingCompanies()
     {
-        return $this->ratingBoard('pages/rating-companies', 'Rating Board - TradersUnited', "");
+        return $this->ratingBoard('pages/rating-companies', 'All Broker Reviews & Ratings - TradersUnited', "Discover detailed reviews, ratings, and features of brokers on TradersUnited. Compare and find the right broker with insights from real traders.");
     }
     public function reviewCompanies()
     {
