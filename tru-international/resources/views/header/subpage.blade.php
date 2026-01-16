@@ -86,12 +86,16 @@
                     <a class="nav-h11 dropdown-toggle active navbar-dropdown text-decoration-none" data-bs-toggle="dropdown" aria-expanded="false" href="#">Solutions</a>
                     <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-navs">
                         <li><a class="dropdown-item text-decoration-none" href="/communitrade">CommuniTrade</a></li>
+                        <li><a class="dropdown-item text-decoration-none" href="/rating-board">Rating&nbsp;Board</a></li>
                         <li><a class="dropdown-item text-decoration-none" href="/dispute-resolution">Dispute&nbsp;Resolution</a></li>
                         <li><a class="dropdown-item text-decoration-none" href="/unitygains">UnityGains</a></li>
                     </ul>
                 </li>
                 <li class="nav-item xl-nav-link">
                     <a class="nav-h11 text-decoration-none" href="/communitrade">CommuniTrade</a>
+                </li>
+                <li class="nav-item xl-nav-link">
+                    <a class="nav-h11 text-decoration-none" href="/rating-board">Rating&nbsp;Board</a>
                 </li>
                 <li class="nav-item xl-nav-link">
                     <a class="nav-h11 text-decoration-none" href="/dispute-resolution">Dispute&nbsp;Resolution</a>

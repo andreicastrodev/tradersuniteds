@@ -78,6 +78,9 @@
                <li class="nav-item xl-nav-link">
                   <a class="nav-h11" href="/communitrade">CommuniTrade</a>
                </li>
+                  <li class="nav-item xl-nav-link">
+                  <a class="nav-h11" href="/rating-board">Rating&nbsp;Board</a>
+               </li>
                <li class="nav-item xl-nav-link">
                   <a class="nav-h11" href="/dispute-resolution">Dispute&nbsp;Resolution</a>
                </li>
